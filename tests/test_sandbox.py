@@ -10,7 +10,7 @@ from docuparse.parsers.common import UnreadableDocument
 from docuparse.parsers.excel import read_excel
 from docuparse.parsers.files import read_file
 from docuparse.parsers.pdf import read_pdf
-from docuparse.settings import ROOT, settings
+from docuparse.settings import PACKAGE, settings
 from tests.pdf_files import make_pdf
 from tests.test_tables import SALES, save
 
@@ -53,7 +53,7 @@ def pdf(tmp_path):
 def test_isolated_code_only_reaches_its_file(pdf, monkeypatch):
     monkeypatch.setenv("SECRET", "value")
     port = int(settings().get("DOCUPARSE_DB_PORT", "56432"))
-    code = PROBE.format(root=str(ROOT), port=port, home=os.path.expanduser("~"))
+    code = PROBE.format(root=str(PACKAGE.parent), port=port, home=os.path.expanduser("~"))
     done = sandbox.run_isolated([sys.executable, "-c", code], pdf)
     reached = json.loads(done.stdout)
     assert reached.pop("file") is True

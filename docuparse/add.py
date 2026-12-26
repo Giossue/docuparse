@@ -1,8 +1,8 @@
-"""Add files to a client: python -m docuparse.add --client SLUG file.pdf ..."""
+"""Add files to a client."""
 
-import argparse
 import re
 import sys
+from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
@@ -19,24 +19,15 @@ def make_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-") or "documento"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("files", nargs="+", type=Path)
-    parser.add_argument("--client", required=True, help="Created if it does not exist")
-    parser.add_argument("--collection", default="general")
-    parser.add_argument("--title", help="Only with a single file. Defaults to the file name")
-    parser.add_argument(
-        "--date", type=date.fromisoformat, metavar="YYYY-MM-DD", help="Date the documents state, if known"
-    )
-    options = parser.parse_args()
-    if options.title and len(options.files) > 1:
-        parser.error("--title needs a single file")
-
+def add_files(
+    files: Sequence[Path], client_name: str, collection: str, title: str | None = None, dated: date | None = None
+) -> int:
+    """Add what can be read and report the rest. Return 1 if some file was not added."""
     failed = False
     with connect_admin() as connection:
-        client = ensure_client(connection, options.client)
+        client = ensure_client(connection, client_name)
         added: dict[str, Path] = {}
-        for file in options.files:
+        for file in files:
             slug = make_slug(file.stem)
             try:
                 if slug in added:
@@ -51,10 +42,7 @@ def main() -> int:
                 failed = True
                 continue
             added[slug] = file
-            title = options.title or file.stem
-            changed = put_document(
-                connection, client, options.collection, slug, title, sections, options.date
-            )
+            changed = put_document(connection, client, collection, slug, title or file.stem, sections, dated)
             print(f"{printable(file.name)}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
             for warning in warnings:
                 print(f"warning: {printable(file.name)}: {warning}", file=sys.stderr)
@@ -63,7 +51,3 @@ def main() -> int:
             return 1
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     return int(failed)
-
-
-if __name__ == "__main__":
-    sys.exit(main())

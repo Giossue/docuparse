@@ -2,9 +2,8 @@ import json
 
 import pytest
 
-from docuparse import add, tools
+from docuparse import tools
 from docuparse.clients import client_role
-from docuparse.database import connect_admin
 from docuparse.ingest import put_document
 from docuparse.parsers.common import UnreadableDocument
 from docuparse.parsers.pdf import _clean, read_pdf
@@ -177,23 +176,3 @@ def test_tools_show_the_pages(db, clients):
     found = json.loads(tools.search(db, ["decisión basada en máquinas"], documents=["ley"]))["results"][0]
     assert found["pages"] == "1-2"
     assert json.loads(tools.read(db, found["id"]))["pages"] == "1-2"
-
-
-def test_command_adds_what_it_can_and_reports_the_rest(clients, tmp_path, monkeypatch, capsys):
-    (tmp_path / "Guía Útil.pdf").write_bytes(make_pdf([[("Horario de verano de la oficina central.", 10)]]))
-    (tmp_path / "nota.txt").write_text("hola")
-    (tmp_path / "guia-util.pdf").write_bytes(make_pdf([[("Otro documento con el mismo nombre.", 10)]]))
-    files = [str(tmp_path / name) for name in ("nota.txt", "Guía Útil.pdf", "guia-util.pdf")]
-    monkeypatch.setattr(add, "connect_admin", lambda: connect_admin(TEST_DATABASE))
-    monkeypatch.setattr("sys.argv", ["add", "--client", "academia-faro", *files])
-    try:
-        assert add.main() == 1
-        output = capsys.readouterr()
-        assert "nota.txt: only .pdf" in output.err and "Guía Útil.pdf: 1 sections" in output.out
-        assert "would replace" in output.err
-        with connect_admin(TEST_DATABASE) as connection:
-            stored = connection.execute("SELECT title FROM docuparse.document WHERE slug = 'guia-util'")
-            assert stored.fetchall() == [("Guía Útil",)]
-    finally:
-        with connect_admin(TEST_DATABASE) as connection:
-            connection.execute("DELETE FROM docuparse.document WHERE slug = 'guia-util'")

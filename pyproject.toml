@@ -1,10 +1,25 @@
 [project]
 name = "docuparse"
-version = "0.0.0"
+version = "0.1.0"
+description = "Búsqueda de documentos para agentes de IA sobre PostgreSQL, sin APIs de embeddings"
+readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["defusedxml>=0.7,<1", "mcp>=2.4,<3", "openpyxl>=3.1.5,<4", "psycopg[binary]>=3.2", "pypdfium2>=5.16,<6"]
+
+[project.scripts]
+docuparse = "docuparse.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Giossue/docuparse"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docuparse"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

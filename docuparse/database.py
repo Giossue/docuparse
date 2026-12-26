@@ -3,13 +3,19 @@
 import psycopg
 
 from docuparse.clients import DATABASE, client_role, provision
-from docuparse.settings import ROOT, settings
+from docuparse.settings import PACKAGE, settings
 
 
 def _connect(user: str, password: str, database: str, **options) -> psycopg.Connection:
+    config = settings()
+    host = config.get("DOCUPARSE_DB_HOST", "127.0.0.1")
+    if host not in ("127.0.0.1", "localhost"):
+        # Encrypted, and only with the computer the certificate names: passwords and documents travel.
+        options.setdefault("sslmode", "verify-full")
+        options.setdefault("sslrootcert", config.get("DOCUPARSE_DB_CA", "system"))
     return psycopg.connect(
-        host="127.0.0.1",
-        port=settings().get("DOCUPARSE_DB_PORT", "56432"),
+        host=host,
+        port=config.get("DOCUPARSE_DB_PORT", "56432"),
         user=user,
         password=password,
         dbname=database,
@@ -43,7 +49,7 @@ def migrate(connection: psycopg.Connection) -> list[str]:
             " (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"
         )
         applied = {name for (name,) in connection.execute("SELECT name FROM public.docuparse_migration")}
-        pending = [f for f in sorted((ROOT / "db/migrations").glob("*.sql")) if f.name not in applied]
+        pending = [f for f in sorted((PACKAGE / "migrations").glob("*.sql")) if f.name not in applied]
         for file in pending:
             connection.execute(file.read_text("utf-8"))
             connection.execute("INSERT INTO public.docuparse_migration (name) VALUES (%s)", (file.name,))
