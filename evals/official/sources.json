@@ -4,13 +4,15 @@
     "title": "Ley Orgánica de Protección de Datos Personales",
     "publisher": "Consejo de Comunicación del Ecuador",
     "url": "https://consejodecomunicacion.gob.ec/wp-content/uploads/downloads/2021/07/lotaip/Ley%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos%20Personales.pdf",
-    "sha256": "57370709bc4d282549f5a4fecf399bb3b2d5ef1cefbe1189067c7c11f678475a"
+    "sha256": "57370709bc4d282549f5a4fecf399bb3b2d5ef1cefbe1189067c7c11f678475a",
+    "date": "2021-05-26"
   },
   {
     "slug": "boletin-ipc-2026-11",
     "title": "Boletín técnico del IPC, noviembre de 2026",
     "publisher": "Instituto Nacional de Estadística y Censos (INEC)",
     "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2026/noviembre/BOLETIN_TECNICO_IPC_2026_11.pdf",
-    "sha256": "1526f9986e70fd8a9aeb9f399db8f038068715c6231864c2c728c545d5273402"
+    "sha256": "1526f9986e70fd8a9aeb9f399db8f038068715c6231864c2c728c545d5273402",
+    "date": "2026-11-30"
   }
 ]

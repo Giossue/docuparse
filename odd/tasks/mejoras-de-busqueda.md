@@ -1,6 +1,6 @@
 # Mejoras de búsqueda
 
-- **Estado:** cerrada, salvo T5 y T6
+- **Estado:** cerrada, salvo T5
 - **Rama:** `mejoras-de-busqueda`
 
 ## Specs
@@ -18,7 +18,7 @@
 - [x] **T3** Comparar pesos de título y aplicar el elegido · S2
 - [x] **T4** No repetir la corrección de erratas en cada fila · S4
 - [ ] **T5** Corregir erratas con vocabularios de decenas de miles de palabras · S4
-- [ ] **T6** Fecha o vigencia de cada documento, visible en `search` y `read` · S5
+- [x] **T6** Fecha de cada documento, visible en las herramientas · S5 · ver `mapa-de-documentos.md`
 
 ## Log
 

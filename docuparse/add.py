@@ -3,6 +3,7 @@
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from docuparse.clients import ensure_client
@@ -22,6 +23,9 @@ def main() -> int:
     parser.add_argument("--client", required=True, help="Created if it does not exist")
     parser.add_argument("--collection", default="general")
     parser.add_argument("--title", help="Only with a single file. Defaults to the file name")
+    parser.add_argument(
+        "--date", type=date.fromisoformat, metavar="YYYY-MM-DD", help="Date the documents state, if known"
+    )
     options = parser.parse_args()
     if options.title and len(options.files) > 1:
         parser.error("--title needs a single file")
@@ -44,7 +48,9 @@ def main() -> int:
                 continue
             added[slug] = file
             title = options.title or file.stem
-            changed = put_document(connection, client, options.collection, slug, title, sections)
+            changed = put_document(
+                connection, client, options.collection, slug, title, sections, options.date
+            )
             print(f"{file.name}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
             if pages_without_text:
                 pages = ", ".join(map(str, pages_without_text))

@@ -114,3 +114,4 @@ def test_missing_key_explains_what_to_do(monkeypatch):
     monkeypatch.setattr("docuparse.clients.settings", dict)
     with pytest.raises(RuntimeError, match="DOCUPARSE_CLIENT_KEY"):
         client_password(1)
+

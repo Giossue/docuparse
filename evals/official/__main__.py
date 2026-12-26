@@ -6,6 +6,7 @@ import json
 import os
 import re
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 from docuparse.clients import ensure_client
@@ -61,7 +62,13 @@ def main() -> None:
         client = ensure_client(connection, CLIENT)
         for source in sources:
             put_document(
-                connection, client, "oficial", source["slug"], source["title"], documents[source["slug"]]
+                connection,
+                client,
+                "oficial",
+                source["slug"],
+                source["title"],
+                documents[source["slug"]],
+                date.fromisoformat(source["date"]),
             )
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     for file in QUESTIONS:
