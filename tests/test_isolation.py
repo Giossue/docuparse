@@ -127,3 +127,7 @@ def test_missing_key_explains_what_to_do(monkeypatch):
     with pytest.raises(RuntimeError, match="DOCUPARSE_CLIENT_KEY"):
         client_password(1)
 
+
+def test_one_answer_never_mixes_two_versions(agent, clients):
+    connection = agent("casa-nogal")
+    assert connection.execute("SHOW transaction_isolation").fetchone() == ("repeatable read",)

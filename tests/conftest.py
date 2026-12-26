@@ -25,12 +25,12 @@ def clients() -> Iterator[dict[str, int]]:
         with connect_admin(TEST_DATABASE) as admin:
             migrate(admin)
             ids = ingest(admin)
-            count = "SELECT count(*), sum(version) FROM docuparse.document"
-            loaded = admin.execute(count).fetchone()
+            snapshot = "SELECT md5(string_agg(document::text, ',' ORDER BY id)) FROM docuparse.document"
+            loaded = admin.execute(snapshot).fetchone()
         server.execute("SELECT pg_advisory_unlock(hashtext('docuparse.tests'))")
     yield ids
     with connect_admin(TEST_DATABASE) as admin:
-        assert admin.execute(count).fetchone() == loaded, "a test left data behind"
+        assert admin.execute(snapshot).fetchone() == loaded, "a test left data behind"
 
 
 @pytest.fixture

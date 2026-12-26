@@ -71,6 +71,11 @@ def check_figures(client: int) -> None:
         assert ask("2.Costo_dominios", columns=["Guayaquil", "Nacional"], filters=total)[0][0] == 855.45458
         year = [{"column": "Periodo", "op": "=", "value": 2024}]
         assert ask("1.Costo_serie", columns=["Enero"], filters=year) == [[789.567946]]
+        months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre"]
+        months += ["Octubre", "Noviembre", "Diciembre"]
+        year = [{"column": "Periodo", "op": "=", "value": 2023}]
+        [[mean]] = ask("1.Costo_serie", aggregates=[{"function": "avg", "columns": months}], filters=year)
+        assert round(mean, 2) == 775.6
         # The groups must add up to the published total, city by city.
         groups = [{"column": "Nivel", "op": "=", "value": "Grupo"}]
         for city in ("Guayaquil", "Quito", "Loja", "Nacional"):

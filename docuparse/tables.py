@@ -20,6 +20,7 @@ from docuparse.tools import (
 COMPARISONS = {"=", "!=", "<", "<=", ">", ">="}
 FUNCTIONS = {"count", "sum", "avg", "min", "max"}
 MAX_CONDITIONS = 10
+MAX_ACROSS = 60
 MAX_ROWS = 200
 MAX_TABLE_TOKENS = 4_000
 DECIMALS = 6
@@ -87,6 +88,31 @@ def _condition(table: _Table, condition: dict[str, Any]) -> sql.Composable:
     return sql.SQL("{} {} {}").format(column, sql.SQL(op), operand)
 
 
+def _across(table: _Table, function: str, aggregate: dict[str, Any]) -> tuple[str, sql.Composable]:
+    """One result over several columns, for tables with a column per month or per city."""
+    names = aggregate["columns"]
+    if aggregate.get("column") is not None or not isinstance(names, list) or not 1 <= len(names) <= MAX_ACROSS:
+        raise InvalidRequest(f'use either "column" or "columns", a list of 1 to {MAX_ACROSS} names')
+    positions = list(dict.fromkeys(table.find(name) for name in names))
+    for position in positions:
+        if table.kind(position) != "number":
+            raise InvalidRequest(f"{table.columns[position]['name']!r} is not a column of numbers")
+    values = [table.value(position) for position in positions]
+    counted = sql.SQL(" + ").join(sql.SQL("count({})").format(value) for value in values)
+    # Empty cells are left out, as they are within a single column.
+    added = sql.SQL(" + ").join(sql.SQL("coalesce(sum({}), 0)").format(value) for value in values)
+    expression = {
+        "count": sql.SQL("({})").format(counted),
+        "sum": sql.SQL("CASE WHEN {} > 0 THEN {} END").format(counted, added),
+        "avg": sql.SQL("({}) / nullif({}, 0)").format(added, counted),
+        "min": sql.SQL("least({})").format(sql.SQL(", ").join(sql.SQL("min({})").format(v) for v in values)),
+        "max": sql.SQL("greatest({})").format(sql.SQL(", ").join(sql.SQL("max({})").format(v) for v in values)),
+    }[function]
+    first, last = (table.columns[position]["name"] for position in (positions[0], positions[-1]))
+    label = first if len(positions) == 1 else f"{len(positions)} columns, {first} to {last}"
+    return f"{function}({label})", expression
+
+
 def _plain(value: object) -> object:
     if isinstance(value, Decimal):
         rounded = round(value, DECIMALS)
@@ -100,7 +126,7 @@ def query_table(
     columns: Sequence[str] | None = None,
     filters: Sequence[dict[str, Any]] | None = None,
     group_by: Sequence[str] | None = None,
-    aggregates: Sequence[dict[str, str]] | None = None,
+    aggregates: Sequence[dict[str, Any]] | None = None,
     order_by: str | None = None,
     descending: bool = False,
     offset: int = 0,
@@ -138,8 +164,13 @@ def query_table(
             grouping.append(table.value(position))
         for aggregate in aggregates:
             function, name = aggregate.get("function"), aggregate.get("column")
-            if function not in FUNCTIONS or set(aggregate) - {"function", "column"}:
-                raise InvalidRequest(f'an aggregate has "function" ({", ".join(sorted(FUNCTIONS))}) and "column"')
+            if function not in FUNCTIONS or set(aggregate) - {"function", "column", "columns"}:
+                raise InvalidRequest(
+                    f'an aggregate has "function" ({", ".join(sorted(FUNCTIONS))}) and "column" or "columns"'
+                )
+            if "columns" in aggregate:
+                outputs.append(_across(table, function, aggregate))
+                continue
             if name is None:
                 if function != "count":
                     raise InvalidRequest(f"{function} needs a column")

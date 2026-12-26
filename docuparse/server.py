@@ -92,7 +92,7 @@ def build_server(client: int, password: str, database: str = DATABASE) -> MCPSer
         columns: list[str] | None = None,
         filters: list[dict[str, Any]] | None = None,
         group_by: list[str] | None = None,
-        aggregates: list[dict[str, str]] | None = None,
+        aggregates: list[dict[str, Any]] | None = None,
         order_by: str | None = None,
         descending: bool = False,
         offset: int = 0,
@@ -105,7 +105,8 @@ def build_server(client: int, password: str, database: str = DATABASE) -> MCPSer
         filters: [{"column": "Ciudad", "op": "=", "value": "Quito"}], all must hold. op is one of
         =, !=, <, <=, >, >=, contains; text ignores accents and capitals; null matches empty cells.
         aggregates: [{"function": "sum", "column": "Total"}] with count, sum, avg, min or max; add
-        group_by for one result per group. order_by: a column of the result, such as "sum(Total)".
+        group_by for one result per group. For tables with a column per month or city, "columns"
+        takes several at once: {"function": "avg", "columns": ["Enero", "Febrero", "Marzo"]}. order_by: a column of the result, such as "sum(Total)".
         Rows may include their own totals or subtotals: filter them out before adding up.
         Numbers are rounded to 6 decimals. If `next_offset` is present, pass it to continue.
         """

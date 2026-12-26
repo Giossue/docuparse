@@ -6,6 +6,7 @@ import pytest
 from docuparse import tools
 from docuparse.clients import client_role
 from docuparse.ingest import SectionInput, put_document
+from evals.corpus import load_sections
 from tests.conftest import TEST_DATABASE
 
 
@@ -22,13 +23,16 @@ def as_client(db, clients):
 
 def test_list_shows_every_document_of_the_client_and_nothing_else(agent):
     response = json.loads(tools.list_documents(agent("academia-faro")))
-    assert response["total"] == 3 and "next_offset" not in response
-    first = response["documents"][0]
-    assert first == {
-        "document": "cobros-y-becas", "title": "Cobros y becas", "collection": "general",
-        "sections": 3, "tokens": first["tokens"],
-    }
-    assert first["tokens"] > 0
+    expected = []
+    documents = [section for section in load_sections() if section.client == "academia-faro"]
+    for slug in sorted({section.document for section in documents}):
+        own = [section for section in documents if section.document == slug]
+        size = sum(len(section.body.encode()) for section in own)
+        expected.append(
+            {"document": slug, "title": own[0].title, "collection": "general", "version": 1,
+             "sections": len(own), "tokens": -(-size // 3)}
+        )
+    assert response == {"total": 3, "documents": sorted(expected, key=lambda entry: entry["title"])}
 
 
 def test_outline_groups_sections_under_their_heading(agent):
@@ -93,7 +97,7 @@ def test_invalid_requests_are_explained(agent, call):
         call(agent("casa-nogal"))
 
 
-def test_the_date_is_shown_everywhere_and_survives_updates(db, clients, as_client):
+def test_the_date_is_shown_everywhere_and_belongs_to_the_content(db, clients, as_client):
     client = clients["casa-nogal"]
 
     def put(body="Texto del ornitorrinco.", when=None):
@@ -110,8 +114,9 @@ def test_the_date_is_shown_everywhere_and_survives_updates(db, clients, as_clien
     assert put(when=date(2021, 5, 26)) and not put(when=date(2021, 5, 26)) and not put()
     assert stored() == (1, date(2021, 5, 26), section)
     assert put("Otro texto del ornitorrinco.")
-    version, dated, section = stored()
-    assert (version, dated) == (2, date(2021, 5, 26))
+    assert stored()[:2] == (2, None)  # The old date said nothing about the new content
+    assert put("Otro texto del ornitorrinco.", date(2021, 5, 26))
+    *_, section = stored()
 
     as_client()
     assert json.loads(tools.search(db, ["ornitorrinco"]))["results"][0]["date"] == "2021-05-26"

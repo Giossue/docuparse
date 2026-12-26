@@ -144,6 +144,24 @@ def test_totals_are_exact_and_can_be_grouped_and_sorted(sales):
 
 
 @pytest.mark.parametrize(
+    "function, expected", [("sum", 20.8), ("avg", round(20.8 / 6, 6)), ("count", 6), ("min", 0.1), ("max", 10.5)]
+)
+def test_one_result_across_several_columns_ignores_empty_cells(sales, function, expected):
+    response = sales(aggregates=[{"function": function, "columns": ["Unidades", "Total"]}])
+    assert response["columns"] == [f"{function}(2 columns, Unidades to Total)"]
+    assert response["rows"] == [[expected]]
+
+
+def test_across_columns_works_by_group_and_without_values(sales):
+    totals = [{"function": "sum", "columns": ["Unidades", "Total"]}]
+    assert sales(group_by=["Código"], aggregates=totals)["rows"][1] == ["0012", 3.1]
+    missing = [{"column": "Código", "op": "=", "value": "nada"}]
+    for function, expected in (("sum", None), ("avg", None), ("count", 0), ("max", None)):
+        aggregate = [{"function": function, "columns": ["Unidades", "Total"]}]
+        assert sales(aggregates=aggregate, filters=missing)["rows"] == [[expected]]
+
+
+@pytest.mark.parametrize(
     "options, reason",
     [
         ({"columns": ["Precio"]}, "Columns: Código, Ciudad"),
@@ -155,6 +173,9 @@ def test_totals_are_exact_and_can_be_grouped_and_sorted(sales):
         ({"aggregates": [{"function": "sum", "column": "Ciudad"}]}, "column of numbers"),
         ({"aggregates": [{"function": "pg_sleep", "column": "Total"}]}, "function"),
         ({"group_by": ["Ciudad"]}, "at least one aggregate"),
+        ({"aggregates": [{"function": "sum", "columns": ["Total", "Ciudad"]}]}, "not a column of numbers"),
+        ({"aggregates": [{"function": "sum", "columns": "Total"}]}, "a list"),
+        ({"aggregates": [{"function": "sum", "column": "Total", "columns": ["Total"]}]}, "either"),
         ({"limit": 0}, "limit"),
     ],
 )
