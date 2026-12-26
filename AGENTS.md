@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** las herramientas `search` y `read` funcionan por MCP, con aislamiento entre clientes. Lo siguiente está en `specs/tasks/001-busqueda-base.md`.
+**Estado:** las herramientas `search` y `read` funcionan por MCP, con aislamiento entre clientes. En curso: `odd/tasks/lectura-de-documentos.md`.
 
 ## Comandos
 
@@ -34,23 +34,23 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 
 ## Dónde está cada cosa
 
-- `specs/README.md`: cómo nacen, crecen y se retiran las specs. Léelo antes de crear o cambiar una.
-- `specs/000-vision.md`: alcance, principios y preguntas abiertas.
-- `specs/NNN-nombre.md`: una capacidad por archivo.
-- `specs/tasks/NNN-nombre.md`: tareas de cada spec, con su estado y verificación.
-- `specs/decisiones.md`: decisiones y su estado.
+- `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
+- `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
 - `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
 - `docuparse/`: conexiones, migraciones, ingesta, herramientas (`tools.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo
 
-1. Lee la spec de la capacidad que vas a tocar. Si no existe, crea una semilla con `specs/_plantilla.md`.
-2. No implementes una spec en estado `semilla`. Primero debe tener criterios comprobables y pasar a `brote` con el visto bueno del usuario.
-3. Trabaja desde `specs/tasks/`: toma la primera tarea sin dependencias pendientes y actualiza su estado.
-4. Implementa lo mínimo que cumpla los criterios, con pruebas.
-5. Si el código contradice la spec, para y decide cuál está mal. Actualiza ambos en el mismo cambio.
-6. Anota lo aprendido en la spec, también los experimentos fallidos.
+Seguimos [Organic Driven Development](https://github.com/Gentleman-Programming/gentle-ai/blob/main/docs/usage.md) (ODD):
+
+1. Explora antes de escribir. Consultar o explicar no crea archivos.
+2. Un cambio pequeño, que se entiende con la petición y `git diff`, no necesita documento.
+3. Para lo sustancial, crea antes `odd/tasks/<funcionalidad>.md`, en este orden: cabecera breve, `## Specs` (`S1`, `S2`...), `## Tasks` (una línea por tarea, con sus `S#` y su commit) y `## Log`, donde `L1` es la petición literal del usuario.
+4. Cita textualmente los mensajes, ejemplos y nombres que dé el usuario.
+5. Escribe primero una prueba que falle, si el resultado esperado está claro.
+6. Marca una tarea solo con evidencia observada. Haz un commit por unidad, de unas 400 líneas como orientación, en una rama.
+7. Si cambia un requisito, reescribe solo su spec y reabre solo sus tareas. Anota en el log lo aprendido, también lo que falló.
 
 ## Reglas del producto
 

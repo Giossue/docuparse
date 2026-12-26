@@ -6,7 +6,7 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 |---|---|---|---|
 | 1 | PostgreSQL como único almacén | aceptada | Es la premisa del proyecto |
 | 2 | Sin APIs de IA fuera del agente | aceptada | Es la premisa del proyecto |
-| 3 | La memoria de búsquedas es la primera apuesta | aceptada | Es la idea más diferenciadora y la más incierta |
+| 3 | La memoria de búsquedas es la primera apuesta | reemplazada por 14 | Es la idea más diferenciadora y la más incierta |
 | 4 | PostgreSQL 18 | aceptada | Compatible con las extensiones elegidas |
 | 5 | `pg_textsearch` para BM25 | aceptada | El ranking nativo no usa estadísticas globales. Licencia PostgreSQL. Con servidor propio se puede instalar |
 | 6 | `pg_trgm`, `fuzzystrmatch`, `unaccent` y `ltree` | aceptada | Cubren errores de tipeo, acentos y jerarquía. Vienen con Postgres. `ltree` aún no se usa |
@@ -17,3 +17,5 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 | 11 | Python | aceptada | Docling es una librería de Python |
 | 12 | Evaluar con una tienda y una academia ficticias | aceptada | No hay documentos reales todavía, y el aislamiento necesita dos clientes |
 | 13 | La lógica de búsqueda vive en SQL | aceptada | Es la premisa del proyecto, y cualquier lenguaje puede usarla |
+| 14 | Leer documentos reales antes que la memoria | aceptada | El agente ya resuelve 17 de 17 preguntas de vocabulario sin memoria |
+| 15 | Organic Driven Development (ODD) para el trabajo sustancial | aceptada | Un solo archivo por funcionalidad con specs, tareas y registro. Sin la copia en Engram, que no está instalado en este proyecto |
