@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** búsqueda por SQL lista, con aislamiento entre clientes. Lo siguiente está en `specs/tasks/001-busqueda-base.md`.
+**Estado:** las herramientas `search` y `read` funcionan por MCP, con aislamiento entre clientes. Lo siguiente está en `specs/tasks/001-busqueda-base.md`.
 
 ## Comandos
 
@@ -14,9 +14,17 @@ Requiere Podman, podman-compose y Python 3.12 o posterior.
 cp .env.example .env
 podman-compose up -d --build
 python3 -m venv .venv
-.venv/bin/pip install "psycopg[binary]>=3.2" "pytest>=8"
+.venv/bin/pip install "mcp>=2.4,<3" "psycopg[binary]>=3.2" "pytest>=8"
 .venv/bin/python -m docuparse.database   # aplica las migraciones pendientes
 .venv/bin/pytest
+```
+
+Con datos de ejemplo:
+
+```sh
+.venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus ID
+.venv/bin/python -m evals.run                          # mide la variante A
+DOCUPARSE_CLIENT_ID=2 .venv/bin/python -m docuparse.server   # servidor MCP por stdio para un cliente
 ```
 
 Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecución. La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
@@ -29,7 +37,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 - `specs/tasks/NNN-nombre.md`: tareas de cada spec, con su estado y verificación.
 - `specs/decisiones.md`: decisiones y su estado.
 - `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
-- `docuparse/`: conexiones, migraciones e ingesta. La lógica de búsqueda vive en SQL, en `db/migrations/`.
+- `docuparse/`: conexiones, migraciones, ingesta, herramientas (`tools.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo

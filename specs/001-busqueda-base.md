@@ -30,7 +30,7 @@ Extracción de archivos, memoria, vectores y consultas sobre tablas.
 
 ## Preguntas abiertas
 
-- ¿Cómo se cuentan los tokens sin depender de un modelo concreto?
+- ¿Se acerca la estimación de tokens (un token por cada tres bytes) al consumo real del agente?
 - ¿Qué tamaño de sección funciona mejor?
 - ¿Cuántas preguntas necesita la evaluación para distinguir una mejora real del ruido?
 
@@ -42,3 +42,5 @@ Extracción de archivos, memoria, vectores y consultas sobre tablas.
 - **2026-12-26, aislamiento:** con una partición por cliente, cargar cientos de secciones en uno no cambia las puntuaciones de otro. El agente solo tiene permiso sobre la tabla principal, no sobre las particiones.
 - **2026-12-26, rendimiento:** con 30.000 secciones sintéticas en un cliente, la búsqueda tarda entre 4 y 9 ms en el equipo de desarrollo y usa el índice BM25.
 - **2026-12-26, errores de tipeo:** una palabra que el cliente no usa se cambia por la más parecida de su vocabulario. Puede equivocarse ("plata" se parece a "planta"), así que la versión corregida pesa la mitad y se informará al agente.
+- **2026-12-26, variante A (BM25 solo, pregunta tal cual):** 70 % de las 56 preguntas con respuesta en el top 5. Son 39 de 39 cuando comparten palabras con el documento y 0 de 17 en `vocabulario`. MRR 0,66. En 6 de las 8 preguntas sin respuesta devuelve secciones igualmente: BM25 no sabe abstenerse, eso le toca al agente. Una búsqueda ocupa de media unos 358 tokens estimados.
+- **2026-12-26, planes de consulta:** en tablas pequeñas Postgres puede puntuar sin el índice, y ese camino redondea distinto. `rank_sections` fuerza el índice para que los empates no se muevan.

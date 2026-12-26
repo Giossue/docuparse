@@ -1,0 +1,48 @@
+"""Variant A: each question sent once, as written, to the search tool. No agent involved."""
+
+import json
+from collections import defaultdict
+
+from docuparse import tools
+from docuparse.database import connect_admin, connect_agent
+from evals.corpus import load_questions
+
+
+def main() -> None:
+    with connect_admin() as admin:
+        clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
+        titles = dict(admin.execute("SELECT slug, title FROM docuparse.document").fetchall())
+
+    ranks: dict[str, list[int | None]] = defaultdict(list)
+    tokens: list[int] = []
+    missed: list[str] = []
+    for question in load_questions():
+        with connect_agent(clients[question.client]) as connection:
+            raw = tools.search(connection, [question.text])
+        tokens.append(tools.estimate_tokens(raw))
+        results = json.loads(raw)["results"]
+        if question.document is None:
+            ranks[question.kind].append(1 if results else None)
+            continue
+        expected = (question.document, f"{titles[question.document]} > {question.section}")
+        found = [(result["document"], result["path"]) for result in results]
+        rank = found.index(expected) + 1 if expected in found else None
+        ranks[question.kind].append(rank)
+        if rank is None or rank > 5:
+            missed.append(f"  {question.id} [{question.kind}] {question.text} (rank {rank})")
+
+    returned = ranks.pop("sin_respuesta")
+    ranks["TOTAL"] = [rank for group in ranks.values() for rank in group]
+    print(f"{'kind':<12} {'n':>3} {'top1':>5} {'top5':>5} {'found':>6} {'MRR':>5}")
+    for kind, group in ranks.items():
+        hits = [rank for rank in group if rank]
+        shares = [sum(r <= k for r in hits) / len(group) for k in (1, 5)] + [len(hits) / len(group)]
+        mrr = sum(1 / rank for rank in hits) / len(group)
+        print(f"{kind:<12} {len(group):>3} {shares[0]:>5.0%} {shares[1]:>5.0%} {shares[2]:>6.0%} {mrr:>5.2f}")
+    print(f"\nUnanswerable questions with results: {sum(map(bool, returned))}/{len(returned)}")
+    print(f"Estimated tokens per search: mean {sum(tokens) / len(tokens):.0f}, max {max(tokens)}")
+    print("\nNot in the top 5:", *missed, sep="\n")
+
+
+if __name__ == "__main__":
+    main()

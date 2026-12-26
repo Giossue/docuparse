@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from docuparse.database import connect_admin
 from docuparse.ingest import SectionInput, put_document
 
 ROOT = Path(__file__).parent
@@ -78,9 +79,11 @@ def ingest(connection) -> dict[str, int]:
     clients: dict[str, int] = {}
     for (client, document), sections in documents.items():
         if client not in clients:
-            (clients[client],) = connection.execute(
+            found = connection.execute("SELECT id FROM docuparse.client WHERE slug = %s", (client,))
+            row = found.fetchone() or connection.execute(
                 "SELECT docuparse.create_client(%s)", (client,)
             ).fetchone()
+            clients[client] = row[0]
         put_document(
             connection,
             clients[client],
@@ -92,3 +95,9 @@ def ingest(connection) -> dict[str, int]:
     for client_id in clients.values():
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client_id,))
     return clients
+
+
+if __name__ == "__main__":
+    with connect_admin() as admin:
+        for slug, client_id in ingest(admin).items():
+            print(f"{slug}: DOCUPARSE_CLIENT_ID={client_id}")

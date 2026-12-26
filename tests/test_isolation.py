@@ -9,6 +9,7 @@ SCORES = """
     SELECT id, search_text <@> to_bm25query('garantia del motor', 'docuparse.section_bm25') AS score
     FROM docuparse.section ORDER BY score LIMIT 20
 """
+RESULTS = "SELECT * FROM docuparse.search_sections(ARRAY['garantía del motor', 'lisuadora'], 20)"
 
 
 @pytest.mark.parametrize("table", TABLES)
@@ -52,14 +53,15 @@ def test_other_clients_documents_do_not_change_scores(db, clients):
     def scores():
         db.execute(f"SET LOCAL ROLE {AGENT_ROLE}")
         db.execute("SELECT set_config('docuparse.client_id', %s, true)", (str(clients["casa-nogal"]),))
-        rows = db.execute(SCORES).fetchall()
+        db.execute("SET LOCAL enable_sort = off")  # Same index path the search uses
+        rows = db.execute(SCORES).fetchall(), db.execute(RESULTS).fetchall()
         db.execute("RESET ROLE")
         return rows
 
     before = scores()
     sections = [SectionInput(f"S{n}", "garantía del motor " * 5) for n in range(300)]
     put_document(db, clients["academia-faro"], "general", "ruido", "Garantía", sections)
-    assert before and scores() == before
+    assert all(before) and scores() == before
 
 
 def test_replacing_a_document_bumps_its_version_only_when_it_changes(db, clients):

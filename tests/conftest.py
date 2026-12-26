@@ -1,9 +1,12 @@
+import os
+
 import pytest
 
 from docuparse.database import connect_admin, connect_agent, migrate
 from evals.corpus import ingest
 
-TEST_DATABASE = "docuparse_test"
+# Set another name to run several copies of the suite at once.
+TEST_DATABASE = os.environ.get("DOCUPARSE_TEST_DATABASE", "docuparse_test")
 
 
 @pytest.fixture(scope="session")
