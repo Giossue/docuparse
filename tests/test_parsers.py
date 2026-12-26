@@ -88,6 +88,35 @@ Art. 2.- Pagos.- Cinco.""".splitlines()
     ]
 
 
+def test_a_law_can_open_with_provisions_that_contain_articles():
+    for name in ("DISPOSICIONES FUNDAMENTALES", "DISPOSICIONES GENERALES"):
+        text = [name, *(f"Art. {n}.- Tema {n}.- Texto." for n in (1, 2)), "TÍTULO I", "Del contrato",
+                *(f"Art. {n}.- Tema {n}.- Texto." for n in (3, 4, 5)), "DISPOSICIONES FINALES", "Primera.- Rige hoy.",
+                "Art. 6.- Ajeno.- De otra ley."]
+        assert [s.path for s in split_sections([Line(1, line) for line in text])] == [
+            f"{name} > Art. 1. Tema 1", f"{name} > Art. 2. Tema 2",
+            *(f"TÍTULO I. Del contrato > Art. {n}. Tema {n}" for n in (3, 4, 5)), "DISPOSICIONES FINALES > Primera",
+        ]
+
+
+def test_articles_added_by_a_reform_have_their_own_section():
+    text = ["Art. 1.- Uno.- A.", "Art. 1.1.- Añadido..- (Agregado por la Ley 5).- B.", "Art. 1.2.- (Sustituido).- C.",
+            "Art. 4.2.- Adelantado.- X.", "Art. 2.- Dos.-(Reformado).- D.", "Art. 1.3.- Ajeno.- E.", "Art. 3.- Tres.- F.", "Art. 4.- Cuatro.- G."]
+    text += ["Art. 5.- Cinco.- H."]
+    assert [s.path for s in split_sections([Line(1, line) for line in text])] == [
+        "Art. 1. Uno", "Art. 1.1. Añadido", "Art. 1.2", "Art. 4.2. Adelantado", "Art. 2. Dos", "Art. 3. Tres", "Art. 4. Cuatro", "Art. 5. Cinco",
+    ]
+
+
+def test_articles_without_number_are_recognized():
+    text = [f"Art. {n}.- Tema.- Texto." for n in range(1, 6)]
+    text[3:3] = ["Art. (...).- Del teletrabajo.- (Agregado).- En casa.", "Art. ... (2).- (Agregado).- Más.", "Art. … .- Fin."]
+    paths = [s.path for s in split_sections([Line(1, line) for line in text])]
+    assert paths[3:6] == [
+        "Art. innumerado, tras el 3. Del teletrabajo", "Art. innumerado (2), tras el 3", "Art. innumerado, tras el 3",
+    ]
+
+
 def test_headers_are_removed_from_two_page_documents():
     lines = [Line(n, t) for n in (1, 2) for t in ("Empresa S.A.", f"Texto propio {'ab'[n - 1]}.", f"Hoja {n}")]
     assert [s.body for s in split_sections(lines)] == ["Texto propio a.", "Texto propio b."]

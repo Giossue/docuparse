@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "lopdp",
+    "title": "Ley Orgánica de Protección de Datos Personales",
+    "publisher": "Consejo de Comunicación del Ecuador",
+    "url": "https://consejodecomunicacion.gob.ec/wp-content/uploads/downloads/2021/07/lotaip/Ley%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos%20Personales.pdf",
+    "sha256": "57370709bc4d282549f5a4fecf399bb3b2d5ef1cefbe1189067c7c11f678475a",
+    "date": "2021-05-26",
+    "articles": 77
+  },
+  {
+    "slug": "reglamento-lopdp",
+    "title": "Reglamento General de la Ley Orgánica de Protección de Datos Personales",
+    "publisher": "Copia de la ESPOL",
+    "url": "https://www.dspace.espol.edu.ec/bitstream/123456789/58917/3/REGLAMENTO%20DE%20LA%20LEY%20ORG%C3%81NICA%20DE%20PROTECCI%C3%93N%20DE%20DATOS%20PERSONALES.pdf",
+    "sha256": "074169d77a9518d31df0ba2052065bf8575d7c1530d46167a6d38df124b815a6",
+    "date": "2023-11-13",
+    "articles": 90
+  },
+  {
+    "slug": "consumidor",
+    "title": "Ley Orgánica de Defensa del Consumidor",
+    "publisher": "Copia de Andersen",
+    "url": "https://ec.andersen.com/wp-content/uploads/2022/03/Ley-Orga%CC%81nica-de-Defensa-del-Consumidor.pdf",
+    "sha256": "7c423a625d0f67cd7d496bb6d79755656ccde0a9082867a2cffdb9cf2ac6e98b",
+    "date": "2022-02-11",
+    "articles": 95
+  },
+  {
+    "slug": "codigo-trabajo",
+    "title": "Código del Trabajo",
+    "publisher": "Ministerio del Trabajo del Ecuador",
+    "url": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/CODIGO_DEL_TRABAJO-CT.pdf",
+    "sha256": "0f41bb82933e6795ac4d42438a76f2d0947e6c9dab77c85551b899ab058160c2",
+    "date": "2023-05-12",
+    "articles": 537
+  }
+]

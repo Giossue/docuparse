@@ -22,8 +22,10 @@ class Heading(NamedTuple):
     root: bool = False  # Starts again at the top, whatever came before
 
 
-ARTICLE = re.compile(r"^(?:art[íi]culo|arts?|ar)\b\.?\s*(\d{1,4})\s*\.?\s*[-–—]+\s*", re.I)
-ARTICLE_TITLE = re.compile(r"(.{3,200}?)\.\s*[-–—»]+\s")
+ARTICLE = re.compile(r"^(?:art[íi]culo|arts?|ar)\b\.?\s*(\d{1,4})((?:\.\d{1,2})*)\s*\.?\s*[-–—]+\s*", re.I)
+# Ecuadorian reforms add articles without a number: "Art. (...).- Del teletrabajo", "Art. ... (2).-".
+UNNUMBERED = re.compile(r"^art[.íi]?[a-z]*\.?\s*\(?(?:\.{3}|…)\)?\s*(\(\d{1,2}\))?\s*\.?\s*[-–—]+\s*", re.I)
+ARTICLE_TITLE = re.compile(r"([^(].{2,200}?)\.+\s*[-–—»]+(?=[\s(])")
 DIVISION = re.compile(
     r"^(libro|parte|t[íi]tulo|cap[íi]tulo|secci[óo]n|par[áa]grafo)\s+"
     r"(?:[ivxlc]+|\d+|[úu]nic[oa]|(?:primer|segund|tercer|cuart|quint|sext|s[ée]ptim|octav|noven|d[ée]cim)[oa]?)"
@@ -35,6 +37,7 @@ PROVISIONS = re.compile(
     r"^(?:DISPOSICI(?:ÓN|ON|ONES)(?: [A-ZÁÉÍÓÚÑ]+){1,4}"
     r"|(?i:disposici(?:[óo]n|ones) (?:general|transitoria|reformatoria|derogatoria|final|[úu]nica)(?:e?s)?))[.:]?$"
 )
+CLOSING = re.compile(r"general|transitoria|reform|derogatoria|final|[úu]nica", re.I)
 PROVISION = re.compile(
     r"^((?:primer|segund|tercer|cuart|quint|sext|s[ée]ptim|octav|noven|(?:un|duo)?d[ée]cim|vig[ée]sim"
     r"|trig[ée]sim)[oa]?(?: [a-záéíóú]+)?|[úu]nica)\s*\.\s*[-–—]+\s",
@@ -107,10 +110,22 @@ def _looks_like_title(text: str) -> bool:
     return text[:1].isupper() and len(text) <= MAX_HEADING_LENGTH and not text.endswith((".", ",", ";", ":"))
 
 
+def _article_title(lines: Sequence[Line], number: int, start: int, label: str) -> str:
+    """The label with the name of the article, which may take several lines."""
+    following = itertools.takewhile(
+        lambda text: not (ARTICLE.match(text) or DIVISION.match(text) or UNNUMBERED.match(text)),
+        (line.text for line in lines[number + 1 : number + 4]),
+    )
+    text = join_lines([lines[number].text, *following])[start:].replace("\n", " ")
+    named = ARTICLE_TITLE.match(text)
+    return f"{label}. {named[1]}" if named else label
+
+
 def _article_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     headings: dict[int, Heading] = {}
     last_article = 0
-    in_provisions = False
+    in_provisions = False  # In the closing part, where articles quoted from other laws are not its own
+    below_provisions = False
     may_restart = False  # A new title or annex can start again from article 1
     for number, line in enumerate(lines):
         if number in headings:  # The name of the division above
@@ -129,28 +144,30 @@ def _article_headings(lines: Sequence[Line]) -> dict[int, Heading]:
                 continue  # A sentence that mentions a chapter
             label = line.text[: division.end()].strip(" .:–—-")
             title = f"{label}. {rest}" if rest else label
-            headings[number] = Heading(DIVISION_LEVELS[_plain(division[1])], title, root=in_provisions)
-            in_provisions, may_restart = False, True
+            headings[number] = Heading(DIVISION_LEVELS[_plain(division[1])], title, root=below_provisions)
+            in_provisions, below_provisions, may_restart = False, False, True
         elif PROVISIONS.match(line.text):
             headings[number] = Heading(1, line.text.rstrip(".:"), root=True)
-            in_provisions = True
+            # Some laws open with "Disposiciones fundamentales" or "generales", followed by their articles.
+            in_provisions = last_article > 0 and bool(CLOSING.search(line.text))
+            below_provisions = True
         elif in_provisions and (provision := PROVISION.match(line.text)):
             headings[number] = Heading(ARTICLE_LEVEL, provision[1], line.text)
         elif not in_provisions and (article := ARTICLE.match(line.text)):
             if may_restart and int(article[1]) == 1:
                 last_article = 0
             # Quoted articles of other laws break the numbering.
-            if not 0 < int(article[1]) - last_article <= MAX_ARTICLE_GAP:
+            main, added = int(article[1]), article[2]
+            # One added later, such as 152.1, is not always printed after its own: it does not count.
+            if not (-1 if added else 0) < main - last_article <= MAX_ARTICLE_GAP:
                 continue
-            last_article, may_restart = int(article[1]), False
-            following = itertools.takewhile(
-                lambda text: not ARTICLE.match(text) and not DIVISION.match(text),
-                (line.text for line in lines[number + 1 : number + 4]),
-            )
-            start = join_lines([line.text, *following])
-            named = ARTICLE_TITLE.match(start[article.end() :].replace("\n", " "))
-            title = f"Art. {last_article}. {named[1]}" if named else f"Art. {last_article}"
-            headings[number] = Heading(ARTICLE_LEVEL, title, line.text)
+            if not added:
+                last_article, may_restart = main, False
+            label = f"Art. {main}{added}"
+            headings[number] = Heading(ARTICLE_LEVEL, _article_title(lines, number, article.end(), label), line.text)
+        elif not in_provisions and last_article and (article := UNNUMBERED.match(line.text)):
+            label = f"Art. innumerado {article[1] or ''}".rstrip() + f", tras el {last_article}"
+            headings[number] = Heading(ARTICLE_LEVEL, _article_title(lines, number, article.end(), label), line.text)
     return headings
 
 
