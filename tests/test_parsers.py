@@ -6,7 +6,8 @@ from docuparse import add, tools
 from docuparse.clients import client_role
 from docuparse.database import connect_admin
 from docuparse.ingest import put_document
-from docuparse.parsers.pdf import UnreadableDocument, _clean, read_pdf
+from docuparse.parsers.common import UnreadableDocument
+from docuparse.parsers.pdf import _clean, read_pdf
 from docuparse.parsers.structure import Line, join_lines, split_sections
 from tests.conftest import TEST_DATABASE
 from tests.pdf_files import make_pdf
@@ -96,7 +97,7 @@ def test_headers_are_removed_from_two_page_documents():
 def test_pages_without_text_are_listed(tmp_path):
     file = tmp_path / "mixto.pdf"
     file.write_bytes(make_pdf([[("Una página con bastante texto para que el documento entero supere el mínimo exigido.", 10)], [], []]))
-    assert read_pdf(file).pages_without_text == [2, 3]
+    assert read_pdf(file).warnings == ["no text on pages 2, 3, blank or scanned"]
 
 
 def test_every_line_of_a_law_is_kept():
@@ -162,7 +163,7 @@ def test_unreadable_files_say_why(tmp_path, content, reason):
 
 
 def test_oversized_files_are_rejected_before_opening(tmp_path, monkeypatch):
-    monkeypatch.setattr("docuparse.parsers.pdf.MAX_BYTES", 10)
+    monkeypatch.setattr("docuparse.parsers.common.MAX_BYTES", 10)
     file = tmp_path / "grande.pdf"
     file.write_bytes(b"x" * 11)
     with pytest.raises(UnreadableDocument, match="larger"):
@@ -188,7 +189,7 @@ def test_command_adds_what_it_can_and_reports_the_rest(clients, tmp_path, monkey
     try:
         assert add.main() == 1
         output = capsys.readouterr()
-        assert "nota.txt: only PDF" in output.err and "Guía Útil.pdf: 1 sections" in output.out
+        assert "nota.txt: only .pdf" in output.err and "Guía Útil.pdf: 1 sections" in output.out
         assert "would replace" in output.err
         with connect_admin(TEST_DATABASE) as connection:
             stored = connection.execute("SELECT title FROM docuparse.document WHERE slug = 'guia-util'")

@@ -25,7 +25,13 @@ def connect_admin(database: str = DATABASE, **options) -> psycopg.Connection:
 
 def connect_client(client: int, password: str, database: str = DATABASE) -> psycopg.Connection:
     """Read-only connection that sees a single client."""
-    return _connect(client_role(client, database), password, database, options="-c default_transaction_read_only=on -c default_transaction_isolation=repeatable\\ read")
+    options = {
+        "default_transaction_read_only": "on",
+        "default_transaction_isolation": r"repeatable\ read",  # One answer never mixes two versions
+        "statement_timeout": "10s",
+    }
+    flags = " ".join(f"-c {name}={value}" for name, value in options.items())
+    return _connect(client_role(client, database), password, database, options=flags)
 
 
 def migrate(connection: psycopg.Connection) -> list[str]:

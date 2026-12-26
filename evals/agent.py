@@ -1,4 +1,4 @@
-"""Variant B: an agent answers each question with the search and read tools.
+"""Variant B: an agent answers each question with the tools of the MCP server.
 
 Runs Claude Code headless with the user's own session, so it spends their quota. Finished
 questions are kept in the output file and never asked again.
@@ -6,10 +6,12 @@ questions are kept in the output file and never asked again.
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -20,9 +22,11 @@ from evals.corpus import ROOT as EVALS
 from evals.corpus import Question, load_questions
 from evals.run import is_expected
 
+TOOLS = ["search", "read", "list_documents", "outline", "query_table"]
+
 PROMPT = """\
 You answer questions from an organization's customers and staff using only its documents, \
-through the search and read tools. Read a section before relying on it.
+through the docuparse tools. Read a section or query a table before relying on it.
 If the documents do not contain the answer, say so instead of guessing."""
 
 SCHEMA = {
@@ -53,7 +57,7 @@ def ask(question: Question, client: int, model: str) -> dict:
         "--system-prompt", PROMPT,
         "--restricted", "--strict-mcp-config", "--tools", "", "--disable-slash-commands",
         "--mcp-config", json.dumps({"mcpServers": {"docuparse": server}}),
-        "--allowedTools", "mcp__docuparse__search", "mcp__docuparse__read",
+        "--allowedTools", *(f"mcp__docuparse__{tool}" for tool in TOOLS),
         "--json-schema", json.dumps(SCHEMA),
         "--output-format", "stream-json", "--verbose",
         "--no-session-persistence", "--max-budget-usd", "0.50",
@@ -80,6 +84,7 @@ def ask(question: Question, client: int, model: str) -> dict:
         "id": question.id,
         "model": sorted(final.get("modelUsage", {})) or [model],
         "output": final["structured_output"],
+        **locate(question, final["structured_output"]),
         "calls": calls,
         "input_tokens": sum(
             usage.get(key, 0)
@@ -91,34 +96,59 @@ def ask(question: Question, client: int, model: str) -> dict:
     }
 
 
-def report(records: list[dict], questions: dict[str, Question]) -> None:
+def locate(question: Question, output: dict) -> dict:
+    """Where the cited section is and whether the quote is there, before anything is stored again."""
     with connect_admin() as admin:
-        sections = {
-            section: (client, {"document": document, "path": path}, body)
-            for section, client, document, path, body in admin.execute(
-                "SELECT section.id, client.slug, document.slug, section.title || ' > ' || path, body"
-                " FROM docuparse.section JOIN docuparse.client ON client.id = client_id"
-                " JOIN docuparse.document ON document.client_id = client.id AND document.id = document_id"
-            )
-        }
+        row = admin.execute(
+            "SELECT document.slug, section.title || ' > ' || path, body"
+            " FROM docuparse.section JOIN docuparse.client ON client.id = client_id"
+            " JOIN docuparse.document ON document.client_id = client.id AND document.id = document_id"
+            " WHERE client.slug = %s AND section.id = %s::numeric",
+            (question.client, output["section_id"]),
+        ).fetchone()
+    quote = " ".join((output["quote"] or "").split())
+    found = bool(row) and quote in " ".join(row[2].split())
+    return {
+        "cited": {"document": row[0], "path": row[1]} if row else {},
+        "quote": "none" if not quote else "verified" if found else "not found",
+    }
 
+
+def has_answer(text: str, expected: Sequence[str | float]) -> bool:
+    """Every figure, to the cent and written either way (1.234,56 or 1,234.56), and every word."""
+    figures = set()
+    for found in re.findall(r"\d+(?:[.,]\d+)*", text):
+        whole, _, decimals = found.replace(",", ".").rpartition(".")
+        figures.add(float(found.replace(",", "").replace(".", "")))
+        if whole:
+            figures.add(float(f"{whole.replace('.', '')}.{decimals}"))
+    return all(
+        any(abs(figure - item) < 0.011 for figure in figures)
+        if isinstance(item, int | float)
+        else item.casefold() in text.casefold()
+        for item in expected
+    )
+
+
+def report(records: list[dict], questions: dict[str, Question]) -> None:
     groups: dict[str, list[bool]] = defaultdict(list)
     for record in sorted(records, key=lambda record: record["id"]):
         question, output = questions[record["id"]], record["output"]
-        client, cited, body = sections.get(output["section_id"], (None, None, ""))
-        if client != question.client:
-            cited, body = None, ""
-        quote = " ".join((output["quote"] or "").split())
-        quoted = bool(quote) and quote in " ".join(body.split())
+        cited = record.get("cited")
+        if cited is None and output["section_id"] is not None:
+            # Older files only kept the id, and ids change when a document is stored again.
+            print(f"?    {question.id} cited section {output['section_id']}, not recorded where")
+            continue
         if question.document is None:
             correct = not output["answered"]
         else:
             correct = bool(output["answered"] and cited and is_expected(question, cited))
+            correct = correct and has_answer(output["answer"], question.answer)
         groups[question.kind].append(correct)
-        searches = sum(call["tool"] == "search" for call in record["calls"])
+        used = Counter(call["tool"] for call in record["calls"])
         print(f"{'ok  ' if correct else 'FAIL'} {question.id} [{question.kind}] {question.text}")
-        print(f"       {searches} searches, {len(record['calls']) - searches} reads, {record['seconds']} s,"
-              f" quote {'verified' if quoted else 'not found' if output['quote'] else 'none'}")
+        print(f"       {', '.join(f'{n} {tool}' for tool, n in used.items())}, {record['seconds']} s,"
+              f" quote {record.get('quote', 'not recorded')}")
         if not correct:
             print(f"       expected {question.document} > {question.section}; cited {cited}\n       {output['answer']}")
 

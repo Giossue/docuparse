@@ -14,5 +14,13 @@
     "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2026/noviembre/BOLETIN_TECNICO_IPC_2026_11.pdf",
     "sha256": "1526f9986e70fd8a9aeb9f399db8f038068715c6231864c2c728c545d5273402",
     "date": "2026-11-30"
+  },
+  {
+    "slug": "canasta-basica-2026-10",
+    "title": "Costo de la Canasta Familiar Básica de Consumo, octubre de 2026",
+    "publisher": "Instituto Nacional de Estadística y Censos (INEC)",
+    "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/canastas/2026/octubre/DECON_01_CFBC_costo_var_nacional_2026_10.xlsx",
+    "sha256": "a7faac8857a65c2abd32b14df4267874387ddaf16dd1d1878460061562cb92ec",
+    "date": "2026-10-31"
   }
 ]

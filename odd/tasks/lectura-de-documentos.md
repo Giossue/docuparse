@@ -24,7 +24,7 @@
 - [x] **T1** Lector de PDF · S1, S3, S4, S5, S7, S8
 - [x] **T2** Páginas en la base de datos y en las herramientas, y comando para añadir archivos · S6
 - [x] **T3** Evaluación con los documentos oficiales · S2
-- [ ] **T4** Excel como datos consultables · S9
+- [x] **T4** Excel como datos consultables · S9 · ver `excel.md`
 - [ ] **T5** Word · S10
 - [x] **T6** Ordenar el texto por su posición en la página · S11
 

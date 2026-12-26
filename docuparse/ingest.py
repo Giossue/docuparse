@@ -7,12 +7,49 @@ from datetime import date
 from typing import NamedTuple
 
 import psycopg
+from psycopg.types.json import Jsonb
+
+
+class Column(NamedTuple):
+    name: str
+    kind: str  # number, date or text
+
+
+class TableInput(NamedTuple):
+    columns: list[Column]
+    rows: list[list[str | int | float | None]]
+    notes: str = ""
 
 
 class SectionInput(NamedTuple):
     path: str
     body: str
     pages: tuple[int, int] | None = None
+    table: TableInput | None = None
+    labels: str = ""  # Searched with the body, but not shown
+
+
+def _put_tables(
+    connection: psycopg.Connection, client: int, document: int, tables: dict[int, TableInput]
+) -> None:
+    ids = dict(
+        connection.execute(
+            "SELECT position, id FROM docuparse.section WHERE client_id = %s AND document_id = %s",
+            (client, document),
+        ).fetchall()
+    )
+    for position, table in tables.items():
+        columns = [column._asdict() for column in table.columns]
+        connection.execute(
+            "INSERT INTO docuparse.data_table (client_id, section_id, columns, notes) VALUES (%s, %s, %s, %s)",
+            (client, ids[position], Jsonb(columns), table.notes),
+        )
+        with (
+            connection.cursor() as cursor,
+            cursor.copy("COPY docuparse.data_row (client_id, section_id, position, cells) FROM STDIN") as copy,
+        ):
+            for number, cells in enumerate(table.rows):
+                copy.write_row((client, ids[position], number, Jsonb(cells)))
 
 
 def put_document(
@@ -30,7 +67,9 @@ def put_document(
     has none: the stored one belonged to the previous content.
     Call `docuparse.refresh_terms(client)` once after a batch.
     """
-    parts = [[s.path, s.body, *([s.pages] if s.pages else [])] for s in sections]
+    parts = [
+        [s.path, s.body, *([s.pages] if s.pages else []), *([s.table] if s.table else [])] for s in sections
+    ]
     content = json.dumps([title, parts], ensure_ascii=False)
     digest = hashlib.sha256(content.encode()).digest()
     with connection.transaction():
@@ -71,11 +110,14 @@ def put_document(
         with connection.cursor() as cursor:
             cursor.executemany(
                 "INSERT INTO docuparse.section"
-                " (client_id, document_id, position, title, path, body, first_page, last_page)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                " (client_id, document_id, position, title, path, body, labels, first_page, last_page)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
                 [
-                    (client, document, n, title, s.path, s.body, *(s.pages or (None, None)))
+                    (client, document, n, title, s.path, s.body, s.labels, *(s.pages or (None, None)))
                     for n, s in enumerate(sections)
                 ],
             )
+        tables = {n: section.table for n, section in enumerate(sections) if section.table}
+        if tables:
+            _put_tables(connection, client, document, tables)
     return True

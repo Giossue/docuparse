@@ -9,10 +9,11 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-from docuparse.clients import ensure_client
-from docuparse.database import connect_admin
+from docuparse.clients import client_password, ensure_client
+from docuparse.database import connect_admin, connect_client
 from docuparse.ingest import SectionInput, put_document
-from docuparse.parsers.pdf import read_pdf
+from docuparse.parsers.files import read_file
+from docuparse.tables import query_table
 from evals.corpus import load_questions
 from evals.run import measure
 
@@ -20,12 +21,12 @@ HERE = Path(__file__).parent
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "docuparse"
 CLIENT = "ecuador"
 # Ours, and those published by Ecuadorian firms, copied word for word with their source.
-QUESTIONS = [HERE / "questions.jsonl", HERE / "published_questions.jsonl"]
+QUESTIONS = [HERE / "questions.jsonl", HERE / "published_questions.jsonl", HERE / "table_questions.jsonl"]
 LAW_ARTICLES = 77
 
 
 def fetch(source: dict) -> Path:
-    file = CACHE / f"{source['slug']}.pdf"
+    file = CACHE / f"{source['slug']}{Path(source['url']).suffix}"
     if not file.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(source["url"], headers={"User-Agent": "docuparse-evals"})
@@ -53,9 +54,39 @@ def check(documents: dict[str, list[SectionInput]]) -> None:
             assert number or question.evidence in matches[0].body, question.id
 
 
+def check_figures(client: int) -> None:
+    """Figures read by hand in the INEC spreadsheet, asked the way an agent would."""
+    with connect_client(client, client_password(client)) as connection:
+        ids = dict(
+            connection.execute(
+                "SELECT split_part(path, ' > ', 1), id FROM docuparse.section"
+                " JOIN docuparse.data_table ON section_id = section.id"
+            ).fetchall()
+        )
+
+        def ask(sheet: str, **options) -> list:
+            return json.loads(query_table(connection, ids[sheet], **options))["rows"]
+
+        total = [{"column": "Descripción", "op": "=", "value": "costo total cfbc"}]
+        assert ask("2.Costo_dominios", columns=["Guayaquil", "Nacional"], filters=total)[0][0] == 855.45458
+        year = [{"column": "Periodo", "op": "=", "value": 2024}]
+        assert ask("1.Costo_serie", columns=["Enero"], filters=year) == [[789.567946]]
+        months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre"]
+        months += ["Octubre", "Noviembre", "Diciembre"]
+        year = [{"column": "Periodo", "op": "=", "value": 2023}]
+        [[mean]] = ask("1.Costo_serie", aggregates=[{"function": "avg", "columns": months}], filters=year)
+        assert round(mean, 2) == 775.6
+        # The groups must add up to the published total, city by city.
+        groups = [{"column": "Nivel", "op": "=", "value": "Grupo"}]
+        for city in ("Guayaquil", "Quito", "Loja", "Nacional"):
+            [[added]] = ask("2.Costo_dominios", aggregates=[{"function": "sum", "column": city}], filters=groups)
+            [[published]] = ask("2.Costo_dominios", columns=[city], filters=total)
+            assert abs(added - published) < 0.001, (city, added, published)
+
+
 def main() -> None:
     sources = json.loads((HERE / "sources.json").read_text("utf-8"))
-    documents = {source["slug"]: read_pdf(fetch(source)).sections for source in sources}
+    documents = {source["slug"]: read_file(fetch(source)).sections for source in sources}
     check(documents)
     print(f"{LAW_ARTICLES} of {LAW_ARTICLES} articles found, {sum(map(len, documents.values()))} sections\n")
     with connect_admin() as connection:
@@ -71,6 +102,7 @@ def main() -> None:
                 date.fromisoformat(source["date"]),
             )
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+    check_figures(client)
     for file in QUESTIONS:
         print(f"\n== {file.name}")
         measure(load_questions(file))

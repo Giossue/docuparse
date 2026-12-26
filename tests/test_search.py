@@ -86,6 +86,15 @@ def test_part_of_a_code_finds_its_product(agent, part, expected):
     assert [path for _, path in find(agent("casa-nogal"), part)][:1] == expected
 
 
+def test_an_exact_code_in_a_long_list_beats_common_words(db, clients):
+    listed = "; ".join(f"0{n} artículo{n}" for n in range(600, 900))
+    sections = [SectionInput("Lista", listed)]
+    sections += [SectionInput(f"Código {n}", f"Código civil, código penal {n}.") for n in range(12)]
+    put_document(db, clients["casa-nogal"], "general", "x", "X", sections)
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
+    assert find(db, "código 0604")[0] == ("x", "Lista")
+
+
 def test_a_code_mixing_parts_of_others_is_not_taken_as_known(agent):
     connection = agent("casa-nogal")
     query = "SELECT word, suggestion FROM docuparse.corrections(%s)"

@@ -79,7 +79,11 @@ def search(
         asked AS MATERIALIZED (SELECT docuparse.stems(%(text)s) AS stems)
         SELECT section.id, document.slug, document.version, section.title || ' > ' || section.path,
                docuparse.snippet(section.body, asked.stems, %(snippet)s),
-               octet_length(section.body), first_page, last_page, document.document_date
+               octet_length(section.body), first_page, last_page, document.document_date,
+               EXISTS (
+                   SELECT FROM docuparse.data_table
+                   WHERE data_table.client_id = section.client_id AND data_table.section_id = section.id
+               )
         FROM hit CROSS JOIN asked
         JOIN docuparse.section ON section.id = hit.section_id
         JOIN docuparse.document ON document.client_id = section.client_id
@@ -112,7 +116,7 @@ def search(
     if corrections:
         response["corrections"] = corrections
 
-    for section, document, version, path, snippet, size, first_page, last_page, dated in rows:
+    for section, document, version, path, snippet, size, first_page, last_page, dated, is_table in rows:
         entry = {
             "id": section,
             "document": document,
@@ -123,6 +127,8 @@ def search(
             "snippet": snippet,
             "tokens": -(-size // BYTES_PER_TOKEN),
         }
+        if is_table:
+            entry["table"] = True
         response["results"].append(entry)
         if estimate_tokens(_dump(response)) > max_tokens:
             response["results"].pop()
