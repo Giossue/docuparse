@@ -24,8 +24,11 @@ Con datos de ejemplo:
 ```sh
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus ID
 .venv/bin/python -m evals.run                          # mide la variante A
+.venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
 DOCUPARSE_CLIENT_ID=2 .venv/bin/python -m docuparse.server   # servidor MCP por stdio para un cliente
 ```
+
+Sin `--report-only`, `evals.agent` lanza Claude Code con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
 
 Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecución. La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
 

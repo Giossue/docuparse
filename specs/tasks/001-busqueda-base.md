@@ -13,7 +13,7 @@
 | T6 | Implementar la búsqueda BM25 con coincidencia parcial de palabras | C3 | T4, T5 | hecha |
 | T7 | Añadir tolerancia a errores de tipeo y combinar los rankings | C2 | T6 | hecha |
 | T8 | Exponer `search` y `read` con límite de tokens | C4 | T7 | hecha |
-| T9 | Automatizar la evaluación y medir las variantes A y B | C6 | T2, T8 | en curso: A medida, falta B |
+| T9 | Automatizar la evaluación y medir las variantes A y B | C6 | T2, T8 | en curso: A medida; B, una pasada de 25 preguntas |
 | T10 | Registrar aprendizajes y decisiones, y revisar la spec | - | T9 | pendiente |
 
 ## Verificación

@@ -1,0 +1,159 @@
+"""Variant B: an agent answers each question with the search and read tools.
+
+Runs Claude Code headless with the user's own session, so it spends their quota. Finished
+questions are kept in the output file and never asked again.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from docuparse.database import ROOT, connect_admin
+from evals.corpus import Question, load_questions, load_sections
+
+PROMPT = """\
+You answer questions from an organization's customers and staff using only its documents, \
+through the search and read tools. Read a section before relying on it.
+If the documents do not contain the answer, say so instead of guessing."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answered": {"type": "boolean", "description": "False if the documents lack the answer"},
+        "answer": {"type": "string", "description": "Brief, in the language of the question"},
+        "section_id": {"type": ["integer", "null"], "description": "The section that best answers"},
+        "quote": {"type": ["string", "null"], "description": "Exact supporting text from it"},
+    },
+    "required": ["answered", "answer", "section_id", "quote"],
+}
+
+
+def ask(question: Question, client: int, model: str) -> dict:
+    server = {
+        "command": sys.executable,
+        "args": ["-m", "docuparse.server"],
+        "env": {"DOCUPARSE_CLIENT_ID": str(client), "PYTHONPATH": str(ROOT)},
+    }
+    command = [
+        "claude", "-p", question.text,
+        "--model", model,
+        "--system-prompt", PROMPT,
+        "--restricted", "--strict-mcp-config", "--tools", "", "--disable-slash-commands",
+        "--mcp-config", json.dumps({"mcpServers": {"docuparse": server}}),
+        "--allowedTools", "mcp__docuparse__search", "mcp__docuparse__read",
+        "--json-schema", json.dumps(SCHEMA),
+        "--output-format", "stream-json", "--verbose",
+        "--no-session-persistence", "--max-budget-usd", "0.50",
+    ]  # fmt: skip
+    with tempfile.TemporaryDirectory() as empty:
+        done = subprocess.run(
+            command, cwd=empty, capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL
+        )
+    events = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
+    final = next((event for event in events if event["type"] == "result"), None)
+    if final is None or final.get("is_error") or not final.get("structured_output"):
+        reason = (final or {}).get("result") or (final or {}).get("subtype") or done.stderr
+        raise RuntimeError(f"{question.id}: {str(reason)[:300]}")
+
+    calls = [
+        {"tool": block["name"].removeprefix("mcp__docuparse__"), "input": block["input"]}
+        for event in events
+        if event["type"] == "assistant"
+        for block in event["message"]["content"]
+        if block["type"] == "tool_use" and block["name"].startswith("mcp__docuparse__")
+    ]
+    usage = final["usage"]
+    return {
+        "id": question.id,
+        "model": sorted(final.get("modelUsage", {})) or [model],
+        "output": final["structured_output"],
+        "calls": calls,
+        "input_tokens": sum(
+            usage.get(key, 0)
+            for key in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        ),
+        "output_tokens": usage["output_tokens"],
+        "seconds": round(final["duration_ms"] / 1000, 1),
+        "cost_usd": final.get("total_cost_usd"),
+    }
+
+
+def report(records: list[dict]) -> None:
+    questions = {question.id: question for question in load_questions()}
+    bodies = {(s.client, s.document, f"{s.title} > {s.path}"): s.body for s in load_sections()}
+    with connect_admin() as admin:
+        located = {
+            section: (client, document, path)
+            for section, client, document, path in admin.execute(
+                "SELECT section.id, client.slug, document.slug, section.title || ' > ' || path"
+                " FROM docuparse.section JOIN docuparse.client ON client.id = client_id"
+                " JOIN docuparse.document ON document.client_id = client.id AND document.id = document_id"
+            )
+        }
+
+    groups: dict[str, list[bool]] = defaultdict(list)
+    for record in sorted(records, key=lambda record: record["id"]):
+        question, output = questions[record["id"]], record["output"]
+        place = located.get(output["section_id"])
+        cited = place[1:] if place else None
+        quoted = bool(place and output["quote"] and output["quote"].strip() in bodies[place])
+        if question.document is None:
+            correct = not output["answered"]
+        else:
+            heading = cited[1].split(" > ", 1)[1] if cited else None
+            correct = output["answered"] and (cited and cited[0], heading) == (question.document, question.section)
+        groups[question.kind].append(correct)
+        searches = sum(call["tool"] == "search" for call in record["calls"])
+        print(f"{'ok  ' if correct else 'FAIL'} {question.id} [{question.kind}] {question.text}")
+        print(f"       {searches} searches, {len(record['calls']) - searches} reads, {record['seconds']} s,"
+              f" quote {'verified' if quoted else 'not found' if output['quote'] else 'none'}")
+        if not correct:
+            print(f"       expected {question.document} > {question.section}; cited {cited}\n       {output['answer']}")
+
+    print()
+    for kind, results in groups.items():
+        print(f"{kind:<14} {sum(results)}/{len(results)}")
+    for name in ("input_tokens", "output_tokens", "seconds", "cost_usd"):
+        values = [record[name] or 0 for record in records]
+        print(f"{name:<14} mean {sum(values) / len(values):.2f}, total {sum(values):.2f}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--kinds", nargs="+", default=["vocabulario", "sin_respuesta"])
+    parser.add_argument("--model", default="sonnet")
+    parser.add_argument("--limit", type=int, help="Ask at most this many new questions")
+    parser.add_argument("--report-only", action="store_true")
+    options = parser.parse_args()
+
+    records = []
+    if options.output.exists():
+        records = [json.loads(line) for line in options.output.read_text("utf-8").splitlines()]
+    if not options.report_only:
+        finished = {record["id"] for record in records}
+        pending = [q for q in load_questions() if q.kind in options.kinds and q.id not in finished]
+        with connect_admin() as admin:
+            clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
+        with ThreadPoolExecutor(5) as pool, options.output.open("a", encoding="utf-8") as file:
+            jobs = [pool.submit(ask, q, clients[q.client], options.model) for q in pending[: options.limit]]
+            for job in jobs:
+                try:
+                    record = job.result()
+                except (RuntimeError, subprocess.TimeoutExpired) as error:
+                    print(f"error: {str(error)[:400]}", file=sys.stderr)
+                    continue
+                records.append(record)
+                file.write(json.dumps(record, ensure_ascii=False) + "\n")
+                file.flush()
+    if records:
+        report(records)
+
+
+if __name__ == "__main__":
+    main()

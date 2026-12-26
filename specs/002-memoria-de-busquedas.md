@@ -35,10 +35,12 @@ Entrenar modelos y compartir aprendizaje entre clientes.
 
 ## Preguntas abiertas
 
+- **¿Sigue teniendo sentido este problema?** Con sinónimos comunes, el agente ya acierta casi siempre a la primera (ver aprendizajes de la 001). La memoria podría aportar más con vocabulario que ningún modelo puede adivinar: apodos internos, siglas propias o nombres antiguos de productos.
+- ¿Conviene pedir revisión de un alias pasado un tiempo, en vez de borrarlo? Engram lo hace así con sus memorias.
 - ¿Qué cuenta como confirmación: la cita, la valoración del usuario o ambas?
 - ¿Cuántas confirmaciones hacen falta y cuándo caduca un alias?
 - ¿Cómo se eliminan los datos personales de una consulta antes de guardarla?
 
 ## Aprendizajes
 
-Ninguno todavía.
+- **2026-12-26:** la variante B resuelve 17 de 17 preguntas de vocabulario sin memoria. Con esta evaluación, la memoria no puede mejorar los aciertos. Antes de implementarla hacen falta preguntas con vocabulario privado que B falle.
