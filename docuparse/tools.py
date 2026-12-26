@@ -28,6 +28,12 @@ def _dump(value: dict) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def _pages(first: int | None, last: int | None) -> dict[str, str]:
+    if first is None:
+        return {}
+    return {"pages": str(first) if first == last else f"{first}-{last}"}
+
+
 def _check_budget(max_tokens: int, limit: int) -> None:
     if not MIN_TOKENS <= max_tokens <= limit:
         raise InvalidRequest(f"max_tokens must be between {MIN_TOKENS} and {limit}")
@@ -63,7 +69,7 @@ def search(
         """
         SELECT section.id, document.slug, document.version, section.title || ' > ' || section.path,
                docuparse.snippet(section.body, docuparse.stems(%(text)s), %(snippet)s),
-               octet_length(section.body)
+               octet_length(section.body), first_page, last_page
         FROM docuparse.search_sections(%(queries)s, %(limit)s, %(documents)s, %(collections)s) AS hit
         JOIN docuparse.section ON section.id = hit.section_id
         JOIN docuparse.document ON document.client_id = section.client_id
@@ -93,12 +99,13 @@ def search(
     if corrections:
         response["corrections"] = corrections
 
-    for section, document, version, path, snippet, size in rows:
+    for section, document, version, path, snippet, size, first_page, last_page in rows:
         entry = {
             "id": section,
             "document": document,
             "version": version,
             "path": path,
+            **_pages(first_page, last_page),
             "snippet": snippet,
             "tokens": -(-size // BYTES_PER_TOKEN),
         }
@@ -117,7 +124,8 @@ def read(
     _check_budget(max_tokens, MAX_READ_TOKENS)
     row = connection.execute(
         """
-        SELECT document.slug, document.version, section.title || ' > ' || section.path, section.body
+        SELECT document.slug, document.version, section.title || ' > ' || section.path, section.body,
+               first_page, last_page
         FROM docuparse.section
         JOIN docuparse.document ON document.client_id = section.client_id
             AND document.id = section.document_id
@@ -127,13 +135,14 @@ def read(
     ).fetchone()
     if row is None:
         raise InvalidRequest(f"section {section_id} does not exist")
-    document, version, path, body = row
+    document, version, path, body, first_page, last_page = row
     last = max(len(body) - 1, 0)
     if not 0 <= offset <= last:
         raise InvalidRequest(f"offset must be between 0 and {last}")
 
     def render(end: int) -> str:
         response = {"id": section_id, "document": document, "version": version, "path": path}
+        response |= _pages(first_page, last_page)
         response |= {"text": body[offset:end], "total_tokens": estimate_tokens(body)}
         if end < len(body):
             response["next_offset"] = end

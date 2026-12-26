@@ -67,6 +67,15 @@ def test_typos_still_find_the_section(agent, typo, expected):
     assert expected in [path for _, path in find(agent("casa-nogal"), typo)]
 
 
+def test_a_typo_in_the_key_word_is_not_buried_by_common_words(db, clients):
+    sections = [SectionInput(f"Derecho {n}", "Derecho a la consulta. " * 3) for n in range(20)]
+    sections.append(SectionInput("Portabilidad", "Derecho a la portabilidad de los datos."))
+    put_document(db, clients["casa-nogal"], "general", "ley", "Ley", sections)
+    db.execute("SELECT docuparse.refresh_terms(%s)", (clients["casa-nogal"],))
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    assert ("ley", "Portabilidad") in find(db, "derecho a la portavilidad")[:3]
+
+
 def test_known_words_are_never_corrected(agent):
     connection = agent("casa-nogal")
     assert connection.execute(

@@ -1,0 +1,150 @@
+import json
+
+import pytest
+
+from docuparse import add, tools
+from docuparse.clients import client_role
+from docuparse.database import connect_admin
+from docuparse.ingest import put_document
+from docuparse.parsers.pdf import UnreadableDocument, _clean, read_pdf
+from docuparse.parsers.structure import Line, join_lines, split_sections
+from tests.conftest import TEST_DATABASE
+from tests.pdf_files import make_pdf
+
+LAW = """\
+LEY DE EJEMPLO
+Que, el artículo 1 de la Constitución dispone lo siguiente:
+Título I
+Capítulo I
+ÁMBITO DE
+Art. 1.- Objeto.- Esta ley regula el
+ejemplo.
+Art. 2.- Derecho a no ser objeto de una decisión basada única o
+parcialmente en máquinas.- Toda persona tiene derecho.
+Capítulo II de esta ley se aplica también.
+Ar. 3.- Errata.- El original escribe mal la abreviatura.
+Sección I
+REGLAS
+Artículo 4.- Sin nombre propio en este artículo
+Art. 5.- Plazos.- Según el
+Art. 12 de otra ley, son diez días.
+Art. 6.- Final.- Fin.
+DISPOSICIONES REFORMATORIAS
+Primera.- En otra ley, sustitúyase:
+Art. 7.- Ajeno.- Texto de otra ley.
+Segunda.- Otra reforma.
+DISPOSICIÓN FINAL
+Entra en vigor hoy.""".splitlines()
+
+
+def test_law_is_split_by_its_own_articles():
+    sections = split_sections([Line(1 + number // 12, text) for number, text in enumerate(LAW)])
+    chapter = "Título I > Capítulo I. ÁMBITO DE"
+    assert [section.path for section in sections] == [
+        "Inicio",
+        f"{chapter} > Art. 1. Objeto",
+        f"{chapter} > Art. 2. Derecho a no ser objeto de una decisión basada única o parcialmente en máquinas",
+        f"{chapter} > Art. 3. Errata",
+        f"{chapter} > Sección I. REGLAS > Art. 4",
+        f"{chapter} > Sección I. REGLAS > Art. 5. Plazos",
+        f"{chapter} > Sección I. REGLAS > Art. 6. Final",
+        "DISPOSICIONES REFORMATORIAS > Primera",
+        "DISPOSICIONES REFORMATORIAS > Segunda",
+        "DISPOSICIÓN FINAL",
+    ]
+    assert sections[1].body == "Art. 1.- Objeto.- Esta ley regula el ejemplo."
+    assert "Capítulo II de esta ley se aplica también." in sections[2].body
+    assert "Art. 12 de otra ley" in sections[5].body
+    assert "Art. 7.- Ajeno" in sections[7].body
+
+
+def test_every_line_of_a_law_is_kept():
+    text = " ".join(f"{s.path} {s.body}" for s in split_sections([Line(1, line) for line in LAW]))
+    for word in " ".join(LAW).split():
+        assert word in text
+
+
+def test_other_documents_are_split_by_font_size():
+    lines = [Line(1, "Boletín", 30), Line(1, "Noviembre", 20)]
+    lines += [Line(2, "Contenido", 18), Line(2, "1 Introducción ........ 3", 10)]
+    lines += [Line(3, "1 Introducción", 14), Line(3, "Texto de la introducción que ocupa lo suyo.", 10)]
+    lines += [Line(3, "1.1 Alcance de la", 12), Line(3, "operación", 12), Line(4, "Más texto.", 10)]
+    lines += [Line(4, "2 Resultados", 14), Line(4, "Subió.", 10)]
+    assert [(s.path, s.body, s.pages) for s in split_sections(lines)] == [
+        ("1 Introducción", "Texto de la introducción que ocupa lo suyo.", (3, 3)),
+        ("1 Introducción > 1.1 Alcance de la operación", "Más texto.", (4, 4)),
+        ("2 Resultados", "Subió.", (4, 4)),
+    ]
+
+
+def test_lines_are_joined_into_paragraphs():
+    lines = ["La informa\xad", "ción es", "pública.", "Otro párrafo:", "a) uno"]
+    assert join_lines(lines) == "La información es pública.\nOtro párrafo:\na) uno"
+
+
+def test_characters_that_break_storage_or_search_are_cleaned():
+    assert _clean("\ud835\udc43 = 1") == "𝑃 = 1"
+    assert _clean("mitad \ud835") == "mitad \ufffd"
+    assert _clean("Ámbito\xa0territorial.\xad Sin\x00 per\xadjuicio") == "Ámbito territorial.- Sin perjuicio"
+
+
+def test_pdf_without_structure_has_one_section_per_page(tmp_path):
+    file = tmp_path / "plano.pdf"
+    numbers = ["uno", "dos", "tres", "cuatro"]
+    pages = [
+        [("Empresa S.A.", 10), *((f"Línea {letter} de la hoja {name}.", 10) for letter in "abcd"),
+         ("Firma del responsable:", 10), *((f"Línea {letter} de la hoja {name}.", 10) for letter in "efgh"),
+         (f"Página {number} de 4", 10)]
+        for number, name in enumerate(numbers, 1)
+    ]
+    file.write_bytes(make_pdf(pages))
+    sections = read_pdf(file)
+    assert [(s.path, s.pages) for s in sections] == [(f"Página {n}", (n, n)) for n in range(1, 5)]
+    assert sections[1].body.startswith("Línea a de la hoja dos.")
+    assert not any("Empresa" in s.body or "Página" in s.body for s in sections)
+    assert all("Firma del responsable:" in s.body for s in sections)  # Repeated, but not at an edge
+
+
+@pytest.mark.parametrize(
+    "content, reason", [(b"not a pdf", "damaged"), (make_pdf([[], [("hola", 10)]]), "OCR")]
+)
+def test_unreadable_files_say_why(tmp_path, content, reason):
+    file = tmp_path / "malo.pdf"
+    file.write_bytes(content)
+    with pytest.raises(UnreadableDocument, match=reason):
+        read_pdf(file)
+
+
+def test_oversized_files_are_rejected_before_opening(tmp_path, monkeypatch):
+    monkeypatch.setattr("docuparse.parsers.pdf.MAX_BYTES", 10)
+    file = tmp_path / "grande.pdf"
+    file.write_bytes(b"x" * 11)
+    with pytest.raises(UnreadableDocument, match="larger"):
+        read_pdf(file)
+
+
+def test_tools_show_the_pages(db, clients):
+    sections = split_sections([Line(1 + number // 8, text) for number, text in enumerate(LAW)])
+    put_document(db, clients["casa-nogal"], "general", "ley", "Ley", sections)
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    found = json.loads(tools.search(db, ["decisión basada en máquinas"], documents=["ley"]))["results"][0]
+    assert found["pages"] == "1-2"
+    assert json.loads(tools.read(db, found["id"]))["pages"] == "1-2"
+
+
+def test_command_adds_what_it_can_and_reports_the_rest(clients, tmp_path, monkeypatch, capsys):
+    (tmp_path / "Guía Útil.pdf").write_bytes(make_pdf([[("Horario de verano de la oficina central.", 10)]]))
+    (tmp_path / "nota.txt").write_text("hola")
+    files = [str(tmp_path / "nota.txt"), str(tmp_path / "Guía Útil.pdf")]
+    monkeypatch.setattr(add, "connect_admin", lambda: connect_admin(TEST_DATABASE))
+    monkeypatch.setattr("sys.argv", ["add", "--client", "academia-faro", *files])
+    try:
+        assert add.main() == 1
+        output = capsys.readouterr()
+        assert "nota.txt: only PDF" in output.err and "Guía Útil.pdf: 1 sections" in output.out
+        with connect_admin(TEST_DATABASE) as connection:
+            stored = connection.execute("SELECT title FROM docuparse.document WHERE slug = 'guia-util'")
+            assert stored.fetchall() == [("Guía Útil",)]
+    finally:
+        with connect_admin(TEST_DATABASE) as connection:
+            connection.execute("DELETE FROM docuparse.document WHERE slug = 'guia-util'")

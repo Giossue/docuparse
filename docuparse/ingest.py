@@ -11,6 +11,7 @@ import psycopg
 class SectionInput(NamedTuple):
     path: str
     body: str
+    pages: tuple[int, int] | None = None
 
 
 def put_document(
@@ -54,8 +55,12 @@ def put_document(
         )
         with connection.cursor() as cursor:
             cursor.executemany(
-                "INSERT INTO docuparse.section (client_id, document_id, position, title, path, body)"
-                " VALUES (%s, %s, %s, %s, %s, %s)",
-                [(client, row[0], n, title, s.path, s.body) for n, s in enumerate(sections)],
+                "INSERT INTO docuparse.section"
+                " (client_id, document_id, position, title, path, body, first_page, last_page)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                [
+                    (client, row[0], n, title, s.path, s.body, *(s.pages or (None, None)))
+                    for n, s in enumerate(sections)
+                ],
             )
     return True

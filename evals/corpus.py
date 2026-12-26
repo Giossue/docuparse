@@ -66,8 +66,8 @@ def load_sections() -> list[Section]:
     ]
 
 
-def load_questions() -> list[Question]:
-    lines = (ROOT / "questions.jsonl").read_text("utf-8").splitlines()
+def load_questions(file: Path = ROOT / "questions.jsonl") -> list[Question]:
+    lines = file.read_text("utf-8").splitlines()
     return [Question(**json.loads(line)) for line in lines if line.strip()]
 
 

@@ -6,18 +6,22 @@ from collections import defaultdict
 from docuparse import tools
 from docuparse.clients import client_password
 from docuparse.database import connect_admin, connect_client
-from evals.corpus import load_questions
+from evals.corpus import Question, load_questions
 
 
-def main() -> None:
+def is_expected(question: Question, result: dict) -> bool:
+    """The expected section is a whole heading, or the start of one such as "Art. 17."."""
+    return result["document"] == question.document and f" > {question.section}" in result["path"]
+
+
+def measure(questions: list[Question]) -> None:
     with connect_admin() as admin:
         clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
-        titles = dict(admin.execute("SELECT slug, title FROM docuparse.document").fetchall())
 
     ranks: dict[str, list[int | None]] = defaultdict(list)
     tokens: list[int] = []
     missed: list[str] = []
-    for question in load_questions():
+    for question in questions:
         client = clients[question.client]
         with connect_client(client, client_password(client)) as connection:
             raw = tools.search(connection, [question.text])
@@ -26,9 +30,7 @@ def main() -> None:
         if question.document is None:
             ranks[question.kind].append(1 if results else None)
             continue
-        expected = (question.document, f"{titles[question.document]} > {question.section}")
-        found = [(result["document"], result["path"]) for result in results]
-        rank = found.index(expected) + 1 if expected in found else None
+        rank = next((n for n, result in enumerate(results, 1) if is_expected(question, result)), None)
         ranks[question.kind].append(rank)
         if rank is None or rank > 5:
             missed.append(f"  {question.id} [{question.kind}] {question.text} (rank {rank})")
@@ -47,4 +49,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    measure(load_questions())

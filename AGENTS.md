@@ -14,7 +14,7 @@ Requiere Podman, podman-compose y Python 3.12 o posterior.
 cp .env.example .env
 podman-compose up -d --build
 python3 -m venv .venv
-.venv/bin/pip install "mcp>=2.4,<3" "psycopg[binary]>=3.2" "pytest>=8"
+.venv/bin/pip install "mcp>=2.4,<3" "psycopg[binary]>=3.2" "pypdfium2>=5.16,<6" "pytest>=8"
 .venv/bin/python -m docuparse.database   # aplica las migraciones pendientes
 .venv/bin/pytest
 ```
@@ -22,6 +22,8 @@ python3 -m venv .venv
 Con datos de ejemplo:
 
 ```sh
+.venv/bin/python -m docuparse.add --client mi-cliente archivo.pdf   # añade un PDF con texto
+.venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus credenciales
 .venv/bin/python -m evals.run                          # mide la variante A
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
@@ -38,7 +40,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 - `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
 - `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
 - `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
-- `docuparse/`: conexiones, migraciones, ingesta, herramientas (`tools.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
+- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`), herramientas (`tools.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo
