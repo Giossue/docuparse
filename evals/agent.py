@@ -41,10 +41,10 @@ SCHEMA = {
 }
 
 
-def ask(question: Question, client: int, model: str) -> dict:
+def ask(question: Question, client: int, model: str, server_module: str) -> dict:
     server = {
         "command": sys.executable,
-        "args": ["-m", "docuparse.server"],
+        "args": ["-m", server_module],
         "env": {
             "DOCUPARSE_CLIENT_ID": str(client),
             "DOCUPARSE_CLIENT_PASSWORD": client_password(client),
@@ -167,6 +167,9 @@ def main() -> None:
     parser.add_argument("--questions", type=Path, default=EVALS / "questions.jsonl")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--limit", type=int, help="Ask at most this many new questions")
+    parser.add_argument(
+        "--vectors", action="store_true", help="Search with OpenAI embeddings, to compare agent with agent"
+    )
     parser.add_argument("--report-only", action="store_true")
     options = parser.parse_args()
 
@@ -183,8 +186,9 @@ def main() -> None:
         ]
         with connect_admin() as admin:
             clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
+        server = "evals.vector_server" if options.vectors else "docuparse.server"
         with ThreadPoolExecutor(5) as pool, options.output.open("a", encoding="utf-8") as file:
-            jobs = [pool.submit(ask, q, clients[q.client], options.model) for q in pending[: options.limit]]
+            jobs = [pool.submit(ask, q, clients[q.client], options.model, server) for q in pending[: options.limit]]
             for job in jobs:
                 try:
                     record = job.result()
