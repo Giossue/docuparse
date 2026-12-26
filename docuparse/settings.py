@@ -2,6 +2,7 @@
 
 import os
 import secrets
+import tempfile
 from pathlib import Path
 
 PACKAGE = Path(__file__).parent
@@ -24,7 +25,7 @@ def settings() -> dict[str, str]:
     return {key.strip(): value.strip() for key, value in pairs} | dict(os.environ)
 
 
-def create_config(port: int) -> Path:
+def create_config(port: int, engine: str, container: str) -> Path:
     """Write new random secrets. Never replaces a file: the stored data depends on them."""
     file = config_file()
     file.parent.mkdir(parents=True, exist_ok=True)
@@ -33,8 +34,12 @@ def create_config(port: int) -> Path:
         f"DOCUPARSE_DB_PASSWORD={secrets.token_urlsafe(24)}\n"
         f"DOCUPARSE_CLIENT_KEY={secrets.token_urlsafe(32)}\n"
         f"DOCUPARSE_DB_PORT={port}\n"
+        "# Dónde está la base de datos. Cambiarlo abriría otra, vacía.\n"
+        f"DOCUPARSE_ENGINE={engine}\n"
+        f"DOCUPARSE_CONTAINER={container}\n"
     )
-    descriptor = os.open(file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(descriptor, "w", encoding="utf-8") as output:
-        output.write(content)
+    with tempfile.NamedTemporaryFile("w", dir=file.parent, encoding="utf-8") as partial:  # Only its owner reads it
+        partial.write(content)
+        partial.flush()
+        os.link(partial.name, file)  # Appears complete, and fails if there is one already
     return file

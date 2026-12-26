@@ -1,14 +1,17 @@
 """Command line: docuparse start | add | list | remove | connect | stop"""
 
 import argparse
+import fcntl
 import json
 import os
+import secrets
 import shutil
 import socket
 import subprocess
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -17,6 +20,7 @@ import psycopg
 from docuparse.add import add_files
 from docuparse.clients import client_password, find_client
 from docuparse.database import connect_admin, migrate
+from docuparse.parsers.common import printable
 from docuparse.settings import PACKAGE, config_file, create_config, settings
 
 IMAGE = "localhost/docuparse-db:pg18-textsearch1.7.0"
@@ -29,10 +33,24 @@ class CommandError(Exception):
 
 
 def _engine() -> str:
+    if chosen := settings().get("DOCUPARSE_ENGINE"):
+        if shutil.which(chosen):
+            return chosen
+        raise CommandError(f"your documents are in a {chosen} container, and {chosen} is not installed")
     for name in ("podman", "docker"):
         if shutil.which(name):
             return name
     raise CommandError("install Podman or Docker first: the database runs in a container")
+
+
+@contextmanager
+def _one_at_a_time() -> Iterator[None]:
+    """Two start or stop at once would each see the work of the other half done."""
+    folder = config_file().parent
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / ".docuparse.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def _run(*command: str, secret: str | None = None) -> str:
@@ -54,8 +72,19 @@ def _free_port() -> int:
     raise CommandError(f"no free port between {DEFAULT_PORT} and {DEFAULT_PORT + 49}")
 
 
+def _containers(engine: str) -> list[str]:
+    return _run(engine, "ps", "--all", "--format", "{{.Names}}").split()
+
+
 def _container() -> str:
     return settings().get("DOCUPARSE_CONTAINER", "docuparse-db")
+
+
+def _create_config() -> None:
+    engine, name = _engine(), _container()
+    if name in _containers(engine):  # Another installation uses it
+        name = f"{name}-{secrets.token_hex(3)}"
+    print(f"Created {create_config(_free_port(), engine, name)} with new passwords. Keep a copy of it.")
 
 
 def _is_ready() -> bool:
@@ -72,8 +101,16 @@ def _is_ready() -> bool:
 
 
 def start(_: argparse.Namespace) -> None:
+    with _one_at_a_time():
+        _start()
+
+
+def _start() -> None:
     if not config_file().exists() and "DOCUPARSE_DB_PASSWORD" not in os.environ:
-        print(f"Created {create_config(_free_port())} with new passwords. Keep a copy of it.")
+        _create_config()
+    missing = [name for name in ("DOCUPARSE_DB_PASSWORD", "DOCUPARSE_CLIENT_KEY") if not settings().get(name)]
+    if missing:
+        raise CommandError(f"{' and '.join(missing)} missing in {config_file()} and in the environment")
     if not _is_ready():
         if settings().get("DOCUPARSE_DB_HOST", "127.0.0.1") not in ("127.0.0.1", "localhost"):
             raise CommandError("the database does not answer; it is on another computer, so start it there")
@@ -85,18 +122,24 @@ def start(_: argparse.Namespace) -> None:
 
 
 def _start_container() -> None:
-    engine, name = _engine(), _container()
-    if name in _run(engine, "ps", "--all", "--format", "{{.Names}}").split():
+    engine, name, config = _engine(), _container(), settings()
+    port = str(config.get("DOCUPARSE_DB_PORT", DEFAULT_PORT))
+    exists = name in _containers(engine)
+    if exists:
+        binding = '{{(index (index .HostConfig.PortBindings "5432/tcp") 0).HostPort}}'
+        if _run(engine, "inspect", "--format", binding, name) != port:
+            _run(engine, "rm", "--force", name)  # The port changed. The documents are in the volume
+            exists = False
+    if exists:
         _run(engine, "start", name)
     else:
         if subprocess.run([engine, "image", "inspect", IMAGE], capture_output=True).returncode != 0:
             print("Preparing the database. The first time takes a few minutes...", flush=True)
             context = str(PACKAGE / "deploy")
             _run(engine, "build", "--tag", IMAGE, "--file", f"{context}/Containerfile", context)
-        config = settings()
         _run(
             engine, "run", "--detach", "--name", name, "--restart", "unless-stopped",
-            "--publish", f"127.0.0.1:{config.get('DOCUPARSE_DB_PORT', DEFAULT_PORT)}:5432",
+            "--publish", f"127.0.0.1:{port}:5432",
             "--volume", f"{name}-data:/var/lib/postgresql",
             "--env", "POSTGRES_USER=docuparse", "--env", "POSTGRES_DB=docuparse", "--env", "POSTGRES_PASSWORD",
             IMAGE, secret=config["DOCUPARSE_DB_PASSWORD"],
@@ -109,7 +152,8 @@ def _start_container() -> None:
 
 
 def stop(_: argparse.Namespace) -> None:
-    _run(_engine(), "stop", _container())
+    with _one_at_a_time():
+        _run(_engine(), "stop", _container())
     print("Stopped. Your documents are kept; use docuparse start to continue.")
 
 
@@ -135,7 +179,7 @@ def list_all(options: argparse.Namespace) -> None:
                 " FROM docuparse.client ORDER BY slug"
             ).fetchall()
             for slug, count in rows:
-                print(f"{slug}\t{count} documents")
+                print(f"{printable(slug)}\t{count} documents")
             if not rows:
                 print("No clients yet. Add one with: docuparse add --client NAME file.pdf")
             return
@@ -145,7 +189,8 @@ def list_all(options: argparse.Namespace) -> None:
             " WHERE document.client_id = %s ORDER BY name, title",
             (_client(connection, options.client),),
         ):
-            print(f"{slug}\t{title}\t{name}\t{dated or 'no date'}\tversion {version}")
+            shown = "\t".join(map(printable, (slug, title, name)))
+            print(f"{shown}\t{dated or 'no date'}\tversion {version}")
 
 
 def remove(options: argparse.Namespace) -> None:
@@ -158,7 +203,7 @@ def remove(options: argparse.Namespace) -> None:
             ).fetchone()
             if deleted is None:
                 raise CommandError(f"{options.client} has no document {document!r}; nothing was removed")
-            removed.append(f"Removed {document}: {deleted[0]}")
+            removed.append(printable(f"Removed {document}: {deleted[0]}"))
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     print("\n".join(removed))
 

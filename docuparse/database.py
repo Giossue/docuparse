@@ -10,7 +10,9 @@ def _connect(user: str, password: str, database: str, **options) -> psycopg.Conn
     config = settings()
     host = config.get("DOCUPARSE_DB_HOST", "127.0.0.1")
     if host not in ("127.0.0.1", "localhost"):
-        options.setdefault("sslmode", "require")  # Passwords and documents would travel in the clear
+        # Encrypted, and only with the computer the certificate names: passwords and documents travel.
+        options.setdefault("sslmode", "verify-full")
+        options.setdefault("sslrootcert", config.get("DOCUPARSE_DB_CA", "system"))
     return psycopg.connect(
         host=host,
         port=config.get("DOCUPARSE_DB_PORT", "56432"),
