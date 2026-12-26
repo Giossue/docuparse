@@ -55,7 +55,7 @@ Seguimos [Organic Driven Development](https://github.com/Gentleman-Programming/g
 
 ## Reglas del producto
 
-- **Sin APIs de IA fuera del agente.** Ni al indexar ni al consultar. Se admiten modelos locales para extraer documentos (OCR, maquetación).
+- **Sin APIs de IA fuera del agente.** Ni al indexar ni al consultar. Se admiten modelos locales para extraer documentos (OCR, maquetación). Única excepción: `evals/vectors.py`, que compara con embeddings y solo envía los documentos de la evaluación.
 - **Los vectores se ganan su lugar.** Están apagados salvo que una medición demuestre que aportan.
 - **Aislamiento por cliente.** Ningún dato, alias ni estadística de un cliente puede influir en otro. Cada cliente tiene su propio rol de base de datos. Toda tabla con sus datos lleva RLS y pruebas de aislamiento.
 - **Sin SQL libre para el agente.** Solo herramientas con parámetros validados y permisos mínimos.

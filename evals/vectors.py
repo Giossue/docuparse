@@ -20,7 +20,7 @@ from pathlib import Path
 from docuparse.clients import client_password
 from docuparse.database import connect_admin, connect_client
 from docuparse.settings import config_file, settings
-from evals.corpus import ROOT, Question, load_questions
+from evals.corpus import ROOT, Question, load_questions, load_sections
 from evals.run import is_expected
 
 URL = "https://api.openai.com/v1/embeddings"
@@ -63,19 +63,23 @@ class OpenAI:
         self.key, self.tokens = key, 0
         self.file = folder / f"{MODEL}.jsonl"
         self.known: dict[str, str] = {}
+        self.whole = not self.file.exists() or self.file.read_bytes()[-1:] in (b"", b"\n")
         if self.file.exists():
-            self.known = dict(map(json.loads, self.file.read_text("utf-8").splitlines()))
+            lines = self.file.read_text("utf-8").splitlines(keepends=True)
+            self.known = dict(json.loads(line) for line in lines if line.endswith("]\n"))  # Not one cut short
 
     def __call__(self, texts: Sequence[str]) -> list[Vector]:
         names = [hashlib.sha256(text.encode()).hexdigest() for text in texts]
         missing = list({name: text for name, text in zip(names, texts, strict=True) if name not in self.known}.items())
-        self.file.parent.mkdir(parents=True, exist_ok=True)
-        with self.file.open("a", encoding="utf-8") as cache:
-            for start in range(0, len(missing), BATCH):
-                batch = missing[start : start + BATCH]
-                for (name, _), encoded in zip(batch, self._ask([text for _, text in batch]), strict=True):
+        for start in range(0, len(missing), BATCH):
+            batch = missing[start : start + BATCH]
+            answers = self._ask([text for _, text in batch])
+            self.file.parent.mkdir(parents=True, exist_ok=True)
+            with self.file.open("a", encoding="utf-8") as cache:
+                for (name, _), encoded in zip(batch, answers, strict=True):
                     self.known[name] = encoded
-                    cache.write(json.dumps([name, encoded]) + "\n")
+                    cache.write("\n" * (cache.tell() > 0 and not self.whole) + json.dumps([name, encoded]) + "\n")
+                    self.whole = True
         vectors = {name: array("f", base64.b64decode(self.known[name])).tolist() for name in set(names)}
         return [vectors[name] for name in names]
 
@@ -106,23 +110,38 @@ def by_similarity(question: Vector, sections: dict[int, list[Vector]]) -> list[i
     return sorted(best, key=lambda section: (-best[section], section))[:LISTED]
 
 
+def known_documents() -> set[tuple[str, str]]:
+    """Client and document of everything that may leave this computer: the evaluation, and nothing else."""
+    sources = json.loads((ROOT / "official/sources.json").read_text("utf-8"))
+    return {(s.client, s.document) for s in load_sections()} | {("ecuador", source["slug"]) for source in sources}
+
+
 def compare(embed: Embed) -> dict[str, dict[str, dict[str, int | None]]]:
     """Rank of the right section by set, method and question. None if it is not among the first ones."""
     with connect_admin() as admin:
         database = admin.info.dbname
         clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
+        questions = {name: [q for q in load_questions(file) if q.document] for name, file in SETS.items()}
+        used = {q.client for group in questions.values() for q in group}
+        stored_documents = admin.execute(
+            "SELECT client.slug, document.slug FROM docuparse.document JOIN docuparse.client ON client.id = client_id"
+            " WHERE client.slug = ANY (%s)",
+            (list(used),),
+        ).fetchall()
+        if unknown := set(stored_documents) - known_documents():
+            names = ", ".join(sorted(f"{client}/{document}" for client, document in unknown))
+            raise SystemExit(f"Nothing was sent. These documents are not part of the evaluation: {names}")
         rows = admin.execute(
             "SELECT section.client_id, section.id, slug, section.title || ' > ' || path, body FROM docuparse.section"
             " JOIN docuparse.document ON document.client_id = section.client_id AND document.id = document_id"
+            " WHERE section.client_id = ANY (%s)",
+            ([clients[name] for name in used],),
         ).fetchall()
-    questions = {name: [q for q in load_questions(file) if q.document] for name, file in SETS.items()}
-    used = {clients[q.client] for group in questions.values() for q in group}
     places = {section: {"document": slug, "path": path} for _, section, slug, path, _ in rows}
 
     pieces = [
         (client, section, text)
         for client, section, _, path, body in rows
-        if client in used
         for text in chunks(path, body)
     ]
     stored: dict[int, dict[int, list[Vector]]] = {}
