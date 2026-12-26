@@ -30,6 +30,7 @@ class Question:
     section: str | list[str] | None  # Any of them answers it; the evidence is in the first
     evidence: str | None
     source: str | None = None  # Page that published the question
+    answer: tuple[str | float, ...] = ()  # Figures and words a right answer must contain
 
     @property
     def sections(self) -> list[str]:
