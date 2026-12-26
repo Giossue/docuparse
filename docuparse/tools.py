@@ -194,8 +194,8 @@ def list_documents(
         _check_texts("collection", [collection], 1)
     rows = connection.execute(
         """
-        SELECT document.slug, document.title, collection.name, document.document_date, size.sections,
-               size.bytes
+        SELECT document.slug, document.title, collection.name, document.document_date, document.version,
+               size.sections, size.bytes
         FROM docuparse.document
         JOIN docuparse.collection ON collection.client_id = document.client_id
             AND collection.id = document.collection_id
@@ -212,9 +212,9 @@ def list_documents(
     _check_offset(offset, len(rows))
 
     response: dict = {"total": len(rows), "documents": []}
-    for number, (slug, title, name, dated, sections, size) in enumerate(rows[offset:], offset):
+    for number, (slug, title, name, dated, version, sections, size) in enumerate(rows[offset:], offset):
         entry = {"document": slug, "title": title, "collection": name, **_date(dated)}
-        entry |= {"sections": sections, "tokens": -(-int(size) // BYTES_PER_TOKEN)}
+        entry |= {"version": version, "sections": sections, "tokens": -(-int(size) // BYTES_PER_TOKEN)}
         response["documents"].append(entry)
         more = number + 1 < len(rows)
         if estimate_tokens(_dump(response | ({"next_offset": number + 1} if more else {}))) > max_tokens:

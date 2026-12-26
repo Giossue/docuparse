@@ -26,7 +26,8 @@ def put_document(
 ) -> bool:
     """Create or replace a document. Return False if nothing changed.
 
-    The version and the section ids only change with the content. Without a date, the stored one stays.
+    The version and the section ids only change with the content. New content without a date
+    has none: the stored one belonged to the previous content.
     Call `docuparse.refresh_terms(client)` once after a batch.
     """
     parts = [[s.path, s.body, *([s.pages] if s.pages else [])] for s in sections]
@@ -46,7 +47,11 @@ def put_document(
             ON CONFLICT (client_id, slug) DO UPDATE SET
                 collection_id = excluded.collection_id, title = excluded.title,
                 content_hash = excluded.content_hash, updated_at = now(),
-                document_date = coalesce(excluded.document_date, current.document_date),
+                document_date = CASE
+                    WHEN current.content_hash = excluded.content_hash
+                    THEN coalesce(excluded.document_date, current.document_date)
+                    ELSE excluded.document_date
+                END,
                 version = current.version + (current.content_hash <> excluded.content_hash)::int
             WHERE (current.content_hash, current.collection_id, current.document_date) IS DISTINCT FROM
                 (excluded.content_hash, excluded.collection_id,

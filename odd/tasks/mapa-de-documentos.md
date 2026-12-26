@@ -25,3 +25,4 @@
 - **L3** El índice completo de la ley (100 secciones) ocupa 2.661 tokens estimados; leerla entera, 46.037.
 - **L4** Algunas pruebas confirmaban sus datos sin querer: si `put_document` era la primera operación, su transacción era la exterior. Ahora la base de pruebas abre la suya antes, y la suite comprueba al final que no queda nada.
 - **L5** El agente no se ha medido con estas herramientas ni con las nuevas instrucciones sobre fechas.
+- **L6** Revisión del PR #4. Corregido: un contenido nuevo sin fecha heredaba la del anterior, que es justo el engaño que esta función quería evitar; cada respuesta se lee de una sola versión de los datos; la lista muestra la versión. Sin cambios: si un documento se reemplaza entre dos páginas de un índice, el agente puede notarlo por `version`. Falso positivo: el cursor de `outline` ya cuenta en el presupuesto, porque la respuesta recortada es la que se validó en el paso anterior.
