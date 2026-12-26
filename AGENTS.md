@@ -22,7 +22,7 @@ python3 -m venv .venv
 Con datos de ejemplo:
 
 ```sh
-.venv/bin/python -m docuparse.add --client mi-cliente --date 2026-01-31 archivo.pdf datos.xlsx   # la fecha es opcional
+.venv/bin/python -m docuparse.add --client mi-cliente --date 2026-01-31 archivo.pdf contrato.docx datos.xlsx
 .venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus credenciales
 .venv/bin/python -m evals.run                          # mide la variante A

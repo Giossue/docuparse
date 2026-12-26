@@ -140,7 +140,7 @@ def test_unusable_files_say_why(tmp_path, monkeypatch):
     with pytest.raises(UnreadableDocument, match="empty"):
         read_excel(save(tmp_path / "vacio.xlsx", H=[]))
     good = save(tmp_path / "v.xlsx", H=SALES)
-    for module, limit, reason in ((common, "MAX_BYTES", "larger"), (excel, "MAX_UNPACKED_BYTES", "unpacked"),
+    for module, limit, reason in ((common, "MAX_BYTES", "larger"), (common, "MAX_UNPACKED_BYTES", "unpacked"),
                                   (excel, "MAX_CELLS", "cells"), (excel, "MAX_COLUMNS", "columns")):
         with monkeypatch.context() as patch:
             patch.setattr(module, limit, 5)

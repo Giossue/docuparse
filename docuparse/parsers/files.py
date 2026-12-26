@@ -13,6 +13,7 @@ from docuparse.settings import settings
 
 KINDS = {"number": int | float | None, "date": str | None, "text": str | None}
 MAX_MESSAGE = 300
+OLD_FORMATS = {".doc": ".docx", ".xls": ".xlsx"}
 
 
 def _text(value: object) -> str:
@@ -54,6 +55,8 @@ def _section(value: list) -> SectionInput:
 
 def read_file(file: Path) -> Content:
     suffix = file.suffix.lower()
+    if suffix in OLD_FORMATS:
+        raise UnreadableDocument(f"{file.name}: open it and save it as {OLD_FORMATS[suffix]} first")
     if suffix not in READERS:
         raise UnreadableDocument(f"{file.name}: only {', '.join(READERS)} files are supported for now")
     check_size(file, file.name)

@@ -3,7 +3,6 @@
 import itertools
 import math
 import re
-import zipfile
 from collections.abc import Sequence
 from datetime import date, datetime, time
 from pathlib import Path
@@ -12,9 +11,8 @@ from typing import NamedTuple
 import openpyxl
 
 from docuparse.content import Column, SectionInput, TableInput
-from docuparse.parsers.common import Content, UnreadableDocument, check_size
+from docuparse.parsers.common import Content, UnreadableDocument, check_archive, check_size
 
-MAX_UNPACKED_BYTES = 500_000_000
 MAX_CELLS = 2_000_000
 MAX_COLUMNS = 200
 MAX_TITLE = 200
@@ -221,20 +219,10 @@ def _value(cell: object) -> object:
     return _clean(value)
 
 
-def _check_archive(file: Path, name: str) -> None:
-    try:
-        with zipfile.ZipFile(file) as archive:
-            unpacked = sum(entry.file_size for entry in archive.infolist())
-    except (zipfile.BadZipFile, OSError) as error:
-        raise UnreadableDocument(f"{name} is damaged, protected or is not an Excel file") from error
-    if unpacked > MAX_UNPACKED_BYTES:
-        raise UnreadableDocument(f"{name} is too large once unpacked")
-
-
 def read_excel(file: Path, name: str = "") -> Content:
     name = name or file.name
     check_size(file, name)
-    _check_archive(file, name)
+    check_archive(file, name, "an Excel file")
     try:
         # Read-only mode streams the cells; formulas give the result Excel saved last.
         # An open file, because isolated files lose the extension openpyxl looks for in a path.
