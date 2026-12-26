@@ -86,6 +86,14 @@ def test_part_of_a_code_finds_its_product(agent, part, expected):
     assert [path for _, path in find(agent("casa-nogal"), part)][:1] == expected
 
 
+def test_a_code_mixing_parts_of_others_is_not_taken_as_known(agent):
+    connection = agent("casa-nogal")
+    query = "SELECT word, suggestion FROM docuparse.corrections(%s)"
+    assert connection.execute(query, ("MES-0180",)).fetchall() == []
+    assert connection.execute(query, ("SES-0180",)).fetchall() == [("ses-0180", "mes-0180")]
+    assert connection.execute(query, ("LIC-0180",)).fetchall() != []
+
+
 def test_known_words_are_never_corrected(agent):
     connection = agent("casa-nogal")
     assert connection.execute(

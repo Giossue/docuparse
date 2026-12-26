@@ -1,11 +1,12 @@
 """Put the lines of a page in reading order. Files often store tables after the rest of the page."""
 
+from bisect import bisect_right
 from collections.abc import Sequence
 from typing import NamedTuple
 
 SAME_ROW = 3.0  # Points of height within which two lines are side by side
 MIN_COLUMN_LINES = 5
-MAX_CROSSING_SHARE = 0.25
+MAX_CROSSING_SHARE = 0.5
 
 
 class Box(NamedTuple):
@@ -18,13 +19,14 @@ def _find_gutter(boxes: Sequence[Box]) -> float | None:
     """A vertical line that separates two columns, crossed only by a few titles or wide tables."""
     left, right = min(box.left for box in boxes), max(box.right for box in boxes)
     width = right - left
+    lefts, rights = sorted(box.left for box in boxes), sorted(box.right for box in boxes)
     best = None
-    for start in sorted({box.left for box in boxes}):
+    for start in dict.fromkeys(lefts):
         if not left + width * 0.3 <= start <= left + width * 0.7:
             continue
         gutter = start - 1
-        before = sum(box.right <= gutter for box in boxes)
-        after = sum(box.left > gutter for box in boxes)
+        before = bisect_right(rights, gutter)
+        after = len(boxes) - bisect_right(lefts, gutter)
         crossing = len(boxes) - before - after
         if min(before, after) < MIN_COLUMN_LINES or crossing > len(boxes) * MAX_CROSSING_SHARE:
             continue
@@ -54,10 +56,12 @@ def reading_order(boxes: Sequence[Box]) -> list[int]:
         return _top_down(everything, boxes)
     order: list[int] = []
     crossing = [i for i in everything if boxes[i].left <= gutter < boxes[i].right]
-    remaining = [i for i in everything if i not in set(crossing)]
+    wide_lines = set(crossing)
+    remaining = [i for i in everything if i not in wide_lines]
     for wide in [*_top_down(crossing, boxes), None]:
-        band = [i for i in remaining if wide is None or boxes[i].top > boxes[wide].top]
-        remaining = [i for i in remaining if i not in set(band)]
+        above = [wide is None or boxes[i].top > boxes[wide].top for i in remaining]
+        band = [i for i, inside in zip(remaining, above, strict=True) if inside]
+        remaining = [i for i, inside in zip(remaining, above, strict=True) if not inside]
         order += _top_down([i for i in band if boxes[i].right <= gutter], boxes)
         order += _top_down([i for i in band if boxes[i].left > gutter], boxes)
         if wide is not None:

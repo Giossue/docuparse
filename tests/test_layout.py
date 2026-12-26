@@ -1,3 +1,5 @@
+import time
+
 from docuparse.parsers.layout import Box, reading_order
 
 
@@ -31,3 +33,16 @@ def test_a_title_across_both_columns_separates_what_is_above_and_below():
 
 def test_an_empty_page_is_fine():
     assert reading_order([]) == []
+
+
+def test_a_wide_table_does_not_mix_the_columns_around_it():
+    left, right = column(60, 280, range(700, 640, -10)), column(310, 530, range(700, 640, -10))
+    table = column(60, 530, range(600, 510, -10))
+    assert reading_order([*left, *table, *right]) == [*range(6), *range(15, 21), *range(6, 15)]
+
+
+def test_a_page_with_thousands_of_lines_is_ordered_quickly():
+    boxes = [Box(50 + n % 997 / 2, 800 - n / 10, 60 + n % 997 / 2) for n in range(8_000)]
+    started = time.perf_counter()
+    assert sorted(reading_order(boxes)) == list(range(8_000))
+    assert time.perf_counter() - started < 2
