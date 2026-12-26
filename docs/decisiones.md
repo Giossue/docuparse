@@ -12,7 +12,7 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 | 6 | `pg_trgm`, `fuzzystrmatch`, `unaccent` y `ltree` | aceptada | Cubren errores de tipeo, acentos y jerarquía. Vienen con Postgres. `ltree` aún no se usa |
 | 7 | Particionar por cliente | aceptada | Las estadísticas de `pg_textsearch` incluyen filas ocultas por RLS, pero son locales a cada partición |
 | 8 | Docling para extraer documentos | reemplazada por 16 | Funciona en local y conserva la estructura |
-| 9 | `pgvector` apagado por defecto | propuesta | Solo se activa si la evaluación lo justifica |
+| 9 | `pgvector` apagado por defecto | propuesta | Sin agente, los vectores ganan (17 de 17 frente a 10 de 17 en preguntas ajenas). Con agente, BM25 iguala esa cifra. Falta medir colecciones grandes |
 | 10 | Servidor propio | aceptada | El usuario ya dispone de uno. El desarrollo es local; desplegar requiere su autorización expresa |
 | 11 | Python | aceptada | Docling es una librería de Python |
 | 12 | Evaluar con una tienda y una academia ficticias | aceptada | No hay documentos reales todavía, y el aislamiento necesita dos clientes |
