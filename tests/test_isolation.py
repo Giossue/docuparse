@@ -6,10 +6,11 @@ import pytest
 
 from docuparse.clients import client_password, client_role
 from docuparse.database import connect_admin
-from docuparse.ingest import SectionInput, put_document
+from docuparse.ingest import Column, SectionInput, TableInput, put_document
 from tests.conftest import TEST_DATABASE
 
 TABLES = ["client", "collection", "document", "section", "term", "stem"]
+DATA_TABLES = ["data_table", "data_row"]
 SCORES = """
     SELECT id, section <@> bm25_query('docuparse.section_bm25', bm25_field('search_text', 'garantia motor')) AS score
     FROM docuparse.section ORDER BY score LIMIT 20
@@ -25,7 +26,18 @@ def test_agent_sees_only_its_client(agent, clients, table):
         assert seen == [(client,)]
 
 
-@pytest.mark.parametrize("table", TABLES)
+@pytest.mark.parametrize("table", DATA_TABLES)
+def test_agent_sees_only_its_spreadsheet_data(db, clients, table):
+    data = TableInput([Column("A", "number")], [[1]])
+    for client in clients.values():
+        put_document(db, client, "general", "x", "X", [SectionInput("Hoja", "x", table=data)])
+    for client in clients.values():
+        db.execute(f"SET LOCAL ROLE {client_role(client, TEST_DATABASE)}")
+        assert db.execute(f"SELECT client_id FROM docuparse.{table}").fetchall() == [(client,)]
+        db.execute("RESET ROLE")
+
+
+@pytest.mark.parametrize("table", TABLES + DATA_TABLES)
 def test_no_client_means_no_rows(db, table):
     db.execute("SET LOCAL ROLE docuparse_agent")
     assert db.execute(f"SELECT count(*) FROM docuparse.{table}").fetchone() == (0,)

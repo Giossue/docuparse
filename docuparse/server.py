@@ -4,7 +4,10 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
+from typing import Any
+
 from docuparse import tools
+from docuparse.tables import query_table as run_table_query
 from docuparse.clients import DATABASE
 from docuparse.database import connect_client
 from docuparse.settings import settings
@@ -14,6 +17,8 @@ Search the client's documents, then read only the sections you need.
 Search matches words, not meaning: send several queries with the synonyms and formal terms a \
 document would use. If nothing fits, rephrase before concluding that the answer is not there.
 Use list_documents to learn what there is and outline to see a document's sections without reading it.
+A result with "table" is a spreadsheet table: read shows its columns and notes, and query_table filters \
+and calculates over all its rows. Never add up figures yourself.
 Cite document, path and pages when present.
 A document only knows what was true on its date. When the answer depends on current rules, prices or \
 figures, give that date and say that a later version may exist; if it has no date, say so.
@@ -78,6 +83,38 @@ def build_server(client: int, password: str, database: str = DATABASE) -> MCPSer
         try:
             with connect_client(client, password, database) as connection:
                 return tools.outline(connection, document, offset, max_tokens)
+        except tools.InvalidRequest as error:
+            raise ToolError(str(error)) from error
+
+    @server.tool(annotations=read_only, structured_output=False)
+    def query_table(
+        table_id: int,
+        columns: list[str] | None = None,
+        filters: list[dict[str, Any]] | None = None,
+        group_by: list[str] | None = None,
+        aggregates: list[dict[str, str]] | None = None,
+        order_by: str | None = None,
+        descending: bool = False,
+        offset: int = 0,
+        limit: int = 50,
+        max_tokens: int = 1_500,
+    ) -> str:
+        """Filter, sort or calculate over a spreadsheet table found by search or outline.
+
+        table_id: the section id. columns: which to return; all by default.
+        filters: [{"column": "Ciudad", "op": "=", "value": "Quito"}], all must hold. op is one of
+        =, !=, <, <=, >, >=, contains; text ignores accents and capitals; null matches empty cells.
+        aggregates: [{"function": "sum", "column": "Total"}] with count, sum, avg, min or max; add
+        group_by for one result per group. order_by: a column of the result, such as "sum(Total)".
+        Rows may include their own totals or subtotals: filter them out before adding up.
+        Numbers are rounded to 6 decimals. If `next_offset` is present, pass it to continue.
+        """
+        try:
+            with connect_client(client, password, database) as connection:
+                return run_table_query(
+                    connection, table_id, columns, filters, group_by, aggregates, order_by, descending,
+                    offset, limit, max_tokens,
+                )  # fmt: skip
         except tools.InvalidRequest as error:
             raise ToolError(str(error)) from error
 

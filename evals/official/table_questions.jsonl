@@ -1,0 +1,6 @@
+{"id": "T01", "client": "ecuador", "kind": "tabla", "text": "¿Cuánto cuesta la canasta básica en Guayaquil?", "document": "canasta-basica-2026-10", "section": "2.Costo_dominios", "evidence": "Guayaquil"}
+{"id": "T02", "client": "ecuador", "kind": "tabla", "text": "¿En qué ciudad es más cara la canasta básica?", "document": "canasta-basica-2026-10", "section": "2.Costo_dominios", "evidence": "Guayaquil"}
+{"id": "T03", "client": "ecuador", "kind": "tabla", "text": "costo de aceites y grasas en Quito", "document": "canasta-basica-2026-10", "section": "2.Costo_dominios", "evidence": "Aceites y grasas"}
+{"id": "T04", "client": "ecuador", "kind": "tabla", "text": "¿Cuánto costaba la canasta básica en enero de 2024?", "document": "canasta-basica-2026-10", "section": "1.Costo_serie", "evidence": "Enero"}
+{"id": "T05", "client": "ecuador", "kind": "tabla", "text": "serie histórica del costo de la canasta", "document": "canasta-basica-2026-10", "section": "1.Costo_serie", "evidence": "SERIE HISTÓRICA"}
+{"id": "T06", "client": "ecuador", "kind": "tabla", "text": "código 0604", "document": "canasta-basica-2026-10", "section": "2.Costo_dominios", "evidence": "0604"}

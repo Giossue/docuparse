@@ -4,22 +4,16 @@ import ctypes
 import re
 from collections import Counter
 from pathlib import Path
-from typing import NamedTuple
 
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
 
-from docuparse.ingest import SectionInput
+from docuparse.parsers.common import Content, UnreadableDocument, check_size
 from docuparse.parsers.layout import Box, reading_order
 from docuparse.parsers.structure import Line, split_sections
 
-MAX_BYTES = 50_000_000
 MAX_PAGES = 2_000
 MIN_CHARACTERS_PER_PAGE = 20
-
-
-class UnreadableDocument(ValueError):
-    """The file cannot be stored; the message says why."""
 
 
 def _clean(text: str) -> str:
@@ -61,14 +55,8 @@ def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
     return [lines[index] for index in reading_order(boxes)]
 
 
-class PdfContent(NamedTuple):
-    sections: list[SectionInput]
-    pages_without_text: list[int]  # Blank or scanned
-
-
-def read_pdf(file: Path) -> PdfContent:
-    if file.stat().st_size > MAX_BYTES:
-        raise UnreadableDocument(f"{file.name} is larger than {MAX_BYTES // 1_000_000} MB")
+def read_pdf(file: Path) -> Content:
+    check_size(file)
     try:
         document = pdfium.PdfDocument(file)
     except pdfium.PdfiumError as error:
@@ -87,7 +75,8 @@ def read_pdf(file: Path) -> PdfContent:
         sections = split_sections(lines)
         if not sections:
             raise UnreadableDocument(f"{file.name} has no text besides headers and footers")
-        return PdfContent(sections, [n for n in range(1, len(document) + 1) if not written[n]])
+        empty = ", ".join(str(n) for n in range(1, len(document) + 1) if not written[n])
+        return Content(sections, [f"no text on pages {empty}, blank or scanned"] if empty else [])
     except pdfium.PdfiumError as error:
         raise UnreadableDocument(f"{file.name} is damaged") from error
     finally:

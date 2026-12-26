@@ -37,7 +37,7 @@ def measure(questions: list[Question]) -> None:
         if rank is None or rank > 5:
             missed.append(f"  {question.id} [{question.kind}] {question.text} (rank {rank})")
 
-    returned = ranks.pop("sin_respuesta")
+    returned = ranks.pop("sin_respuesta", [])
     ranks["TOTAL"] = [rank for group in ranks.values() for rank in group]
     print(f"{'kind':<12} {'n':>3} {'top1':>5} {'top5':>5} {'found':>6} {'MRR':>5}")
     for kind, group in ranks.items():
@@ -45,7 +45,8 @@ def measure(questions: list[Question]) -> None:
         shares = [sum(r <= k for r in hits) / len(group) for k in (1, 5)] + [len(hits) / len(group)]
         mrr = sum(1 / rank for rank in hits) / len(group)
         print(f"{kind:<12} {len(group):>3} {shares[0]:>5.0%} {shares[1]:>5.0%} {shares[2]:>6.0%} {mrr:>5.2f}")
-    print(f"\nUnanswerable questions with results: {sum(map(bool, returned))}/{len(returned)}")
+    if returned:
+        print(f"\nUnanswerable questions with results: {sum(map(bool, returned))}/{len(returned)}")
     print(f"Estimated tokens per search: mean {sum(tokens) / len(tokens):.0f}, max {max(tokens)}")
     print("\nNot in the top 5:", *missed, sep="\n")
 

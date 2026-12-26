@@ -9,7 +9,8 @@ from pathlib import Path
 from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
 from docuparse.ingest import put_document
-from docuparse.parsers.pdf import UnreadableDocument, read_pdf
+from docuparse.parsers.common import UnreadableDocument
+from docuparse.parsers.files import read_file
 
 
 def make_slug(name: str) -> str:
@@ -39,9 +40,7 @@ def main() -> int:
             try:
                 if slug in added:
                     raise UnreadableDocument(f"{file}: would replace {added[slug]}; rename one of them")
-                if file.suffix.lower() != ".pdf":
-                    raise UnreadableDocument(f"{file.name}: only PDF files are supported for now")
-                sections, pages_without_text = read_pdf(file)
+                sections, warnings = read_file(file)
             except (UnreadableDocument, OSError) as error:
                 print(f"error: {error}", file=sys.stderr)
                 failed = True
@@ -52,9 +51,8 @@ def main() -> int:
                 connection, client, options.collection, slug, title, sections, options.date
             )
             print(f"{file.name}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
-            if pages_without_text:
-                pages = ", ".join(map(str, pages_without_text))
-                print(f"warning: {file.name}: no text on pages {pages}, blank or scanned", file=sys.stderr)
+            for warning in warnings:
+                print(f"warning: {file.name}: {warning}", file=sys.stderr)
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     return int(failed)
 
