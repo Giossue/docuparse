@@ -120,7 +120,7 @@ def test_mcp_server_offers_only_read_only_tools_and_no_client_argument(clients):
     async def check():
         async with Client(build_server(client, client_password(client, TEST_DATABASE), TEST_DATABASE)) as mcp:
             listed = (await mcp.list_tools()).tools
-            assert {tool.name for tool in listed} == {"search", "read"}
+            assert {tool.name for tool in listed} == {"search", "read", "list_documents", "outline"}
             assert all(tool.annotations.read_only_hint for tool in listed)
             assert not any("client" in name for tool in listed for name in tool.input_schema["properties"])
 

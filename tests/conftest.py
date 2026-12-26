@@ -1,5 +1,6 @@
 import os
 import re
+from collections.abc import Iterator
 
 import pytest
 
@@ -14,7 +15,7 @@ if not re.fullmatch(r"docuparse_test(_[a-z0-9]+)?", TEST_DATABASE):
 
 
 @pytest.fixture(scope="session")
-def clients() -> dict[str, int]:
+def clients() -> Iterator[dict[str, int]]:
     """Fresh test database with the evaluation corpus. The development one is never touched."""
     with connect_admin(autocommit=True) as server:
         # Roles belong to the whole server, so parallel suites take turns to set them up.
@@ -23,15 +24,21 @@ def clients() -> dict[str, int]:
         server.execute(f"CREATE DATABASE {TEST_DATABASE}")
         with connect_admin(TEST_DATABASE) as admin:
             migrate(admin)
-            return ingest(admin)
+            ids = ingest(admin)
+            snapshot = "SELECT md5(string_agg(document::text, ',' ORDER BY id)) FROM docuparse.document"
+            loaded = admin.execute(snapshot).fetchone()
+        server.execute("SELECT pg_advisory_unlock(hashtext('docuparse.tests'))")
+    yield ids
+    with connect_admin(TEST_DATABASE) as admin:
+        assert admin.execute(snapshot).fetchone() == loaded, "a test left data behind"
 
 
 @pytest.fixture
 def db(clients):
     """Owner connection. Always rolls back."""
-    with connect_admin(TEST_DATABASE) as connection:
+    # Opened first, so transactions inside the code under test are nested and never commit.
+    with connect_admin(TEST_DATABASE) as connection, connection.transaction(force_rollback=True):
         yield connection
-        connection.rollback()
 
 
 @pytest.fixture
