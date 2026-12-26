@@ -2,7 +2,6 @@
 
 import importlib
 import json
-import resource
 import sys
 from pathlib import Path
 
@@ -11,18 +10,30 @@ from docuparse.parsers.common import UnreadableDocument
 READERS = {".pdf": ("pdf", "read_pdf"), ".xlsx": ("excel", "read_excel"), ".xlsm": ("excel", "read_excel")}
 MAX_MEMORY = 3_000_000_000
 MAX_CPU_SECONDS = 110
-MAX_ANSWER_BYTES = 400_000_000
+MAX_ANSWER_BYTES = 100_000_000
+MAX_PROCESSES = 16  # No reader starts others: this stops a fork bomb, which would dodge the other limits
 
 
-def main() -> None:
-    suffix, name, file = sys.argv[1:]
+def limit_resources() -> None:
+    try:
+        import resource
+    except ImportError:  # Not on Windows, where files can only be read without isolation
+        return
     for limit, value in (
         (resource.RLIMIT_AS, MAX_MEMORY),
         (resource.RLIMIT_CPU, MAX_CPU_SECONDS),
         (resource.RLIMIT_FSIZE, MAX_ANSWER_BYTES),
+        (resource.RLIMIT_NPROC, MAX_PROCESSES),
         (resource.RLIMIT_CORE, 0),
     ):
+        inherited = [current for current in resource.getrlimit(limit) if current != resource.RLIM_INFINITY]
+        value = min([value, *inherited])  # Never looser than what the caller already set
         resource.setrlimit(limit, (value, value))
+
+
+def main() -> None:
+    suffix, name, file = sys.argv[1:]
+    limit_resources()
 
     module, function = READERS[suffix]
     try:

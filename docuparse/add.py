@@ -9,7 +9,7 @@ from pathlib import Path
 from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
 from docuparse.ingest import put_document
-from docuparse.parsers.common import UnreadableDocument
+from docuparse.parsers.common import UnreadableDocument, printable
 from docuparse.parsers.files import read_file
 from docuparse.parsers.sandbox import SandboxUnavailable
 
@@ -44,9 +44,10 @@ def main() -> int:
                 sections, warnings = read_file(file)
             except SandboxUnavailable as error:
                 print(f"error: {error}", file=sys.stderr)
+                connection.rollback()
                 return 1
             except (UnreadableDocument, OSError) as error:
-                print(f"error: {error}", file=sys.stderr)
+                print(f"error: {printable(str(error))}", file=sys.stderr)
                 failed = True
                 continue
             added[slug] = file
@@ -54,9 +55,12 @@ def main() -> int:
             changed = put_document(
                 connection, client, options.collection, slug, title, sections, options.date
             )
-            print(f"{file.name}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
+            print(f"{printable(file.name)}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
             for warning in warnings:
-                print(f"warning: {file.name}: {warning}", file=sys.stderr)
+                print(f"warning: {printable(file.name)}: {warning}", file=sys.stderr)
+        if not added:  # Do not leave an empty client behind
+            connection.rollback()
+            return 1
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     return int(failed)
 
