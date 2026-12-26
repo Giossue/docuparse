@@ -76,6 +76,56 @@ def test_several_tables_and_loose_text_are_kept_apart(tmp_path):
     ]
 
 
+def test_names_missing_above_the_first_or_last_column_do_not_lose_data(tmp_path):
+    rows = [[None, "Enero", "Febrero"], ["Quito", 1, 2, "ojo"], ["Loja", 3, 4]]
+    [section] = read_excel(save(tmp_path / "v.xlsx", H=rows)).sections
+    assert [c.name for c in section.table.columns] == ["Columna 1", "Enero", "Febrero", "Columna 4"]
+    assert section.table.rows == [["Quito", 1, 2, "ojo"], ["Loja", 3, 4, None]]
+
+
+def test_what_the_sheet_shows_is_kept(tmp_path):
+    book = openpyxl.Workbook()
+    book.active.append(["Código", "IVA"])
+    book.active.append([12, 0.15])
+    book.active["A2"].number_format, book.active["B2"].number_format = "0000", "0%"
+    book.save(tmp_path / "v.xlsx")
+    [section] = read_excel(tmp_path / "v.xlsx").sections
+    assert section.table.rows == [["0012", 0.15]] and section.table.columns[0].kind == "text"
+    assert section.table.notes == "Porcentajes guardados como fracción (0.25 = 25 %): IVA."
+
+
+def test_text_alone_is_data_in_the_middle_and_a_note_at_the_end(tmp_path):
+    rows = [["Zona", "A", "B"], ["Costa"], ["Manta", 1, 2], ["Fuente: propia"], [], ["Nota: segunda"]]
+    pairs = [["Mes", "Total"], ["Enero", 1], ["Febrero"], ["Nota: provisional"]]
+    first, second = read_excel(save(tmp_path / "v.xlsx", H=rows, P=pairs)).sections
+    assert first.table.rows == [["Costa", None, None], ["Manta", 1, 2]]
+    assert first.table.notes == "Fuente: propia Nota: segunda"
+    assert second.table.rows == [["Enero", 1], ["Febrero", None]] and second.table.notes == "Nota: provisional"
+
+
+def test_title_after_a_blank_line_belongs_to_the_next_table(tmp_path):
+    table = [["Mes", "N"], ["Enero", 1]]
+    rows = [["Norte"], [], *table, [], ["Fuente: X"], [], ["Sur"], [], *table]
+    first, second = read_excel(save(tmp_path / "v.xlsx", H=rows)).sections
+    assert (first.path, first.table.notes, second.path) == ("H > Norte", "Fuente: X", "H > Sur")
+
+
+def test_a_single_column_of_figures_is_a_table_and_prose_is_not(tmp_path):
+    prose = [["Instrucciones"], ["Llenar en mayúsculas."], ["Enviar el lunes."]]
+    series, text = read_excel(save(tmp_path / "v.xlsx", S=[["Edad"], [30], [41]], T=prose)).sections
+    assert series.table.rows == [[30], [41]] and text.table is None
+
+
+def test_every_product_can_be_searched_even_in_long_lists(db, clients, tmp_path):
+    rows = [["Producto", "Precio"], *([f"Artefacto modelo{n}", n] for n in range(2_000))]
+    [section] = read_excel(save(tmp_path / "v.xlsx", H=rows)).sections
+    assert "modelo1999" not in section.body and len(section.body) < 5_000
+    put_document(db, clients["casa-nogal"], "general", "lista", "Lista", [section])
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
+    [found] = json.loads(tools.search(db, ["modelo1999"]))["results"]
+    assert found["document"] == "lista" and found["table"] is True
+
+
 def test_mixed_column_stays_as_text(tmp_path):
     [section] = read_excel(save(tmp_path / "v.xlsx", H=[["Ref", "N"], [12, 1], ["A-1", 2], ["-", 3]])).sections
     assert section.table.columns[0].kind == "text"
@@ -107,7 +157,7 @@ def test_search_marks_the_table_and_finds_it_by_its_labels(db, sales):
 def test_answers_carry_origin_date_and_notes(sales):
     response = sales(columns=["Código"], limit=1)
     assert response == {
-        "document": "ventas", "date": "2026-03-31", "table": "Ventas > VENTAS 2026. (Dólares)",
+        "document": "ventas", "date": "2026-03-31", "version": 1, "table": "Ventas > VENTAS 2026. (Dólares)",
         "notes": "Nota: precios sin IVA.", "columns": ["Código"], "total": 4, "rows": [["007"]], "next_offset": 1,
     }
 
@@ -123,6 +173,8 @@ def test_answers_carry_origin_date_and_notes(sales):
         ([("Unidades", "=", None)], ["0013"]),
         ([("Total", "!=", None), ("Fecha", ">=", "2026-02-01")], ["0012", "0013"]),
         ([("Código", "=", "7")], []),
+        ([("Fecha", "=", "20260201")], ["0012"]),
+        ([("Fecha", "=", "2026-02-01T00:00:00")], ["0012"]),
         ([("Ciudad", "=", "x' OR '1'='1")], []),
     ],
 )
@@ -177,6 +229,9 @@ def test_across_columns_works_by_group_and_without_values(sales):
         ({"aggregates": [{"function": "sum", "columns": "Total"}]}, "a list"),
         ({"aggregates": [{"function": "sum", "column": "Total", "columns": ["Total"]}]}, "either"),
         ({"limit": 0}, "limit"),
+        ({"offset": 4}, "beyond"),
+        ({"filters": [{"column": "Total", "op": ["="], "value": 1}]}, "unknown op"),
+        ({"aggregates": [{"function": ["sum"], "column": "Total"}]}, "function"),
     ],
 )
 def test_mistakes_are_explained(sales, options, reason):
@@ -200,6 +255,13 @@ def test_long_results_continue_within_the_budget(db, clients):
         seen += [row[0] for row in page["rows"]]
         offset = page.get("next_offset")
     assert seen == list(range(500))
+
+
+def test_small_budget_is_rejected_even_without_rows(sales):
+    nothing = [{"column": "Código", "op": "=", "value": "nada"}]
+    assert sales(filters=nothing)["rows"] == []
+    with pytest.raises(tools.InvalidRequest, match="too small"):
+        sales(filters=nothing, columns=["Código"] * 60, max_tokens=200)
 
 
 def test_another_clients_table_does_not_exist(db, sales, clients):

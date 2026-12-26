@@ -26,6 +26,7 @@ class SectionInput(NamedTuple):
     body: str
     pages: tuple[int, int] | None = None
     table: TableInput | None = None
+    labels: str = ""  # Searched with the body, but not shown
 
 
 def _put_tables(
@@ -109,10 +110,10 @@ def put_document(
         with connection.cursor() as cursor:
             cursor.executemany(
                 "INSERT INTO docuparse.section"
-                " (client_id, document_id, position, title, path, body, first_page, last_page)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                " (client_id, document_id, position, title, path, body, labels, first_page, last_page)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
                 [
-                    (client, document, n, title, s.path, s.body, *(s.pages or (None, None)))
+                    (client, document, n, title, s.path, s.body, s.labels, *(s.pages or (None, None)))
                     for n, s in enumerate(sections)
                 ],
             )
