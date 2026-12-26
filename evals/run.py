@@ -4,7 +4,8 @@ import json
 from collections import defaultdict
 
 from docuparse import tools
-from docuparse.database import connect_admin, connect_agent
+from docuparse.clients import client_password
+from docuparse.database import connect_admin, connect_client
 from evals.corpus import load_questions
 
 
@@ -17,7 +18,8 @@ def main() -> None:
     tokens: list[int] = []
     missed: list[str] = []
     for question in load_questions():
-        with connect_agent(clients[question.client]) as connection:
+        client = clients[question.client]
+        with connect_client(client, client_password(client)) as connection:
             raw = tools.search(connection, [question.text])
         tokens.append(tools.estimate_tokens(raw))
         results = json.loads(raw)["results"]

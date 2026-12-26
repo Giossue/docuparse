@@ -13,7 +13,9 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from docuparse.database import ROOT, connect_admin
+from docuparse.clients import client_password
+from docuparse.database import connect_admin
+from docuparse.settings import ROOT
 from evals.corpus import Question, load_questions, load_sections
 
 PROMPT = """\
@@ -37,7 +39,11 @@ def ask(question: Question, client: int, model: str) -> dict:
     server = {
         "command": sys.executable,
         "args": ["-m", "docuparse.server"],
-        "env": {"DOCUPARSE_CLIENT_ID": str(client), "PYTHONPATH": str(ROOT)},
+        "env": {
+            "DOCUPARSE_CLIENT_ID": str(client),
+            "DOCUPARSE_CLIENT_PASSWORD": client_password(client),
+            "PYTHONPATH": str(ROOT),
+        },
     }
     command = [
         "claude", "-p", question.text,

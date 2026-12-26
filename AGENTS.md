@@ -22,10 +22,11 @@ python3 -m venv .venv
 Con datos de ejemplo:
 
 ```sh
-.venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus ID
+.venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus credenciales
 .venv/bin/python -m evals.run                          # mide la variante A
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
-DOCUPARSE_CLIENT_ID=2 .venv/bin/python -m docuparse.server   # servidor MCP por stdio para un cliente
+# con el ID y la contraseña que muestra evals.corpus:
+DOCUPARSE_CLIENT_ID=... DOCUPARSE_CLIENT_PASSWORD=... .venv/bin/python -m docuparse.server   # MCP por stdio
 ```
 
 Sin `--report-only`, `evals.agent` lanza Claude Code con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
@@ -56,7 +57,7 @@ Seguimos [Organic Driven Development](https://github.com/Gentleman-Programming/g
 
 - **Sin APIs de IA fuera del agente.** Ni al indexar ni al consultar. Se admiten modelos locales para extraer documentos (OCR, maquetación).
 - **Los vectores se ganan su lugar.** Están apagados salvo que una medición demuestre que aportan.
-- **Aislamiento por cliente.** Ningún dato, alias ni estadística de un cliente puede influir en otro. Toda tabla con datos de clientes lleva RLS y pruebas de aislamiento.
+- **Aislamiento por cliente.** Ningún dato, alias ni estadística de un cliente puede influir en otro. Cada cliente tiene su propio rol de base de datos. Toda tabla con sus datos lleva RLS y pruebas de aislamiento.
 - **Sin SQL libre para el agente.** Solo herramientas con parámetros validados y permisos mínimos.
 - **Contexto acotado.** Toda herramienta de lectura limita su salida e informa del tamaño de lo que omite.
 - **Respuestas rastreables.** Cada resultado identifica documento, versión y ubicación.

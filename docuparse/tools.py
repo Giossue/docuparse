@@ -12,6 +12,7 @@ MAX_SEARCH_TOKENS = 4_000
 MAX_READ_TOKENS = 8_000
 MAX_CANDIDATES = 50
 SNIPPET_LENGTH = 200
+BYTES_PER_TOKEN = 3
 
 
 class InvalidRequest(ValueError):
@@ -20,7 +21,7 @@ class InvalidRequest(ValueError):
 
 def estimate_tokens(text: str) -> int:
     """Model-independent estimate: one token every three UTF-8 bytes, rounded up."""
-    return -(-len(text.encode()) // 3)
+    return -(-len(text.encode()) // BYTES_PER_TOKEN)
 
 
 def _dump(value: dict) -> str:
@@ -53,10 +54,16 @@ def search(
         if values is not None:
             _check_texts(name, values, 20)
 
+    fixes = connection.execute(
+        "SELECT DISTINCT fix.word, fix.suggestion"
+        " FROM unnest(%s::text[]) AS query, docuparse.corrections(query) AS fix ORDER BY fix.word",
+        (list(queries),),
+    ).fetchall()
     rows = connection.execute(
         """
         SELECT section.id, document.slug, document.version, section.title || ' > ' || section.path,
-               docuparse.snippet(section.body, docuparse.stems(%(text)s), %(snippet)s), section.body
+               docuparse.snippet(section.body, docuparse.stems(%(text)s), %(snippet)s),
+               octet_length(section.body)
         FROM docuparse.search_sections(%(queries)s, %(limit)s, %(documents)s, %(collections)s) AS hit
         JOIN docuparse.section ON section.id = hit.section_id
         JOIN docuparse.document ON document.client_id = section.client_id
@@ -64,7 +71,7 @@ def search(
         ORDER BY hit.score DESC, section.id
         """,
         {
-            "text": " ".join(queries),
+            "text": " ".join([*queries, *(suggestion for _, suggestion in fixes)]),
             "queries": list(queries),
             "snippet": SNIPPET_LENGTH,
             "limit": MAX_CANDIDATES,
@@ -72,14 +79,11 @@ def search(
             "collections": list(collections) if collections is not None else None,
         },
     ).fetchall()
-    fixes = connection.execute(
-        "SELECT DISTINCT fix.word, fix.suggestion"
-        " FROM unnest(%s::text[]) AS query, docuparse.corrections(query) AS fix ORDER BY fix.word",
-        (list(queries),),
-    ).fetchall()
 
     # Reserve room for the widest possible count, then fill with whole entries only.
     response: dict = {"results": [], "omitted": len(rows)}
+    if len(rows) == MAX_CANDIDATES:
+        response["more"] = True
     corrections: dict[str, str] = {}
     for word, suggestion in fixes:
         candidate = response | {"corrections": corrections | {word: suggestion}}
@@ -89,14 +93,14 @@ def search(
     if corrections:
         response["corrections"] = corrections
 
-    for section, document, version, path, snippet, body in rows:
+    for section, document, version, path, snippet, size in rows:
         entry = {
             "id": section,
             "document": document,
             "version": version,
             "path": path,
             "snippet": snippet,
-            "tokens": estimate_tokens(body),
+            "tokens": -(-size // BYTES_PER_TOKEN),
         }
         response["results"].append(entry)
         if estimate_tokens(_dump(response)) > max_tokens:
@@ -124,8 +128,9 @@ def read(
     if row is None:
         raise InvalidRequest(f"section {section_id} does not exist")
     document, version, path, body = row
-    if not 0 <= offset < len(body):
-        raise InvalidRequest(f"offset must be between 0 and {len(body) - 1}")
+    last = max(len(body) - 1, 0)
+    if not 0 <= offset <= last:
+        raise InvalidRequest(f"offset must be between 0 and {last}")
 
     def render(end: int) -> str:
         response = {"id": section_id, "document": document, "version": version, "path": path}

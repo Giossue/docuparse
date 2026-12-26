@@ -1,5 +1,8 @@
 import pytest
 
+from docuparse.clients import client_role
+from docuparse.ingest import SectionInput, put_document
+
 FIND = """
     SELECT document.slug, section.path
     FROM docuparse.search_sections(%s, 10, %s, %s) AS hit
@@ -16,7 +19,7 @@ def find(connection, *queries, documents=None, collections=None):
 @pytest.mark.parametrize(
     "accented, plain",
     [
-        ("administración", "administracion"),
+        ("devolución", "devolucion"),
         ("póliza adicional", "poliza adicional"),
         ("garantía de fabricación", "garantia de fabricacion"),
         ("estantería", "estanteria"),
@@ -25,7 +28,16 @@ def find(connection, *queries, documents=None, collections=None):
 )
 def test_accents_do_not_change_results(agent, accented, plain):
     connection = agent("casa-nogal")
-    assert find(connection, accented) == find(connection, plain)
+    found = find(connection, accented)
+    assert found and found == find(connection, plain)
+
+
+@pytest.mark.parametrize("query", ["administración", "administracion", "administraciones"])
+def test_administracion_is_found_with_or_without_accent_and_in_plural(db, clients, query):
+    sections = [SectionInput("Trámites", "Las administraciones públicas responden en un mes.")]
+    put_document(db, clients["casa-nogal"], "general", "tramites", "Guía", sections)
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    assert find(db, query) == [("tramites", "Trámites")]
 
 
 @pytest.mark.parametrize(

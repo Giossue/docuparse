@@ -1,6 +1,6 @@
 # Correcciones de la revisión
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Rama:** `odd-y-revision`
 
 ## Specs
@@ -23,10 +23,13 @@
 
 ## Tasks
 
-- [ ] **T1** Un rol de base de datos por cliente, sin ajuste de sesión · S1
-- [ ] **T2** Resto de correcciones de búsqueda y lectura · S2, S3, S4, S5, S7
-- [ ] **T3** Reforzar las pruebas · S6, S8
+- [x] **T1** Un rol de base de datos por cliente, sin ajuste de sesión · S1
+- [x] **T2** Resto de correcciones de búsqueda y lectura · S2, S3, S4, S5, S7
+- [x] **T3** Reforzar las pruebas · S6, S8
 
 ## Log
 
 - **L1** Petición original: "Sí, hazlo esas dos cosas" (medir el agente y abrir y fusionar el PR). La revisión automática de Sourcery terminó después de fusionar el PR #1 y señaló 17 puntos.
+- **L2** Prueba en vacío: "administración" no aparecía en ningún documento, así que su prueba comparaba dos listas vacías. Ahora usa un documento que la contiene.
+- **L3** Evidencia: 131 pruebas. Quitar cada corrección de S1, S2, S5 o S7 hace fallar su prueba.
+- **L4** Los roles de Postgres son comunes a todo el servidor: dos instalaciones en el mismo servidor compartirían los roles de sus clientes. Usa un servidor por instalación.

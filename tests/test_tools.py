@@ -5,6 +5,7 @@ import pytest
 from mcp import Client
 
 from docuparse import tools
+from docuparse.clients import client_password, client_role
 from docuparse.ingest import SectionInput, put_document
 from docuparse.server import build_server
 from tests.conftest import TEST_DATABASE
@@ -18,8 +19,7 @@ def long_document(db, clients):
     put_document(
         db, clients["casa-nogal"], "general", "largo", "Largo", [SectionInput("Extensa", body), *sections]
     )
-    db.execute("SET LOCAL ROLE docuparse_agent")
-    db.execute("SELECT set_config('docuparse.client_id', %s, true)", (str(clients["casa-nogal"]),))
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
     (section,) = db.execute("SELECT id FROM docuparse.section WHERE path = 'Extensa'").fetchone()
     return section, body
 
@@ -31,6 +31,7 @@ def test_search_respects_the_budget_and_reports_what_it_omits(db, long_document,
     assert tools.estimate_tokens(raw) <= budget
     assert response["results"]
     assert len(response["results"]) + response["omitted"] == tools.MAX_CANDIDATES
+    assert response["more"] is True
 
 
 @pytest.mark.parametrize("budget", [200, 777, 8_000])
@@ -57,7 +58,30 @@ def test_search_reports_location_size_and_corrections(agent):
 
 def test_snippet_is_the_most_relevant_sentence(agent):
     response = json.loads(tools.search(agent("casa-nogal"), ["compras entre noviembre y diciembre"]))
-    assert "60 días" in response["results"][0]["snippet"]
+    assert response["results"][0]["snippet"] == (
+        "El plazo se amplía a 60 días para compras realizadas entre el 1 de noviembre y el 31 de diciembre."
+    )
+    assert "more" not in response
+
+
+def test_snippet_follows_the_corrected_word(agent):
+    response = json.loads(tools.search(agent("casa-nogal"), ["transpalita"]))
+    assert response["corrections"] == {"transpalita": "transpaleta"}
+    assert response["results"][0]["snippet"].startswith("Por encima de ese peso se usa la transpaleta")
+
+
+def test_very_long_words_are_not_an_error(db, clients):
+    word = "a" * 290
+    put_document(db, clients["casa-nogal"], "general", "x", "X", [SectionInput("A", f"{word}b {'a' * 60}")])
+    db.execute("SELECT docuparse.refresh_terms(%s)", (clients["casa-nogal"],))
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    assert json.loads(tools.search(db, [word]))["results"] == []
+
+
+def test_a_section_without_text_can_be_read(db, clients):
+    put_document(db, clients["casa-nogal"], "general", "x", "X", [SectionInput("Vacía", "")])
+    (section,) = db.execute("SELECT id FROM docuparse.section WHERE path = 'Vacía'").fetchone()
+    assert json.loads(tools.read(db, section))["text"] == ""
 
 
 def test_another_clients_section_looks_nonexistent(agent):
@@ -91,20 +115,22 @@ def test_read_rejects_invalid_arguments(agent, arguments):
 
 
 def test_mcp_server_offers_only_read_only_tools_and_no_client_argument(clients):
+    client = clients["casa-nogal"]
+
     async def check():
-        async with Client(build_server(clients["casa-nogal"], TEST_DATABASE)) as client:
-            listed = (await client.list_tools()).tools
+        async with Client(build_server(client, client_password(client), TEST_DATABASE)) as mcp:
+            listed = (await mcp.list_tools()).tools
             assert {tool.name for tool in listed} == {"search", "read"}
             assert all(tool.annotations.read_only_hint for tool in listed)
             assert not any("client" in name for tool in listed for name in tool.input_schema["properties"])
 
-            found = await client.call_tool("search", {"queries": ["caducidad de los puntos"]})
+            found = await mcp.call_tool("search", {"queries": ["caducidad de los puntos"]})
             first = json.loads(found.content[0].text)["results"][0]
             assert first["document"] == "programa-puntos"
-            section = await client.call_tool("read", {"section_id": first["id"]})
+            section = await mcp.call_tool("read", {"section_id": first["id"]})
             assert "18 meses" in json.loads(section.content[0].text)["text"]
 
-            failed = await client.call_tool("search", {"queries": []})
+            failed = await mcp.call_tool("search", {"queries": []})
             assert failed.is_error and "queries must have" in failed.content[0].text
 
     anyio.run(check)

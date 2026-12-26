@@ -2,22 +2,27 @@ import os
 
 import pytest
 
-from docuparse.database import connect_admin, connect_agent, migrate
+from docuparse.clients import client_password
+from docuparse.database import connect_admin, connect_client, migrate
 from evals.corpus import ingest
 
 # Set another name to run several copies of the suite at once.
 TEST_DATABASE = os.environ.get("DOCUPARSE_TEST_DATABASE", "docuparse_test")
+if not TEST_DATABASE.startswith("docuparse_test"):
+    raise RuntimeError(f"Refusing to recreate {TEST_DATABASE!r}: it is not a test database")
 
 
 @pytest.fixture(scope="session")
 def clients() -> dict[str, int]:
     """Fresh test database with the evaluation corpus. The development one is never touched."""
-    with connect_admin(autocommit=True) as admin:
-        admin.execute(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)")
-        admin.execute(f"CREATE DATABASE {TEST_DATABASE}")
-    with connect_admin(TEST_DATABASE) as admin:
-        migrate(admin)
-        return ingest(admin)
+    with connect_admin(autocommit=True) as server:
+        # Roles belong to the whole server, so parallel suites take turns to set them up.
+        server.execute("SELECT pg_advisory_lock(hashtext('docuparse.tests'))")
+        server.execute(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)")
+        server.execute(f"CREATE DATABASE {TEST_DATABASE}")
+        with connect_admin(TEST_DATABASE) as admin:
+            migrate(admin)
+            return ingest(admin)
 
 
 @pytest.fixture
@@ -34,7 +39,8 @@ def agent(clients):
     opened = []
 
     def connect(slug: str):
-        opened.append(connect_agent(clients[slug], TEST_DATABASE))
+        client = clients[slug]
+        opened.append(connect_client(client, client_password(client), TEST_DATABASE))
         return opened[-1]
 
     yield connect
