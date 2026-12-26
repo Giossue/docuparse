@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 import openpyxl
 
-from docuparse.ingest import Column, SectionInput, TableInput
+from docuparse.content import Column, SectionInput, TableInput
 from docuparse.parsers.common import Content, UnreadableDocument, check_size
 
 MAX_UNPACKED_BYTES = 500_000_000
@@ -221,24 +221,27 @@ def _value(cell: object) -> object:
     return _clean(value)
 
 
-def _check_archive(file: Path) -> None:
+def _check_archive(file: Path, name: str) -> None:
     try:
         with zipfile.ZipFile(file) as archive:
             unpacked = sum(entry.file_size for entry in archive.infolist())
     except (zipfile.BadZipFile, OSError) as error:
-        raise UnreadableDocument(f"{file.name} is damaged, protected or is not an Excel file") from error
+        raise UnreadableDocument(f"{name} is damaged, protected or is not an Excel file") from error
     if unpacked > MAX_UNPACKED_BYTES:
-        raise UnreadableDocument(f"{file.name} is too large once unpacked")
+        raise UnreadableDocument(f"{name} is too large once unpacked")
 
 
-def read_excel(file: Path) -> Content:
-    check_size(file)
-    _check_archive(file)
+def read_excel(file: Path, name: str = "") -> Content:
+    name = name or file.name
+    check_size(file, name)
+    _check_archive(file, name)
     try:
         # Read-only mode streams the cells; formulas give the result Excel saved last.
-        workbook = openpyxl.load_workbook(file, read_only=True, data_only=True)
+        # An open file, because isolated files lose the extension openpyxl looks for in a path.
+        source = file.open("rb")
+        workbook = openpyxl.load_workbook(source, read_only=True, data_only=True)
     except Exception as error:  # openpyxl raises many kinds of error on malformed files
-        raise UnreadableDocument(f"{file.name} is damaged or is not an Excel file") from error
+        raise UnreadableDocument(f"{name} is damaged or is not an Excel file") from error
     sections: list[SectionInput] = []
     warnings: list[str] = []
     cells = 0
@@ -249,7 +252,7 @@ def read_excel(file: Path) -> Content:
             percent: set[int] = set()
             for line in sheet.iter_rows():
                 if len(line) > MAX_COLUMNS and any(cell.value is not None for cell in line[MAX_COLUMNS:]):
-                    raise UnreadableDocument(f"{file.name}: sheet {sheet.title} has over {MAX_COLUMNS} columns")
+                    raise UnreadableDocument(f"{name}: sheet {sheet.title} has over {MAX_COLUMNS} columns")
                 line = line[:MAX_COLUMNS]
                 rows.append([None if cell.value is None else _value(cell) for cell in line])
                 percent |= {
@@ -257,13 +260,13 @@ def read_excel(file: Path) -> Content:
                 }
                 cells += len(rows[-1])
                 if cells > MAX_CELLS:
-                    raise UnreadableDocument(f"{file.name} has more than {MAX_CELLS} cells")
+                    raise UnreadableDocument(f"{name} has more than {MAX_CELLS} cells")
             width = max(map(len, rows), default=0)
             for row in rows:
                 row.extend([None] * (width - len(row)))
             if sheet.sheet_state != "visible":
                 warnings.append(f"sheet {sheet.title} is hidden in the file, but it was added")
-            name = re.sub(r"\s*>\s*", " ", sheet.title).strip()
+            tab = re.sub(r"\s*>\s*", " ", sheet.title).strip()
             tables, loose = _find_tables(rows)
             for number, table in enumerate(tables, 1):
                 title = re.sub(r"\s*>\s*", " ", ". ".join(table.title))
@@ -280,16 +283,17 @@ def read_excel(file: Path) -> Content:
                 labels, cut = _all_labels(data)
                 if cut:
                     warnings.append(f"sheet {sheet.title} has too many labels: some cannot be searched")
-                path = f"{name} > {label}" if label else name
+                path = f"{tab} > {label}" if label else tab
                 sections.append(SectionInput(path, _describe(table, data), table=data, labels=labels))
             if loose:
-                sections.append(SectionInput(name, "\n".join(loose)))
+                sections.append(SectionInput(tab, "\n".join(loose)))
     except UnreadableDocument:
         raise
     except Exception as error:
-        raise UnreadableDocument(f"{file.name} is damaged") from error
+        raise UnreadableDocument(f"{name} is damaged") from error
     finally:
         workbook.close()
+        source.close()
     if not sections:
-        raise UnreadableDocument(f"{file.name} is empty")
+        raise UnreadableDocument(f"{name} is empty")
     return Content(sections, warnings)

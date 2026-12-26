@@ -6,7 +6,7 @@ from collections import Counter
 from collections.abc import Iterable, Sequence
 from typing import NamedTuple
 
-from docuparse.ingest import SectionInput
+from docuparse.content import SectionInput
 
 
 class Line(NamedTuple):

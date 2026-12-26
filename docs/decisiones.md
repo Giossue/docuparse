@@ -23,3 +23,4 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 | 17 | Un rol de base de datos por cliente | aceptada | Un ajuste de sesión se puede cambiar; el rol con el que se entra, no |
 | 18 | Licencia Apache-2.0 | aceptada | Permite uso comercial y protege frente a patentes, lo que facilita que otros adopten el proyecto |
 | 19 | Las hojas de Excel se guardan como filas JSONB con el tipo de cada columna | aceptada | Cada archivo tiene columnas distintas y no conviene crear una tabla por hoja. El tipo permite sumar y comparar bien |
+| 20 | Leer los archivos dentro de Bubblewrap | aceptada | Un archivo malicioso no alcanza las credenciales, la base ni la red. Si falta Bubblewrap no se lee nada, salvo con `DOCUPARSE_SANDBOX=off` |

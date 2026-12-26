@@ -8,7 +8,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 ## Comandos
 
-Requiere Podman, podman-compose y Python 3.12 o posterior.
+Requiere Linux, Podman, podman-compose, Bubblewrap y Python 3.12 o posterior. En otros sistemas, `DOCUPARSE_SANDBOX=off` desactiva el aislamiento de los archivos: úsalo solo con archivos de confianza.
 
 ```sh
 cp .env.example .env
@@ -40,7 +40,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 - `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
 - `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
 - `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
-- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
+- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo
