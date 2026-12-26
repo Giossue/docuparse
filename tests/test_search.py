@@ -1,0 +1,101 @@
+import pytest
+
+FIND = """
+    SELECT document.slug, section.path
+    FROM docuparse.search_sections(%s, 10, %s, %s) AS hit
+    JOIN docuparse.section ON section.id = hit.section_id
+    JOIN docuparse.document ON document.id = section.document_id
+    ORDER BY hit.score DESC, hit.section_id
+"""
+
+
+def find(connection, *queries, documents=None, collections=None):
+    return connection.execute(FIND, (list(queries), documents, collections)).fetchall()
+
+
+@pytest.mark.parametrize(
+    "accented, plain",
+    [
+        ("administración", "administracion"),
+        ("póliza adicional", "poliza adicional"),
+        ("garantía de fabricación", "garantia de fabricacion"),
+        ("estantería", "estanteria"),
+        ("artículos dañados", "articulos danados"),
+    ],
+)
+def test_accents_do_not_change_results(agent, accented, plain):
+    connection = agent("casa-nogal")
+    assert find(connection, accented) == find(connection, plain)
+
+
+@pytest.mark.parametrize(
+    "singular, plural",
+    [("administración", "administraciones"), ("devolucion", "devoluciones"), ("revisión", "revisiones"),
+     ("garantía", "garantias"), ("camion", "camiones")],
+)
+def test_singular_and_plural_share_a_stem(db, singular, plural):
+    assert db.execute("SELECT docuparse.stems(%s) = docuparse.stems(%s)", (singular, plural)).fetchone()[0]
+
+
+def test_natural_question_matches_without_all_its_words(agent):
+    found = find(agent("casa-nogal"), "¿Qué pasa si no hay nadie en casa cuando llega el pedido?")
+    assert ("envios-y-entregas", "Entrega fallida") in found
+
+
+@pytest.mark.parametrize(
+    "typo, expected",
+    [
+        ("MES-018", "Mesa Roble Alto"),
+        ("lisuadora", "Licuadora Brisa 600"),
+        ("estantreia", "Estantería Delta"),
+        ("escritorio conpacto", "Escritorio Compacto"),
+    ],
+)
+def test_typos_still_find_the_section(agent, typo, expected):
+    assert expected in [path for _, path in find(agent("casa-nogal"), typo)]
+
+
+def test_known_words_are_never_corrected(agent):
+    connection = agent("casa-nogal")
+    assert connection.execute(
+        "SELECT * FROM docuparse.corrections('garantías del sofá LIC-0600')"
+    ).fetchall() == []
+
+
+def test_corrections_use_only_the_clients_vocabulary(agent):
+    query = "SELECT suggestion FROM docuparse.corrections('lisuadora')"
+    assert agent("casa-nogal").execute(query).fetchall() == [("licuadora",)]
+    assert agent("academia-faro").execute(query).fetchall() == []
+
+
+def test_unrelated_query_returns_nothing(agent):
+    assert find(agent("casa-nogal"), "xyzzy qwerty") == []
+
+
+def test_several_queries_are_fused(agent):
+    connection = agent("casa-nogal")
+    found = find(connection, "caducidad de los puntos", "licuadora")
+    assert {("programa-puntos", "Caducidad"), ("catalogo-cocina", "Licuadora Brisa 600")} <= set(found[:4])
+
+
+def test_filters_limit_the_documents(agent):
+    connection = agent("casa-nogal")
+    found = find(connection, "vigencia del contrato", documents=["contrato-textiles-rivera"])
+    assert found and {slug for slug, _ in found} == {"contrato-textiles-rivera"}
+    assert find(connection, "contrato", collections=["no-existe"]) == []
+
+
+def test_query_text_is_not_executed(agent):
+    connection = agent("casa-nogal")
+    assert find(connection, "'); DROP TABLE docuparse.section; --", "%s %L $1 garantía")
+    assert find(connection, "garantía")
+
+
+def test_bm25_index_is_usable_through_row_security(agent):
+    connection = agent("casa-nogal")
+    connection.execute("SET LOCAL enable_sort = off")  # Small tables are otherwise read in full
+    plan = connection.execute(
+        "EXPLAIN SELECT id FROM docuparse.section"
+        " ORDER BY search_text <@> to_bm25query('garantia', 'docuparse.section_bm25') LIMIT 5"
+    ).fetchall()
+    assert any("Index Scan using section_c" in line for (line,) in plan)

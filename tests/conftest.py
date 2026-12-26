@@ -1,28 +1,42 @@
 import os
-from pathlib import Path
 
-import psycopg
 import pytest
 
+from docuparse.database import connect_admin, connect_agent, migrate
+from evals.corpus import ingest
 
-def read_env() -> dict[str, str]:
-    file = Path(__file__).parent.parent / ".env"
-    lines = file.read_text().splitlines() if file.exists() else []
-    pairs = (line.split("=", 1) for line in lines if "=" in line and not line.startswith("#"))
-    return {key.strip(): value.strip() for key, value in pairs} | dict(os.environ)
+# Set another name to run several copies of the suite at once.
+TEST_DATABASE = os.environ.get("DOCUPARSE_TEST_DATABASE", "docuparse_test")
+
+
+@pytest.fixture(scope="session")
+def clients() -> dict[str, int]:
+    """Fresh test database with the evaluation corpus. The development one is never touched."""
+    with connect_admin(autocommit=True) as admin:
+        admin.execute(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)")
+        admin.execute(f"CREATE DATABASE {TEST_DATABASE}")
+    with connect_admin(TEST_DATABASE) as admin:
+        migrate(admin)
+        return ingest(admin)
 
 
 @pytest.fixture
-def db():
-    """Connection to the local development database. Always rolls back."""
-    env = read_env()
-    with psycopg.connect(
-        host="127.0.0.1",
-        port=env.get("DOCUPARSE_DB_PORT", "56432"),
-        user="docuparse",
-        password=env["DOCUPARSE_DB_PASSWORD"],
-        dbname="docuparse",
-        connect_timeout=5,
-    ) as connection:
+def db(clients):
+    """Owner connection. Always rolls back."""
+    with connect_admin(TEST_DATABASE) as connection:
         yield connection
         connection.rollback()
+
+
+@pytest.fixture
+def agent(clients):
+    """Open read-only connections as the agent of a given client."""
+    opened = []
+
+    def connect(slug: str):
+        opened.append(connect_agent(clients[slug], TEST_DATABASE))
+        return opened[-1]
+
+    yield connect
+    for connection in opened:
+        connection.close()
