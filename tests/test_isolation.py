@@ -1,8 +1,13 @@
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import psycopg
 import pytest
 
-from docuparse.database import AGENT_ROLE
+from docuparse.clients import client_password, client_role
+from docuparse.database import connect_admin
 from docuparse.ingest import SectionInput, put_document
+from tests.conftest import TEST_DATABASE
 
 TABLES = ["client", "collection", "document", "section", "term"]
 SCORES = """
@@ -22,7 +27,7 @@ def test_agent_sees_only_its_client(agent, clients, table):
 
 @pytest.mark.parametrize("table", TABLES)
 def test_no_client_means_no_rows(db, table):
-    db.execute(f"SET LOCAL ROLE {AGENT_ROLE}")
+    db.execute("SET LOCAL ROLE docuparse_agent")
     assert db.execute(f"SELECT count(*) FROM docuparse.{table}").fetchone() == (0,)
 
 
@@ -51,8 +56,7 @@ def test_agent_cannot_write_even_if_it_leaves_read_only_mode(agent):
 
 def test_other_clients_documents_do_not_change_scores(db, clients):
     def scores():
-        db.execute(f"SET LOCAL ROLE {AGENT_ROLE}")
-        db.execute("SELECT set_config('docuparse.client_id', %s, true)", (str(clients["casa-nogal"]),))
+        db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
         db.execute("SET LOCAL enable_sort = off")  # Same index path the search uses
         rows = db.execute(SCORES).fetchall(), db.execute(RESULTS).fetchall()
         db.execute("RESET ROLE")
@@ -74,3 +78,39 @@ def test_replacing_a_document_bumps_its_version_only_when_it_changes(db, clients
         " ON section.client_id = document.client_id AND document_id = document.id WHERE slug = 'nuevo'"
     ).fetchall()
     assert stored == [(2, "dos")]
+
+
+def test_session_settings_cannot_reach_another_client(agent, clients):
+    own, foreign = clients["casa-nogal"], clients["academia-faro"]
+    connection = agent("casa-nogal")
+    connection.execute("SELECT set_config('docuparse.client_id', %s, false)", (str(foreign),))
+    assert connection.execute("SELECT DISTINCT client_id FROM docuparse.section").fetchall() == [(own,)]
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        connection.execute(f"SET ROLE {client_role(foreign, TEST_DATABASE)}")
+
+
+def test_vocabulary_can_be_refreshed_concurrently(clients):
+    client = clients["academia-faro"]
+    with connect_admin(TEST_DATABASE) as first, connect_admin(TEST_DATABASE) as second:
+        first.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+        with ThreadPoolExecutor(1) as pool:
+            waiting = pool.submit(second.execute, "SELECT docuparse.refresh_terms(%s)", (client,))
+            time.sleep(0.2)
+            first.commit()
+            waiting.result(timeout=5)
+        assert second.execute(
+            "SELECT count(*) > 0 FROM docuparse.term WHERE client_id = %s", (client,)
+        ).fetchone() == (True,)
+
+
+def test_credentials_do_not_work_for_another_installation(db, clients):
+    role = client_role(clients["casa-nogal"], "docuparse_other")
+    db.execute(f"CREATE ROLE {role} IN ROLE docuparse_agent")  # Rolled back with the test
+    db.execute(f"SET LOCAL ROLE {role}")
+    assert db.execute("SELECT count(*) FROM docuparse.section").fetchone() == (0,)
+
+
+def test_missing_key_explains_what_to_do(monkeypatch):
+    monkeypatch.setattr("docuparse.clients.settings", dict)
+    with pytest.raises(RuntimeError, match="DOCUPARSE_CLIENT_KEY"):
+        client_password(1)

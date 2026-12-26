@@ -1,5 +1,9 @@
 import pytest
 
+from docuparse.clients import client_role
+from docuparse.ingest import SectionInput, put_document
+from tests.conftest import TEST_DATABASE
+
 FIND = """
     SELECT document.slug, section.path
     FROM docuparse.search_sections(%s, 10, %s, %s) AS hit
@@ -16,7 +20,7 @@ def find(connection, *queries, documents=None, collections=None):
 @pytest.mark.parametrize(
     "accented, plain",
     [
-        ("administración", "administracion"),
+        ("devolución", "devolucion"),
         ("póliza adicional", "poliza adicional"),
         ("garantía de fabricación", "garantia de fabricacion"),
         ("estantería", "estanteria"),
@@ -25,7 +29,16 @@ def find(connection, *queries, documents=None, collections=None):
 )
 def test_accents_do_not_change_results(agent, accented, plain):
     connection = agent("casa-nogal")
-    assert find(connection, accented) == find(connection, plain)
+    found = find(connection, accented)
+    assert found and found == find(connection, plain)
+
+
+@pytest.mark.parametrize("query", ["administración", "administracion", "administraciones"])
+def test_administracion_is_found_with_or_without_accent_and_in_plural(db, clients, query):
+    sections = [SectionInput("Trámites", "Las administraciones públicas responden en un mes.")]
+    put_document(db, clients["casa-nogal"], "general", "tramites", "Guía", sections)
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
+    assert find(db, query) == [("tramites", "Trámites")]
 
 
 @pytest.mark.parametrize(
@@ -53,6 +66,15 @@ def test_natural_question_matches_without_all_its_words(agent):
 )
 def test_typos_still_find_the_section(agent, typo, expected):
     assert expected in [path for _, path in find(agent("casa-nogal"), typo)]
+
+
+def test_a_typo_in_the_key_word_is_not_buried_by_common_words(db, clients):
+    sections = [SectionInput(f"Derecho {n}", "Derecho a la consulta. " * 3) for n in range(20)]
+    sections.append(SectionInput("Portabilidad", "Derecho a la portabilidad de los datos."))
+    put_document(db, clients["casa-nogal"], "general", "ley", "Ley", sections)
+    db.execute("SELECT docuparse.refresh_terms(%s)", (clients["casa-nogal"],))
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
+    assert ("ley", "Portabilidad") in find(db, "derecho a la portavilidad")[:3]
 
 
 def test_known_words_are_never_corrected(agent):

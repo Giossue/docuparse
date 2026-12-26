@@ -11,6 +11,7 @@ import psycopg
 class SectionInput(NamedTuple):
     path: str
     body: str
+    pages: tuple[int, int] | None = None
 
 
 def put_document(
@@ -25,7 +26,8 @@ def put_document(
 
     Call `docuparse.refresh_terms(client)` once after a batch.
     """
-    content = json.dumps([title, [list(section) for section in sections]], ensure_ascii=False)
+    parts = [[s.path, s.body, *([s.pages] if s.pages else [])] for s in sections]
+    content = json.dumps([title, parts], ensure_ascii=False)
     digest = hashlib.sha256(content.encode()).digest()
     with connection.transaction():
         (collection_id,) = connection.execute(
@@ -54,8 +56,12 @@ def put_document(
         )
         with connection.cursor() as cursor:
             cursor.executemany(
-                "INSERT INTO docuparse.section (client_id, document_id, position, title, path, body)"
-                " VALUES (%s, %s, %s, %s, %s, %s)",
-                [(client, row[0], n, title, s.path, s.body) for n, s in enumerate(sections)],
+                "INSERT INTO docuparse.section"
+                " (client_id, document_id, position, title, path, body, first_page, last_page)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                [
+                    (client, row[0], n, title, s.path, s.body, *(s.pages or (None, None)))
+                    for n, s in enumerate(sections)
+                ],
             )
     return True

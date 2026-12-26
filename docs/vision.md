@@ -1,4 +1,4 @@
-# 000 Visión
+# Visión
 
 ## Problema
 
@@ -18,7 +18,7 @@ Está pensado para sectores distintos (tiendas, consultoras, abogados, médicos,
 
 ## Capacidades previstas
 
-Se convierten en spec cuando les llega el turno.
+Cada una tendrá su archivo en `odd/tasks/` cuando le llegue el turno.
 
 - Ingesta de documentos y actualización por sección
 - Mapa de colecciones y documentos

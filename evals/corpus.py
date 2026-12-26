@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from docuparse.clients import client_password, ensure_client
 from docuparse.database import connect_admin
 from docuparse.ingest import SectionInput, put_document
 
@@ -65,8 +66,8 @@ def load_sections() -> list[Section]:
     ]
 
 
-def load_questions() -> list[Question]:
-    lines = (ROOT / "questions.jsonl").read_text("utf-8").splitlines()
+def load_questions(file: Path = ROOT / "questions.jsonl") -> list[Question]:
+    lines = file.read_text("utf-8").splitlines()
     return [Question(**json.loads(line)) for line in lines if line.strip()]
 
 
@@ -79,11 +80,7 @@ def ingest(connection) -> dict[str, int]:
     clients: dict[str, int] = {}
     for (client, document), sections in documents.items():
         if client not in clients:
-            found = connection.execute("SELECT id FROM docuparse.client WHERE slug = %s", (client,))
-            row = found.fetchone() or connection.execute(
-                "SELECT docuparse.create_client(%s)", (client,)
-            ).fetchone()
-            clients[client] = row[0]
+            clients[client] = ensure_client(connection, client)
         put_document(
             connection,
             clients[client],
@@ -100,4 +97,5 @@ def ingest(connection) -> dict[str, int]:
 if __name__ == "__main__":
     with connect_admin() as admin:
         for slug, client_id in ingest(admin).items():
-            print(f"{slug}: DOCUPARSE_CLIENT_ID={client_id}")
+            password = client_password(client_id)
+            print(f"{slug}: DOCUPARSE_CLIENT_ID={client_id} DOCUPARSE_CLIENT_PASSWORD={password}")

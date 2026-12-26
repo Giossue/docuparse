@@ -1,21 +1,9 @@
 """Connections and migrations."""
 
-import os
-from pathlib import Path
-
 import psycopg
-from psycopg import sql
 
-ROOT = Path(__file__).parent.parent
-AGENT_ROLE = "docuparse_agent"
-
-
-def settings() -> dict[str, str]:
-    """Values from .env, overridden by the environment."""
-    file = ROOT / ".env"
-    lines = file.read_text("utf-8").splitlines() if file.exists() else []
-    pairs = (line.split("=", 1) for line in lines if "=" in line and not line.startswith("#"))
-    return {key.strip(): value.strip() for key, value in pairs} | dict(os.environ)
+from docuparse.clients import DATABASE, client_role, provision
+from docuparse.settings import ROOT, settings
 
 
 def _connect(user: str, password: str, database: str, **options) -> psycopg.Connection:
@@ -30,19 +18,14 @@ def _connect(user: str, password: str, database: str, **options) -> psycopg.Conn
     )
 
 
-def connect_admin(database: str = "docuparse", **options) -> psycopg.Connection:
+def connect_admin(database: str = DATABASE, **options) -> psycopg.Connection:
     """Owner connection: bypasses row security. Only for migrations and ingestion."""
     return _connect("docuparse", settings()["DOCUPARSE_DB_PASSWORD"], database, **options)
 
 
-def connect_agent(client: int, database: str = "docuparse") -> psycopg.Connection:
+def connect_client(client: int, password: str, database: str = DATABASE) -> psycopg.Connection:
     """Read-only connection that sees a single client."""
-    return _connect(
-        AGENT_ROLE,
-        settings()["DOCUPARSE_AGENT_PASSWORD"],
-        database,
-        options=f"-c docuparse.client_id={int(client)} -c default_transaction_read_only=on",
-    )
+    return _connect(client_role(client, database), password, database, options="-c default_transaction_read_only=on")
 
 
 def migrate(connection: psycopg.Connection) -> list[str]:
@@ -58,11 +41,8 @@ def migrate(connection: psycopg.Connection) -> list[str]:
         for file in pending:
             connection.execute(file.read_text("utf-8"))
             connection.execute("INSERT INTO public.docuparse_migration (name) VALUES (%s)", (file.name,))
-        connection.execute(
-            sql.SQL("ALTER ROLE {} LOGIN PASSWORD {}").format(
-                sql.Identifier(AGENT_ROLE), sql.Literal(settings()["DOCUPARSE_AGENT_PASSWORD"])
-            )
-        )
+        for (client,) in connection.execute("SELECT id FROM docuparse.client").fetchall():
+            provision(connection, client)
     return [file.name for file in pending]
 
 
