@@ -14,21 +14,20 @@ Requiere Linux, Podman, podman-compose, Bubblewrap y Python 3.12 o posterior. En
 cp .env.example .env
 podman-compose up -d --build
 python3 -m venv .venv
-.venv/bin/pip install "defusedxml>=0.7,<1" "mcp>=2.4,<3" "openpyxl>=3.1.5,<4" "psycopg[binary]>=3.2" "pypdfium2>=5.16,<6" "pytest>=8"
-.venv/bin/python -m docuparse.database   # aplica las migraciones pendientes
+.venv/bin/pip install -e . "pytest>=8"
+.venv/bin/docuparse start      # aplica las migraciones pendientes
 .venv/bin/pytest
 ```
 
 Con datos de ejemplo:
 
 ```sh
-.venv/bin/python -m docuparse.add --client mi-cliente --date 2026-01-31 archivo.pdf contrato.docx datos.xlsx
+.venv/bin/docuparse add --client mi-cliente archivo.pdf contrato.docx datos.xlsx
+.venv/bin/docuparse connect mi-cliente                 # configuración MCP para un agente
 .venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
-.venv/bin/python -m evals.corpus                       # carga los clientes ficticios y muestra sus credenciales
+.venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
-# con el ID y la contraseña que muestra evals.corpus:
-DOCUPARSE_CLIENT_ID=... DOCUPARSE_CLIENT_PASSWORD=... .venv/bin/python -m docuparse.server   # MCP por stdio
 ```
 
 Sin `--report-only`, `evals.agent` lanza Claude Code con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
@@ -39,8 +38,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 
 - `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
 - `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
-- `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
-- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La lógica de búsqueda vive en SQL, en `db/migrations/`.
+- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La orden `docuparse` está en `cli.py`. La lógica de búsqueda vive en SQL, en `docuparse/migrations/`: no edites una migración ya publicada, añade otra. La imagen de Postgres está en `docuparse/deploy/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo

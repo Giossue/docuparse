@@ -23,4 +23,5 @@
 - **L3** Comprobado desde dentro: no se ven `.env`, el proyecto, la carpeta personal ni `/etc`; no hay conexión con la base ni con internet; no se puede escribir; y el entorno llega vacío. Es una prueba de la suite.
 - **L4** La prueba de resultado idéntico evitó un error: aislado, ningún Excel se podía abrir, porque `openpyxl` mira la extensión del nombre.
 - **L5** Costo: menos de 0,1 s por archivo. La ley tarda 0,63 s en total.
-- **L6** Límites por archivo: 120 s, 3 GB de memoria y 400 MB de respuesta. Un fallo del núcleo de Linux o de Bubblewrap seguiría siendo un riesgo; para un servicio abierto al público convendría además una máquina virtual.
+- **L6** Límites por archivo: 120 s, 3 GB de memoria y 100 MB de respuesta. Un fallo del núcleo de Linux o de Bubblewrap seguiría siendo un riesgo; para un servicio abierto al público convendría además una máquina virtual.
+- **L7** Revisión del PR #6. Corregido, con prueba: enlaces simbólicos que llevaban a otro archivo, procesos que se multiplicaban, celdas imposibles en la respuesta, nombres de archivo con códigos de terminal y clientes vacíos tras un fallo. Se acepta: dentro se ve `/usr`, donde no debe haber secretos; las funciones `read_pdf` y similares leen sin aislar y solo las usa el proceso aislado.

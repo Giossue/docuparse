@@ -1,4 +1,4 @@
-"""Command line: docuparse start | add | list | remove | connect | serve | stop"""
+"""Command line: docuparse start | add | list | remove | connect | stop"""
 
 import argparse
 import json
@@ -151,21 +151,24 @@ def list_all(options: argparse.Namespace) -> None:
 def remove(options: argparse.Namespace) -> None:
     with connect_admin() as connection:
         client = _client(connection, options.client)
+        removed = []
         for document in options.documents:
             deleted = connection.execute(
                 "DELETE FROM docuparse.document WHERE client_id = %s AND slug = %s RETURNING title", (client, document)
             ).fetchone()
             if deleted is None:
                 raise CommandError(f"{options.client} has no document {document!r}; nothing was removed")
-            print(f"Removed {document}: {deleted[0]}")
+            removed.append(f"Removed {document}: {deleted[0]}")
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+    print("\n".join(removed))
 
 
 def connect(options: argparse.Namespace) -> None:
     with connect_admin() as connection:
         client = _client(connection, options.client)
+        password = client_password(client, connection.info.dbname)
     config = settings()
-    environment = {"DOCUPARSE_CLIENT_ID": str(client), "DOCUPARSE_CLIENT_PASSWORD": client_password(client)}
+    environment = {"DOCUPARSE_CLIENT_ID": str(client), "DOCUPARSE_CLIENT_PASSWORD": password}
     for name in ("DOCUPARSE_DB_HOST", "DOCUPARSE_DB_PORT"):
         if name in config:
             environment[name] = config[name]

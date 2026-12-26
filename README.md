@@ -1,0 +1,88 @@
+# DocuParse
+
+Búsqueda de documentos para agentes de IA sobre PostgreSQL, **sin APIs de embeddings**.
+
+Añades tus PDF, Word y Excel, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
+
+> **Estado: experimental.** Funciona y tiene pruebas, pero se ha medido con pocos documentos. No lo uses todavía como única fuente para decisiones legales, médicas o económicas.
+
+## Empezar
+
+Necesitas Linux, Python 3.12 o posterior, [Podman](https://podman.io) o Docker, y [Bubblewrap](https://github.com/containers/bubblewrap) (paquete `bubblewrap` en la mayoría de distribuciones).
+
+```sh
+python3 -m venv ~/docuparse && . ~/docuparse/bin/activate
+pip install git+https://github.com/Giossue/docuparse
+
+docuparse start
+docuparse add --client mi-empresa contrato.docx precios.xlsx reglamento.pdf
+docuparse connect mi-empresa
+```
+
+`start` prepara la base de datos; la primera vez tarda unos minutos. `connect` muestra la configuración que debes pegar en tu agente. Después, pregúntale con normalidad: *"¿con cuántos días de aviso puedo terminar el contrato?"*.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `docuparse add --client X archivo...` | Añade archivos, o reemplaza los que tengan el mismo nombre. `--date 2026-01-31` guarda la fecha del documento |
+| `docuparse list [--client X]` | Muestra los clientes, o los documentos de uno |
+| `docuparse remove --client X nombre...` | Elimina documentos |
+| `docuparse connect X` | Muestra la configuración para conectar un agente a ese cliente |
+| `docuparse stop` | Apaga la base sin borrar nada |
+
+Un *cliente* es un espacio aislado: una empresa, un departamento o un proyecto. Un agente solo ve los documentos del suyo.
+
+Las contraseñas se crean solas en `~/.config/docuparse/env`. **Guarda una copia:** sin ese archivo no podrás abrir tus datos.
+
+## Qué puede hacer el agente
+
+| Herramienta | Para qué |
+|---|---|
+| `list_documents` | Ver qué documentos hay, con su fecha y tamaño |
+| `outline` | Ver el índice de un documento sin leerlo |
+| `search` | Buscar secciones por sus palabras, con tolerancia a erratas y acentos |
+| `read` | Leer una sección |
+| `query_table` | Filtrar, ordenar, sumar y agrupar una hoja de Excel |
+
+Todas son de solo lectura y respetan un límite de tokens.
+
+## Cómo funciona
+
+- **Los documentos se dividen por su estructura:** artículos de una ley, cláusulas de un contrato, títulos de un manual u hojas de cálculo. Se hace con reglas, sin modelos de IA.
+- **La búsqueda es BM25 dentro de Postgres**, con [`pg_textsearch`](https://github.com/timescale/pg_textsearch), adaptada al español.
+- **El significado lo pone el agente:** prueba varias formas de decir lo mismo y reformula con lo que encuentra.
+
+## Resultados
+
+Con documentos oficiales de Ecuador: una ley y datos del INEC. Agente: Claude Sonnet 5.6, una sola pasada.
+
+| Preguntas | BM25 solo, entre los 5 primeros | BM25 + agente |
+|---|---|---|
+| Escritas por nosotros (20) | 14 | 19 |
+| Publicadas por consultoras ecuatorianas (17) | 10 | 17 |
+| Sobre una hoja de Excel (11) | 11 | 6 según la clave; 10 tras revisarlas a mano |
+
+Cuenta como acierto citar una sección correcta. En las de Excel también debe coincidir la cifra: en cuatro, el agente usó datos más recientes que nuestra clave. **No se ha comparado con una búsqueda por vectores.** El detalle, con los fallos, está en [`odd/tasks/`](odd/tasks), y se puede repetir con `evals/`.
+
+## Límites conocidos
+
+- No lee documentos escaneados (OCR), ni `.doc` o `.xls` antiguos.
+- Las tablas de PDF y Word se guardan como texto; solo las de Excel se pueden calcular.
+- Responde con lo que dicen tus documentos. Si están desactualizados, la respuesta también.
+- Con vocabularios de decenas de miles de palabras, corregir erratas puede tardar segundos.
+
+## Seguridad
+
+- Cada cliente tiene su propio usuario de base de datos, sin permiso para escribir ni para ver a los demás.
+- Los archivos se abren en un proceso aislado, sin red ni acceso a tus carpetas o contraseñas.
+- La base solo escucha en tu equipo.
+- Lo que el agente lee se envía al proveedor de su modelo, como en cualquier conversación.
+
+## Desarrollo
+
+Las instrucciones para trabajar en el código están en [`AGENTS.md`](AGENTS.md). La visión y las decisiones, en [`docs/`](docs).
+
+## Licencia
+
+[Apache-2.0](LICENSE)
