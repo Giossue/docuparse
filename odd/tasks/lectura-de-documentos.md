@@ -1,6 +1,6 @@
 # Lectura de documentos reales
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Rama:** `lectura-de-documentos`
 
 ## Specs
@@ -25,7 +25,7 @@
 - [x] **T2** Páginas en la base de datos y en las herramientas, y comando para añadir archivos · S6
 - [x] **T3** Evaluación con los documentos oficiales · S2
 - [x] **T4** Excel como datos consultables · S9 · ver `excel.md`
-- [ ] **T5** Word · S10
+- [x] **T5** Word · S10 · ver `word.md`
 - [x] **T6** Ordenar el texto por su posición en la página · S11
 
 ## Log

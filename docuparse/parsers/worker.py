@@ -7,7 +7,13 @@ from pathlib import Path
 
 from docuparse.parsers.common import UnreadableDocument
 
-READERS = {".pdf": ("pdf", "read_pdf"), ".xlsx": ("excel", "read_excel"), ".xlsm": ("excel", "read_excel")}
+READERS = {
+    ".pdf": ("pdf", "read_pdf"),
+    ".docx": ("word", "read_word"),
+    ".docm": ("word", "read_word"),
+    ".xlsx": ("excel", "read_excel"),
+    ".xlsm": ("excel", "read_excel"),
+}
 MAX_MEMORY = 3_000_000_000
 MAX_CPU_SECONDS = 110
 MAX_ANSWER_BYTES = 100_000_000

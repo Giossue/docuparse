@@ -1,11 +1,13 @@
 """What every reader returns, and how it fails."""
 
+import zipfile
 from pathlib import Path
 from typing import NamedTuple
 
 from docuparse.content import SectionInput
 
 MAX_BYTES = 50_000_000
+MAX_UNPACKED_BYTES = 500_000_000
 
 
 class UnreadableDocument(ValueError):
@@ -25,3 +27,14 @@ def printable(text: str) -> str:
 def check_size(file: Path, name: str) -> None:
     if file.stat().st_size > MAX_BYTES:
         raise UnreadableDocument(f"{name} is larger than {MAX_BYTES // 1_000_000} MB")
+
+
+def check_archive(file: Path, name: str, kind: str) -> None:
+    """Office files are ZIP archives, which can grow enormously when opened."""
+    try:
+        with zipfile.ZipFile(file) as archive:
+            unpacked = sum(entry.file_size for entry in archive.infolist())
+    except (zipfile.BadZipFile, OSError) as error:
+        raise UnreadableDocument(f"{name} is damaged, protected or is not {kind}") from error
+    if unpacked > MAX_UNPACKED_BYTES:
+        raise UnreadableDocument(f"{name} is too large once unpacked")

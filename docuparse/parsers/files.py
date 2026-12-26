@@ -14,6 +14,7 @@ from docuparse.parsers.worker import READERS
 from docuparse.settings import settings
 
 MAX_MESSAGE = 300
+OLD_FORMATS = {".doc": ".docx", ".xls": ".xlsx"}
 
 
 def _text(value: object) -> str:
@@ -68,6 +69,8 @@ def _section(value: list) -> SectionInput:
 
 def read_file(file: Path) -> Content:
     suffix, name = file.suffix.lower(), printable(file.name)
+    if suffix in OLD_FORMATS:
+        raise UnreadableDocument(f"{name}: open it and save it as {OLD_FORMATS[suffix]} first")
     if suffix not in READERS:
         raise UnreadableDocument(f"{name}: only {', '.join(READERS)} files are supported for now")
     if file.is_symlink():

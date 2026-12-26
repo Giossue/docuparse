@@ -21,7 +21,9 @@ HERE = Path(__file__).parent
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "docuparse"
 CLIENT = "ecuador"
 # Ours, and those published by Ecuadorian firms, copied word for word with their source.
-QUESTIONS = [HERE / "questions.jsonl", HERE / "published_questions.jsonl", HERE / "table_questions.jsonl"]
+QUESTIONS = [
+    HERE / f"{name}.jsonl" for name in ("questions", "published_questions", "table_questions", "word_questions")
+]
 LAW_ARTICLES = 77
 
 
@@ -47,6 +49,9 @@ def check(documents: dict[str, list[SectionInput]]) -> None:
     # This table comes last in the file, although the page shows it in section 3.4.
     [cities] = [s.path for s in documents["boletin-ipc-2026-11"] if "Santo Domingo 102,83 0,22%" in s.body]
     assert "> 3.4 Variaciones por regiones y ciudades" in cities, cities
+    # This file has no heading styles, only paragraphs in bold and automatic letters.
+    guide = [s.path for s in documents["formulacion-politicas-publicas"]]
+    assert {"1. Diagnóstico", "2. Propuesta", "3. Gestión", "a. Planes", "b. Programas", "c. Proyectos"} <= {*guide}
     for question in itertools.chain(*map(load_questions, QUESTIONS)):
         for number, section in enumerate(question.sections):
             matches = [s for s in documents[question.document] if f" > {section}" in f" > {s.path}"]
@@ -99,7 +104,7 @@ def main() -> None:
                 source["slug"],
                 source["title"],
                 documents[source["slug"]],
-                date.fromisoformat(source["date"]),
+                date.fromisoformat(source["date"]) if "date" in source else None,
             )
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     check_figures(client)

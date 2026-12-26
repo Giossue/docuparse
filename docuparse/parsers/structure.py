@@ -3,7 +3,7 @@
 import itertools
 import re
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from typing import NamedTuple
 
 from docuparse.content import SectionInput
@@ -15,7 +15,7 @@ class Line(NamedTuple):
     size: float = 10.0
 
 
-class _Heading(NamedTuple):
+class Heading(NamedTuple):
     level: int
     title: str
     keep: str = ""  # Text of the same line that belongs to the body
@@ -40,6 +40,17 @@ PROVISION = re.compile(
     r"|trig[ée]sim)[oa]?(?: [a-záéíóú]+)?|[úu]nica)\s*\.\s*[-–—]+\s",
     re.I,
 )
+# "CLÁUSULA PRIMERA.- OBJETO: text", "Cláusula 4: text" or, in capitals, "PRIMERA.- OBJETO.- text".
+ORDINAL = (
+    r"(?:(?:d[ée]cim|vig[ée]sim|trig[ée]sim)[oa][\s-]*)?(?:primer|segund|tercer|cuart|quint|sext|s[ée]ptim"
+    r"|octav|noven|(?:un|duo)?d[ée]cim|vig[ée]sim|trig[ée]sim)[oa]"
+)
+CAPITAL_ORDINAL = ORDINAL.upper().replace(r"\S", r"\s")
+CLAUSE = re.compile(
+    rf"^(?:(?i:cl[áa]usula\s+(?:{ORDINAL}|\d{{1,2}}[ªa]?))\b|{CAPITAL_ORDINAL}(?=\s*[.:]?\s*[-–—:]))[\s.:ª–—-]*"
+)
+CLAUSE_TITLE = re.compile(r"(.{3,120}?)\s*(?:[.:]\s*[-–—]+|[.:](?=\s|$)|$)")
+MIN_CLAUSES = 3
 ARTICLE_LEVEL = 6
 MIN_ARTICLES = 5
 MAX_ARTICLE_GAP = 20
@@ -96,8 +107,8 @@ def _looks_like_title(text: str) -> bool:
     return text[:1].isupper() and len(text) <= MAX_HEADING_LENGTH and not text.endswith((".", ",", ";", ":"))
 
 
-def _legal_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
-    headings: dict[int, _Heading] = {}
+def _article_headings(lines: Sequence[Line]) -> dict[int, Heading]:
+    headings: dict[int, Heading] = {}
     last_article = 0
     in_provisions = False
     may_restart = False  # A new title or annex can start again from article 1
@@ -113,18 +124,18 @@ def _legal_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
             )
             if not rest and named_below and not DIVISION.match(following) and not ARTICLE.match(following):
                 rest = following
-                headings[number + 1] = _Heading(0, "")  # Already part of this heading
+                headings[number + 1] = Heading(0, "")  # Already part of this heading
             elif rest and not _looks_like_title(rest):
                 continue  # A sentence that mentions a chapter
             label = line.text[: division.end()].strip(" .:–—-")
             title = f"{label}. {rest}" if rest else label
-            headings[number] = _Heading(DIVISION_LEVELS[_plain(division[1])], title, root=in_provisions)
+            headings[number] = Heading(DIVISION_LEVELS[_plain(division[1])], title, root=in_provisions)
             in_provisions, may_restart = False, True
         elif PROVISIONS.match(line.text):
-            headings[number] = _Heading(1, line.text.rstrip(".:"), root=True)
+            headings[number] = Heading(1, line.text.rstrip(".:"), root=True)
             in_provisions = True
         elif in_provisions and (provision := PROVISION.match(line.text)):
-            headings[number] = _Heading(ARTICLE_LEVEL, provision[1], line.text)
+            headings[number] = Heading(ARTICLE_LEVEL, provision[1], line.text)
         elif not in_provisions and (article := ARTICLE.match(line.text)):
             if may_restart and int(article[1]) == 1:
                 last_article = 0
@@ -139,11 +150,31 @@ def _legal_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
             start = join_lines([line.text, *following])
             named = ARTICLE_TITLE.match(start[article.end() :].replace("\n", " "))
             title = f"Art. {last_article}. {named[1]}" if named else f"Art. {last_article}"
-            headings[number] = _Heading(ARTICLE_LEVEL, title, line.text)
+            headings[number] = Heading(ARTICLE_LEVEL, title, line.text)
     return headings
 
 
-def _font_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
+def _clause_headings(lines: Sequence[Line]) -> dict[int, Heading]:
+    headings = {}
+    for number, line in enumerate(lines):
+        if clause := CLAUSE.match(line.text):
+            label = line.text[: clause.end()].strip(" .:ª–—-")
+            named = CLAUSE_TITLE.match(line.text[clause.end() :])
+            title = f"{label}. {named[1]}" if named and named[1][:1].isupper() else label
+            headings[number] = Heading(ARTICLE_LEVEL, title, line.text)
+    return headings
+
+
+def legal_headings(lines: Sequence[Line]) -> dict[int, Heading]:
+    """Articles of a law or clauses of a contract; empty if the text is neither."""
+    articles = {match[1] for line in lines if (match := ARTICLE.match(line.text))}
+    if len(articles) >= MIN_ARTICLES:
+        return _article_headings(lines)
+    clauses = _clause_headings(lines)
+    return clauses if len(clauses) >= MIN_CLAUSES else {}
+
+
+def _font_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     weight = Counter()
     for line in lines:
         weight[line.size] += len(line.text)
@@ -157,7 +188,7 @@ def _font_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
     first_page = [line for line in lines if line.page == lines[0].page]
     has_cover = len(first_page) < len(lines) and sum(not is_heading(line) for line in first_page) <= MAX_COVER_LINES
     sizes = sorted({line.size for line in lines if is_heading(line)}, reverse=True)
-    headings: dict[int, _Heading] = {}
+    headings: dict[int, Heading] = {}
     previous = None
     for number, line in enumerate(lines):
         if not is_heading(line):
@@ -167,13 +198,13 @@ def _font_headings(lines: Sequence[Line]) -> dict[int, _Heading]:
             joined = f"{headings[previous].title} {line.text}"
             if len(joined) <= MAX_HEADING_LENGTH:
                 headings[previous] = headings[previous]._replace(title=joined)
-                headings[number] = _Heading(0, "")
+                headings[number] = Heading(0, "")
                 continue
         if has_cover and line.page == lines[0].page:
-            headings[number] = _Heading(0, "")
+            headings[number] = Heading(0, "")
             continue
         is_index = INDEX_TITLE.match(line.text)
-        headings[number] = _Heading(NEVER_PARENT if is_index else sizes.index(line.size) + 1, line.text)
+        headings[number] = Heading(NEVER_PARENT if is_index else sizes.index(line.size) + 1, line.text)
         previous = number
     return headings
 
@@ -182,34 +213,43 @@ def split_sections(lines: Sequence[Line]) -> list[SectionInput]:
     lines = remove_noise(lines)
     if not lines:
         return []
-    articles = {match[1] for line in lines if (match := ARTICLE.match(line.text))}
-    headings = _legal_headings(lines) if len(articles) >= MIN_ARTICLES else _font_headings(lines)
-
-    sections: list[SectionInput] = []
+    headings = legal_headings(lines) or _font_headings(lines)
     if not any(heading.level for heading in headings.values()):
-        for page in dict.fromkeys(line.page for line in lines):
-            text = join_lines(line.text for line in lines if line.page == page)
-            sections.append(SectionInput(f"Página {page}", text, (page, page)))
-        return sections
+        pages = dict.fromkeys(line.page for line in lines)
+        texts = {page: join_lines(line.text for line in lines if line.page == page) for page in pages}
+        return [SectionInput(f"Página {page}", text, (page, page)) for page, text in texts.items()]
+    return build_sections(lines, headings, join_lines)
 
-    path: list[_Heading] = []
+
+def build_sections(
+    lines: Sequence[Line], headings: dict[int, Heading], join: Callable[[Iterable[str]], str]
+) -> list[SectionInput]:
+    """Sections with the path of headings above them. Page 0 means the file has no pages."""
+    sections: list[SectionInput] = []
+    path: list[Heading] = []
     body: list[Line] = []
+    alone = False  # The last heading has neither text nor headings below yet
 
-    def flush() -> None:
+    def flush(following: Heading | None = None) -> None:
+        name = " > ".join(heading.title for heading in path) or UNTITLED
         if body:
-            name = " > ".join(heading.title for heading in path) or UNTITLED
-            text = join_lines(line.text for line in body)
-            sections.append(SectionInput(name, text, (body[0].page, body[-1].page)))
+            pages = (body[0].page, body[-1].page) if body[0].page else None
+            sections.append(SectionInput(name, join(line.text for line in body), pages))
+        elif alone and (following is None or following.root or following.level <= path[-1].level):
+            if not INDEX_TITLE.match(path[-1].title):  # Otherwise nobody could find it
+                sections.append(SectionInput(name, path[-1].title))
         body.clear()
 
     for number, line in enumerate(lines):
         heading = headings.get(number)
         if heading is None:
             body.append(line)
+            alone = False
         elif heading.level:
-            flush()
+            flush(heading)
             parents = [] if heading.root else [parent for parent in path if parent.level < heading.level]
             path = [*parents, heading]
+            alone = not heading.keep
             if heading.keep:
                 body.append(line)
     flush()
