@@ -1,5 +1,6 @@
 """Read spreadsheets as typed tables, each with a section that describes it for search."""
 
+import itertools
 import math
 import re
 import zipfile
@@ -18,6 +19,9 @@ MAX_CELLS = 2_000_000
 MAX_COLUMNS = 200
 MAX_TITLE = 200
 MAX_LISTED = 4_000  # Characters of row labels listed per column, so search can find them
+MAX_LABELS = 1_000_000  # Characters of row labels that can be searched in one table
+NOTE = re.compile(r"\s*(?:notas?|fuentes?|elabora|source|\*|\(|n\.? ?b\.)", re.I)
+PADDED = re.compile(r"0{2,}")
 MISSING = {"-", "--", "–", "—", "n/a", "n/d", "n.d.", "na", "nd", "s/d", "..", "...", "…"}
 
 Value = str | int | float | bool | None
@@ -84,6 +88,24 @@ def _texts(rows: Sequence[Row]) -> list[str]:
     return [" ".join(_name(value) for value in row if value is not None) for row in rows]
 
 
+def _is_series(block: list[Row]) -> bool:
+    """A single column of figures or dates under its name."""
+    values = [next(value for value in row if value is not None) for row in block]
+    return len(values) > 2 and isinstance(values[0], str) and not any(isinstance(v, str) for v in values[1:])
+
+
+def _split_notes(body: list[Row], width: int) -> tuple[list[Row], list[str]]:
+    """Text alone at the end of a table comments on it. Anywhere else it is part of the data."""
+    end = len(body)
+    while end and _filled(body[end - 1]) == 1:
+        [text] = _texts([body[end - 1]])
+        alone = next(value for value in body[end - 1] if value is not None)
+        if not isinstance(alone, str) or not (width > 2 or NOTE.match(text)):
+            break
+        end -= 1
+    return body[:end], _texts(body[end:])
+
+
 def _find_tables(rows: Sequence[Row]) -> tuple[list[_Table], list[str]]:
     """Tables of a sheet, with the text above as their title and the text below as notes."""
     tables: list[_Table] = []
@@ -92,34 +114,38 @@ def _find_tables(rows: Sequence[Row]) -> tuple[list[_Table], list[str]]:
         width = max(map(_filled, block))
         needed = max(2, math.ceil(width / 2))
         start = next((n for n, row in enumerate(block) if _filled(row) >= needed), len(block))
-        body = block[start + 1 :]
+        if width == 1 and _is_series(block):
+            start = 0
+        header, body = block[start] if start < len(block) else [], block[start + 1 :]
         previous = tables[-1] if tables else None
-        if start < len(block) and _is_header(block[start]) and any(_filled(row) >= 2 for row in body):
-            header = block[start]
-            columns = [n for n, value in enumerate(header) if value is not None]
-            left, right = columns[0], columns[-1] + 1
-            for row in body:  # Data may go beyond the last named column
-                right = max([right, *(n + 1 for n, value in enumerate(row) if value is not None)])
+        if header and _is_header(header) and any(_filled(row) >= min(width, 2) for row in body):
+            if previous:  # What follows a table is its notes until something else begins
+                notes = list(itertools.takewhile(NOTE.match, pending))
+                previous.notes.extend(notes)
+                pending = pending[len(notes) :]
+            body, notes = _split_notes(body, width)
+            # Row labels often have no name above them, and data may go beyond the last name.
+            used = [n for row in [header, *body] for n, value in enumerate(row) if value is not None]
+            left, right = min(used), max(used) + 1
             names = _unique_names(header[left:right])
-            table = _Table([*pending, *_texts(block[:start])], names, [], [], left)
-            tables.append(table)
+            rows_of_table = [row[left:right] for row in body]
+            tables.append(_Table([*pending, *_texts(block[:start])], names, rows_of_table, notes, left))
             pending = []
-        elif previous and not pending and width >= 2 and not _is_header(block[start]):
-            table, body = previous, block  # Rows after a blank line inside the same table
+        elif previous and not pending and header and not _is_header(header):
+            # Rows after a blank line inside the same table.
+            body, notes = _split_notes(block, len(previous.names))
+            last = max(n for row in body for n, value in enumerate(row) if value is not None) + 1
+            first = min(n for row in body for n, value in enumerate(row) if value is not None)
+            if first < previous.left or last > previous.left + len(previous.names):
+                pending += _texts(block)
+                continue
+            previous.rows.extend(row[previous.left : previous.left + len(previous.names)] for row in body)
+            previous.notes.extend(notes)
         else:
-            text = _texts(block)
-            if previous and width == 1 and not pending and not previous.notes:
-                previous.notes.extend(text)
-            else:
-                pending += text
-            continue
-        for row in body:
-            cells = row[table.left : table.left + len(table.names)]
-            alone = _filled(row) == 1 and len(table.names) > 2
-            if alone and isinstance(next(v for v in row if v is not None), str):
-                table.notes.extend(_texts([row]))
-            else:
-                table.rows.append(cells)
+            pending += _texts(block)
+    if tables:
+        tables[-1].notes.extend(pending)
+        pending = []
     return tables, pending
 
 
@@ -150,15 +176,49 @@ def _to_table(names: Sequence[str], rows: Sequence[Row]) -> TableInput:
     return TableInput(columns, stored)
 
 
+def _labels(data: TableInput, index: int, limit: int) -> tuple[list[str], bool]:
+    """Different texts of a column, up to a total length, and whether some were left out."""
+    labels: dict[str, None] = {}
+    size = 0
+    for row in data.rows:
+        value = row[index]
+        if value is None or str(value) in labels:
+            continue
+        size += len(str(value)) + 2
+        if size > limit:
+            return list(labels), True
+        labels[str(value)] = None
+    return list(labels), False
+
+
 def _describe(table: _Table, data: TableInput) -> str:
     lines = [*table.title, f"Tabla de {len(data.rows)} filas. Columnas: {', '.join(table.names)}."]
     for index, column in enumerate(data.columns):
         if column.kind == "text":
-            labels = "; ".join(dict.fromkeys(str(row[index]) for row in data.rows if row[index] is not None))
-            if labels:
-                shown = labels if len(labels) <= MAX_LISTED else labels[:MAX_LISTED].rpartition(";")[0] + "; …"
-                lines.append(f"{column.name}: {shown}")
+            shown, cut = _labels(data, index, MAX_LISTED)
+            if shown:
+                lines.append(f"{column.name}: {'; '.join(shown)}{'; …' if cut else ''}")
     return "\n".join([*lines, *table.notes])
+
+
+def _all_labels(data: TableInput) -> tuple[str, bool]:
+    """Labels the description leaves out, so search still finds the table by any of them."""
+    left, found, cut = MAX_LABELS, [], False
+    for index, column in enumerate(data.columns):
+        if column.kind == "text" and _labels(data, index, MAX_LISTED)[1]:
+            labels, more = _labels(data, index, left)
+            found += labels
+            left -= sum(len(label) + 2 for label in labels)
+            cut = cut or more
+    return "\n".join(found), cut
+
+
+def _value(cell: object) -> object:
+    """What the sheet shows when it differs from what it stores: codes such as 0012."""
+    value = cell.value
+    if type(value) is int and value >= 0 and PADDED.fullmatch(cell.number_format or ""):
+        return str(value).zfill(len(cell.number_format))
+    return _clean(value)
 
 
 def _check_archive(file: Path) -> None:
@@ -186,10 +246,15 @@ def read_excel(file: Path) -> Content:
         for sheet in workbook.worksheets:
             sheet.reset_dimensions()  # The size a file declares for a sheet may be wrong
             rows: list[Row] = []
-            for values in sheet.iter_rows(values_only=True):
-                if len(values) > MAX_COLUMNS and any(v is not None for v in values[MAX_COLUMNS:]):
+            percent: set[int] = set()
+            for line in sheet.iter_rows():
+                if len(line) > MAX_COLUMNS and any(cell.value is not None for cell in line[MAX_COLUMNS:]):
                     raise UnreadableDocument(f"{file.name}: sheet {sheet.title} has over {MAX_COLUMNS} columns")
-                rows.append([_clean(value) for value in values[:MAX_COLUMNS]])
+                line = line[:MAX_COLUMNS]
+                rows.append([None if cell.value is None else _value(cell) for cell in line])
+                percent |= {
+                    n for n, cell in enumerate(line) if cell.value is not None and "%" in (cell.number_format or "")
+                }
                 cells += len(rows[-1])
                 if cells > MAX_CELLS:
                     raise UnreadableDocument(f"{file.name} has more than {MAX_CELLS} cells")
@@ -203,11 +268,22 @@ def read_excel(file: Path) -> Content:
             for number, table in enumerate(tables, 1):
                 title = re.sub(r"\s*>\s*", " ", ". ".join(table.title))
                 label = title[:MAX_TITLE] or (f"Tabla {number}" if len(tables) > 1 else "")
-                data = _to_table(table.names, table.rows)._replace(notes=" ".join(table.notes))
+                data = _to_table(table.names, table.rows)
+                shares = [
+                    column.name
+                    for n, column in enumerate(data.columns, table.left)
+                    if n in percent and column.kind == "number"
+                ]
+                if shares:
+                    table.notes.insert(0, f"Porcentajes guardados como fracción (0.25 = 25 %): {', '.join(shares)}.")
+                data = data._replace(notes=" ".join(table.notes))
+                labels, cut = _all_labels(data)
+                if cut:
+                    warnings.append(f"sheet {sheet.title} has too many labels: some cannot be searched")
                 path = f"{name} > {label}" if label else name
-                sections.append(SectionInput(path, _describe(table, data), table=data))
+                sections.append(SectionInput(path, _describe(table, data), table=data, labels=labels))
             if loose:
-                sections.append(SectionInput(f"{name} > Texto" if tables else name, "\n".join(loose)))
+                sections.append(SectionInput(name, "\n".join(loose)))
     except UnreadableDocument:
         raise
     except Exception as error:

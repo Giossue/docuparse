@@ -1,7 +1,7 @@
 """Filter and summarize a spreadsheet table. The agent chooses names and values, never SQL."""
 
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import datetime, time
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -60,12 +60,12 @@ def _condition(table: _Table, condition: dict[str, Any]) -> sql.Composable:
         raise InvalidRequest(f"the value for {name!r} must be a short text, a number or null")
     if "\0" in str(value):
         raise InvalidRequest(f"the value for {name!r} has an invalid character")
+    if not isinstance(op, str) or op not in COMPARISONS | {"contains"}:
+        raise InvalidRequest(f"unknown op {str(op)[:20]!r}. Use contains, {', '.join(sorted(COMPARISONS))}")
     if op == "contains":
         return sql.SQL("position(docuparse.fold({}) IN docuparse.fold({})) > 0").format(
             sql.Literal(str(value)), sql.SQL("(cells ->> {})").format(sql.Literal(position))
         )
-    if op not in COMPARISONS:
-        raise InvalidRequest(f"unknown op {str(op)[:20]!r}. Use contains, {', '.join(sorted(COMPARISONS))}")
     if kind == "number":
         try:
             number = Decimal(str(value))
@@ -76,10 +76,12 @@ def _condition(table: _Table, condition: dict[str, Any]) -> sql.Composable:
         operand: sql.Composable = sql.Literal(number)
     elif kind == "date":
         try:
-            datetime.fromisoformat(str(value))
+            moment = datetime.fromisoformat(str(value))
         except ValueError:
             raise InvalidRequest(f"{name!r} is a column of dates; write them as YYYY-MM-DD") from None
-        operand = sql.Literal(str(value))
+        # Written as the cells are: only the day when there is no time.
+        moment = moment.replace(tzinfo=None)
+        operand = sql.Literal((moment.date() if moment.time() == time() else moment).isoformat())
     else:  # Accents and capitals do not matter
         column = sql.SQL("docuparse.fold({})").format(column)
         operand = sql.SQL("docuparse.fold({})").format(sql.Literal(str(value)))
@@ -144,7 +146,7 @@ def query_table(
     if group_by and not aggregates:
         raise InvalidRequest("group_by needs at least one aggregate")
     found = connection.execute(
-        "SELECT columns, notes, section.path, document.slug, document.document_date FROM docuparse.data_table"
+        "SELECT columns, notes, section.path, document.slug, document.document_date, document.version FROM docuparse.data_table"
         " JOIN docuparse.section ON section.client_id = data_table.client_id AND section.id = section_id"
         " JOIN docuparse.document ON document.client_id = section.client_id AND document.id = document_id"
         " WHERE section_id = %s::numeric",
@@ -152,7 +154,7 @@ def query_table(
     ).fetchone()
     if found is None:
         raise InvalidRequest(f"{table_id} is not a table; search marks tables with \"table\"")
-    stored, notes, path, document, dated = found
+    stored, notes, path, document, dated, version = found
     table = _Table(stored)
 
     outputs: list[tuple[str, sql.Composable]] = []
@@ -164,7 +166,7 @@ def query_table(
             grouping.append(table.value(position))
         for aggregate in aggregates:
             function, name = aggregate.get("function"), aggregate.get("column")
-            if function not in FUNCTIONS or set(aggregate) - {"function", "column", "columns"}:
+            if not isinstance(function, str) or function not in FUNCTIONS or set(aggregate) - {"function", "column", "columns"}:
                 raise InvalidRequest(
                     f'an aggregate has "function" ({", ".join(sorted(FUNCTIONS))}) and "column" or "columns"'
                 )
@@ -218,11 +220,15 @@ def query_table(
     )
     rows = connection.execute(query).fetchall()
 
+    if not rows and offset:
+        raise InvalidRequest("offset is beyond the last row; start again from 0")
     total = rows[0][-1] if rows else 0
-    response: dict = {"document": document, **_date(dated), "table": path}
+    response: dict = {"document": document, **_date(dated), "version": version, "table": path}
     if notes:
         response["notes"] = notes if len(notes) <= MAX_NOTES else notes[: MAX_NOTES - 1] + "…"
     response |= {"columns": [name for name, _ in outputs], "total": total, "rows": []}
+    if estimate_tokens(_dump(response)) > max_tokens:
+        raise InvalidRequest("max_tokens is too small for this table; use at least 600")
     for number, row in enumerate(rows, offset + 1):
         response["rows"].append([_plain(value) for value in row[:-1]])
         more = {"next_offset": number} if number < total else {}
