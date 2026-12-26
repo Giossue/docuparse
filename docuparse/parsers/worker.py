@@ -1,5 +1,6 @@
 """Read one file and write its content as JSON. Runs isolated: see sandbox.py."""
 
+import importlib
 import json
 import resource
 import sys
@@ -7,8 +8,10 @@ from pathlib import Path
 
 from docuparse.parsers.common import UnreadableDocument
 
+READERS = {".pdf": ("pdf", "read_pdf"), ".xlsx": ("excel", "read_excel"), ".xlsm": ("excel", "read_excel")}
 MAX_MEMORY = 3_000_000_000
 MAX_CPU_SECONDS = 110
+MAX_ANSWER_BYTES = 400_000_000
 
 
 def main() -> None:
@@ -16,15 +19,16 @@ def main() -> None:
     for limit, value in (
         (resource.RLIMIT_AS, MAX_MEMORY),
         (resource.RLIMIT_CPU, MAX_CPU_SECONDS),
-        (resource.RLIMIT_FSIZE, 0),
+        (resource.RLIMIT_FSIZE, MAX_ANSWER_BYTES),
         (resource.RLIMIT_CORE, 0),
     ):
         resource.setrlimit(limit, (value, value))
 
-    from docuparse.parsers.files import READERS  # After the limits, which cover the libraries too
-
+    module, function = READERS[suffix]
     try:
-        content = READERS[suffix](Path(file), name)
+        # Loaded after the limits, which cover the libraries too.
+        read = getattr(importlib.import_module(f"docuparse.parsers.{module}"), function)
+        content = read(Path(file), name)
         answer = {"sections": content.sections, "warnings": content.warnings}
     except UnreadableDocument as error:
         answer = {"error": str(error)}

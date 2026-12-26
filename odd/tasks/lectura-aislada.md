@@ -1,6 +1,6 @@
 # Lectura aislada de archivos
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Rama:** `lectura-aislada`
 
 ## Specs
@@ -13,10 +13,14 @@
 
 ## Tasks
 
-- [ ] **T1** Ejecutar los lectores dentro de Bubblewrap · S1, S2, S3
-- [ ] **T2** Validar la respuesta · S4, S5
+- [x] **T1** Ejecutar los lectores dentro de Bubblewrap · S1, S2, S3
+- [x] **T2** Validar la respuesta · S4, S5
 
 ## Log
 
 - **L1** Petición original: "si hazlo", al orden aislar la lectura, Word e instalación. El riesgo lo señaló la revisión del PR #2: un PDF malicioso que explotara `pypdfium2` tendría acceso de administrador a la base.
 - **L2** Se elige Bubblewrap: es el aislador de Flatpak, está en los repositorios de las distribuciones y no necesita permisos de administrador. Landlock no exige instalar nada, pero no corta toda la red.
+- **L3** Comprobado desde dentro: no se ven `.env`, el proyecto, la carpeta personal ni `/etc`; no hay conexión con la base ni con internet; no se puede escribir; y el entorno llega vacío. Es una prueba de la suite.
+- **L4** La prueba de resultado idéntico evitó un error: aislado, ningún Excel se podía abrir, porque `openpyxl` mira la extensión del nombre.
+- **L5** Costo: menos de 0,1 s por archivo. La ley tarda 0,63 s en total.
+- **L6** Límites por archivo: 120 s, 3 GB de memoria y 400 MB de respuesta. Un fallo del núcleo de Linux o de Bubblewrap seguiría siendo un riesgo; para un servicio abierto al público convendría además una máquina virtual.

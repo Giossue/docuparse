@@ -4,29 +4,13 @@ import hashlib
 import json
 from collections.abc import Sequence
 from datetime import date
-from typing import NamedTuple
 
 import psycopg
 from psycopg.types.json import Jsonb
 
+from docuparse.content import Column, SectionInput, TableInput
 
-class Column(NamedTuple):
-    name: str
-    kind: str  # number, date or text
-
-
-class TableInput(NamedTuple):
-    columns: list[Column]
-    rows: list[list[str | int | float | None]]
-    notes: str = ""
-
-
-class SectionInput(NamedTuple):
-    path: str
-    body: str
-    pages: tuple[int, int] | None = None
-    table: TableInput | None = None
-    labels: str = ""  # Searched with the body, but not shown
+__all__ = ["Column", "SectionInput", "TableInput", "put_document"]
 
 
 def _put_tables(

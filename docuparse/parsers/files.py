@@ -5,14 +5,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from docuparse.ingest import Column, SectionInput, TableInput
+from docuparse.content import Column, SectionInput, TableInput
 from docuparse.parsers.common import Content, UnreadableDocument, check_size
-from docuparse.parsers.excel import read_excel
-from docuparse.parsers.pdf import read_pdf
 from docuparse.parsers.sandbox import run_isolated
+from docuparse.parsers.worker import READERS
 from docuparse.settings import settings
 
-READERS = {".pdf": read_pdf, ".xlsx": read_excel, ".xlsm": read_excel}
 KINDS = {"number": int | float | None, "date": str | None, "text": str | None}
 MAX_MESSAGE = 300
 
@@ -45,20 +43,20 @@ def _table(value: list) -> TableInput:
 
 
 def _section(value: list) -> SectionInput:
-    path, body, pages, table = value
+    path, body, pages, table, labels = value
     if pages is not None:
         first, last = pages
         if type(first) is not int or type(last) is not int or not 1 <= first <= last < 2**31:
             raise ValueError("wrong pages")
         pages = (first, last)
-    return SectionInput(_text(path), _text(body), pages, _table(table) if table is not None else None)
+    return SectionInput(_text(path), _text(body), pages, _table(table) if table is not None else None, _text(labels))
 
 
 def read_file(file: Path) -> Content:
     suffix = file.suffix.lower()
     if suffix not in READERS:
         raise UnreadableDocument(f"{file.name}: only {', '.join(READERS)} files are supported for now")
-    check_size(file)
+    check_size(file, file.name)
     isolate = settings().get("DOCUPARSE_SANDBOX", "on").lower() != "off"
     command = [sys.executable, "-m", "docuparse.parsers.worker", suffix, file.name]
     try:

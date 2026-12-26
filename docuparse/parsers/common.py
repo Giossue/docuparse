@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import NamedTuple
 
-from docuparse.ingest import SectionInput
+from docuparse.content import SectionInput
 
 MAX_BYTES = 50_000_000
 
@@ -17,6 +17,6 @@ class Content(NamedTuple):
     warnings: list[str]
 
 
-def check_size(file: Path) -> None:
+def check_size(file: Path, name: str) -> None:
     if file.stat().st_size > MAX_BYTES:
-        raise UnreadableDocument(f"{file.name} is larger than {MAX_BYTES // 1_000_000} MB")
+        raise UnreadableDocument(f"{name} is larger than {MAX_BYTES // 1_000_000} MB")

@@ -4,12 +4,12 @@ import shutil
 import subprocess
 import sys
 import sysconfig
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
 PACKAGE = Path(__file__).parent.parent
 TIMEOUT_SECONDS = 120
-MAX_OUTPUT_BYTES = 400_000_000
 
 
 class SandboxUnavailable(RuntimeError):
@@ -38,6 +38,7 @@ def isolated_command(command: Sequence[str], file: Path) -> list[str]:
             arguments += ["--ro-bind", folder, folder]
     arguments += ["--ro-bind", str(PACKAGE), "/app/docuparse", "--setenv", "PYTHONPATH", "/app"]
     arguments += ["--ro-bind", str(file.resolve()), "/input", "--proc", "/proc", "--dev", "/dev"]
+    arguments += ["--remount-ro", "/"]
     return [*arguments, "--chdir", "/", "--", *command]
 
 
@@ -46,16 +47,19 @@ def run_isolated(command: Sequence[str], file: Path, isolate: bool = True) -> su
         arguments, environment = isolated_command([*command, "/input"], file), {}
     else:
         arguments, environment = [*command, str(file.resolve())], {"PYTHONPATH": str(PACKAGE.parent)}
-    with subprocess.Popen(
-        arguments,
-        env=environment,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-    ) as process:
-        try:
-            output, _ = process.communicate(timeout=TIMEOUT_SECONDS)
-        except BaseException:
-            process.kill()
-            raise
-    return subprocess.CompletedProcess(arguments, process.returncode, output)
+    # A file instead of a pipe: the worker's own limit on file size then caps its answer.
+    with tempfile.TemporaryFile() as output:
+        with subprocess.Popen(
+            arguments,
+            env=environment,
+            stdin=subprocess.DEVNULL,
+            stdout=output,
+            stderr=subprocess.DEVNULL,
+        ) as process:
+            try:
+                process.wait(timeout=TIMEOUT_SECONDS)
+            except BaseException:
+                process.kill()
+                raise
+        output.seek(0)
+        return subprocess.CompletedProcess(arguments, process.returncode, output.read())

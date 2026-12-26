@@ -55,29 +55,30 @@ def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
     return [lines[index] for index in reading_order(boxes)]
 
 
-def read_pdf(file: Path) -> Content:
-    check_size(file)
+def read_pdf(file: Path, name: str = "") -> Content:
+    name = name or file.name
+    check_size(file, name)
     try:
         document = pdfium.PdfDocument(file)
     except pdfium.PdfiumError as error:
         locked = raw.FPDF_GetLastError() == raw.FPDF_ERR_PASSWORD or "password" in str(error).lower()
         reason = "is protected with a password" if locked else "is damaged or is not a PDF"
-        raise UnreadableDocument(f"{file.name} {reason}") from error
+        raise UnreadableDocument(f"{name} {reason}") from error
     try:
         if len(document) > MAX_PAGES:
-            raise UnreadableDocument(f"{file.name} has more than {MAX_PAGES} pages")
+            raise UnreadableDocument(f"{name} has more than {MAX_PAGES} pages")
         lines = [line for number, page in enumerate(document, 1) for line in _page_lines(page, number)]
         written = Counter()
         for line in lines:
             written[line.page] += len(line.text)
         if written.total() < MIN_CHARACTERS_PER_PAGE * max(len(document), 1):
-            raise UnreadableDocument(f"{file.name} has almost no text: it is probably scanned and needs OCR")
+            raise UnreadableDocument(f"{name} has almost no text: it is probably scanned and needs OCR")
         sections = split_sections(lines)
         if not sections:
-            raise UnreadableDocument(f"{file.name} has no text besides headers and footers")
+            raise UnreadableDocument(f"{name} has no text besides headers and footers")
         empty = ", ".join(str(n) for n in range(1, len(document) + 1) if not written[n])
         return Content(sections, [f"no text on pages {empty}, blank or scanned"] if empty else [])
     except pdfium.PdfiumError as error:
-        raise UnreadableDocument(f"{file.name} is damaged") from error
+        raise UnreadableDocument(f"{name} is damaged") from error
     finally:
         document.close()

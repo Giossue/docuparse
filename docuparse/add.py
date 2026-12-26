@@ -11,6 +11,7 @@ from docuparse.database import connect_admin
 from docuparse.ingest import put_document
 from docuparse.parsers.common import UnreadableDocument
 from docuparse.parsers.files import read_file
+from docuparse.parsers.sandbox import SandboxUnavailable
 
 
 def make_slug(name: str) -> str:
@@ -41,6 +42,9 @@ def main() -> int:
                 if slug in added:
                     raise UnreadableDocument(f"{file}: would replace {added[slug]}; rename one of them")
                 sections, warnings = read_file(file)
+            except SandboxUnavailable as error:
+                print(f"error: {error}", file=sys.stderr)
+                return 1
             except (UnreadableDocument, OSError) as error:
                 print(f"error: {error}", file=sys.stderr)
                 failed = True
