@@ -106,6 +106,11 @@ def answer_with(monkeypatch, code):
         '{"sections": [["A", "b\\ud800", null, null, ""]], "warnings": []}',
         '{"sections": [["A", "b", null, [[["N", "number"]], [["x"]], ""], ""]], "warnings": []}',
         '{"sections": [["A", "b", null, [[["N", "sql"]], [[1]], ""], ""]], "warnings": []}',
+        '{"sections": [["A", "b", null, [[["N", "number"]], [[1e999]], ""], ""]], "warnings": []}',
+        '{"sections": [["A", "b", null, [[["N", "number"]], [[NaN]], ""], ""]], "warnings": []}',
+        '{"sections": [["A", "b", null, [[["N", "text"]], ["x"], ""], ""]], "warnings": []}',
+        '{"sections": [["A", "b", null, [[["N", "date"]], [["ayer"]], ""], ""]], "warnings": []}',
+        '{"sections": [["A", "b", null, [[["N", "text"], [" n", "text"]], [["x", "y"]], ""], ""]], "warnings": []}',
         '{"sections": [["A", "b", null, [[["N", "number"]], [[1, 2]], ""], ""]], "warnings": []}',
     ],
 )
@@ -149,3 +154,27 @@ def test_an_enormous_answer_is_cut_off(pdf, monkeypatch):
     answer_with(monkeypatch, worker)
     with pytest.raises(UnreadableDocument, match="could not be read"):
         read_file(pdf)
+
+
+@needs_sandbox
+def test_a_reader_cannot_multiply(pdf):
+    code = (
+        "import os, docuparse.parsers.worker as w; w.limit_resources(); n = 0\n"
+        "try:\n"
+        " while n < 500:\n"
+        "  if os.fork() == 0: import time; time.sleep(5); os._exit(0)\n"
+        "  n += 1\n"
+        "except OSError: pass\n"
+        "print(n)"
+    )
+    assert int(sandbox.run_isolated([sys.executable, "-c", code], pdf).stdout) < 20
+
+
+def test_links_and_names_cannot_deceive(pdf, tmp_path):
+    link = tmp_path / "enlace.pdf"
+    link.symlink_to(pdf)
+    with pytest.raises(UnreadableDocument, match="link to another file"):
+        read_file(link)
+    with pytest.raises(UnreadableDocument) as caught:
+        read_file(tmp_path / "nota\x1b[2J.txt")
+    assert str(caught.value).isprintable()

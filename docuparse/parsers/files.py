@@ -1,17 +1,18 @@
 """Read any supported file, isolated from everything else."""
 
 import json
+import math
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from docuparse.content import Column, SectionInput, TableInput
-from docuparse.parsers.common import Content, UnreadableDocument, check_size
+from docuparse.parsers.common import Content, UnreadableDocument, check_size, printable
 from docuparse.parsers.sandbox import run_isolated
 from docuparse.parsers.worker import READERS
 from docuparse.settings import settings
 
-KINDS = {"number": int | float | None, "date": str | None, "text": str | None}
 MAX_MESSAGE = 300
 OLD_FORMATS = {".doc": ".docx", ".xls": ".xlsx"}
 
@@ -24,22 +25,35 @@ def _text(value: object) -> str:
 
 
 def _message(value: object) -> str:
-    """Safe to print: a file could hide control sequences for the terminal in its names."""
-    return "".join(c if c.isprintable() else " " for c in _text(value))[:MAX_MESSAGE]
+    return printable(_text(value))[:MAX_MESSAGE]
+
+
+def _check_cell(cell: object, kind: str) -> None:
+    if cell is None:
+        return
+    if isinstance(cell, bool) or not isinstance(cell, int | float if kind == "number" else str):
+        raise ValueError("a value does not match its column")
+    if isinstance(cell, float) and not math.isfinite(cell):
+        raise ValueError("a number is not finite")
+    if isinstance(cell, str):
+        _text(cell)
+    if kind == "date":
+        datetime.fromisoformat(cell)
 
 
 def _table(value: list) -> TableInput:
     columns, rows, notes = value
     checked = [Column(_text(name), kind) for name, kind in columns]
-    if not checked:
-        raise ValueError("no columns")
-    kinds = [KINDS[column.kind] for column in checked]
+    names = {" ".join(column.name.split()).casefold() for column in checked}
+    if not checked or len(names) < len(checked):
+        raise ValueError("columns are missing or repeated")
+    if any(column.kind not in ("number", "date", "text") for column in checked) or not isinstance(rows, list):
+        raise ValueError("wrong columns or rows")
     for row in rows:
-        for cell, kind in zip(row, kinds, strict=True):
-            if isinstance(cell, bool) or not isinstance(cell, kind):
-                raise ValueError("a value does not match its column")
-            if isinstance(cell, str):
-                _text(cell)
+        if not isinstance(row, list):
+            raise ValueError("wrong row")
+        for cell, column in zip(row, checked, strict=True):
+            _check_cell(cell, column.kind)
     return TableInput(checked, rows, _text(notes))
 
 
@@ -54,20 +68,22 @@ def _section(value: list) -> SectionInput:
 
 
 def read_file(file: Path) -> Content:
-    suffix = file.suffix.lower()
+    suffix, name = file.suffix.lower(), printable(file.name)
     if suffix in OLD_FORMATS:
-        raise UnreadableDocument(f"{file.name}: open it and save it as {OLD_FORMATS[suffix]} first")
+        raise UnreadableDocument(f"{name}: open it and save it as {OLD_FORMATS[suffix]} first")
     if suffix not in READERS:
-        raise UnreadableDocument(f"{file.name}: only {', '.join(READERS)} files are supported for now")
-    check_size(file, file.name)
+        raise UnreadableDocument(f"{name}: only {', '.join(READERS)} files are supported for now")
+    if file.is_symlink():
+        raise UnreadableDocument(f"{name} is a link to another file; add the original")
+    check_size(file, name)
     isolate = settings().get("DOCUPARSE_SANDBOX", "on").lower() != "off"
-    command = [sys.executable, "-m", "docuparse.parsers.worker", suffix, file.name]
+    command = [sys.executable, "-m", "docuparse.parsers.worker", suffix, name]
     try:
         done = run_isolated(command, file, isolate)
     except subprocess.TimeoutExpired as error:
-        raise UnreadableDocument(f"{file.name} takes too long to read") from error
+        raise UnreadableDocument(f"{name} takes too long to read") from error
     if done.returncode != 0:
-        raise UnreadableDocument(f"{file.name} could not be read (exit code {done.returncode})")
+        raise UnreadableDocument(f"{name} could not be read (exit code {done.returncode})")
     try:
         answer = json.loads(done.stdout)
         if "error" in answer:
@@ -77,7 +93,7 @@ def read_file(file: Path) -> Content:
     except UnreadableDocument:
         raise
     except (ValueError, TypeError, KeyError, RecursionError) as error:
-        raise UnreadableDocument(f"{file.name} gave an unexpected result") from error
+        raise UnreadableDocument(f"{name} gave an unexpected result") from error
     if not sections:
-        raise UnreadableDocument(f"{file.name} is empty")
+        raise UnreadableDocument(f"{name} is empty")
     return Content(sections, warnings)
