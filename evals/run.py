@@ -11,7 +11,9 @@ from evals.corpus import Question, load_questions
 
 def is_expected(question: Question, result: dict) -> bool:
     """The expected section is a whole heading, or the start of one such as "Art. 17."."""
-    return result["document"] == question.document and f" > {question.section}" in result["path"]
+    return result["document"] == question.document and any(
+        f" > {section}" in result["path"] for section in question.sections
+    )
 
 
 def measure(questions: list[Question]) -> None:
