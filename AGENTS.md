@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** entorno y evaluación listos. El buscador aún no existe; lo siguiente está en `specs/tasks/001-busqueda-base.md`.
+**Estado:** búsqueda por SQL lista, con aislamiento entre clientes. Lo siguiente está en `specs/tasks/001-busqueda-base.md`.
 
 ## Comandos
 
@@ -15,10 +15,11 @@ cp .env.example .env
 podman-compose up -d --build
 python3 -m venv .venv
 .venv/bin/pip install "psycopg[binary]>=3.2" "pytest>=8"
+.venv/bin/python -m docuparse.database   # aplica las migraciones pendientes
 .venv/bin/pytest
 ```
 
-La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
+Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecución. La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
 
 ## Dónde está cada cosa
 
@@ -27,7 +28,8 @@ La primera vez, espera unos segundos a que la base arranque antes de lanzar las 
 - `specs/NNN-nombre.md`: una capacidad por archivo.
 - `specs/tasks/NNN-nombre.md`: tareas de cada spec, con su estado y verificación.
 - `specs/decisiones.md`: decisiones y su estado.
-- `db/`: imagen de Postgres con sus extensiones. Los scripts de `db/init/` solo se ejecutan al crear el volumen.
+- `db/`: imagen de Postgres y migraciones. No edites una migración ya publicada: añade otra.
+- `docuparse/`: conexiones, migraciones e ingesta. La lógica de búsqueda vive en SQL, en `db/migrations/`.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo

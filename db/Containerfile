@@ -21,6 +21,4 @@ RUN set -eux; \
     apt-get purge -y --auto-remove curl unzip; \
     rm -rf /var/lib/apt/lists/*
 
-COPY init/ /docker-entrypoint-initdb.d/
-
 CMD ["postgres", "-c", "shared_preload_libraries=pg_textsearch"]
