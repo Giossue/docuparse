@@ -57,13 +57,13 @@ Todas son de solo lectura y respetan un límite de tokens.
 
 Con documentos oficiales de Ecuador: una ley y datos del INEC. Agente: Claude Sonnet 5.6, una sola pasada.
 
-| Preguntas | BM25 solo, entre los 5 primeros | Vectores solos, entre los 5 primeros | BM25 + agente |
-|---|---|---|---|
-| Escritas por nosotros (20) | 14 | 19 | 19 |
-| Publicadas por consultoras ecuatorianas (17) | 10 | 17 | 17 |
-| Sobre una hoja de Excel (11) | 11 | 10 | 6 según la clave; 10 tras revisarlas a mano |
+| Preguntas | DocuParse: BM25 + agente | Vectores de OpenAI, sin agente |
+|---|---|---|
+| Publicadas por consultoras ecuatorianas (17) | 17 | 17 |
+| Escritas por nosotros (20) | 19 | 19 |
+| Sobre una hoja de Excel (11) | 6 según la clave; 10 tras revisarlas a mano | 10 |
 
-**Sin un agente, los vectores buscan mejor.** Con `text-embedding-3-large` de OpenAI encontraron casi todo a la primera, sobre todo cuando la pregunta usa otras palabras que el documento. BM25 solo va por delante en tablas y códigos. Lo que cierra la diferencia es que el agente reformula, y eso cuesta tokens y segundos. No hemos medido vectores + agente, ni colecciones grandes.
+El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 10 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.
 
 Cuenta como acierto citar una sección correcta. En las de Excel también debe coincidir la cifra: en cuatro, el agente usó datos más recientes que nuestra clave. El detalle, con los fallos, está en [`odd/tasks/`](odd/tasks), y se puede repetir con `evals/`.
 
