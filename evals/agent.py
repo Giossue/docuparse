@@ -17,7 +17,7 @@ from pathlib import Path
 
 from docuparse.clients import client_password
 from docuparse.database import connect_admin
-from docuparse.settings import ROOT
+from docuparse.settings import PACKAGE
 from evals.corpus import ROOT as EVALS
 from evals.corpus import Question, load_questions
 from evals.run import is_expected
@@ -48,7 +48,7 @@ def ask(question: Question, client: int, model: str) -> dict:
         "env": {
             "DOCUPARSE_CLIENT_ID": str(client),
             "DOCUPARSE_CLIENT_PASSWORD": client_password(client),
-            "PYTHONPATH": str(ROOT),
+            "PYTHONPATH": str(PACKAGE.parent),
         },
     }
     command = [

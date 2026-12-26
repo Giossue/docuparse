@@ -3,7 +3,7 @@ name: docuparse
 services:
   db:
     build:
-      context: ./db
+      context: ./docuparse/deploy
       dockerfile: Containerfile
     image: localhost/docuparse-db:dev
     environment:

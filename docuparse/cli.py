@@ -1,0 +1,217 @@
+"""Command line: docuparse start | add | list | remove | connect | serve | stop"""
+
+import argparse
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from collections.abc import Sequence
+from datetime import date
+from pathlib import Path
+
+import psycopg
+
+from docuparse.add import add_files
+from docuparse.clients import client_password, find_client
+from docuparse.database import connect_admin, migrate
+from docuparse.settings import PACKAGE, config_file, create_config, settings
+
+IMAGE = "localhost/docuparse-db:pg18-textsearch1.7.0"
+DEFAULT_PORT = 56432
+START_SECONDS = 60
+
+
+class CommandError(Exception):
+    """Something the user can fix; the message says how."""
+
+
+def _engine() -> str:
+    for name in ("podman", "docker"):
+        if shutil.which(name):
+            return name
+    raise CommandError("install Podman or Docker first: the database runs in a container")
+
+
+def _run(*command: str, secret: str | None = None) -> str:
+    environment = os.environ | ({"POSTGRES_PASSWORD": secret} if secret else {})
+    done = subprocess.run(command, capture_output=True, text=True, env=environment)
+    if done.returncode != 0:
+        raise CommandError(f"{' '.join(command[:3])} failed:\n{done.stderr.strip()[-1_500:]}")
+    return done.stdout.strip()
+
+
+def _free_port() -> int:
+    for port in range(DEFAULT_PORT, DEFAULT_PORT + 50):
+        with socket.socket() as probe:
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError:
+                continue
+            return port
+    raise CommandError(f"no free port between {DEFAULT_PORT} and {DEFAULT_PORT + 49}")
+
+
+def _container() -> str:
+    return settings().get("DOCUPARSE_CONTAINER", "docuparse-db")
+
+
+def _is_ready() -> bool:
+    try:
+        with connect_admin():
+            return True
+    except psycopg.OperationalError as error:
+        if "password authentication failed" in str(error):
+            raise CommandError(
+                f"a database answers on port {settings().get('DOCUPARSE_DB_PORT', DEFAULT_PORT)}, but the password in"
+                f" {config_file()} is not its own. Restore the original file, or choose another port in it."
+            ) from error
+        return False
+
+
+def start(_: argparse.Namespace) -> None:
+    if not config_file().exists() and "DOCUPARSE_DB_PASSWORD" not in os.environ:
+        print(f"Created {create_config(_free_port())} with new passwords. Keep a copy of it.")
+    if not _is_ready():
+        if settings().get("DOCUPARSE_DB_HOST", "127.0.0.1") not in ("127.0.0.1", "localhost"):
+            raise CommandError("the database does not answer; it is on another computer, so start it there")
+        _start_container()
+    with connect_admin() as connection:
+        applied = migrate(connection)
+    print(f"DocuParse is ready{f' ({len(applied)} updates applied)' if applied else ''}.")
+    print("Next: docuparse add --client NAME file.pdf")
+
+
+def _start_container() -> None:
+    engine, name = _engine(), _container()
+    if name in _run(engine, "ps", "--all", "--format", "{{.Names}}").split():
+        _run(engine, "start", name)
+    else:
+        if subprocess.run([engine, "image", "inspect", IMAGE], capture_output=True).returncode != 0:
+            print("Preparing the database. The first time takes a few minutes...", flush=True)
+            context = str(PACKAGE / "deploy")
+            _run(engine, "build", "--tag", IMAGE, "--file", f"{context}/Containerfile", context)
+        config = settings()
+        _run(
+            engine, "run", "--detach", "--name", name, "--restart", "unless-stopped",
+            "--publish", f"127.0.0.1:{config.get('DOCUPARSE_DB_PORT', DEFAULT_PORT)}:5432",
+            "--volume", f"{name}-data:/var/lib/postgresql",
+            "--env", "POSTGRES_USER=docuparse", "--env", "POSTGRES_DB=docuparse", "--env", "POSTGRES_PASSWORD",
+            IMAGE, secret=config["DOCUPARSE_DB_PASSWORD"],
+        )  # fmt: skip
+    deadline = time.monotonic() + START_SECONDS
+    while not _is_ready():
+        if time.monotonic() > deadline:
+            raise CommandError(f"the database did not start; see: {engine} logs {name}")
+        time.sleep(0.5)
+
+
+def stop(_: argparse.Namespace) -> None:
+    _run(_engine(), "stop", _container())
+    print("Stopped. Your documents are kept; use docuparse start to continue.")
+
+
+def add(options: argparse.Namespace) -> int:
+    if options.title and len(options.files) > 1:
+        raise CommandError("--title needs a single file")
+    return add_files(options.files, options.client, options.collection, options.title, options.date)
+
+
+def _client(connection: psycopg.Connection, name: str) -> int:
+    client = find_client(connection, name)
+    if client is None:
+        names = [slug for (slug,) in connection.execute("SELECT slug FROM docuparse.client ORDER BY slug")]
+        raise CommandError(f"there is no client {name!r}. Clients: {', '.join(names) or 'none yet'}")
+    return client
+
+
+def list_all(options: argparse.Namespace) -> None:
+    with connect_admin() as connection:
+        if options.client is None:
+            rows = connection.execute(
+                "SELECT slug, (SELECT count(*) FROM docuparse.document WHERE client_id = client.id)"
+                " FROM docuparse.client ORDER BY slug"
+            ).fetchall()
+            for slug, count in rows:
+                print(f"{slug}\t{count} documents")
+            if not rows:
+                print("No clients yet. Add one with: docuparse add --client NAME file.pdf")
+            return
+        for slug, title, name, dated, version in connection.execute(
+            "SELECT document.slug, title, name, document_date, version FROM docuparse.document"
+            " JOIN docuparse.collection ON collection.client_id = document.client_id AND collection.id = collection_id"
+            " WHERE document.client_id = %s ORDER BY name, title",
+            (_client(connection, options.client),),
+        ):
+            print(f"{slug}\t{title}\t{name}\t{dated or 'no date'}\tversion {version}")
+
+
+def remove(options: argparse.Namespace) -> None:
+    with connect_admin() as connection:
+        client = _client(connection, options.client)
+        for document in options.documents:
+            deleted = connection.execute(
+                "DELETE FROM docuparse.document WHERE client_id = %s AND slug = %s RETURNING title", (client, document)
+            ).fetchone()
+            if deleted is None:
+                raise CommandError(f"{options.client} has no document {document!r}; nothing was removed")
+            print(f"Removed {document}: {deleted[0]}")
+        connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+
+
+def connect(options: argparse.Namespace) -> None:
+    with connect_admin() as connection:
+        client = _client(connection, options.client)
+    config = settings()
+    environment = {"DOCUPARSE_CLIENT_ID": str(client), "DOCUPARSE_CLIENT_PASSWORD": client_password(client)}
+    for name in ("DOCUPARSE_DB_HOST", "DOCUPARSE_DB_PORT"):
+        if name in config:
+            environment[name] = config[name]
+    server = {"command": sys.executable, "args": ["-m", "docuparse.server"], "env": environment}
+    print(json.dumps({"mcpServers": {f"docuparse-{options.client}": server}}, indent=2, ensure_ascii=False))
+    print(
+        f"\nPaste it in your agent's MCP configuration. It contains the password of {options.client}, which only"
+        " opens its own documents: do not publish it.",
+        file=sys.stderr,
+    )
+
+
+def main(arguments: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="docuparse", description="Search your documents from an AI agent.")
+    commands = parser.add_subparsers(required=True, metavar="COMMAND")
+
+    def command(name: str, action, text: str) -> argparse.ArgumentParser:
+        sub = commands.add_parser(name, help=text, description=text)
+        sub.set_defaults(action=action)
+        return sub
+
+    command("start", start, "Start the database, or update it after installing a new version")
+    command("stop", stop, "Stop the database without deleting anything")
+    sub = command("add", add, "Add files, or replace those with the same name")
+    sub.add_argument("files", nargs="+", type=Path)
+    sub.add_argument("--client", required=True, help="Whose documents they are. Created if it does not exist")
+    sub.add_argument("--collection", default="general")
+    sub.add_argument("--title", help="Only with a single file. Defaults to the file name")
+    sub.add_argument("--date", type=date.fromisoformat, metavar="YYYY-MM-DD", help="Date the documents state")
+    sub = command("list", list_all, "List the clients, or the documents of one")
+    sub.add_argument("--client")
+    sub = command("remove", remove, "Remove documents by the name that list shows")
+    sub.add_argument("documents", nargs="+")
+    sub.add_argument("--client", required=True)
+    sub = command("connect", connect, "Show the configuration to connect an agent to one client")
+    sub.add_argument("client")
+
+    options = parser.parse_args(arguments)
+    try:
+        return options.action(options) or 0
+    except CommandError as error:
+        print(f"error: {error}", file=sys.stderr)
+    except psycopg.OperationalError:
+        print("error: the database does not answer. Start it with: docuparse start", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
