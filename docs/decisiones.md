@@ -21,3 +21,4 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 | 15 | Organic Driven Development (ODD) para el trabajo sustancial | aceptada | Un solo archivo por funcionalidad con specs, tareas y registro. Sin la copia en Engram, que no está instalado en este proyecto |
 | 16 | `pypdfium2` y reglas propias para los PDF | aceptada | Recupera los 77 artículos de una ley real sin modelos de IA. Docling ligero ocupa 312 MB y necesita modelos para detectar títulos. Se reconsiderará para tablas y escaneos |
 | 17 | Un rol de base de datos por cliente | aceptada | Un ajuste de sesión se puede cambiar; el rol con el que se entra, no |
+| 18 | Licencia Apache-2.0 | aceptada | Permite uso comercial y protege frente a patentes, lo que facilita que otros adopten el proyecto |

@@ -16,7 +16,9 @@ from pathlib import Path
 from docuparse.clients import client_password
 from docuparse.database import connect_admin
 from docuparse.settings import ROOT
-from evals.corpus import Question, load_questions, load_sections
+from evals.corpus import ROOT as EVALS
+from evals.corpus import Question, load_questions
+from evals.run import is_expected
 
 PROMPT = """\
 You answer questions from an organization's customers and staff using only its documents, \
@@ -89,14 +91,12 @@ def ask(question: Question, client: int, model: str) -> dict:
     }
 
 
-def report(records: list[dict]) -> None:
-    questions = {question.id: question for question in load_questions()}
-    bodies = {(s.client, s.document, f"{s.title} > {s.path}"): s.body for s in load_sections()}
+def report(records: list[dict], questions: dict[str, Question]) -> None:
     with connect_admin() as admin:
-        located = {
-            section: (client, document, path)
-            for section, client, document, path in admin.execute(
-                "SELECT section.id, client.slug, document.slug, section.title || ' > ' || path"
+        sections = {
+            section: (client, {"document": document, "path": path}, body)
+            for section, client, document, path, body in admin.execute(
+                "SELECT section.id, client.slug, document.slug, section.title || ' > ' || path, body"
                 " FROM docuparse.section JOIN docuparse.client ON client.id = client_id"
                 " JOIN docuparse.document ON document.client_id = client.id AND document.id = document_id"
             )
@@ -105,14 +105,15 @@ def report(records: list[dict]) -> None:
     groups: dict[str, list[bool]] = defaultdict(list)
     for record in sorted(records, key=lambda record: record["id"]):
         question, output = questions[record["id"]], record["output"]
-        place = located.get(output["section_id"])
-        cited = place[1:] if place else None
-        quoted = bool(place and output["quote"] and output["quote"].strip() in bodies[place])
+        client, cited, body = sections.get(output["section_id"], (None, None, ""))
+        if client != question.client:
+            cited, body = None, ""
+        quote = " ".join((output["quote"] or "").split())
+        quoted = bool(quote) and quote in " ".join(body.split())
         if question.document is None:
             correct = not output["answered"]
         else:
-            heading = cited[1].split(" > ", 1)[1] if cited else None
-            correct = output["answered"] and (cited and cited[0], heading) == (question.document, question.section)
+            correct = bool(output["answered"] and cited and is_expected(question, cited))
         groups[question.kind].append(correct)
         searches = sum(call["tool"] == "search" for call in record["calls"])
         print(f"{'ok  ' if correct else 'FAIL'} {question.id} [{question.kind}] {question.text}")
@@ -132,18 +133,24 @@ def report(records: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--kinds", nargs="+", default=["vocabulario", "sin_respuesta"])
+    parser.add_argument("--kinds", nargs="+", help="Only these kinds of question")
+    parser.add_argument("--questions", type=Path, default=EVALS / "questions.jsonl")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--limit", type=int, help="Ask at most this many new questions")
     parser.add_argument("--report-only", action="store_true")
     options = parser.parse_args()
 
+    questions = {question.id: question for question in load_questions(options.questions)}
     records = []
     if options.output.exists():
         records = [json.loads(line) for line in options.output.read_text("utf-8").splitlines()]
     if not options.report_only:
         finished = {record["id"] for record in records}
-        pending = [q for q in load_questions() if q.kind in options.kinds and q.id not in finished]
+        pending = [
+            question
+            for question in questions.values()
+            if question.id not in finished and (not options.kinds or question.kind in options.kinds)
+        ]
         with connect_admin() as admin:
             clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
         with ThreadPoolExecutor(5) as pool, options.output.open("a", encoding="utf-8") as file:
@@ -158,7 +165,7 @@ def main() -> None:
                 file.write(json.dumps(record, ensure_ascii=False) + "\n")
                 file.flush()
     if records:
-        report(records)
+        report(records, questions)
 
 
 if __name__ == "__main__":
