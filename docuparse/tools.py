@@ -67,10 +67,14 @@ def search(
     ).fetchall()
     rows = connection.execute(
         """
+        WITH hit AS MATERIALIZED (
+            SELECT * FROM docuparse.search_sections(%(queries)s, %(limit)s, %(documents)s, %(collections)s)
+        ),
+        asked AS MATERIALIZED (SELECT docuparse.stems(%(text)s) AS stems)
         SELECT section.id, document.slug, document.version, section.title || ' > ' || section.path,
-               docuparse.snippet(section.body, docuparse.stems(%(text)s), %(snippet)s),
+               docuparse.snippet(section.body, asked.stems, %(snippet)s),
                octet_length(section.body), first_page, last_page
-        FROM docuparse.search_sections(%(queries)s, %(limit)s, %(documents)s, %(collections)s) AS hit
+        FROM hit CROSS JOIN asked
         JOIN docuparse.section ON section.id = hit.section_id
         JOIN docuparse.document ON document.client_id = section.client_id
             AND document.id = section.document_id

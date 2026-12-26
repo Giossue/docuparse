@@ -34,7 +34,8 @@ def build_server(client: int, password: str, database: str = DATABASE) -> MCPSer
         documents, collections: optional exact names to search within.
         In the response, `omitted` counts matches left out by max_tokens, `more` means there
         were too many to count, so a narrower search may help, and `corrections`
-        lists words replaced by similar ones from the documents, which may be wrong guesses.
+        lists words the documents never use and what was searched instead: codes that contain them
+        or a similar word, which may be a wrong guess.
         """
         try:
             with connect_client(client, password, database) as connection:

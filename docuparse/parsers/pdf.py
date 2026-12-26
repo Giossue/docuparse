@@ -3,7 +3,6 @@
 import ctypes
 import re
 from collections import Counter
-from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
 
@@ -11,6 +10,7 @@ import pypdfium2 as pdfium
 import pypdfium2.raw as raw
 
 from docuparse.ingest import SectionInput
+from docuparse.parsers.layout import Box, reading_order
 from docuparse.parsers.structure import Line, split_sections
 
 MAX_BYTES = 50_000_000
@@ -31,22 +31,34 @@ def _clean(text: str) -> str:
     return re.sub(r"[^\S\n]+", " ", "".join(c for c in text if c >= " ")).strip()
 
 
-def _page_lines(page: pdfium.PdfPage, number: int) -> Iterator[Line]:
+def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
     text_page = page.get_textpage()
+    lines: list[Line] = []
+    boxes: list[Box] = []
     characters: list[str] = []
     sizes: Counter[float] = Counter()
+    edges: list[tuple[float, float, float, float]] = []
+
+    def finish() -> None:
+        if edges:  # Lines of spaces have no size and no place on the page
+            lines.append(Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0]))
+            left, _, right, top = zip(*edges, strict=True)
+            boxes.append(Box(min(left), max(top), max(right)))
+        characters.clear()
+        sizes.clear()
+        edges.clear()
+
     for index in range(text_page.count_chars()):
         character = chr(raw.FPDFText_GetUnicode(text_page, index))
         if character in "\r\n":
-            if characters:
-                yield Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0] if sizes else 0)
-            characters, sizes = [], Counter()
+            finish()
             continue
         characters.append(character)
         if not character.isspace():
             sizes[round(raw.FPDFText_GetFontSize(text_page, index), 1)] += 1
-    if characters:
-        yield Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0] if sizes else 0)
+            edges.append(text_page.get_charbox(index))
+    finish()
+    return [lines[index] for index in reading_order(boxes)]
 
 
 class PdfContent(NamedTuple):

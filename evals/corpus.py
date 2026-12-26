@@ -27,8 +27,13 @@ class Question:
     kind: str
     text: str
     document: str | None
-    section: str | None
+    section: str | list[str] | None  # Any of them answers it; the evidence is in the first
     evidence: str | None
+    source: str | None = None  # Page that published the question
+
+    @property
+    def sections(self) -> list[str]:
+        return [self.section] if isinstance(self.section, str) else self.section or []
 
 
 def parse_markdown(client: str, document: str, text: str) -> list[Section]:

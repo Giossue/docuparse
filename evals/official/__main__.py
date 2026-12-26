@@ -1,6 +1,7 @@
 """Variant A on official Ecuadorian documents, downloaded from their publishers and not stored here."""
 
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -17,6 +18,8 @@ from evals.run import measure
 HERE = Path(__file__).parent
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "docuparse"
 CLIENT = "ecuador"
+# Ours, and those published by Ecuadorian firms, copied word for word with their source.
+QUESTIONS = [HERE / "questions.jsonl", HERE / "published_questions.jsonl"]
 LAW_ARTICLES = 77
 
 
@@ -39,13 +42,14 @@ def check(documents: dict[str, list[SectionInput]]) -> None:
     """Fail if the parser loses an article or a question points to a missing or ambiguous section."""
     articles = [int(n) for s in documents["lopdp"] for n in re.findall(r"> Art\. (\d+)", s.path)]
     assert articles == list(range(1, LAW_ARTICLES + 1)), articles
-    for question in load_questions(HERE / "questions.jsonl"):
-        if question.document:
-            matches = [
-                s for s in documents[question.document] if f" > {question.section}" in f" > {s.path}"
-            ]
-            assert len(matches) == 1, (question.id, [s.path for s in matches])
-            assert question.evidence in matches[0].body, question.id
+    # This table comes last in the file, although the page shows it in section 3.4.
+    [cities] = [s.path for s in documents["boletin-ipc-2026-11"] if "Santo Domingo 102,83 0,22%" in s.body]
+    assert "> 3.4 Variaciones por regiones y ciudades" in cities, cities
+    for question in itertools.chain(*map(load_questions, QUESTIONS)):
+        for number, section in enumerate(question.sections):
+            matches = [s for s in documents[question.document] if f" > {section}" in f" > {s.path}"]
+            assert len(matches) == 1, (question.id, section, [s.path for s in matches])
+            assert number or question.evidence in matches[0].body, question.id
 
 
 def main() -> None:
@@ -60,7 +64,9 @@ def main() -> None:
                 connection, client, "oficial", source["slug"], source["title"], documents[source["slug"]]
             )
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
-    measure(load_questions(HERE / "questions.jsonl"))
+    for file in QUESTIONS:
+        print(f"\n== {file.name}")
+        measure(load_questions(file))
 
 
 if __name__ == "__main__":

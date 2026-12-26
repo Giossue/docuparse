@@ -9,9 +9,9 @@ from docuparse.database import connect_admin
 from docuparse.ingest import SectionInput, put_document
 from tests.conftest import TEST_DATABASE
 
-TABLES = ["client", "collection", "document", "section", "term"]
+TABLES = ["client", "collection", "document", "section", "term", "stem"]
 SCORES = """
-    SELECT id, search_text <@> to_bm25query('garantia del motor', 'docuparse.section_bm25') AS score
+    SELECT id, section <@> bm25_query('docuparse.section_bm25', bm25_field('search_text', 'garantia motor')) AS score
     FROM docuparse.section ORDER BY score LIMIT 20
 """
 RESULTS = "SELECT * FROM docuparse.search_sections(ARRAY['garantía del motor', 'lisuadora'], 20)"

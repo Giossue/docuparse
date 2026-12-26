@@ -77,6 +77,23 @@ def test_a_typo_in_the_key_word_is_not_buried_by_common_words(db, clients):
     assert ("ley", "Portabilidad") in find(db, "derecho a la portavilidad")[:3]
 
 
+@pytest.mark.parametrize(
+    "part, expected",
+    [("0600", ["Licuadora Brisa 600"]), ("LIC0600", ["Licuadora Brisa 600"]), ("lic-06", ["Licuadora Brisa 600"]),
+     ("-0180", ["Mesa Roble Alto"]), ("999", [])],
+)
+def test_part_of_a_code_finds_its_product(agent, part, expected):
+    assert [path for _, path in find(agent("casa-nogal"), part)][:1] == expected
+
+
+def test_a_code_mixing_parts_of_others_is_not_taken_as_known(agent):
+    connection = agent("casa-nogal")
+    query = "SELECT word, suggestion FROM docuparse.corrections(%s)"
+    assert connection.execute(query, ("MES-0180",)).fetchall() == []
+    assert connection.execute(query, ("SES-0180",)).fetchall() == [("ses-0180", "mes-0180")]
+    assert connection.execute(query, ("LIC-0180",)).fetchall() != []
+
+
 def test_known_words_are_never_corrected(agent):
     connection = agent("casa-nogal")
     assert connection.execute(
@@ -118,6 +135,7 @@ def test_bm25_index_is_usable_through_row_security(agent):
     connection.execute("SET LOCAL enable_sort = off")  # Small tables are otherwise read in full
     plan = connection.execute(
         "EXPLAIN SELECT id FROM docuparse.section"
-        " ORDER BY search_text <@> to_bm25query('garantia', 'docuparse.section_bm25') LIMIT 5"
+        " ORDER BY section <@> bm25_query('docuparse.section_bm25', bm25_field('search_text', 'garantia'))"
+        " LIMIT 5"
     ).fetchall()
     assert any("Index Scan using section_c" in line for (line,) in plan)

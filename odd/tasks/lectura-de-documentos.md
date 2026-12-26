@@ -26,7 +26,7 @@
 - [x] **T3** Evaluación con los documentos oficiales · S2
 - [ ] **T4** Excel como datos consultables · S9
 - [ ] **T5** Word · S10
-- [ ] **T6** Ordenar el texto por su posición en la página · S11
+- [x] **T6** Ordenar el texto por su posición en la página · S11
 
 ## Log
 
@@ -41,3 +41,4 @@
 - **L9** 2026-12-26, variante B con los documentos oficiales: 19 de 20 respuestas correctas, 5 de 6 coloquiales, y se abstiene en 2 de 2. Una sola pasada con Claude Sonnet 5.6: 8,7 s, unos 13.000 tokens de entrada y 0,03 USD de media a precio de API. Datos en `evals/results/2026-12-26-agent-official.jsonl`.
 - **L10** El fallo (E18, "¿dónde se puso más caro todo este mes?") encontró la sección correcta, pero no la tabla con las cifras por ciudad: el lector la había colocado en la 3.6. De ahí sale S11. "Este mes" también era ambiguo, porque el boletín es de noviembre.
 - **L11** En 4 de las 20 respuestas la cita no coincide letra por letra con el texto, aunque el fragmento sí existe. En E01 y E19 el modelo reproduce casi todo el pasaje; el PDF contiene erratas como "ínteroperable". Una verificación de citas útil tendrá que tolerar diferencias pequeñas y señalarlas.
+- **L12** 2026-12-26: las líneas se ordenan por su posición, columna a columna. La Tabla 5 queda en la 3.4 y la ley sale idéntica, sección por sección. Las tablas siguen siendo texto corrido.
