@@ -1,0 +1,67 @@
+"""Read the evaluation corpus and its questions."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+
+@dataclass(frozen=True)
+class Section:
+    client: str
+    document: str
+    path: str  # Headings below the document title, joined with " > "
+    title: str  # Document title
+    body: str
+
+
+@dataclass(frozen=True)
+class Question:
+    id: str
+    client: str
+    kind: str
+    text: str
+    document: str | None
+    section: str | None
+    evidence: str | None
+
+
+def parse_markdown(client: str, document: str, text: str) -> list[Section]:
+    title = ""
+    headings: list[str] = []
+    body: list[str] = []
+    sections: list[Section] = []
+
+    def flush() -> None:
+        content = "\n".join(body).strip()
+        if content:
+            sections.append(Section(client, document, " > ".join(headings), title, content))
+        body.clear()
+
+    for line in text.splitlines():
+        marks, _, heading = line.partition(" ")
+        if marks and set(marks) == {"#"} and heading:
+            flush()
+            level = len(marks)
+            if level == 1:
+                title, headings = heading.strip(), []
+            else:
+                headings = [*headings[: level - 2], heading.strip()]
+        else:
+            body.append(line)
+    flush()
+    return sections
+
+
+def load_sections() -> list[Section]:
+    return [
+        section
+        for file in sorted((ROOT / "corpus").glob("*/*.md"))
+        for section in parse_markdown(file.parent.name, file.stem, file.read_text("utf-8"))
+    ]
+
+
+def load_questions() -> list[Question]:
+    lines = (ROOT / "questions.jsonl").read_text("utf-8").splitlines()
+    return [Question(**json.loads(line)) for line in lines if line.strip()]

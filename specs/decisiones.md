@@ -1,0 +1,18 @@
+# Decisiones
+
+Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
+
+| # | Decisión | Estado | Motivo |
+|---|---|---|---|
+| 1 | PostgreSQL como único almacén | aceptada | Es la premisa del proyecto |
+| 2 | Sin APIs de IA fuera del agente | aceptada | Es la premisa del proyecto |
+| 3 | La memoria de búsquedas es la primera apuesta | aceptada | Es la idea más diferenciadora y la más incierta |
+| 4 | PostgreSQL 18 | aceptada | Compatible con las extensiones elegidas |
+| 5 | `pg_textsearch` para BM25 | aceptada | El ranking nativo no usa estadísticas globales. Licencia PostgreSQL. Con servidor propio se puede instalar |
+| 6 | `pg_trgm`, `unaccent` y `ltree` | aceptada | Cubren errores de tipeo, acentos y jerarquía. Vienen con Postgres |
+| 7 | Particionar por cliente | propuesta | Las estadísticas de `pg_textsearch` incluyen filas ocultas por RLS, pero son locales a cada partición |
+| 8 | Docling para extraer documentos | propuesta | Funciona en local y conserva la estructura |
+| 9 | `pgvector` apagado por defecto | propuesta | Solo se activa si la evaluación lo justifica |
+| 10 | Servidor propio | aceptada | El usuario ya dispone de uno. El desarrollo es local; desplegar requiere su autorización expresa |
+| 11 | Python | aceptada | Docling es una librería de Python |
+| 12 | Evaluar con una tienda y una academia ficticias | aceptada | No hay documentos reales todavía, y el aislamiento necesita dos clientes |
