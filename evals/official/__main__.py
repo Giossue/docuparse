@@ -26,9 +26,12 @@ def fetch(source: dict) -> Path:
         CACHE.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(source["url"], headers={"User-Agent": "docuparse-evals"})
         with urllib.request.urlopen(request, timeout=60) as response:
-            file.write_bytes(response.read())
-    if hashlib.sha256(file.read_bytes()).hexdigest() != source["sha256"]:
-        raise SystemExit(f"{file} is not the expected edition. The publisher may have replaced it.")
+            content = response.read()
+        if hashlib.sha256(content).hexdigest() != source["sha256"]:
+            raise SystemExit(f"{source['url']} is not the expected edition: the publisher replaced it")
+        partial = file.with_suffix(".part")
+        partial.write_bytes(content)
+        partial.replace(file)
     return file
 
 
@@ -47,7 +50,7 @@ def check(documents: dict[str, list[SectionInput]]) -> None:
 
 def main() -> None:
     sources = json.loads((HERE / "sources.json").read_text("utf-8"))
-    documents = {source["slug"]: read_pdf(fetch(source)) for source in sources}
+    documents = {source["slug"]: read_pdf(fetch(source)).sections for source in sources}
     check(documents)
     print(f"{LAW_ARTICLES} of {LAW_ARTICLES} articles found, {sum(map(len, documents.values()))} sections\n")
     with connect_admin() as connection:

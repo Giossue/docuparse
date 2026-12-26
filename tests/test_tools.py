@@ -19,7 +19,7 @@ def long_document(db, clients):
     put_document(
         db, clients["casa-nogal"], "general", "largo", "Largo", [SectionInput("Extensa", body), *sections]
     )
-    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
     (section,) = db.execute("SELECT id FROM docuparse.section WHERE path = 'Extensa'").fetchone()
     return section, body
 
@@ -74,7 +74,7 @@ def test_very_long_words_are_not_an_error(db, clients):
     word = "a" * 290
     put_document(db, clients["casa-nogal"], "general", "x", "X", [SectionInput("A", f"{word}b {'a' * 60}")])
     db.execute("SELECT docuparse.refresh_terms(%s)", (clients["casa-nogal"],))
-    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
     assert json.loads(tools.search(db, [word]))["results"] == []
 
 
@@ -118,7 +118,7 @@ def test_mcp_server_offers_only_read_only_tools_and_no_client_argument(clients):
     client = clients["casa-nogal"]
 
     async def check():
-        async with Client(build_server(client, client_password(client), TEST_DATABASE)) as mcp:
+        async with Client(build_server(client, client_password(client, TEST_DATABASE), TEST_DATABASE)) as mcp:
             listed = (await mcp.list_tools()).tools
             assert {tool.name for tool in listed} == {"search", "read"}
             assert all(tool.annotations.read_only_hint for tool in listed)
@@ -134,3 +134,11 @@ def test_mcp_server_offers_only_read_only_tools_and_no_client_argument(clients):
             assert failed.is_error and "queries must have" in failed.content[0].text
 
     anyio.run(check)
+
+
+@pytest.mark.parametrize("matches, more", [(tools.MAX_CANDIDATES, None), (tools.MAX_CANDIDATES + 1, True)])
+def test_more_only_appears_when_there_are_more(db, clients, matches, more):
+    sections = [SectionInput(f"S{n}", "ornitorrinco") for n in range(matches)]
+    put_document(db, clients["casa-nogal"], "general", "x", "X", sections)
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
+    assert json.loads(tools.search(db, ["ornitorrinco"])).get("more") is more

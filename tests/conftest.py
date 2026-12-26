@@ -1,4 +1,5 @@
 import os
+import re
 
 import pytest
 
@@ -8,7 +9,7 @@ from evals.corpus import ingest
 
 # Set another name to run several copies of the suite at once.
 TEST_DATABASE = os.environ.get("DOCUPARSE_TEST_DATABASE", "docuparse_test")
-if not TEST_DATABASE.startswith("docuparse_test"):
+if not re.fullmatch(r"docuparse_test(_[a-z0-9]+)?", TEST_DATABASE):
     raise RuntimeError(f"Refusing to recreate {TEST_DATABASE!r}: it is not a test database")
 
 
@@ -40,7 +41,7 @@ def agent(clients):
 
     def connect(slug: str):
         client = clients[slug]
-        opened.append(connect_client(client, client_password(client), TEST_DATABASE))
+        opened.append(connect_client(client, client_password(client, TEST_DATABASE), TEST_DATABASE))
         return opened[-1]
 
     yield connect

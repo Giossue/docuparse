@@ -80,15 +80,18 @@ def search(
             "text": " ".join([*queries, *(suggestion for _, suggestion in fixes)]),
             "queries": list(queries),
             "snippet": SNIPPET_LENGTH,
-            "limit": MAX_CANDIDATES,
+            "limit": MAX_CANDIDATES + 1,
             "documents": list(documents) if documents is not None else None,
             "collections": list(collections) if collections is not None else None,
         },
     ).fetchall()
 
+    more = len(rows) > MAX_CANDIDATES
+    rows = rows[:MAX_CANDIDATES]
+
     # Reserve room for the widest possible count, then fill with whole entries only.
     response: dict = {"results": [], "omitted": len(rows)}
-    if len(rows) == MAX_CANDIDATES:
+    if more:
         response["more"] = True
     corrections: dict[str, str] = {}
     for word, suggestion in fixes:

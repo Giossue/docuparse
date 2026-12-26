@@ -1,6 +1,6 @@
 # Correcciones de la revisión
 
-- **Estado:** cerrada
+- **Estado:** cerrada (dos rondas)
 - **Rama:** `odd-y-revision`
 
 ## Specs
@@ -33,3 +33,6 @@
 - **L2** Prueba en vacío: "administración" no aparecía en ningún documento, así que su prueba comparaba dos listas vacías. Ahora usa un documento que la contiene.
 - **L3** Evidencia: 131 pruebas. Quitar cada corrección de S1, S2, S5 o S7 hace fallar su prueba.
 - **L4** Los roles de Postgres son comunes a todo el servidor: dos instalaciones en el mismo servidor compartirían los roles de sus clientes. Usa un servidor por instalación.
+- **L5** Segunda ronda, PR #2: 29 avisos. Corregidos, con prueba: roles con el nombre de la base (sustituye a L4), documentos que se borraban al releer un PDF sin contenido, archivos que se pisaban por tener el mismo nombre, páginas sin texto que se perdían sin avisar, PDF dañados a mitad de lectura, títulos legales en minúsculas, anexos que reinician la numeración, cabeceras en documentos de dos páginas y `more` cuando no había más resultados.
+- **L6** Aplazado: aislar el lector de PDF en un proceso sin acceso a la base (requisito antes de aceptar archivos de terceros) y las cargas fuera de orden. No se corrige: compatibilidad con servidores antiguos y bloqueos de migración, porque aún no hay instalaciones; ni ejecutar dos evaluaciones a la vez sobre el mismo archivo.
+- **L7** Falsos positivos: "inyección SQL" en `clients.py`, que ya escapa identificadores y literales, y "inyección de comandos" en `evals/agent.py`, que no usa un intérprete. Los avisos sobre rutas de `AGENTS.md` se referían a `main`; este cambio ya las actualiza.

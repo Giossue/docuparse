@@ -2,6 +2,7 @@ import pytest
 
 from docuparse.clients import client_role
 from docuparse.ingest import SectionInput, put_document
+from tests.conftest import TEST_DATABASE
 
 FIND = """
     SELECT document.slug, section.path
@@ -36,7 +37,7 @@ def test_accents_do_not_change_results(agent, accented, plain):
 def test_administracion_is_found_with_or_without_accent_and_in_plural(db, clients, query):
     sections = [SectionInput("Trámites", "Las administraciones públicas responden en un mes.")]
     put_document(db, clients["casa-nogal"], "general", "tramites", "Guía", sections)
-    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
     assert find(db, query) == [("tramites", "Trámites")]
 
 
@@ -72,7 +73,7 @@ def test_a_typo_in_the_key_word_is_not_buried_by_common_words(db, clients):
     sections.append(SectionInput("Portabilidad", "Derecho a la portabilidad de los datos."))
     put_document(db, clients["casa-nogal"], "general", "ley", "Ley", sections)
     db.execute("SELECT docuparse.refresh_terms(%s)", (clients["casa-nogal"],))
-    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
     assert ("ley", "Portabilidad") in find(db, "derecho a la portavilidad")[:3]
 
 

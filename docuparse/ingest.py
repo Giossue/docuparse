@@ -26,7 +26,8 @@ def put_document(
 
     Call `docuparse.refresh_terms(client)` once after a batch.
     """
-    content = json.dumps([title, [list(section) for section in sections]], ensure_ascii=False)
+    parts = [[s.path, s.body, *([s.pages] if s.pages else [])] for s in sections]
+    content = json.dumps([title, parts], ensure_ascii=False)
     digest = hashlib.sha256(content.encode()).digest()
     with connection.transaction():
         (collection_id,) = connection.execute(

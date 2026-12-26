@@ -29,20 +29,26 @@ def main() -> int:
     failed = False
     with connect_admin() as connection:
         client = ensure_client(connection, options.client)
+        added: dict[str, Path] = {}
         for file in options.files:
+            slug = make_slug(file.stem)
             try:
+                if slug in added:
+                    raise UnreadableDocument(f"{file}: would replace {added[slug]}; rename one of them")
                 if file.suffix.lower() != ".pdf":
                     raise UnreadableDocument(f"{file.name}: only PDF files are supported for now")
-                sections = read_pdf(file)
+                sections, pages_without_text = read_pdf(file)
             except (UnreadableDocument, OSError) as error:
                 print(f"error: {error}", file=sys.stderr)
                 failed = True
                 continue
+            added[slug] = file
             title = options.title or file.stem
-            changed = put_document(
-                connection, client, options.collection, make_slug(file.stem), title, sections
-            )
+            changed = put_document(connection, client, options.collection, slug, title, sections)
             print(f"{file.name}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
+            if pages_without_text:
+                pages = ", ".join(map(str, pages_without_text))
+                print(f"warning: {file.name}: no text on pages {pages}, blank or scanned", file=sys.stderr)
         connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
     return int(failed)
 

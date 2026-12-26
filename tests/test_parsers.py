@@ -26,7 +26,8 @@ Ar. 3.- Errata.- El original escribe mal la abreviatura.
 Sección I
 REGLAS
 Artículo 4.- Sin nombre propio en este artículo
-Art. 5.- Plazos.- Según el
+Art. 5.- Plazos.- Según las
+disposiciones de las leyes
 Art. 12 de otra ley, son diez días.
 Art. 6.- Final.- Fin.
 DISPOSICIONES REFORMATORIAS
@@ -56,6 +57,46 @@ def test_law_is_split_by_its_own_articles():
     assert "Capítulo II de esta ley se aplica también." in sections[2].body
     assert "Art. 12 de otra ley" in sections[5].body
     assert "Art. 7.- Ajeno" in sections[7].body
+
+
+def test_headings_in_lower_case_and_annexes_are_recognized():
+    text = """\
+Capítulo I
+Disposiciones generales
+Art. 1.- Objeto.- Uno.
+Capítulo II Derechos de las personas
+Art. 2.- Acceso.- Dos.
+Art. 3.- Olvido.- Tres.
+Art. 4.- Quejas.- Tres.
+Art. 5.- Plazos.- Tres.
+Disposiciones Reformatorias
+Primera.- Cámbiese:
+Art. 1.- Ajeno.- Otra ley.
+Título II
+Anexo de tarifas
+Art. 1.- Tarifas.- Cuatro.
+Art. 2.- Pagos.- Cinco.""".splitlines()
+    assert [s.path for s in split_sections([Line(1, line) for line in text])] == [
+        "Capítulo I. Disposiciones generales > Art. 1. Objeto",
+        "Capítulo II. Derechos de las personas > Art. 2. Acceso",
+        "Capítulo II. Derechos de las personas > Art. 3. Olvido",
+        "Capítulo II. Derechos de las personas > Art. 4. Quejas",
+        "Capítulo II. Derechos de las personas > Art. 5. Plazos",
+        "Disposiciones Reformatorias > Primera",
+        "Título II. Anexo de tarifas > Art. 1. Tarifas",
+        "Título II. Anexo de tarifas > Art. 2. Pagos",
+    ]
+
+
+def test_headers_are_removed_from_two_page_documents():
+    lines = [Line(n, t) for n in (1, 2) for t in ("Empresa S.A.", f"Texto propio {'ab'[n - 1]}.", f"Hoja {n}")]
+    assert [s.body for s in split_sections(lines)] == ["Texto propio a.", "Texto propio b."]
+
+
+def test_pages_without_text_are_listed(tmp_path):
+    file = tmp_path / "mixto.pdf"
+    file.write_bytes(make_pdf([[("Una página con bastante texto para que el documento entero supere el mínimo exigido.", 10)], [], []]))
+    assert read_pdf(file).pages_without_text == [2, 3]
 
 
 def test_every_line_of_a_law_is_kept():
@@ -98,7 +139,7 @@ def test_pdf_without_structure_has_one_section_per_page(tmp_path):
         for number, name in enumerate(numbers, 1)
     ]
     file.write_bytes(make_pdf(pages))
-    sections = read_pdf(file)
+    sections = read_pdf(file).sections
     assert [(s.path, s.pages) for s in sections] == [(f"Página {n}", (n, n)) for n in range(1, 5)]
     assert sections[1].body.startswith("Línea a de la hoja dos.")
     assert not any("Empresa" in s.body or "Página" in s.body for s in sections)
@@ -106,7 +147,12 @@ def test_pdf_without_structure_has_one_section_per_page(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "content, reason", [(b"not a pdf", "damaged"), (make_pdf([[], [("hola", 10)]]), "OCR")]
+    "content, reason", [
+        (b"not a pdf", "damaged"),
+        (make_pdf([[], [("hola", 10)]]), "OCR"),
+        (make_pdf([]), "damaged|OCR"),
+        (make_pdf([[("Cabecera repetida de la empresa", 10)]] * 4), "besides headers"),
+    ],
 )
 def test_unreadable_files_say_why(tmp_path, content, reason):
     file = tmp_path / "malo.pdf"
@@ -126,7 +172,7 @@ def test_oversized_files_are_rejected_before_opening(tmp_path, monkeypatch):
 def test_tools_show_the_pages(db, clients):
     sections = split_sections([Line(1 + number // 8, text) for number, text in enumerate(LAW)])
     put_document(db, clients["casa-nogal"], "general", "ley", "Ley", sections)
-    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'])}")
+    db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
     found = json.loads(tools.search(db, ["decisión basada en máquinas"], documents=["ley"]))["results"][0]
     assert found["pages"] == "1-2"
     assert json.loads(tools.read(db, found["id"]))["pages"] == "1-2"
@@ -135,13 +181,15 @@ def test_tools_show_the_pages(db, clients):
 def test_command_adds_what_it_can_and_reports_the_rest(clients, tmp_path, monkeypatch, capsys):
     (tmp_path / "Guía Útil.pdf").write_bytes(make_pdf([[("Horario de verano de la oficina central.", 10)]]))
     (tmp_path / "nota.txt").write_text("hola")
-    files = [str(tmp_path / "nota.txt"), str(tmp_path / "Guía Útil.pdf")]
+    (tmp_path / "guia-util.pdf").write_bytes(make_pdf([[("Otro documento con el mismo nombre.", 10)]]))
+    files = [str(tmp_path / name) for name in ("nota.txt", "Guía Útil.pdf", "guia-util.pdf")]
     monkeypatch.setattr(add, "connect_admin", lambda: connect_admin(TEST_DATABASE))
     monkeypatch.setattr("sys.argv", ["add", "--client", "academia-faro", *files])
     try:
         assert add.main() == 1
         output = capsys.readouterr()
         assert "nota.txt: only PDF" in output.err and "Guía Útil.pdf: 1 sections" in output.out
+        assert "would replace" in output.err
         with connect_admin(TEST_DATABASE) as connection:
             stored = connection.execute("SELECT title FROM docuparse.document WHERE slug = 'guia-util'")
             assert stored.fetchall() == [("Guía Útil",)]

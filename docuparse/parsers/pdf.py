@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
+from typing import NamedTuple
 
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
@@ -48,7 +49,12 @@ def _page_lines(page: pdfium.PdfPage, number: int) -> Iterator[Line]:
         yield Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0] if sizes else 0)
 
 
-def read_pdf(file: Path) -> list[SectionInput]:
+class PdfContent(NamedTuple):
+    sections: list[SectionInput]
+    pages_without_text: list[int]  # Blank or scanned
+
+
+def read_pdf(file: Path) -> PdfContent:
     if file.stat().st_size > MAX_BYTES:
         raise UnreadableDocument(f"{file.name} is larger than {MAX_BYTES // 1_000_000} MB")
     try:
@@ -61,8 +67,16 @@ def read_pdf(file: Path) -> list[SectionInput]:
         if len(document) > MAX_PAGES:
             raise UnreadableDocument(f"{file.name} has more than {MAX_PAGES} pages")
         lines = [line for number, page in enumerate(document, 1) for line in _page_lines(page, number)]
-        if sum(len(line.text) for line in lines) < MIN_CHARACTERS_PER_PAGE * len(document):
+        written = Counter()
+        for line in lines:
+            written[line.page] += len(line.text)
+        if written.total() < MIN_CHARACTERS_PER_PAGE * max(len(document), 1):
             raise UnreadableDocument(f"{file.name} has almost no text: it is probably scanned and needs OCR")
-        return split_sections(lines)
+        sections = split_sections(lines)
+        if not sections:
+            raise UnreadableDocument(f"{file.name} has no text besides headers and footers")
+        return PdfContent(sections, [n for n in range(1, len(document) + 1) if not written[n]])
+    except pdfium.PdfiumError as error:
+        raise UnreadableDocument(f"{file.name} is damaged") from error
     finally:
         document.close()

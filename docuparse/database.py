@@ -2,7 +2,7 @@
 
 import psycopg
 
-from docuparse.clients import client_role, provision
+from docuparse.clients import DATABASE, client_role, provision
 from docuparse.settings import ROOT, settings
 
 
@@ -18,14 +18,14 @@ def _connect(user: str, password: str, database: str, **options) -> psycopg.Conn
     )
 
 
-def connect_admin(database: str = "docuparse", **options) -> psycopg.Connection:
+def connect_admin(database: str = DATABASE, **options) -> psycopg.Connection:
     """Owner connection: bypasses row security. Only for migrations and ingestion."""
     return _connect("docuparse", settings()["DOCUPARSE_DB_PASSWORD"], database, **options)
 
 
-def connect_client(client: int, password: str, database: str = "docuparse") -> psycopg.Connection:
+def connect_client(client: int, password: str, database: str = DATABASE) -> psycopg.Connection:
     """Read-only connection that sees a single client."""
-    return _connect(client_role(client), password, database, options="-c default_transaction_read_only=on")
+    return _connect(client_role(client, database), password, database, options="-c default_transaction_read_only=on")
 
 
 def migrate(connection: psycopg.Connection) -> list[str]:
