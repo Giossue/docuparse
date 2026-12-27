@@ -26,15 +26,18 @@ class Question:
     client: str
     kind: str
     text: str
-    document: str | None
+    document: str | list[str] | None  # A list goes in step with the sections
     section: str | list[str] | None  # Any of them answers it; the evidence is in the first
     evidence: str | None
     source: str | None = None  # Page that published the question
     answer: tuple[str | float, ...] = ()  # Figures and words a right answer must contain
 
     @property
-    def sections(self) -> list[str]:
-        return [self.section] if isinstance(self.section, str) else self.section or []
+    def places(self) -> list[tuple[str, str]]:
+        """Document and section of every valid answer."""
+        sections = [self.section] if isinstance(self.section, str) else self.section or []
+        documents = self.document if isinstance(self.document, list) else [self.document] * len(sections)
+        return list(zip(documents, sections, strict=True))
 
 
 def parse_markdown(client: str, document: str, text: str) -> list[Section]:

@@ -14,7 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 from array import array
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from pathlib import Path
 
 from docuparse.clients import client_password
@@ -60,7 +60,7 @@ class OpenAI:
     """Embeddings with a cache on disk, so repeating the comparison costs nothing."""
 
     def __init__(self, key: str, folder: Path):
-        self.key, self.tokens = key, 0
+        self.key, self.model, self.tokens = key, MODEL, 0
         self.file = folder / f"{MODEL}.jsonl"
         self.known: dict[str, str] = {}
         self.whole = not self.file.exists() or self.file.read_bytes()[-1:] in (b"", b"\n")
@@ -110,27 +110,41 @@ def by_similarity(question: Vector, sections: dict[int, list[Vector]]) -> list[i
     return sorted(best, key=lambda section: (-best[section], section))[:LISTED]
 
 
+def make_client() -> OpenAI:
+    key = settings().get("DOCUPARSE_OPENAI_API_KEY")
+    if not key:
+        sys.exit(f"Add DOCUPARSE_OPENAI_API_KEY=... to {config_file()} (Git ignores that file)")
+    return OpenAI(key, Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "docuparse" / "embeddings")
+
+
+def refuse_unknown(stored: Iterable[tuple[str, str]]) -> None:
+    if unknown := set(stored) - known_documents():
+        names = ", ".join(sorted(f"{client}/{document}" for client, document in unknown))
+        raise SystemExit(f"Nothing was sent. These documents are not part of the evaluation: {names}")
+
+
 def known_documents() -> set[tuple[str, str]]:
     """Client and document of everything that may leave this computer: the evaluation, and nothing else."""
-    sources = json.loads((ROOT / "official/sources.json").read_text("utf-8"))
-    return {(s.client, s.document) for s in load_sections()} | {("ecuador", source["slug"]) for source in sources}
+    known = {(section.client, section.document) for section in load_sections()}
+    for client, folder in (("ecuador", "official"), ("leyes", "hard")):
+        sources = json.loads((ROOT / folder / "sources.json").read_text("utf-8"))
+        known |= {(client, source["slug"]) for source in sources}
+    return known
 
 
-def compare(embed: Embed) -> dict[str, dict[str, dict[str, int | None]]]:
+def compare(embed: Embed, sets: dict[str, Path] | None = None) -> dict[str, dict[str, dict[str, int | None]]]:
     """Rank of the right section by set, method and question. None if it is not among the first ones."""
     with connect_admin() as admin:
         database = admin.info.dbname
         clients = dict(admin.execute("SELECT slug, id FROM docuparse.client").fetchall())
-        questions = {name: [q for q in load_questions(file) if q.document] for name, file in SETS.items()}
+        questions = {name: [q for q in load_questions(file) if q.document] for name, file in (sets or SETS).items()}
         used = {q.client for group in questions.values() for q in group}
         stored_documents = admin.execute(
             "SELECT client.slug, document.slug FROM docuparse.document JOIN docuparse.client ON client.id = client_id"
             " WHERE client.slug = ANY (%s)",
             (list(used),),
         ).fetchall()
-        if unknown := set(stored_documents) - known_documents():
-            names = ", ".join(sorted(f"{client}/{document}" for client, document in unknown))
-            raise SystemExit(f"Nothing was sent. These documents are not part of the evaluation: {names}")
+        refuse_unknown(stored_documents)
         rows = admin.execute(
             "SELECT section.client_id, section.id, slug, section.title || ' > ' || path, body FROM docuparse.section"
             " JOIN docuparse.document ON document.client_id = section.client_id AND document.id = document_id"
@@ -183,11 +197,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="JSON file for the rank of every question")
     options = parser.parse_args()
-    key = settings().get("DOCUPARSE_OPENAI_API_KEY")
-    if not key:
-        sys.exit(f"Add DOCUPARSE_OPENAI_API_KEY=... to {config_file()} (Git ignores that file)")
-    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "docuparse" / "embeddings"
-    client = OpenAI(key, cache)
+    client = make_client()
     results = compare(client)
     show(results)
     print(f"\n{client.tokens} tokens sent to {MODEL}")

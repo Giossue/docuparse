@@ -76,7 +76,9 @@ def search(
         WITH hit AS MATERIALIZED (
             SELECT * FROM docuparse.search_sections(%(queries)s, %(limit)s, %(documents)s, %(collections)s)
         ),
-        asked AS MATERIALIZED (SELECT docuparse.stems(%(text)s) AS stems)
+        asked AS MATERIALIZED (
+            SELECT docuparse.stems(concat_ws(' ', %(text)s, family)) AS stems FROM docuparse.related_words(%(text)s)
+        )
         SELECT section.id, document.slug, document.version, section.title || ' > ' || section.path,
                docuparse.snippet(section.body, asked.stems, %(snippet)s),
                octet_length(section.body), first_page, last_page, document.document_date,

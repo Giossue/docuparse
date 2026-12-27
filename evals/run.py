@@ -1,6 +1,7 @@
 """Variant A: each question sent once, as written, to the search tool. No agent involved."""
 
 import json
+import re
 from collections import defaultdict
 
 from docuparse import tools
@@ -9,11 +10,14 @@ from docuparse.database import connect_admin, connect_client
 from evals.corpus import Question, load_questions
 
 
+def is_section(section: str, path: str) -> bool:
+    """Whether a heading of the path is `section`, or starts with it: "Art. 17." but not "Art. 152" for 152.1."""
+    end = r"(?![\w.])" if section[-1].isalnum() else ""
+    return re.search(rf"(?:^| > ){re.escape(section)}{end}", path) is not None
+
+
 def is_expected(question: Question, result: dict) -> bool:
-    """The expected section is a whole heading, or the start of one such as "Art. 17."."""
-    return result["document"] == question.document and any(
-        f" > {section}" in result["path"] for section in question.sections
-    )
+    return any(result["document"] == document and is_section(section, result["path"]) for document, section in question.places)
 
 
 def measure(questions: list[Question]) -> None:

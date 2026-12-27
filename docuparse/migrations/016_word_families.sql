@@ -1,0 +1,7206 @@
+-- Verbs with the forms and nouns that Postgres gives different stems: devolver, devuelva, devolución.
+-- One family per line. Written by scripts/build_words.py from MorphyNet (https://github.com/kbatsuren/MorphyNet),
+-- by Khuyagbaatar Batsuren and others, extracted from Wiktionary. Unlike the rest of the project, this
+-- file is under CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+
+-- The same for every client: it comes from dictionaries, never from their documents.
+CREATE TABLE docuparse.word_group (
+    kind text NOT NULL CHECK (kind IN ('family', 'synonym')),
+    stems text[] NOT NULL
+);
+INSERT INTO docuparse.word_group (kind, stems)
+SELECT 'family', tsvector_to_array(to_tsvector('pg_catalog.spanish', words))
+FROM regexp_split_to_table($words$abacorar abacorare abacoraria abacorabamos abacorasemos
+abadernar abadernare abadernaria abadernabamos abadernasemos
+abajar abajare abajaria abajabamos abajasemos
+abalanzar abalance abalanza abalanzare abalanzaria abalanzabamos abalanzasemos
+abaldonar abaldonare abaldonaria abaldonabamos abaldonasemos
+abalear abalea abaleare abalearia abaleabamos abaleasemos
+abaluartar abaluartare abaluartaria abaluartabamos abaluartasemos
+abanar abanadura abanare abanaria abanabamos abanasemos
+abancalar abancalare abancalaria abancalabamos abancalasemos
+abanderar abanderare abanderaria abanderemos abanderabamos abanderasemos
+abanderizar abanderice abanderizare abanderizaria abanderizabamos abanderizasemos
+abandonar abandonare abandonaria abandonabamos abandonasemos
+abanicar file abanica abanique abanicare abanicaria abanicabamos abanicasemos
+abaratar abaratare abarataria abaratabamos abaratasemos
+abarbetar abarbetare abarbetaria abarbetabamos abarbetasemos
+abarcar abarcadura abarque abarcare abarcaria abarcabamos abarcasemos
+abarloar abarloa abarloare abarloaria abarloabamos abarloasemos
+abarquillar abarquillare abarquillaria abarquillabamos abarquillasemos
+abarracar abarraque abarracare abarracaria abarracabamos abarracasemos
+abarrar abarrare abarraria abarrabamos abarrasemos
+abarrotar abarrotare abarrotaria abarrotabamos abarrotasemos
+abastar abastare abastaria abastabamos abastasemos
+abastardar abastardare abastardaria abastardabamos abastardasemos
+abastecer abasteci abastezca abastecera abasteceria abasteciere abasteciesemos
+abastionar abastionare abastionaria abastionabamos abastionasemos
+abatanar abatanare abatanaria abatanabamos abatanasemos
+abatatar abatatare abatataria abatatabamos abatatasemos
+abatir abati abatis abatira abatiere abatiria abatiesemos
+abatojar abatojare abatojaria abatojabamos abatojasemos
+abdicar abdique abdicare abdicaria abdicabamos abdicasemos
+abducir abducción abduci abduje abducis abduzca abducira abdujera abdujese abduciria abdujeron
+abejear abejea abejeare abejearia abejeabamos abejeasemos
+abejonear abejonea abejoneare abejonearia abejoneabamos abejoneasemos
+abejorrear abejorrea abejorreare abejorrearia abejorreabamos abejorreasemos
+abeldar abielda abeldare abeldaria abeldabamos abeldasemos
+abemolar abemolare abemolaria abemolabamos abemolasemos
+aberrar aberrare aberraria aberrabamos aberrasemos
+abetunar abetunare abetunaria abetunabamos abetunasemos
+abigarrar abigarrare abigarraria abigarrabamos abigarrasemos
+abisagrar abisagrare abisagraria abisagrabamos abisagrasemos
+abismar abismare abismaria abismabamos abismasemos
+abjurar abjurare abjuraria abjurabamos abjurasemos
+ablacionar ablacionare ablacionaria ablacionabamos ablacionasemos
+ablandar ablandare ablandaria ablandabamos ablandasemos
+abluir ablui abluis abluira abluiria abluyera abluyese abluyeremos
+abnegar abnegare abnegaria abnegabamos abnegasemos
+abobar abobare abobaria abobabamos abobasemos
+abocar aboque abocare abocaria abocabamos abocasemos
+abocetar abocetare abocetaria abocetabamos abocetasemos
+abochornar abochornare abochornaria abochornabamos abochornasemos
+abocinar abocinare abocinaria abocinabamos abocinasemos
+abofar abofare abofaria abofabamos abofasemos
+abofetear abofetea abofeteare abofetearia abofeteabamos abofeteasemos
+abogar abogare abogaria abogabamos abogasemos
+abolir abolición aboli abolis abolira aboliere aboliria aboliesemos
+abollar abolladura abollare abollaria abollabamos abollasemos
+abombar abombare abombaria abombabamos abombasemos
+abominar abominare abominaria abominabamos abominasemos
+abonar abonare abonaria abonabamos abonasemos
+abordar abordaje abordare abordaria abordabamos abordasemos
+aborrecer aborreci aborrezca aborrecera aborreceria aborreciere aborreciesemos
+aborregar aborregare aborregaria aborregabamos aborregasemos
+abortar abortadura abortare abortaria abortabamos abortasemos
+abotagar abotagare abotagaria abotagabamos abotagasemos
+abotargar abotargare abotargaria abotargabamos abotargasemos
+abotonar abotonare abotonaria abotonabamos abotonasemos
+abovedar abovedare abovedaria abovedabamos abovedasemos
+aboyar aboyare aboyaria aboyabamos aboyasemos
+abracar abraque abracare abracaria abracabamos abracasemos
+abrasar abrasare abrasaria abrasabamos abrasasemos
+abrazar abrace abrazare abrazaria abrazabamos abrazasemos
+abrevar abrevare abrevaria abrevabamos abrevasemos
+abreviar abreviare abreviaria abreviabamos abreviasemos
+abribonar abribonare abribonaria abribonabamos abribonasemos
+abrigar abrigare abrigaria abrigabamos abrigasemos
+abrillantar abrillante abrillantare abrillantaria abrillantabamos abrillantasemos
+abrir abrimiento abra abre abri abro abran abras abren abres abris abierta abramos abriera abriese abrimos abriria abriste abriendo abrieron
+abrochar abrochare abrocharia abrochabamos abrochasemos
+abrogar abrogare abrogaria abrogabamos abrogasemos
+abroncar abronque abroncare abroncaria abroncabamos abroncasemos
+abrotonar abrotonare abrotonaria abrotonabamos abrotonasemos
+abrumar abrumare abrumaria abrumabamos abrumasemos
+absceder absceso abscedi abscedera abscederia abscediere abscediesemos
+absconder abscondi abscondera absconderia abscondiere abscondiesemos
+absolutizar absolutice absolutizare absolutizaria absolutizabamos absolutizasemos
+absolver absolución absolvi absuelta absuelva absolvera absolveria absolviere absolviesemos
+absorber absorbencia absorbi absorbera absorberia absorbiere absorbiesemos
+abstener abstención abstuve abstenga abstenia abstiene abstendra abstendria abstuviere abstuvieremos abstuviesemos
+absterger abstergi absterja abstergera abstergeria abstergiere abstergiesemos
+abstraer abstracción abstraia abstraje abstraera abstraiga abstraeria abstrajera abstrajese abstrajeron abstrayendo
+abuchear abuchea abucheare abuchearia abucheabamos abucheasemos
+abultar abultare abultaria abultabamos abultasemos
+abundar abundare abundaria abundabamos abundasemos
+abunolar abunuela abunolare abunolaria abunolabamos abunolasemos
+aburguesar aburguesare aburguesaria aburguesabamos aburguesasemos
+aburrir aburrición aburri aburris aburrira aburriere aburriria aburriesemos
+aburujar aburujare aburujaria aburujabamos aburujasemos
+abusar abusare abusaria abusabamos abusasemos
+acaballar acaballare acaballaria acaballabamos acaballasemos
+acabar acabare acabaria acababamos acabasemos
+acachetear acachetea acacheteare acachetearia acacheteabamos acacheteasemos
+academizar academice academizare academizaria academizabamos academizasemos
+acaecer acaecia acaezca acaecera acaeceria acaeciere
+acairelar acairelare acairelaria acairelabamos acairelasemos
+acalambrar acalambrare acalambraria acalambrabamos acalambrasemos
+acallar acallare acallaria acallabamos acallasemos
+acalmar acalmare acalmaria acalmabamos acalmasemos
+acalorar acalorare acaloraria acalorabamos acalorasemos
+acampanar acampanare acampanaria acampanabamos acampanasemos
+acampar acampare acamparia acampabamos acampasemos
+acanalar acanaladura acanalare acanalaria acanalabamos acanalasemos
+acanonear acanonea acanoneare acanonearia acanoneabamos acanoneasemos
+acantilar acantilare acantilaria acantilabamos acantilasemos
+acantonar acantonare acantonaria acantonabamos acantonasemos
+acaparar acapara acaparare acapararia acaparabamos acaparasemos
+acaramelar acaramelare acaramelaria acaramelabamos acaramelasemos
+acardenalar acardenalare acardenalaria acardenalabamos acardenalasemos
+acariciar acariciare acariciaria acariciabamos acariciasemos
+acarrear acarrea acarreare acarrearia acarreabamos acarreasemos
+acartonar acartonare acartonaria acartonabamos acartonasemos
+acastillar acastillare acastillaria acastillabamos acastillasemos
+acatar acatare acataria acatabamos acatasemos
+acatarrar acatarrare acatarraria acatarrabamos acatarrasemos
+acaudillar acaudillare acaudillaria acaudillabamos acaudillasemos
+acceder acceso accesión accedi accedera accederia accediere accediesemos
+accesar accesare accesaria accesabamos accesasemos
+accidentar accidentare accidentaria accidentabamos accidentasemos
+accionar accionare accionaria accionabamos accionasemos
+acechar acechare acecharia acechabamos acechasemos
+acedar acedare acedaria acedabamos acedasemos
+aceitar aceitare aceitaria aceitabamos aceitasemos
+acelerar acelerare aceleraria aceleremos acelerabamos acelerasemos
+acendrar acendrare acendraria acendrabamos acendrasemos
+acensar acensare acensaria acensabamos acensasemos
+acensuar acensuare acensuaria acensuabamos acensuasemos
+acentuar acentuare acentuaria acentuabamos acentuasemos
+acepillar acepillare acepillaria acepillabamos acepillasemos
+aceptar aceptare aceptaria aceptabamos aceptasemos
+acerar acerare aceraria acerabamos acerasemos
+acercar acerque acercare acercaria acercabamos acercasemos
+acerrojar acerrojare acerrojaria acerrojabamos acerrojasemos
+acertar acierta acertare acertaria acertabamos acertasemos
+acervar acervare acervaria acervabamos acervasemos
+acetar acetare acetaria acetabamos acetasemos
+acetificar acetifica acetifique acetificare acetificaria acetificabamos acetificasemos
+acezar acece acezare acezaria acezabamos acezasemos
+achacar achaque achacare achacaria achacabamos achacasemos
+achaflanar achaflanare achaflanaria achaflanabamos achaflanasemos
+achantar achantare achantaria achantabamos achantasemos
+achaparrar achaparrare achaparraria achaparrabamos achaparrasemos
+achatar achatare achataria achatabamos achatasemos
+achatarrar achatarrare achatarraria achatarrabamos achatarrasemos
+achicar achique achicare achicaria achicabamos achicasemos
+achicharrar achicharrare achicharraria achicharrabamos achicharrasemos
+achicopalar achicopalare achicopalaria achicopalabamos achicopalasemos
+achinar achinare achinaria achinabamos achinasemos
+achispar achispare achisparia achispabamos achispasemos
+achocolatar achocolatare achocolataria achocolatabamos achocolatasemos
+acholar acholare acholaria acholabamos acholasemos
+achorar achorare achoraria achorabamos achorasemos
+achuchar achuchare achucharia achuchabamos achuchasemos
+acibarar acibara acibarare acibararia acibarabamos acibarasemos
+acicalar acicaladura acicalare acicalaria acicalabamos acicalasemos
+acicatear acicatea acicateare acicatearia acicateabamos acicateasemos
+acidificar acidificación acidifique acidificare acidificaria acidificabamos acidificasemos
+acidular acidulare acidularia acidulabamos acidulasemos
+aciemar aciemare aciemaria aciemabamos aciemasemos
+acitronar acitronare acitronaria acitronabamos acitronasemos
+aclamar aclamare aclamaria aclamabamos aclamasemos
+aclarar aclarare aclararia aclarabamos aclarasemos
+aclimatar aclimatare aclimataria aclimatabamos aclimatasemos
+acobardar acobardare acobardaria acobardabamos acobardasemos
+acobijar acobijare acobijaria acobijabamos acobijasemos
+acoderar acoderare acoderaria acoderemos acoderabamos acoderasemos
+acoger acogi acoja acogera acogeria acogiere acogiesemos
+acogotar acogotare acogotaria acogotabamos acogotasemos
+acojinar acojinare acojinaria acojinabamos acojinasemos
+acojonar acojonare acojonaria acojonabamos acojonasemos
+acolar acolare acolaria acolabamos acolasemos
+acolchar acolchare acolcharia acolchabamos acolchasemos
+acolchonar acolchonare acolchonaria acolchonabamos acolchonasemos
+acolitar acolitare acolitaria acolitabamos acolitasemos
+acollar acollare acollaria acollabamos acollasemos
+acollarar acollara acollarare acollararia acollarabamos acollarasemos
+acometer acometi acometera acometeria acometiere acometiesemos
+acomodar acomodare acomodaria acomodabamos acomodasemos
+acompanar acompanare acompanaria acompanabamos acompanasemos
+acompasar acompase acompasare acompasaria acompasabamos acompasasemos
+acomplejar acomplejare acomplejaria acomplejabamos acomplejasemos
+acondicionar acondicionare acondicionaria acondicionabamos acondicionasemos
+aconductar aconductare aconductaria aconductabamos aconductasemos
+acongojar acongojare acongojaria acongojabamos acongojasemos
+aconsejar aconsejare aconsejaria aconsejabamos aconsejasemos
+acontecer acontecia acontezca acontecera aconteceria aconteciere
+acontentar acontentare acontentaria acontentabamos acontentasemos
+acopiar acopiare acopiaria acopiabamos acopiasemos
+acoplar acoplare acoplaria acoplabamos acoplasemos
+acoquinar acoquinare acoquinaria acoquinabamos acoquinasemos
+acorar acorare acoraria acorabamos acorasemos
+acorazar acorace acorazare acorazaria acorazabamos acorazasemos
+acordar acuerda acordare acordaria acordabamos acordasemos
+acordonar acordonare acordonaria acordonabamos acordonasemos
+acorralar acorralare acorralaria acorralabamos acorralasemos
+acorrer acorri acorrera acorreria acorriere acorriesemos
+acortar acortare acortaria acortabamos acortasemos
+acosar acosare acosaria acosabamos acosasemos
+acostar acuesta acostare acostaria acostabamos acostasemos
+acostumbrar acostumbrare acostumbraria acostumbrabamos acostumbrasemos
+acotar acotare acotaria acotabamos acotasemos
+acotejar acotejare acotejaria acotejabamos acotejasemos
+acotolar acotolare acotolaria acotolabamos acotolasemos
+acovachar acovachare acovacharia acovachabamos acovachasemos
+acrecentar acrecienta acrecentare acrecentaria acrecentabamos acrecentasemos
+acrecer acrecencia acreci acrezca acrecera acreceria acreciere acreciesemos
+acreditar acreditare acreditaria acreditabamos acreditasemos
+acreer acreencia acrei acreyo acreera acreeria acreyera acreyese acreyendo acreyeron
+acremar acremare acremaria acremabamos acremasemos
+acrianzar acriance acrianzare acrianzaria acrianzabamos acrianzasemos
+acribillar acribillare acribillaria acribillabamos acribillasemos
+acriminar acriminare acriminaria acriminabamos acriminasemos
+acrisolar acrisolare acrisolaria acrisolabamos acrisolasemos
+acristalar acristalare acristalaria acristalabamos acristalasemos
+activar activare activaria activabamos activasemos
+actualizar actualice actualizare actualizaria actualizabamos actualizasemos
+actuar actuación actuare actuaria actuabamos actuasemos
+acuantiar acuantiare acuantiaria acuantiabamos acuantiasemos
+acuarelar acuarelare acuarelaria acuarelabamos acuarelasemos
+acuartelar acuartelare acuartelaria acuartelabamos acuartelasemos
+acuatizar acuatizaje acuatice acuatizare acuatizaria acuatizabamos acuatizasemos
+acuchillar acuchillare acuchillaria acuchillabamos acuchillasemos
+acuciar acuciare acuciaria acuciabamos acuciasemos
+acudir acudi acudis acudira acudiere acudiria acudiesemos
+acuerpar acuerpare acuerparia acuerpabamos acuerpasemos
+acuitar acuitare acuitaria acuitabamos acuitasemos
+acular aculare acularia aculabamos aculasemos
+aculebrar aculebrare aculebraria aculebrabamos aculebrasemos
+aculturar aculturare aculturaria aculturabamos aculturasemos
+acumular acumulare acumularia acumulabamos acumulasemos
+acunar acunare acunaria acunabamos acunasemos
+acurrucar acurruque acurrucare acurrucaria acurrucabamos acurrucasemos
+acusar acusare acusaria acusabamos acusasemos
+adaguar adague adaguare adaguaria adaguabamos adaguasemos
+adamar adamare adamaria adamabamos adamasemos
+adamascar adamasque adamascare adamascaria adamascabamos adamascasemos
+adaptar adaptare adaptaria adaptabamos adaptasemos
+adarvar adarvare adarvaria adarvabamos adarvasemos
+adecentar adecentare adecentaria adecentabamos adecentasemos
+adecuar adecuare adecuaria adecuabamos adecuasemos
+adehesar adehesare adehesaria adehesabamos adehesasemos
+adelantar adelante adelantare adelantaria adelantabamos adelantasemos
+adelgazar adelgace adelgazare adelgazaria adelgazabamos adelgazasemos
+ademar ademare ademaria ademabamos ademasemos
+adentrar adentrare adentraria adentrabamos adentrasemos
+aderezar aderece aderezare aderezaria aderezabamos aderezasemos
+adestrar adiestra adestrare adestraria adestrabamos adestrasemos
+adeudar adeudare adeudaria adeudabamos adeudasemos
+adherir adherencia adheri adheris adhiera adhiras adhirio adherira adheriria adhiriere adhiriesemos
+adiar adiare adiaria adiabamos adiasemos
+adicionar adicionare adicionaria adicionabamos adicionasemos
+adiestrar adiestrare adiestraria adiestrabamos adiestrasemos
+adietar adietare adietaria adietabamos adietasemos
+adinerar adinerare adineraria adineremos adinerabamos adinerasemos
+adivinar adivinare adivinaria adivinabamos adivinasemos
+adjetivar adjetiva adjetivare adjetivaria adjetivabamos adjetivasemos
+adjudicar adjudicación adjudique adjudicare adjudicaria adjudicabamos adjudicasemos
+adjuntar adjuntare adjuntaria adjuntabamos adjuntasemos
+administrar administrare administraria administrabamos administrasemos
+admirar admirare admiraria admirabamos admirasemos
+admitir admisión admiti admitis admitira admitiere admitiria admitiesemos
+adobar adobare adobaria adobabamos adobasemos
+adocenar adocenare adocenaria adocenabamos adocenasemos
+adoctrinar adoctrinare adoctrinaria adoctrinabamos adoctrinasemos
+adolecer adoleci adolezca adolecera adoleceria adoleciere adoleciesemos
+adoptar adoptare adoptaria adoptabamos adoptasemos
+adoquinar adoquinare adoquinaria adoquinabamos adoquinasemos
+adorar adorare adoraria adorabamos adorasemos
+adormecer adormeci adormezca adormecera adormeceria adormeciere adormeciesemos
+adormilar adormilare adormilaria adormilabamos adormilasemos
+adormir adormi adormis aduerma aduerme adurmas adurmio adormira adormiria adurmiere adurmiesemos
+adornar adornare adornaria adornabamos adornasemos
+adosar adosare adosaria adosabamos adosasemos
+adquirir adquisición adquiri adquiera adquiere adquiris adquirira adquiriere adquiriria adquiriesemos
+adscribir adscripción adscribi adscrita adscribis adscripta adscribira adscribiere adscribiria adscribiesemos
+aducir aducción aduci aduje aducis aduzca aducira adujera adujese aduciria adujeron
+aduenar aduenare aduenaria aduenabamos aduenasemos
+adujar adujare adujaria adujabamos adujasemos
+adular adulare adularia adulabamos adulasemos
+adulterar adulterare adulteraria adulteremos adulterabamos adulterasemos
+adurir aduri aduris adurira aduriere aduriria aduriesemos
+advenir adveni advine advenga advenis adviene advendra advingas advendria adviniere advinieremos adviniesemos
+adverar adverare adveraria adverabamos adverasemos
+adversar adversare adversaria adversabamos adversasemos
+advertir advertencia adverti advertis advierta advirtas advirtio advertira advertiria advirtiere advirtiesemos
+advocar advoque advocare advocaria advocabamos advocasemos
+adyacer adyacencia adyaz adyaci adyaga adyazca adyazga adyacera adyaceria adyaciere adyaciesemos
+aerar aeración aerare aeraria aerabamos aerasemos
+aerografiar aerografiare aerografiaria aerografiabamos aerografiasemos
+aerotransportar aerotransportare aerotransportaria aerotransportabamos aerotransportasemos
+afanar afanare afanaria afanabamos afanasemos
+afantasmar afantasmare afantasmaria afantasmabamos afantasmasemos
+afear afeamiento afeare afearia afeabamos afeasemos
+afectar afectare afectaria afectabamos afectasemos
+afeitar afeitare afeitaria afeitabamos afeitasemos
+afelpar afelpare afelparia afelpabamos afelpasemos
+afeminar afeminare afeminaria afeminabamos afeminasemos
+aferrar afierra aferrare aferraria aferrabamos aferrasemos
+afianzar afiance afianzare afianzaria afianzabamos afianzasemos
+aficionar aficionare aficionaria aficionabamos aficionasemos
+afiebrar afiebrare afiebraria afiebrabamos afiebrasemos
+afilar afilare afilaria afilabamos afilasemos
+afiliar afiliare afiliaria afiliabamos afiliasemos
+afiligranar afiligranare afiligranaria afiligranabamos afiligranasemos
+afinar afinare afinaria afinabamos afinasemos
+afincar afinque afincare afincaria afincabamos afincasemos
+afirmar afirmare afirmaria afirmabamos afirmasemos
+aflamencar aflamenque aflamencare aflamencaria aflamencabamos aflamencasemos
+afligir aflicción afligi aflija afligis afligira afligiere afligiria afligiesemos
+aflojar aflojare aflojaria aflojabamos aflojasemos
+aflorar aflorare afloraria aflorabamos aflorasemos
+afluir afluencia aflui afluis afluira afluiria afluyera afluyese afluyeremos
+aforar afuera aforare aforaria aforabamos aforasemos
+aforrar aforrare aforraria aforrabamos aforrasemos
+afortunar afortunare afortunaria afortunabamos afortunasemos
+afrancesar afrancesare afrancesaria afrancesabamos afrancesasemos
+afrentar afrentare afrentaria afrentabamos afrentasemos
+africanizar africanice africanizare africanizaria africanizabamos africanizasemos
+afrontar afrontare afrontaria afrontabamos afrontasemos
+agachar agachare agacharia agachabamos agachasemos
+agarrar agarrare agarraria agarrabamos agarrasemos
+agarrotar agarrotare agarrotaria agarrotabamos agarrotasemos
+agasajar agasajare agasajaria agasajabamos agasajasemos
+agavillar agavillare agavillaria agavillabamos agavillasemos
+agazapar agazapare agazaparia agazapabamos agazapasemos
+agenciar agenciare agenciaria agenciabamos agenciasemos
+agendar agendare agendaria agendabamos agendasemos
+aggiornar aggiornare aggiornaria aggiornabamos aggiornasemos
+agigantar agigante agigantare agigantaria agigantabamos agigantasemos
+agilipollar agilipollare agilipollaria agilipollabamos agilipollasemos
+agilizar agilice agilizare agilizaria agilizabamos agilizasemos
+agitanar agitanare agitanaria agitanabamos agitanasemos
+agitar agitare agitaria agitabamos agitasemos
+aglomerar aglomerare aglomeraria aglomeremos aglomerabamos aglomerasemos
+aglutinar aglutinare aglutinaria aglutinabamos aglutinasemos
+agobiar agobiare agobiaria agobiabamos agobiasemos
+agonizar agonice agonizare agonizaria agonizabamos agonizasemos
+agorar aguera agorare agoraria agorabamos agorasemos
+agostar agostare agostaria agostabamos agostasemos
+agotar agotare agotaria agotabamos agotasemos
+agraciar agraciare agraciaria agraciabamos agraciasemos
+agradar agradare agradaria agradabamos agradasemos
+agradecer agradeci agradezca agradecera agradeceria agradeciere agradeciesemos
+agramar agramare agramaria agramabamos agramasemos
+agrandar agrandare agrandaria agrandabamos agrandasemos
+agravar agravare agravaria agravabamos agravasemos
+agraviar agraviare agraviaria agraviabamos agraviasemos
+agredir agresión agredi agredis agredira agrediere agrediria agrediesemos
+agregar agregare agregaria agregabamos agregasemos
+agremiar agremiare agremiaria agremiabamos agremiasemos
+agriar agriare agriaria agriabamos agriasemos
+agrietar agrietare agrietaria agrietabamos agrietasemos
+agringar agringare agringaria agringabamos agringasemos
+agrisar agrisare agrisaria agrisabamos agrisasemos
+agrumar agrumare agrumaria agrumabamos agrumasemos
+agrupar agrupare agruparia agrupabamos agrupasemos
+aguaitar aguaitare aguaitaria aguaitabamos aguaitasemos
+aguantar aguantare aguantaria aguantabamos aguantasemos
+aguapar aguapare aguaparia aguapabamos aguapasemos
+aguar aguaje aguadura aguen aguare aguaria aguabamos aguasemos
+aguardar aguardare aguardaria aguardabamos aguardasemos
+agudizar agudice agudizare agudizaria agudizabamos agudizasemos
+aguevar aguevare aguevaria aguevabamos aguevasemos
+aguijar aguijare aguijaria aguijabamos aguijasemos
+aguijonear aguijonea aguijoneare aguijonearia aguijoneabamos aguijoneasemos
+agujerar agujerare agujeraria agujeremos agujerabamos agujerasemos
+agujerear agujerea agujereare agujerearia agujereabamos agujereasemos
+agusanar agusanare agusanaria agusanabamos agusanasemos
+aguzar aguce aguzare aguzaria aguzabamos aguzasemos
+ahajar ahajare ahajaria ahajabamos ahajasemos
+ahechar ahechare ahecharia ahechabamos ahechasemos
+aherrojar aherrojare aherrojaria aherrojabamos aherrojasemos
+aherrumbrar aherrumbrare aherrumbraria aherrumbrabamos aherrumbrasemos
+ahijar ahijare ahijaria ahijabamos ahijasemos
+ahilar ahilare ahilaria ahilabamos ahilasemos
+ahincar ahinque ahincare ahincaria ahincabamos ahincasemos
+ahinojar ahinojare ahinojaria ahinojabamos ahinojasemos
+ahitar ahitare ahitaria ahitabamos ahitasemos
+ahogar ahogare ahogaria ahogabamos ahogasemos
+ahondar ahondare ahondaria ahondabamos ahondasemos
+ahorcar ahorcadura ahorque ahorcare ahorcaria ahorcabamos ahorcasemos
+ahormar ahormare ahormaria ahormabamos ahormasemos
+ahorquillar ahorquillare ahorquillaria ahorquillabamos ahorquillasemos
+ahorrar ahorrare ahorraria ahorrabamos ahorrasemos
+ahuciar ahuciare ahuciaria ahuciabamos ahuciasemos
+ahuecar ahueque ahuecare ahuecaria ahuecabamos ahuecasemos
+ahumar ahumare ahumaria ahumabamos ahumasemos
+ahusar ahusare ahusaria ahusabamos ahusasemos
+ahuyentar ahuyentare ahuyentaria ahuyentabamos ahuyentasemos
+airar airare airaria airabamos airasemos
+airear aireación airea aireare airearia aireabamos aireasemos
+aislar aislación aislamiento aislare aislaria aislabamos aislasemos
+ajar aja aje ajo ajan ajas ajen ajes ajaba ajada ajamos ajando ajaria ajaron ajaste ajemos
+ajardinar ajardinare ajardinaria ajardinabamos ajardinasemos
+ajetrear ajetrea ajetreare ajetrearia ajetreabamos ajetreasemos
+ajuarar ajuara ajuarare ajuararia ajuarabamos ajuarasemos
+ajuntar ajuntare ajuntaria ajuntabamos ajuntasemos
+ajustar ajustare ajustaria ajustabamos ajustasemos
+ajusticiar ajusticiare ajusticiaria ajusticiabamos ajusticiasemos
+alabar alabare alabaria alababamos alabasemos
+alabear alabea alabeare alabearia alabeabamos alabeasemos
+alaciar alaciare alaciaria alaciabamos alaciasemos
+alambicar alambica alambique alambicare alambicaria alambicabamos alambicasemos
+alambrar alambrare alambraria alambrabamos alambrasemos
+alampar alampare alamparia alampabamos alampasemos
+alancear alancea alanceare alancearia alanceabamos alanceasemos
+alardear alardea alardeare alardearia alardeabamos alardeasemos
+alargar alargare alargaria alargabamos alargasemos
+alarmar alarmare alarmaria alarmabamos alarmasemos
+albear albeare albearia albeabamos albeasemos
+albergar albergare albergaria albergabamos albergasemos
+alborear alborea alboreare alborearia alboreabamos alboreasemos
+alborecer alborecia alborezca alborecera alboreceria alboreciere
+alborotar alborotare alborotaria alborotabamos alborotasemos
+alborozar alboroce alborozare alborozaria alborozabamos alborozasemos
+alburear alburea albureare alburearia albureabamos albureasemos
+alcahuetear alcahuetea alcahueteare alcahuetearia alcahueteabamos alcahueteasemos
+alcalinizar alcalinice alcalinizare alcalinizaria alcalinizabamos alcalinizasemos
+alcanforar alcanforare alcanforaria alcanforabamos alcanforasemos
+alcantarillar alcantarillare alcantarillaria alcantarillabamos alcantarillasemos
+alcanzar alcance alcanzare alcanzaria alcanzabamos alcanzasemos
+alcoholar alcoholare alcoholaria alcoholabamos alcoholasemos
+alcoholizar alcoholice alcoholizare alcoholizaria alcoholizabamos alcoholizasemos
+alcorzar alcorce alcorzare alcorzaria alcorzabamos alcorzasemos
+alear aleación aleare alearia aleabamos aleasemos
+aleatorizar aleatorice aleatorizare aleatorizaria aleatorizabamos aleatorizasemos
+alebrestar alebrestare alebrestaria alebrestabamos alebrestasemos
+aleccionar aleccionare aleccionaria aleccionabamos aleccionasemos
+alechugar alechugare alechugaria alechugabamos alechugasemos
+alegar alegare alegaria alegabamos alegasemos
+alegorizar alegorice alegorizare alegorizaria alegorizabamos alegorizasemos
+alegrar alegrare alegraria alegrabamos alegrasemos
+alejar alejare alejaria alejabamos alejasemos
+alelar alelare alelaria alelabamos alelasemos
+alentar alienta alentare alentaria alentabamos alentasemos
+alertar alertare alertaria alertabamos alertasemos
+aletargar aletargare aletargaria aletargabamos aletargasemos
+aletear aletea aleteare aletearia aleteabamos aleteasemos
+alevantar alevante alevantare alevantaria alevantabamos alevantasemos
+alfabetizar alfabetice alfabetizare alfabetizaria alfabetizabamos alfabetizasemos
+alfalfar alfalfare alfalfaria alfalfabamos alfalfasemos
+alfombrar alfombrare alfombraria alfombrabamos alfombrasemos
+algodonar algodonare algodonaria algodonabamos algodonasemos
+alhajar alhajare alhajaria alhajabamos alhajasemos
+aliar aliare aliaria aliabamos aliasemos
+alicatar alicatare alicataria alicatabamos alicatasemos
+alienar alienare alienaria alienabamos alienasemos
+aligerar aligerare aligeraria aligeremos aligerabamos aligerasemos
+alijar alijare alijaria alijabamos alijasemos
+alijarar alijara alijarare alijararia alijarabamos alijarasemos
+alimentar alimentare alimentaria alimentabamos alimentasemos
+alinar alinare alinaria alinabamos alinasemos
+alindar alindare alindaria alindabamos alindasemos
+alinear alinea alineare alinearia alineabamos alineasemos
+alisar alisare alisaria alisabamos alisasemos
+alistar alistare alistaria alistabamos alistasemos
+alivianar alivianare alivianaria alivianabamos alivianasemos
+aliviar aliviare aliviaria aliviabamos aliviasemos
+allanar allanare allanaria allanabamos allanasemos
+allegar allegare allegaria allegabamos allegasemos
+almacenar almacenaje almacenare almacenaria almacenabamos almacenasemos
+almagrar almagrare almagraria almagrabamos almagrasemos
+almendrar almendrare almendraria almendrabamos almendrasemos
+almibarar almibara almibarare almibararia almibarabamos almibarasemos
+almidonar almidonare almidonaria almidonabamos almidonasemos
+almizclar almizclare almizclaria almizclabamos almizclasemos
+almohadillar almohadillare almohadillaria almohadillabamos almohadillasemos
+almohazar almohace almohazare almohazaria almohazabamos almohazasemos
+almorzar file almorce almuerce almuerza almorzare almorzaria almorzabamos almorzasemos
+alocar aloque alocare alocaria alocabamos alocasemos
+alojar alojare alojaria alojabamos alojasemos
+alongar aluenga alongare alongaria alongabamos alongasemos
+alquilar alquilare alquilaria alquilabamos alquilasemos
+alquitarar alquitara alquitarare alquitararia alquitarabamos alquitarasemos
+alquitranar alquitranare alquitranaria alquitranabamos alquitranasemos
+altear alteare altearia alteabamos alteasemos
+alterar alterare alteraria alterabamos alterasemos
+altercar alterque altercare altercaria altercabamos altercasemos
+alternar alternare alternaria alternabamos alternasemos
+aluciflipar aluciflipare alucifliparia aluciflipabamos aluciflipasemos
+alucinar alucinare alucinaria alucinabamos alucinasemos
+aludir alusión aludi aludis aludira aludiere aludiria aludiesemos
+alumbrar alumbrare alumbraria alumbrabamos alumbrasemos
+alunizar alunizaje alunice alunizare alunizaria alunizabamos alunizasemos
+aluzar aluce aluzare aluzaria aluzabamos aluzasemos
+alzar alzada alzamiento alce alza alzo file alcen alces alzan alzas audio alzaba alcemos alzamos alzando alzaria alzaron alzaste
+amacollar amacollare amacollaria amacollabamos amacollasemos
+amadrinar amadrinare amadrinaria amadrinabamos amadrinasemos
+amaestrar amaestrare amaestraria amaestrabamos amaestrasemos
+amagar amagare amagaria amagabamos amagasemos
+amainar amainare amainaria amainabamos amainasemos
+amaitinar amaitinare amaitinaria amaitinabamos amaitinasemos
+amalgamar amalgamare amalgamaria amalgamabamos amalgamasemos
+amamantar amamante amamantare amamantaria amamantabamos amamantasemos
+amanar amanare amanaria amanabamos amanasemos
+amancillar amancillare amancillaria amancillabamos amancillasemos
+amanecer amaneci amanezca amanecera amaneceria amaneciere amaneciesemos
+amansar amansare amansaria amansabamos amansasemos
+amanzanar amanzanare amanzanaria amanzanabamos amanzanasemos
+amar amada ama ame amo aman amas amen ames amaba amamos amando amaria amaron amaste amemos
+amarar amaraje amarare amararia amarabamos amarasemos
+amargar amargare amargaria amargabamos amargasemos
+amariconar amariconare amariconaria amariconabamos amariconasemos
+amarillear amarillea amarilleare amarillearia amarilleabamos amarilleasemos
+amarillecer amarilleci amarillezca amarillecera amarilleceria amarilleciere amarilleciesemos
+amarizar amarizaje amarice amarizare amarizaria amarizabamos amarizasemos
+amarrar amarraje amarradura amarrare amarraria amarrabamos amarrasemos
+amartelar amartelare amartelaria amartelabamos amartelasemos
+amartillar amartillare amartillaria amartillabamos amartillasemos
+amartizar amartizaje amartice amartizare amartizaria amartizabamos amartizasemos
+amasar amasare amasaria amasabamos amasasemos
+amasijar amasijare amasijaria amasijabamos amasijasemos
+ambicionar ambicionare ambicionaria ambicionabamos ambicionasemos
+ambientar ambientare ambientaria ambientabamos ambientasemos
+amblar ambladura ambla amble amblo amblan amblas amblen ambles amblaba amblada amblamos amblando amblaria amblaron amblaste amblemos
+ambular ambulare ambularia ambulabamos ambulasemos
+amedrentar amedrentare amedrentaria amedrentabamos amedrentasemos
+amelcochar amelcochare amelcocharia amelcochabamos amelcochasemos
+amenazar amenace amenazare amenazaria amenazabamos amenazasemos
+amenguar amengue amenguare amenguaria amenguabamos amenguasemos
+amenizar amenice amenizare amenizaria amenizabamos amenizasemos
+americanizar americanice americanizare americanizaria americanizabamos americanizasemos
+ameritar ameritare ameritaria ameritabamos ameritasemos
+amerizar amerizaje americe amerizare amerizaria amerizabamos amerizasemos
+ametrallar ametrallare ametrallaria ametrallabamos ametrallasemos
+amigar amigare amigaria amigabamos amigasemos
+amilanar amilanare amilanaria amilanabamos amilanasemos
+aminorar aminorare aminoraria aminorabamos aminorasemos
+amistar amistare amistaria amistabamos amistasemos
+amnistiar amnistiare amnistiaria amnistiabamos amnistiasemos
+amoblar amuebla amoblare amoblaria amoblabamos amoblasemos
+amodorrar amodorrare amodorraria amodorrabamos amodorrasemos
+amohinar amohinare amohinaria amohinabamos amohinasemos
+amojamar amojamare amojamaria amojamabamos amojamasemos
+amojonar amojonare amojonaria amojonabamos amojonasemos
+amolar amuela amolare amolaria amolabamos amolasemos
+amoldar amoldare amoldaria amoldabamos amoldasemos
+amonedar amonedare amonedaria amonedabamos amonedasemos
+amonestar amonestare amonestaria amonestabamos amonestasemos
+amontonar amontonare amontonaria amontonabamos amontonasemos
+amordazar amordace amordazare amordazaria amordazabamos amordazasemos
+amorrar amorrare amorraria amorrabamos amorrasemos
+amortajar amortajare amortajaria amortajabamos amortajasemos
+amortiguar amortigue amortiguare amortiguaria amortiguabamos amortiguasemos
+amortizar amortice amortizare amortizaria amortizabamos amortizasemos
+amoscar amosque amoscare amoscaria amoscabamos amoscasemos
+amostazar amostace amostazare amostazaria amostazabamos amostazasemos
+amotinar amotinare amotinaria amotinabamos amotinasemos
+amover amovi amueva amovera amoveria amoviere amoviesemos
+amparar amparare ampararia amparabamos amparasemos
+ampliar ampliación ampliare ampliaria ampliabamos ampliasemos
+amplificar amplificación amplifique amplificare amplificaria amplificabamos amplificasemos
+ampollar ampollare ampollaria ampollabamos ampollasemos
+amprar ampra ampre ampro ampran ampras ampren ampres ampraba amprada ampramos amprando ampraria ampraron ampraste ampremos
+amputar amputare amputaria amputabamos amputasemos
+amueblar amueblare amueblaria amueblabamos amueblasemos
+amurallar amurallare amurallaria amurallabamos amurallasemos
+amurrar amurrare amurraria amurrabamos amurrasemos
+amusgar amusgare amusgaria amusgabamos amusgasemos
+anadear anadea anadeare anadearia anadeabamos anadeasemos
+anadir anadi anadis anadira anadiere anadiria anadiesemos
+analizar analice analizare analizaria analizabamos analizasemos
+anarquizar anarquice anarquizare anarquizaria anarquizabamos anarquizasemos
+anatematizar anatematice anatematizare anatematizaria anatematizabamos anatematizasemos
+anchar ancha anche ancho anchan anchas anchen anches anchaba anchada anchamos anchando ancharia ancharon anchaste anchemos
+anclar anclaje ancla ancle anclo anclan anclas anclen ancles anclaba anclada anclamos anclando anclaria anclaron anclaste anclemos
+ancorar ancoraje ancorare ancoraria ancorabamos ancorasemos
+andaluzar andaluce andaluzare andaluzaria andaluzabamos andaluzasemos
+andamiar andamiaje andamiare andamiaria andamiabamos andamiasemos
+andar andada andadura anda ande ando andan andas anden andes andaba anduve andamos andando andaria andemos anduviere anduvieremos anduviesemos
+aneblar aniebla aneblare aneblaria aneblabamos aneblasemos
+anegar anegare anegaria anegabamos anegasemos
+anejar anejare anejaria anejabamos anejasemos
+anestesiar anestesiare anestesiaria anestesiabamos anestesiasemos
+anexar anexare anexaria anexabamos anexasemos
+anexionar anexionare anexionaria anexionabamos anexionasemos
+anglicanizar anglicanice anglicanizare anglicanizaria anglicanizabamos anglicanizasemos
+anglificar anglifica anglifique anglificare anglificaria anglificabamos anglificasemos
+angostar angostare angostaria angostabamos angostasemos
+angular angulare angularia angulabamos angulasemos
+angustiar angustiare angustiaria angustiabamos angustiasemos
+anhelar anhelare anhelaria anhelabamos anhelasemos
+anidar anidare anidaria anidabamos anidasemos
+anihilar anihilare anihilaria anihilabamos anihilasemos
+anillar anillare anillaria anillabamos anillasemos
+animalizar animalice animalizare animalizaria animalizabamos animalizasemos
+animar animare animaria animabamos animasemos
+aninar aninare aninaria aninabamos aninasemos
+aniquilar aniquilare aniquilaria aniquilabamos aniquilasemos
+anisar anisare anisaria anisabamos anisasemos
+anochecer anocheci anochezca anochecera anocheceria anocheciere anocheciesemos
+anodizar anodice anodizare anodizaria anodizabamos anodizasemos
+anonadar anonada anonadare anonadaria anonadabamos anonadasemos
+anonimizar anonimice anonimizare anonimizaria anonimizabamos anonimizasemos
+anorar anorare anoraria anorabamos anorasemos
+anotar anotare anotaria anotabamos anotasemos
+anoticiar anoticiare anoticiaria anoticiabamos anoticiasemos
+anquilosar anquilose anquilosare anquilosaria anquilosabamos anquilosasemos
+ansiar ansiare ansiaria ansiabamos ansiasemos
+antagonizar antagonice antagonizare antagonizaria antagonizabamos antagonizasemos
+anteceder antecedi antecedera antecederia antecediere antecediesemos
+antecoger antecogi antecoja antecogera antecogeria antecogiere antecogiesemos
+antedatar antedatare antedataria antedatabamos antedatasemos
+antedecir antedeci antedice antediga antedije antedira antedecis antedicha antediria antedijera antedijese antedijeron antediremos
+antepagar antepagare antepagaria antepagabamos antepagasemos
+antepasar antepase antepasare antepasaria antepasabamos antepasasemos
+anteponer anteposición antepuse anteponga anteponia antepondra antepuesta antepondria antepusiere antepusieremos antepusiesemos
+antevenir anteven anteveni antevine antevenga antevenis anteviene antevendra antevingas antevendria anteviniere antevinieremos anteviniesemos
+antever antevi antevea anteveia antevera anteveria anteviere antevisto anteviesemos
+anticipar anticipare anticiparia anticipabamos anticipasemos
+anticuar anticuare anticuaria anticuabamos anticuasemos
+antiguar antigue antiguare antiguaria antiguabamos antiguasemos
+antojar antojare antojaria
+antologar antologare antologaria antologabamos antologasemos
+antologizar antologice antologizare antologizaria antologizabamos antologizasemos
+antropizar antropice antropizare antropizaria antropizabamos antropizasemos
+antropomorfizar antropomorfice antropomorfizare antropomorfizaria antropomorfizabamos antropomorfizasemos
+anualizar anualice anualizare anualizaria anualizabamos anualizasemos
+anublar anublare anublaria anublabamos anublasemos
+anudar anudadura anudare anudaria anudabamos anudasemos
+anular anulare anularia anulabamos anulasemos
+anunciar anunciare anunciaria anunciabamos anunciasemos
+aojar aojare aojaria aojabamos aojasemos
+aovar aovare aovaria aovabamos aovasemos
+apabullar apabullare apabullaria apabullabamos apabullasemos
+apacentar apacienta apacentare apacentaria apacentabamos apacentasemos
+apachar apachare apacharia apachabamos apachasemos
+apachurrar apachurrare apachurraria apachurrabamos apachurrasemos
+apaciguar apacigue apaciguare apaciguaria apaciguabamos apaciguasemos
+apadrinar apadrinare apadrinaria apadrinabamos apadrinasemos
+apagar apagare apagaria apagabamos apagasemos
+apalabrar apalabrare apalabraria apalabrabamos apalabrasemos
+apalancar apalanque apalancare apalancaria apalancabamos apalancasemos
+apalear apalea apaleare apalearia apaleabamos apaleasemos
+apalizar apalice apalizare apalizaria apalizabamos apalizasemos
+apanar apanare apanaria apanabamos apanasemos
+apandar apandare apandaria apandabamos apandasemos
+apaniguar apanigue apaniguare apaniguaria apaniguabamos apaniguasemos
+apantallar apantallare apantallaria apantallabamos apantallasemos
+apapachar apapachare apapacharia apapachabamos apapachasemos
+aparar aparare apararia aparabamos aparasemos
+aparcar aparque aparcare aparcaria aparcabamos aparcasemos
+aparear aparea apareare aparearia apareabamos apareasemos
+aparecer apareci aparezca aparecera apareceria apareciere apareciesemos
+aparejar aparejare aparejaria aparejabamos aparejasemos
+aparentar aparentare aparentaria aparentabamos aparentasemos
+apartar apartare apartaria apartabamos apartasemos
+apasionar apasionare apasionaria apasionabamos apasionasemos
+apatrullar apatrullare apatrullaria apatrullabamos apatrullasemos
+apayasar apayase apayasare apayasaria apayasabamos apayasasemos
+apear apeare apearia apeabamos apeasemos
+apechugar apechugare apechugaria apechugabamos apechugasemos
+apedazar apedace apedazare apedazaria apedazabamos apedazasemos
+apedrar apedrare apedraria apedrabamos apedrasemos
+apedrear apedrea apedreare apedrearia apedreabamos apedreasemos
+apegar apegare apegaria apegabamos apegasemos
+apelar apelare apelaria apelabamos apelasemos
+apellidar apellida apellidare apellidaria apellidabamos apellidasemos
+apelmazar apelmace apelmazare apelmazaria apelmazabamos apelmazasemos
+apelotar apelotare apelotaria apelotabamos apelotasemos
+apelotonar apelotonare apelotonaria apelotonabamos apelotonasemos
+apenar apenare apenaria apenabamos apenasemos
+apencar apenque apencare apencaria apencabamos apencasemos
+apercibir apercibi apercibis apercibira apercibiere apercibiria apercibiesemos
+aperrar aperrare aperraria aperrabamos aperrasemos
+apersonar apersonare apersonaria apersonabamos apersonasemos
+apertrechar apertrechare apertrecharia apertrechabamos apertrechasemos
+aperturar aperturare aperturaria aperturabamos aperturasemos
+apesadumbrar apesadumbrare apesadumbraria apesadumbrabamos apesadumbrasemos
+apesarar apesara apesarare apesararia apesarabamos apesarasemos
+apestar apestare apestaria apestabamos apestasemos
+apetecer apeteci apetezca apetecera apeteceria apeteciere apeteciesemos
+apiadar apiada apiadare apiadaria apiadabamos apiadasemos
+apilar apilare apilaria apilabamos apilasemos
+apinar apinare apinaria apinabamos apinasemos
+apiolar apiolare apiolaria apiolabamos apiolasemos
+apipar apipare apiparia apipabamos apipasemos
+apisonar apisonare apisonaria apisonabamos apisonasemos
+aplacar aplaque aplacare aplacaria aplacabamos aplacasemos
+aplanar aplanare aplanaria aplanabamos aplanasemos
+aplanchar aplanchare aplancharia aplanchabamos aplanchasemos
+aplastar aplastare aplastaria aplastabamos aplastasemos
+aplatanar aplatanare aplatanaria aplatanabamos aplatanasemos
+aplaudir aplaudi aplaudis aplaudira aplaudiere aplaudiria aplaudiesemos
+aplazar aplace aplazare aplazaria aplazabamos aplazasemos
+aplegar apliega aplegare aplegaria aplegabamos aplegasemos
+aplicar aplique aplicare aplicaria aplicabamos aplicasemos
+aplomar aplomare aplomaria aplomabamos aplomasemos
+apocar apoque apocare apocaria apocabamos apocasemos
+apocopar apocopare apocoparia apocopabamos apocopasemos
+apodar apodare apodaria apodabamos apodasemos
+apoderar apoderare apoderaria apoderemos apoderabamos apoderasemos
+apolillar apolillare apolillaria apolillabamos apolillasemos
+aponer aposición apuse aponga aponia apondra apuesta apondria apusiere apusieremos apusiesemos
+apoquinar apoquinare apoquinaria apoquinabamos apoquinasemos
+aporrear aporrea aporreare aporrearia aporreabamos aporreasemos
+aportar aportare aportaria aportabamos aportasemos
+aposentar aposentare aposentaria aposentabamos aposentasemos
+apostar apuesta apostare apostaria apostabamos apostasemos
+apostatar apostatare apostataria apostatabamos apostatasemos
+apostillar apostillare apostillaria apostillabamos apostillasemos
+apostrofar apostrofare apostrofaria apostrofabamos apostrofasemos
+apoyar apoyare apoyaria apoyabamos apoyasemos
+apreciar apreciare apreciaria apreciabamos apreciasemos
+aprehender aprehensión aprehendi aprehendera aprehenderia aprehendiere aprehendiesemos
+apremiar apremiare apremiaria apremiabamos apremiasemos
+aprender aprensión aprendi aprendera aprenderia aprendiere aprendiesemos
+apresar apresare apresaria apresabamos apresasemos
+aprestar aprestare aprestaria aprestabamos aprestasemos
+apresurar apresurare apresuraria apresurabamos apresurasemos
+apretar aprieta apretare apretaria apretabamos apretasemos
+apretujar apretujare apretujaria apretujabamos apretujasemos
+apriscar aprisque apriscare apriscaria apriscabamos apriscasemos
+aprisionar aprisionare aprisionaria aprisionabamos aprisionasemos
+aprobar aprueba aprobare aprobaria aprobabamos aprobasemos
+aproblemar aproblemare aproblemaria aproblemabamos aproblemasemos
+aprontar aprontare aprontaria aprontabamos aprontasemos
+apropiar apropiare apropiaria apropiabamos apropiasemos
+apropriar apropriare apropriaria apropriabamos apropriasemos
+aprovechar aprovechare aprovecharia aprovechabamos aprovechasemos
+aprovisionar aprovisionare aprovisionaria aprovisionabamos aprovisionasemos
+aproximar aproximare aproximaria aproximabamos aproximasemos
+aptar apta apte apto aptan aptas apten aptes aptaba aptada aptamos aptando aptaria aptaron aptaste aptemos
+apunalar file audio apunalare apunalaria apunalabamos apunalasemos
+apuntalar apuntalare apuntalaria apuntalabamos apuntalasemos
+apuntar apuntare apuntaria apuntabamos apuntasemos
+apuntillar apuntillare apuntillaria apuntillabamos apuntillasemos
+apurar apurare apuraria apurabamos apurasemos
+apurrir apurri apurris apurrira apurriere apurriria apurriesemos
+aquejar aquejare aquejaria aquejabamos aquejasemos
+aquietar aquietare aquietaria aquietabamos aquietasemos
+aquilatar aquilatare aquilataria aquilatabamos aquilatasemos
+arabizar arabice arabizare arabizaria arabizabamos arabizasemos
+aranar aranare aranaria aranabamos aranasemos
+arar arada aradura ara are aro aran aras aren ares araba aramos arando araria araron araste aremos
+araucanizar araucanice araucanizare araucanizaria araucanizabamos araucanizasemos
+arbitrar arbitraje arbitrare arbitraria arbitrabamos arbitrasemos
+arbolar arboladura arbolare arbolaria arbolabamos arbolasemos
+arborizar arborice arborizare arborizaria arborizabamos arborizasemos
+arcabucear arcabucea arcabuceare arcabucearia arcabuceabamos arcabuceasemos
+archivar archivare archivaria archivabamos archivasemos
+arcillar arcillare arcillaria arcillabamos arcillasemos
+arder ardimiento arda arde ardi ardo ardan ardas arden ardes ardida ardamos ardemos arderia ardiera ardiese ardimos ardiste ardiendo ardieron
+arenar arenare arenaria arenabamos arenasemos
+arengar arengare arengaria arengabamos arengasemos
+argayar argayare argayaria argayabamos argayasemos
+argentar argentare argentaria argentabamos argentasemos
+arguendear arguendea arguendeare arguendearia arguendeabamos arguendeasemos
+arguir argui arguis arguira arguiria arguyera arguyese arguyeremos
+argumentar argumentare argumentaria argumentabamos argumentasemos
+arietar arietare arietaria arietabamos arietasemos
+armar armada armadura arma arme armo arman armas armen armes armaba armamos armando armaria armaron armaste armemos
+armonizar armonice armonizare armonizaria armonizabamos armonizasemos
+aromar aromare aromaria aromabamos aromasemos
+aromatizar aromatice aromatizare aromatizaria aromatizabamos aromatizasemos
+arpegiar arpegiare arpegiaria arpegiabamos arpegiasemos
+arponar arponare arponaria arponabamos arponasemos
+arponear arponea arponeare arponearia arponeabamos arponeasemos
+arquear arqueamiento arquea arqueare arquearia arqueabamos arqueasemos
+arrabalizar arrabalice arrabalizare arrabalizaria arrabalizabamos arrabalizasemos
+arraigar arraigare arraigaria arraigabamos arraigasemos
+arramblar arramblare arramblaria arramblabamos arramblasemos
+arramplar arramplare arramplaria arramplabamos arramplasemos
+arrancar arranque arrancare arrancaria arrancabamos arrancasemos
+arranchar arranchare arrancharia arranchabamos arranchasemos
+arrasar arrasare arrasaria arrasabamos arrasasemos
+arrastrar arrastrare arrastraria arrastrabamos arrastrasemos
+arrear arreare arrearia arreabamos arreasemos
+arrebanar arrebanare arrebanaria arrebanabamos arrebanasemos
+arrebatar arrebatare arrebataria arrebatabamos arrebatasemos
+arrebolar arrebolare arrebolaria arrebolabamos arrebolasemos
+arrebujar arrebujare arrebujaria arrebujabamos arrebujasemos
+arrechar arrechare arrecharia arrechabamos arrechasemos
+arreciar arreciare arreciaria arreciabamos arreciasemos
+arrecir arreci arrecis arrecira arreciere arreciria arreciesemos
+arredrar arredrare arredraria arredrabamos arredrasemos
+arregazar arregace arregazare arregazaria arregazabamos arregazasemos
+arreglar arreglare arreglaria arreglabamos arreglasemos
+arremangar arremangare arremangaria arremangabamos arremangasemos
+arrematar arrematare arremataria arrematabamos arrematasemos
+arremedar arremedare arremedaria arremedabamos arremedasemos
+arremeter arremeti arremetera arremeteria arremetiere arremetiesemos
+arremolinar arremolinare arremolinaria arremolinabamos arremolinasemos
+arrempujar arrempujare arrempujaria arrempujabamos arrempujasemos
+arrendar arrienda arrendare arrendaria arrendabamos arrendasemos
+arrestar arrestare arrestaria arrestabamos arrestasemos
+arriar arriare arriaria arriabamos arriasemos
+arribar arribare arribaria arribabamos arribasemos
+arriesgar arriesgare arriesgaria arriesgabamos arriesgasemos
+arrimar arrimare arrimaria arrimabamos arrimasemos
+arrinconar arrinconare arrinconaria arrinconabamos arrinconasemos
+arriostrar arriostrare arriostraria arriostrabamos arriostrasemos
+arriscar arrisque arriscare arriscaria arriscabamos arriscasemos
+arrobar arrobare arrobaria arrobabamos arrobasemos
+arrodillar arrodillare arrodillaria arrodillabamos arrodillasemos
+arrogar arrogare arrogaria arrogabamos arrogasemos
+arrojar arrojare arrojaria arrojabamos arrojasemos
+arrollar arrollare arrollaria arrollabamos arrollasemos
+arromar arromare arromaria arromabamos arromasemos
+arropar arropare arroparia arropabamos arropasemos
+arrostrar arrostrare arrostraria arrostrabamos arrostrasemos
+arroyar arroyare arroyaria arroyabamos arroyasemos
+arruar arruare arruaria arruabamos arruasemos
+arrugar arrugare arrugaria arrugabamos arrugasemos
+arruinar arruinare arruinaria arruinabamos arruinasemos
+arrullar arrullare arrullaria arrullabamos arrullasemos
+arrumar arrumare arrumaria arrumabamos arrumasemos
+arrumbar arrumbare arrumbaria arrumbabamos arrumbasemos
+articular articulare articularia articulabamos articulasemos
+artillar artillare artillaria artillabamos artillasemos
+arunar arunare arunaria arunabamos arunasemos
+asaetear asaetea asaeteare asaetearia asaeteabamos asaeteasemos
+asalariar asalariare asalariaria asalariabamos asalariasemos
+asaltar asaltare asaltaria asaltabamos asaltasemos
+asar asadura asa ase aso asan asas asen ases asaba asada asamos asando asaria asaron asaste asemos
+ascender ascenso ascensión ascendencia ascendi ascienda ascendera ascenderia ascendiere ascendiesemos
+ascondir ascondi ascondis ascondira ascondiere ascondiria ascondiesemos
+asear aseare asearia aseabamos aseasemos
+asechar asechare asecharia asechabamos asechasemos
+asediar asediare asediaria asediabamos asediasemos
+asegurar asegurare aseguraria asegurabamos asegurasemos
+asemejar asemejare asemejaria asemejabamos asemejasemos
+asenderear asenderea asendereare asenderearia asendereabamos asendereasemos
+asentar asienta asentare asentaria asentabamos asentasemos
+asentir asenti asentis asienta asintas asintio asentira asentiria asintiere asintiesemos
+aserrar aserradura asierra aserrare aserraria aserrabamos aserrasemos
+aserruchar aserruchare aserrucharia aserruchabamos aserruchasemos
+asesinar asesinare asesinaria asesinabamos asesinasemos
+asesorar asesorare asesoraria asesorabamos asesorasemos
+asestar asestare asestaria asestabamos asestasemos
+aseverar aseverare aseveraria aseveremos aseverabamos aseverasemos
+asfaltar asfaltare asfaltaria asfaltabamos asfaltasemos
+asfixiar asfixiare asfixiaria asfixiabamos asfixiasemos
+asignar asignare asignaria asignabamos asignasemos
+asilar asilare asilaria asilabamos asilasemos
+asimilar asimilare asimilaria asimilabamos asimilasemos
+asir asimiento ase asi asen ases asga asgo asis asgan asgas asida asiera asiese asimos asiria asiste asgamos asiendo asieron
+asistir asistencia asisti asistis asistira asistiere asistiria asistiesemos
+asociar asociare asociaria asociabamos asociasemos
+asolar asuela asolare asolaria asolabamos asolasemos
+asolear asolea asoleare asolearia asoleabamos asoleasemos
+asomar asomare asomaria asomabamos asomasemos
+asombrar asombrare asombraria asombrabamos asombrasemos
+asonantar asonante asonantare asonantaria asonantabamos asonantasemos
+asordar asordare asordaria asordabamos asordasemos
+aspar aspa aspe aspo aspan aspas aspen aspes aspaba aspada aspamos aspando asparia asparon aspaste aspemos
+aspaventar aspavienta aspaventare aspaventaria aspaventabamos aspaventasemos
+asperjar asperjare asperjaria asperjabamos asperjasemos
+aspirar aspirare aspiraria aspirabamos aspirasemos
+asquear asquea asqueare asquearia asqueabamos asqueasemos
+astillar astillare astillaria astillabamos astillasemos
+astrenir astreni astrina astrenis astrenira astrinera astrinese astreniria astrinendo astrineron
+astringir astringencia astringi astrinja astringis astringira astringiere astringiria astringiesemos
+astrinir astrini astrinis astrinera astrinese astrinira astrinendo astrineron astriniria
+asturianizar asturianice asturianizare asturianizaria asturianizabamos asturianizasemos
+asumir asunción asumi asumis asumira asumiere asumiria asumiesemos
+asustar asustare asustaria asustabamos asustasemos
+atacar ataque atacare atacaria atacabamos atacasemos
+atajar atajare atajaria atajabamos atajasemos
+atalayar atalayare atalayaria atalayabamos atalayasemos
+ataner atania atanera atanese atanendo ataneria ataneron
+atar atada atadura ata ate ato atan atas aten ates ataba atamos atando ataria ataron ataste atemos
+atarantar atarante atarantare atarantaria atarantabamos atarantasemos
+atarazar atarace atarazare atarazaria atarazabamos atarazasemos
+atardecer atardecia atardezca atardecera atardeceria atardeciere
+atarear atarea atareare atarearia atareabamos atareasemos
+atarragar atarragare atarragaria atarragabamos atarragasemos
+atarugar atarugare atarugaria atarugabamos atarugasemos
+atascar atasque atascare atascaria atascabamos atascasemos
+ataviar ataviare ataviaria ataviabamos ataviasemos
+atemorizar atemorice atemorizare atemorizaria atemorizabamos atemorizasemos
+atemperar atemperare atemperaria atemperemos atemperabamos atemperasemos
+atenacear atenacea atenaceare atenacearia atenaceabamos atenaceasemos
+atenazar atenace atenazare atenazaria atenazabamos atenazasemos
+atender atendi atienda atendera atenderia atendiere atendiesemos
+atener atención atuve atenga atenia atiene atendra atendria atuviere atuvieremos atuviesemos
+atentar atienta atentare atentaria atentabamos atentasemos
+atenuar atenuare atenuaria atenuabamos atenuasemos
+aterir ateri ateris aterira ateriere ateriria ateriesemos
+aterrar aterraje atierra aterrare aterraria aterrabamos aterrasemos
+aterrazar aterrace aterrazare aterrazaria aterrazabamos aterrazasemos
+aterrizar aterrizaje aterrice aterrizare aterrizaria aterrizabamos aterrizasemos
+aterrorizar aterrorice aterrorizare aterrorizaria aterrorizabamos aterrorizasemos
+atesar atesare atesaria atesabamos atesasemos
+atesorar atesorare atesoraria atesorabamos atesorasemos
+atestar atiesta atestare atestaria atestabamos atestasemos
+atestiguar atestigue atestiguare atestiguaria atestiguabamos atestiguasemos
+atezar atece atezare atezaria atezabamos atezasemos
+atiborrar atiborrare atiborraria atiborrabamos atiborrasemos
+atiesar atiesare atiesaria atiesabamos atiesasemos
+atildar atildare atildaria atildabamos atildasemos
+atinar atinare atinaria atinabamos atinasemos
+atirantar atirante atirantare atirantaria atirantabamos atirantasemos
+atisbar atisbadura atisbare atisbaria atisbabamos atisbasemos
+atizar atice atizare atizaria atizabamos atizasemos
+atollar atollare atollaria atollabamos atollasemos
+atolondrar atolondrare atolondraria atolondrabamos atolondrasemos
+atomizar atomice atomizare atomizaria atomizabamos atomizasemos
+atontar atontare atontaria atontabamos atontasemos
+atorar atorare atoraria atorabamos atorasemos
+atorgar atorgare atorgaria atorgabamos atorgasemos
+atormentar atormente atormentare atormentaria atormentabamos atormentasemos
+atornillar atornillare atornillaria atornillabamos atornillasemos
+atorrar atorrare atorraria atorrabamos atorrasemos
+atortolar atortolare atortolaria atortolabamos atortolasemos
+atosigar atosigare atosigaria atosigabamos atosigasemos
+atracar atraque atracare atracaria atracabamos atracasemos
+atraer atracción atraia atraje atraera atraiga atraeria atrajera atrajese atrajeron atrayendo
+atragantar atragante atragantare atragantaria atragantabamos atragantasemos
+atraillar atraillare atraillaria atraillabamos atraillasemos
+atrancar atranque atrancare atrancaria atrancabamos atrancasemos
+atrapar atrapare atraparia atrapabamos atrapasemos
+atrasar atrasare atrasaria atrasabamos atrasasemos
+atravesar atraviesa atraviese atravesare atravesaria atravesabamos atravesasemos
+atreguar atregue atreguare atreguaria atreguabamos atreguasemos
+atrever atrevi atrevera atreveria atreviere atreviesemos
+atribuir atribui atribuis atribuira atribuiria atribuyera atribuyese atribuyeremos
+atribular atribulare atribularia atribulabamos atribulasemos
+atrincherar atrincherare atrincheraria atrincheremos atrincherabamos atrincherasemos
+atrofiar atrofiare atrofiaria atrofiabamos atrofiasemos
+atrojar atrojare atrojaria atrojabamos atrojasemos
+atronar atruena atronare atronaria atronabamos atronasemos
+atropar atropare atroparia atropabamos atropasemos
+atropellar atropellare atropellaria atropellabamos atropellasemos
+atufar atufare atufaria atufabamos atufasemos
+aturar aturare aturaria aturabamos aturasemos
+aturdir aturdi aturdis aturdira aturdiere aturdiria aturdiesemos
+aturrullar aturrullare aturrullaria aturrullabamos aturrullasemos
+aturullar aturullare aturullaria aturullabamos aturullasemos
+atusar atusare atusaria atusabamos atusasemos
+audicionar audicionare audicionaria audicionabamos audicionasemos
+auditar auditare auditaria auditabamos auditasemos
+augmentar augmentare augmentaria augmentabamos augmentasemos
+augurar augurare auguraria augurabamos augurasemos
+aullar aullare aullaria aullabamos aullasemos
+aumentar aumentare aumentaria aumentabamos aumentasemos
+aunar aunare aunaria aunabamos aunasemos
+aupar aupare auparia aupabamos aupasemos
+aureolar aureolare aureolaria aureolabamos aureolasemos
+auscultar auscultare auscultaria auscultabamos auscultasemos
+ausentar ausentare ausentaria ausentabamos ausentasemos
+auspiciar auspiciare auspiciaria auspiciabamos auspiciasemos
+autenticar autenticación autentique autenticare autenticaria autenticabamos autenticasemos
+autentificar autentificación autentifique autentificare autentificaria autentificabamos autentificasemos
+autocompletar autocompletare autocompletaria autocompletabamos autocompletasemos
+autoconsumir autoconsumi autoconsumis autoconsumira autoconsumiere autoconsumiria autoconsumiesemos
+autocorregir autocorrección autocorregi autocorrige autocorrija autocorregis autocorrigio autocorregira autocorregiria autocorrigiere autocorrigiesemos
+autodirigir autodirigi autodirija autodirigis autodirigira autodirigiere autodirigiria autodirigiesemos
+autoeditar autoeditare autoeditaria autoeditabamos autoeditasemos
+autogobernar autogobierna autogobernare autogobernaria autogobernabamos autogobernasemos
+autografiar autografiare autografiaria autografiabamos autografiasemos
+automatizar automatice automatizare automatizaria automatizabamos automatizasemos
+autonomizar autonomice autonomizare autonomizaria autonomizabamos autonomizasemos
+autopublicar autopublicación autopublique autopublicare autopublicaria autopublicabamos autopublicasemos
+autorizar autorice autorizare autorizaria autorizabamos autorizasemos
+auxiliar auxiliare auxiliaria auxiliabamos auxiliasemos
+avalar avalare avalaria avalabamos avalasemos
+avalentar avalentare avalentaria avalentabamos avalentasemos
+avalorar avalorare avaloraria avalorabamos avalorasemos
+avaluar avaluare avaluaria avaluabamos avaluasemos
+avanzar avance avanzare avanzaria avanzabamos avanzasemos
+avasallar avasallare avasallaria avasallabamos avasallasemos
+avecinar avecinare avecinaria avecinabamos avecinasemos
+avecindar avecindare avecindaria avecindabamos avecindasemos
+avellanar avellanare avellanaria avellanabamos avellanasemos
+avenir avenencia aveni avine avenga avenis aviene avendra avingas avendria aviniere avinieremos aviniesemos
+aventajar aventajare aventajaria aventajabamos aventajasemos
+aventar avienta aventare aventaria aventabamos aventasemos
+aventurar aventurare aventuraria aventurabamos aventurasemos
+avergonzar avergonce averguence averguenza avergonzare avergonzaria avergonzabamos avergonzasemos
+averiar averiare averiaria averiabamos averiasemos
+averiguar averigue averiguare averiguaria averiguabamos averiguasemos
+avezar avece avezare avezaria avezabamos avezasemos
+aviar aviación aviare aviaria aviabamos aviasemos
+avinagrar avinagrare avinagraria avinagrabamos avinagrasemos
+avisar avisare avisaria avisabamos avisasemos
+avispar avispare avisparia avispabamos avispasemos
+avistar avistaje avistare avistaria avistabamos avistasemos
+avituallar avituallare avituallaria avituallabamos avituallasemos
+avivar avivare avivaria avivabamos avivasemos
+avizorar avizorare avizoraria avizorabamos avizorasemos
+avocar avoque avocare avocaria avocabamos avocasemos
+avulsionar avulsionare avulsionaria avulsionabamos avulsionasemos
+ayudar ayudare ayudaria ayudabamos ayudasemos
+ayunar ayunare ayunaria ayunabamos ayunasemos
+ayuntar ayuntare ayuntaria ayuntabamos ayuntasemos
+ayustar ayustare ayustaria ayustabamos ayustasemos
+azadonar azadonare azadonaria azadonabamos azadonasemos
+azafranar azafranare azafranaria azafranabamos azafranasemos
+azarar azarare azararia azarabamos azarasemos
+azogar azogare azogaria azogabamos azogasemos
+azolvar azolvare azolvaria azolvabamos azolvasemos
+azorar azorare azoraria azorabamos azorasemos
+azotar azotare azotaria azotabamos azotasemos
+azucarar azucara azucarare azucararia azucarabamos azucarasemos
+azufrar azufrare azufraria azufrabamos azufrasemos
+azular azulare azularia azulabamos azulasemos
+azulear azulea azuleare azulearia azuleabamos azuleasemos
+azulejar azulejare azulejaria azulejabamos azulejasemos
+azuzar azuce azuzare azuzaria azuzabamos azuzasemos
+babear babea babeare babearia babeabamos babeasemos
+babosear babosea baboseare babosearia baboseabamos baboseasemos
+bachaquear bachaquea bachaqueare bachaquearia bachaqueabamos bachaqueasemos
+bachear bachea bacheare bachearia bacheabamos bacheasemos
+badajear badajea badajeare badajearia badajeabamos badajeasemos
+bailar bailare bailaria bailabamos bailasemos
+bailotear bailotea bailoteare bailotearia bailoteabamos bailoteasemos
+bajar bajamiento bajare bajaria bajabamos bajasemos
+bajonear bajonea bajoneare bajonearia bajoneabamos bajoneasemos
+balacear balacea balaceare balacearia balaceabamos balaceasemos
+balancear balancea balanceare balancearia balanceabamos balanceasemos
+balar balare balaria balabamos balasemos
+balbucear balbucea balbuceare balbucearia balbuceabamos balbuceasemos
+balbucir balbuci balbucis balbucira balbuciere balbuciria balbuciesemos
+balcanizar balcanice balcanizare balcanizaria balcanizabamos balcanizasemos
+balconear balconea balconeare balconearia balconeabamos balconeasemos
+baldar baldare baldaria baldabamos baldasemos
+baldear baldea baldeare baldearia baldeabamos baldeasemos
+balear balea baleare balearia baleabamos baleasemos
+balizar balice balizare balizaria balizabamos balizasemos
+balotar balotaje balotare balotaria balotabamos balotasemos
+balsear balsea balseare balsearia balseabamos balseasemos
+bambolear bambolea bamboleare bambolearia bamboleabamos bamboleasemos
+banalizar banalice banalizare banalizaria banalizabamos banalizasemos
+banar banare banaria banabamos banasemos
+bancar banque bancare bancaria bancabamos bancasemos
+bancarizar bancarice bancarizare bancarizaria bancarizabamos bancarizasemos
+bandear bandea bandeare bandearia bandeabamos bandeasemos
+banderillear banderillea banderilleare banderillearia banderilleabamos banderilleasemos
+banear banea baneare banearia baneabamos baneasemos
+banquetear banquetea banqueteare banquetearia banqueteabamos banqueteasemos
+baptizar baptice baptizare baptizaria baptizabamos baptizasemos
+baquetear baquetea baqueteare baquetearia baqueteabamos baqueteasemos
+baquiar baquiare baquiaria baquiabamos baquiasemos
+barajar barajadura barajare barajaria barajabamos barajasemos
+barajear barajea barajeare barajearia barajeabamos barajeasemos
+baratar baratare barataria baratabamos baratasemos
+barbar barbare barbaria barbabamos barbasemos
+barbarizar barbarice barbarizare barbarizaria barbarizabamos barbarizasemos
+barbechar barbechare barbecharia barbechabamos barbechasemos
+barbotar barbotare barbotaria barbotabamos barbotasemos
+barbotear barbotea barboteare barbotearia barboteabamos barboteasemos
+baremar baremare baremaria baremabamos baremasemos
+barequear barequea barequeare barequearia barequeabamos barequeasemos
+barloventear barloventea barloventeare barloventearia barloventeabamos barloventeasemos
+barnizar barnice barnizare barnizaria barnizabamos barnizasemos
+barquear barquea barqueare barquearia barqueabamos barqueasemos
+barrar barrare barraria barrabamos barrasemos
+barrear barrea barreare barrearia barreabamos barreasemos
+barrenar barrenare barrenaria barrenabamos barrenasemos
+barrer barri barrera barreria barriere barriesemos
+barretear barretea barreteare barretearia barreteabamos barreteasemos
+barritar barritare barritaria barritabamos barritasemos
+barruntar barruntare barruntaria barruntabamos barruntasemos
+basar basare basaria basabamos basasemos
+bascular basculare bascularia basculabamos basculasemos
+bastar bastare bastaria bastabamos bastasemos
+bastardear bastardea bastardeare bastardearia bastardeabamos bastardeasemos
+bastir basti bastis bastira bastiere bastiria bastiesemos
+bastonear bastonea bastoneare bastonearia bastoneabamos bastoneasemos
+basurear basurea basureare basurearia basureabamos basureasemos
+batallar batallare batallaria batallabamos batallasemos
+batear batea bateare batearia bateabamos bateasemos
+batir batimiento bati batis batira batiere batiria batiesemos
+bautizar bautice bautizare bautizaria bautizabamos bautizasemos
+baylar baylare baylaria baylabamos baylasemos
+beatificar beatificación beatifique beatificare beatificaria beatificabamos beatificasemos
+beber bebi bebera beberia bebiere bebiesemos
+becar beque becare becaria becabamos becasemos
+becerrear becerrea becerreare becerrearia becerreabamos becerreasemos
+bendecir bendeci bendice bendiga bendije bendita bendecis bendecira bendijera bendijese bendeciria bendijeron
+beneficiar beneficiare beneficiaria beneficiabamos beneficiasemos
+berrear berrea berreare berrearia berreabamos berreasemos
+besar besare besaria besabamos besasemos
+besucar besuque besucare besucaria besucabamos besucasemos
+besuquear besuquea besuqueare besuquearia besuqueabamos besuqueasemos
+bichear bichea bicheare bichearia bicheabamos bicheasemos
+bifurcar bifurque bifurcare bifurcaria bifurcabamos bifurcasemos
+bilateralizar bilateralice bilateralizare bilateralizaria bilateralizabamos bilateralizasemos
+binar binare binaria binabamos binasemos
+bioacumular bioacumulare bioacumularia bioacumulabamos bioacumulasemos
+bioconcentrar bioconcentrare bioconcentraria bioconcentrabamos bioconcentrasemos
+biodegradar biodegrada biodegradare biodegradaria biodegradabamos biodegradasemos
+biodiversificar biodiversifica biodiversifique biodiversificare biodiversificaria biodiversificabamos biodiversificasemos
+biofortificar biofortifica biofortifique biofortificare biofortificaria biofortificabamos biofortificasemos
+biografiar biografiare biografiaria biografiabamos biografiasemos
+biosintetizar biosintetice biosintetizare biosintetizaria biosintetizabamos biosintetizasemos
+birlar birlare birlaria birlabamos birlasemos
+bisar bisare bisaria bisabamos bisasemos
+bisbisar bisbisare bisbisaria bisbisabamos bisbisasemos
+bisecar biseque bisecare bisecaria bisecabamos bisecasemos
+biselar biselare biselaria biselabamos biselasemos
+bizcar bizque bizcare bizcaria bizcabamos bizcasemos
+bizmar bizmare bizmaria bizmabamos bizmasemos
+bizquear bizquea bizqueare bizquearia bizqueabamos bizqueasemos
+blandear blandea blandeare blandearia blandeabamos blandeasemos
+blandir blandi blandis blandira blandiere blandiria blandiesemos
+blanquear blanqueamiento blanquea blanqueare blanquearia blanqueabamos blanqueasemos
+blanquecer blanqueci blanquezca blanquecera blanqueceria blanqueciere blanqueciesemos
+blasfemar blasfemare blasfemaria blasfemabamos blasfemasemos
+blasonar blasonare blasonaria blasonabamos blasonasemos
+blindar blindaje blindare blindaria blindabamos blindasemos
+blocar bloque blocare blocaria blocabamos blocasemos
+blofear blofea blofeare blofearia blofeabamos blofeasemos
+bloguear bloguea blogueare bloguearia blogueabamos blogueasemos
+bloquear bloquea bloqueare bloquearia bloqueabamos bloqueasemos
+bobear bobea bobeare bobearia bobeabamos bobeasemos
+bobinar bobinare bobinaria bobinabamos bobinasemos
+bochar bochare bocharia bochabamos bochasemos
+bocinar bocinare bocinaria bocinabamos bocinasemos
+bofetear bofetea bofeteare bofetearia bofeteabamos bofeteasemos
+bogar bogare bogaria bogabamos bogasemos
+boicotear boicotea boicoteare boicotearia boicoteabamos boicoteasemos
+bojar bojare bojaria bojabamos bojasemos
+bojear bojea bojeare bojearia bojeabamos bojeasemos
+bolear bolea boleare bolearia boleabamos boleasemos
+boletear boletea boleteare boletearia boleteabamos boleteasemos
+boletinar boletinare boletinaria boletinabamos boletinasemos
+bolivianizar bolivianice bolivianizare bolivianizaria bolivianizabamos bolivianizasemos
+bolsear bolsea bolseare bolsearia bolseabamos bolseasemos
+bolver bolvi buelta buelva bolvera bolveria bolviere bolviesemos
+bombardear bombardea bombardeare bombardearia bombardeabamos bombardeasemos
+bombear bombea bombeare bombearia bombeabamos bombeasemos
+bonificar bonificación bonifique bonificare bonificaria bonificabamos bonificasemos
+bootear bootea booteare bootearia booteabamos booteasemos
+boquear boquea boqueare boquearia boqueabamos boqueasemos
+borbollar borbollare borbollaria borbollabamos borbollasemos
+borbotar borbotare borbotaria borbotabamos borbotasemos
+borbotear borbotea borboteare borbotearia borboteabamos borboteasemos
+bordar bordadura bordare bordaria bordabamos bordasemos
+bordear bordea bordeare bordearia bordeabamos bordeasemos
+bordonear bordonea bordoneare bordonearia bordoneabamos bordoneasemos
+borrajear borrajea borrajeare borrajearia borrajeabamos borrajeasemos
+borrar borradura borramiento borrare borraria borrabamos borrasemos
+borronear borronea borroneare borronearia borroneabamos borroneasemos
+bosar bosare bosaria bosabamos bosasemos
+bosquejar bosquejare bosquejaria bosquejabamos bosquejasemos
+bostezar bostece bostezare bostezaria bostezabamos bostezasemos
+botanizar botanice botanizare botanizaria botanizabamos botanizasemos
+botar botadura botare botaria botabamos botasemos
+botear botea boteare botearia boteabamos boteasemos
+botonar botonadura botonare botonaria botonabamos botonasemos
+botonear botonea botoneare botonearia botoneabamos botoneasemos
+boxear boxea boxeare boxearia boxeabamos boxeasemos
+boyar boyare boyaria boyabamos boyasemos
+bracear bracea braceare bracearia braceabamos braceasemos
+bramar bramare bramaria bramabamos bramasemos
+brasear brasea braseare brasearia braseabamos braseasemos
+brear breare brearia breabamos breasemos
+bregar bregare bregaria bregabamos bregasemos
+brezar brece brezare brezaria brezabamos brezasemos
+bridar bridare bridaria bridabamos bridasemos
+brillar brillare brillaria brillabamos brillasemos
+brincar brinque brincare brincaria brincabamos brincasemos
+brindar brindare brindaria brindabamos brindasemos
+britanizar britanice britanizare britanizaria britanizabamos britanizasemos
+brizar brice brizare brizaria brizabamos brizasemos
+bromear bromea bromeare bromearia bromeabamos bromeasemos
+broncear broncea bronceare broncearia bronceabamos bronceasemos
+brotar brotación brotare brotaria brotabamos brotasemos
+brujulear brujulea brujuleare brujulearia brujuleabamos brujuleasemos
+brunir bruni brunis brunera brunese brunira brunendo bruneron bruniria
+brutalizar brutalice brutalizare brutalizaria brutalizabamos brutalizasemos
+bucear bucea buceare bucearia buceabamos buceasemos
+bufar bufare bufaria bufabamos bufasemos
+bufonear bufonea bufoneare bufonearia bufoneabamos bufoneasemos
+buitrear buitrea buitreare buitrearia buitreabamos buitreasemos
+bulear bulea buleare bulearia buleabamos buleasemos
+bullir bulli bullis bullera bullese bullira bullendo bulleron bulliria
+burbujear burbujea burbujeare burbujearia burbujeabamos burbujeasemos
+burilar burilare burilaria burilabamos burilasemos
+burlar burlare burlaria burlabamos burlasemos
+burocratizar burocratice burocratizare burocratizaria burocratizabamos burocratizasemos
+buscar busque buscare buscaria buscabamos buscasemos
+buzar buzamiento buce buzare buzaria buzabamos buzasemos
+buzonear buzonea buzoneare buzonearia buzoneabamos buzoneasemos
+bypasear bypasea bypaseare bypasearia bypaseabamos bypaseasemos
+cabalgar cabalgadura cabalgare cabalgaria cabalgabamos cabalgasemos
+cabecear cabecea cabeceare cabecearia cabeceabamos cabeceasemos
+caber cupe cabia cabra quepa cabria cupiere cupieremos cupiesemos
+cabestrar cabestrare cabestraria cabestrabamos cabestrasemos
+cabestrear cabestrea cabestreare cabestrearia cabestreabamos cabestreasemos
+cabildear cabildea cabildeare cabildearia cabildeabamos cabildeasemos
+cabizbajar cabizbajare cabizbajaria cabizbajabamos cabizbajasemos
+cablear cableamiento cablea cableare cablearia cableabamos cableasemos
+cablegrafiar cablegrafiare cablegrafiaria cablegrafiabamos cablegrafiasemos
+cabrahigar cabrahigare cabrahigaria cabrahigabamos cabrahigasemos
+cabrear cabrea cabreare cabrearia cabreabamos cabreasemos
+cabrestear cabrestea cabresteare cabrestearia cabresteabamos cabresteasemos
+cabrillear cabrillea cabrilleare cabrillearia cabrilleabamos cabrilleasemos
+cabriolar cabriolare cabriolaria cabriolabamos cabriolasemos
+cabriolear cabriolea cabrioleare cabriolearia cabrioleabamos cabrioleasemos
+cabullir cabulli cabullis cabullera cabullese cabullira cabullendo cabulleron cabulliria
+cacar cacare cacaria cacabamos cacasemos
+cacarear cacarea cacareare cacarearia cacareabamos cacareasemos
+cacerolear cacerolea caceroleare cacerolearia caceroleabamos caceroleasemos
+cachar cachare cacharia cachabamos cachasemos
+cacharrear cacharrea cacharreare cacharrearia cacharreabamos cacharreasemos
+cachear cachea cacheare cachearia cacheabamos cacheasemos
+cachetear cachetea cacheteare cachetearia cacheteabamos cacheteasemos
+cachimbear cachimbea cachimbeare cachimbearia cachimbeabamos cachimbeasemos
+cachiporrear cachiporrea cachiporreare cachiporrearia cachiporreabamos cachiporreasemos
+cachondear cachondea cachondeare cachondearia cachondeabamos cachondeasemos
+cachurear cachurea cachureare cachurearia cachureabamos cachureasemos
+caducar caduque caducare caducaria caducabamos caducasemos
+caer caida cae cai caen caes cayo file audio caiga caemos caeria caimos caiste cayera cayese cayendo cayeron
+cafichar cafichare caficharia cafichabamos cafichasemos
+cafichear cafichea caficheare cafichearia caficheabamos caficheasemos
+cagar cagare cagaria cagabamos cagasemos
+cairelar cairelare cairelaria cairelabamos cairelasemos
+cajonear cajonea cajoneare cajonearia cajoneabamos cajoneasemos
+calabriar calabriare calabriaria calabriabamos calabriasemos
+calafatear calafatea calafateare calafatearia calafateabamos calafateasemos
+calar calaje calare calaria calabamos calasemos
+calcar calque calcare calcaria calcabamos calcasemos
+calcetar calcetare calcetaria calcetabamos calcetasemos
+calcificar calcificación calcifique calcificare calcificaria calcificabamos calcificasemos
+calcinar calcinare calcinaria calcinabamos calcinasemos
+calcular calculare calcularia calculabamos calculasemos
+caldear caldeamiento caldea caldeare caldearia caldeabamos caldeasemos
+calefaccionar calefaccionare calefaccionaria calefaccionabamos calefaccionasemos
+calefactar calefactare calefactaria calefactabamos calefactasemos
+calendarizar calendarice calendarizare calendarizaria calendarizabamos calendarizasemos
+calentar calienta calentare calentaria calentabamos calentasemos
+calibrar calibraje calibrare calibraria calibrabamos calibrasemos
+calificar calificación califique calificare calificaria calificabamos calificasemos
+caligrafiar caligrafiare caligrafiaria caligrafiabamos caligrafiasemos
+callar callare callaria callabamos callasemos
+callejear callejea callejeare callejearia callejeabamos callejeasemos
+calmar calmare calmaria calmabamos calmasemos
+calumniar calumniare calumniaria calumniabamos calumniasemos
+calzar calce calzare calzaria calzabamos calzasemos
+cambalachar cambalachare cambalacharia cambalachabamos cambalachasemos
+cambalachear cambalachea cambalacheare cambalachearia cambalacheabamos cambalacheasemos
+cambiar cambiare cambiaria cambiabamos cambiasemos
+camelar camelare camelaria camelabamos camelasemos
+caminar file audio caminare caminaria caminabamos caminasemos
+camorrear camorrea camorreare camorrearia camorreabamos camorreasemos
+camotear camotea camoteare camotearia camoteabamos camoteasemos
+campanear campanea campaneare campanearia campaneabamos campaneasemos
+campar campare camparia campabamos campasemos
+campear campea campeare campearia campeabamos campeasemos
+campeonar campeonare campeonaria campeonabamos campeonasemos
+camuflajear camuflajea camuflajeare camuflajearia camuflajeabamos camuflajeasemos
+camuflar camuflaje camuflare camuflaria camuflabamos camuflasemos
+canalizar canalice canalizare canalizaria canalizabamos canalizasemos
+cancanear cancanea cancaneare cancanearia cancaneabamos cancaneasemos
+cancelar cancelare cancelaria cancelabamos cancelasemos
+cancerar cancerare canceraria canceremos cancerabamos cancerasemos
+candar candare candaria candabamos candasemos
+candidatar candidatare candidataria candidatabamos candidatasemos
+candidatear candidatea candidateare candidatearia candidateabamos candidateasemos
+candidatizar candidatice candidatizare candidatizaria candidatizabamos candidatizasemos
+canear canea caneare canearia caneabamos caneasemos
+canibalizar canibalice canibalizare canibalizaria canibalizabamos canibalizasemos
+canjear canjea canjeare canjearia canjeabamos canjeasemos
+canonear canonea canoneare canonearia canoneabamos canoneasemos
+canonizar canonice canonizare canonizaria canonizabamos canonizasemos
+cansar cansare cansaria cansabamos cansasemos
+cantar file audio cantare cantaria cantabamos cantasemos
+cantear cantea canteare cantearia canteabamos canteasemos
+cantinflear cantinflea cantinfleare cantinflearia cantinfleabamos cantinfleasemos
+canturrear canturrea canturreare canturrearia canturreabamos canturreasemos
+canturriar canturriare canturriaria canturriabamos canturriasemos
+caotizar caotice caotizare caotizaria caotizabamos caotizasemos
+capacitar capacitare capacitaria capacitabamos capacitasemos
+capar capadura capare caparia capabamos capasemos
+capear capea capeare capearia capeabamos capeasemos
+capitalizar capitalice capitalizare capitalizaria capitalizabamos capitalizasemos
+capitanear capitanea capitaneare capitanearia capitaneabamos capitaneasemos
+capitidisminuir capitidisminui capitidisminuis capitidisminuira capitidisminuiria capitidisminuyera capitidisminuyese capitidisminuyeremos
+capitular capitulare capitularia capitulabamos capitulasemos
+capolar capolare capolaria capolabamos capolasemos
+capotar capotare capotaria capotabamos capotasemos
+capotear capotea capoteare capotearia capoteabamos capoteasemos
+capsular capsulare capsularia capsulabamos capsulasemos
+captar captación captare captaria captabamos captasemos
+capturar capturare capturaria capturabamos capturasemos
+capuzar capuce capuzare capuzaria capuzabamos capuzasemos
+caracolear caracolea caracoleare caracolearia caracoleabamos caracoleasemos
+caracterizar caracterice caracterizare caracterizaria caracterizabamos caracterizasemos
+caramelizar caramelice caramelizare caramelizaria caramelizabamos caramelizasemos
+caratular caratulare caratularia caratulabamos caratulasemos
+carbonar carbonare carbonaria carbonabamos carbonasemos
+carbonear carbonea carboneare carbonearia carboneabamos carboneasemos
+carbonizar carbonice carbonizare carbonizaria carbonizabamos carbonizasemos
+carburar carburare carburaria carburabamos carburasemos
+carburizar carburice carburizare carburizaria carburizabamos carburizasemos
+carcomer carcomi carcomera carcomeria carcomiere carcomiesemos
+cardar cardare cardaria cardabamos cardasemos
+carear carea careare carearia careabamos careasemos
+carecer careci carezca carecera careceria careciere careciesemos
+carenar carenare carenaria carenabamos carenasemos
+cargar cargare cargaria cargabamos cargasemos
+cariar cariadura cariare cariaria cariabamos cariasemos
+caricaturar caricaturare caricaturaria caricaturabamos caricaturasemos
+caricaturizar caricaturice caricaturizare caricaturizaria caricaturizabamos caricaturizasemos
+cariciar cariciare cariciaria cariciabamos cariciasemos
+carminar carminare carminaria carminabamos carminasemos
+carnavalear carnavalea carnavaleare carnavalearia carnavaleabamos carnavaleasemos
+carnavalizar carnavalice carnavalizare carnavalizaria carnavalizabamos carnavalizasemos
+carnear carnea carneare carnearia carneabamos carneasemos
+carnetizar carnetice carnetizare carnetizaria carnetizabamos carnetizasemos
+carpir carpi carpis carpira carpiere carpiria carpiesemos
+carraspear carraspea carraspeare carraspearia carraspeabamos carraspeasemos
+carretear carretea carreteare carretearia carreteabamos carreteasemos
+carrilear carrilea carrileare carrilearia carrileabamos carrileasemos
+carrozar carroce carrozare carrozaria carrozabamos carrozasemos
+cartear cartea carteare cartearia carteabamos carteasemos
+cartelizar cartelice cartelizare cartelizaria cartelizabamos cartelizasemos
+carterear carterea cartereare carterearia cartereabamos cartereasemos
+cartografiar cartografiare cartografiaria cartografiabamos cartografiasemos
+casar casación casamiento casare casaria casabamos casasemos
+cascabelear cascabelea cascabeleare cascabelearia cascabeleabamos cascabeleasemos
+cascar casque cascare cascaria cascabamos cascasemos
+castanear castanea castaneare castanearia castaneabamos castaneasemos
+castanetear castanetea castaneteare castanetearia castaneteabamos castaneteasemos
+castellanizar castellanice castellanizare castellanizaria castellanizabamos castellanizasemos
+castigar castigare castigaria castigabamos castigasemos
+castrar castración castrare castraria castrabamos castrasemos
+catabolizar catabolice catabolizare catabolizaria catabolizabamos catabolizasemos
+catalanizar catalanice catalanizare catalanizaria catalanizabamos catalanizasemos
+catalizar catalice catalizare catalizaria catalizabamos catalizasemos
+catalogar catalogare catalogaria catalogabamos catalogasemos
+catapultar catapultare catapultaria catapultabamos catapultasemos
+catar catadura catare cataria catabamos catasemos
+catear catea cateare catearia cateabamos cateasemos
+categorizar categorice categorizare categorizaria categorizabamos categorizasemos
+catequizar catequice catequizare catequizaria catequizabamos catequizasemos
+cativar cativare cativaria cativabamos cativasemos
+catolizar catolice catolizare catolizaria catolizabamos catolizasemos
+caucionar caucionare caucionaria caucionabamos caucionasemos
+causar causación causare causaria causabamos causasemos
+cautelar cautelare cautelaria cautelabamos cautelasemos
+cauterizar cauterice cauterizare cauterizaria cauterizabamos cauterizasemos
+cautivar cautivare cautivaria cautivabamos cautivasemos
+cavar cavare cavaria cavabamos cavasemos
+cavilar cavilare cavilaria cavilabamos cavilasemos
+cazar cace file audio cazare cazaria cazabamos cazasemos
+cebar file cebare cebaria cebabamos cebasemos
+cecear cecea ceceare cecearia ceceabamos ceceasemos
+ceder cesión cedencia cedi cedera cederia cediere cediesemos
+cedular cedulare cedularia cedulabamos cedulasemos
+cegar cegamiento ciega cegare cegaria cegabamos cegasemos
+cejar cejare cejaria cejabamos cejasemos
+celar celaje celare celaria celabamos celasemos
+celebrar celebrare celebraria celebrabamos celebrasemos
+cellisquear cellisquea cellisqueare cellisquearia
+cementar cementare cementaria cementabamos cementasemos
+cenar cenare cenaria cenabamos cenasemos
+cencerrear cencerrea cencerreare cencerrearia cencerreabamos cencerreasemos
+cendrar cendrare cendraria cendrabamos cendrasemos
+cenir ceni cina cenis cenira cinera cinese ceniria cinendo cineron
+censar censare censaria censabamos censasemos
+censurar censurare censuraria censurabamos censurasemos
+centellar centellare centellaria centellabamos centellasemos
+centellear centellea centelleare centellearia centelleabamos centelleasemos
+centralizar centralice centralizare centralizaria centralizabamos centralizasemos
+centrar centrare centraria centrabamos centrasemos
+centrifugar centrifugare centrifugaria centrifugabamos centrifugasemos
+centuplicar centuplica centuplique centuplicare centuplicaria centuplicabamos centuplicasemos
+cepillar cepillare cepillaria cepillabamos cepillasemos
+cercar cercamiento cerque cercare cercaria cercabamos cercasemos
+cercenar cercenare cercenaria cercenabamos cercenasemos
+cerchar cerchare cercharia cerchabamos cerchasemos
+cerciorar cerciorare cercioraria cerciorabamos cerciorasemos
+cerdear cerdea cerdeare cerdearia cerdeabamos cerdeasemos
+cerner cerni cierna cernera cerneria cerniere cerniesemos
+cernir cerni cernis cierna cernira cerniere cerniria cerniesemos
+cerrar cerradura cerramiento cierra cerrare cerraria cerrabamos cerrasemos
+certificar certificación certifique certificare certificaria certificabamos certificasemos
+cesantear cesantea cesanteare cesantearia cesanteabamos cesanteasemos
+cesar cesación cesare cesaria cesabamos cesasemos
+cespitar cespitare cespitaria cespitabamos cespitasemos
+chachar chachare chacharia chachabamos chachasemos
+chacharear chacharea chachareare chacharearia chachareabamos chachareasemos
+chacotear chacotea chacoteare chacotearia chacoteabamos chacoteasemos
+chafar chafare chafaria chafabamos chafasemos
+chafardear chafardea chafardeare chafardearia chafardeabamos chafardeasemos
+chalar chalación chaladura chalare chalaria chalabamos chalasemos
+chamarilear chamarilea chamarileare chamarilearia chamarileabamos chamarileasemos
+chambear chambea chambeare chambearia chambeabamos chambeasemos
+champurrar champurrare champurraria champurrabamos champurrasemos
+chamullar chamullare chamullaria chamullabamos chamullasemos
+chamuscar chamusque chamuscare chamuscaria chamuscabamos chamuscasemos
+chamuyar chamuya chamuyare chamuyaria chamuyabamos chamuyasemos
+chancear chancea chanceare chancearia chanceabamos chanceasemos
+chancletear chancletea chancleteare chancletearia chancleteabamos chancleteasemos
+chanelar chanelare chanelaria chanelabamos chanelasemos
+changuear changuea changueare changuearia changueabamos changueasemos
+chantajear chantajea chantajeare chantajearia chantajeabamos chantajeasemos
+chantar chantaje chantare chantaria chantabamos chantasemos
+chantear chantea chanteare chantearia chanteabamos chanteasemos
+chapalear chapalea chapaleare chapalearia chapaleabamos chapaleasemos
+chapar chapare chaparia chapabamos chapasemos
+chapear chapea chapeare chapearia chapeabamos chapeasemos
+chapotear chapotea chapoteare chapotearia chapoteabamos chapoteasemos
+chapucear chapucea chapuceare chapucearia chapuceabamos chapuceasemos
+chapurrar chapurrare chapurraria chapurrabamos chapurrasemos
+chapurrear chapurrea chapurreare chapurrearia chapurreabamos chapurreasemos
+chapuzar chapuce chapuzare chapuzaria chapuzabamos chapuzasemos
+chaquetear chaquetea chaqueteare chaquetearia chaqueteabamos chaqueteasemos
+charlar charlare charlaria charlabamos charlasemos
+charlatanear charlatanea charlataneare charlatanearia charlataneabamos charlataneasemos
+charlotear charlotea charloteare charlotearia charloteabamos charloteasemos
+charolar charolare charolaria charolabamos charolasemos
+charquear charquea charqueare charquearia charqueabamos charqueasemos
+chascar chasque chascare chascaria chascabamos chascasemos
+chasquear chasquea chasqueare chasquearia chasqueabamos chasqueasemos
+chatear chatea chateare chatearia chateabamos chateasemos
+chavetear chavetea chaveteare chavetearia chaveteabamos chaveteasemos
+checar cheque checare checaria checabamos checasemos
+chequear chequea chequeare chequearia chequeabamos chequeasemos
+chicanear chicanea chicaneare chicanearia chicaneabamos chicaneasemos
+chichar chichare chicharia chichabamos chichasemos
+chicharrar chicharrare chicharraria chicharrabamos chicharrasemos
+chicotear chicotea chicoteare chicotearia chicoteabamos chicoteasemos
+chiflar chifladura chiflare chiflaria chiflabamos chiflasemos
+chilenizar chilenice chilenizare chilenizaria chilenizabamos chilenizasemos
+chillar chillare chillaria chillabamos chillasemos
+chinchar chinchare chincharia chinchabamos chinchasemos
+chinear chinea chineare chinearia chineabamos chineasemos
+chingar chingare chingaria chingabamos chingasemos
+chinguear chinguea chingueare chinguearia chingueabamos chingueasemos
+chipear chipea chipeare chipearia chipeabamos chipeasemos
+chiquear chiquea chiqueare chiquearia chiqueabamos chiqueasemos
+chirlar chirlare chirlaria chirlabamos chirlasemos
+chirriar chirriare chirriaria chirriabamos chirriasemos
+chismear chismea chismeare chismearia chismeabamos chismeasemos
+chismorrear chismorrea chismorreare chismorrearia chismorreabamos chismorreasemos
+chismosear chismosea chismoseare chismosearia chismoseabamos chismoseasemos
+chispear chispea chispeare chispearia chispeabamos chispeasemos
+chisporrotear chisporrotea chisporroteare chisporrotearia chisporroteabamos chisporroteasemos
+chistar chistare chistaria chistabamos chistasemos
+chivar chivare chivaria chivabamos chivasemos
+chivatear chivatea chivateare chivatearia chivateabamos chivateasemos
+chocar choque chocare chocaria chocabamos chocasemos
+chochear chochea chocheare chochearia chocheabamos chocheasemos
+chollar chollare chollaria chollabamos chollasemos
+chopear chopea chopeare chopearia chopeabamos chopeasemos
+chorear chorea choreare chorearia choreabamos choreasemos
+choricear choricea choriceare choricearia choriceabamos choriceasemos
+chorizar chorice chorizare chorizaria chorizabamos chorizasemos
+chorrear chorrea chorreare chorrearia chorreabamos chorreasemos
+chotar chotare chotaria chotabamos chotasemos
+chotear chotea choteare chotearia choteabamos choteasemos
+chufar chufare chufaria chufabamos chufasemos
+chulear chulea chuleare chulearia chuleabamos chuleasemos
+chupar chupare chuparia chupabamos chupasemos
+chupetear chupetea chupeteare chupetearia chupeteabamos chupeteasemos
+churrascar churrasque churrascare churrascaria churrascabamos churrascasemos
+churrasquear churrasquea churrasqueare churrasquearia churrasqueabamos churrasqueasemos
+churruscar churrusque churruscare churruscaria churruscabamos churruscasemos
+chusmear chusmea chusmeare chusmearia chusmeabamos chusmeasemos
+chutar chutare chutaria chutabamos chutasemos
+chuzar chuce chuzare chuzaria chuzabamos chuzasemos
+ciar cia cie cio cian cias cien cies ciaba ciada ciamos ciando ciaria ciaron ciaste ciemos
+ciberacosar ciberacose ciberacosare ciberacosaria ciberacosabamos ciberacosasemos
+cicatrizar cicatrice cicatrizare cicatrizaria cicatrizabamos cicatrizasemos
+cifrar ciframiento cifrare cifraria cifrabamos cifrasemos
+cilindrar cilindraje cilindrare cilindraria cilindrabamos cilindrasemos
+cimar cimare cimaria cimabamos cimasemos
+cimblar cimblare cimblaria cimblabamos cimblasemos
+cimbrar cimbrare cimbraria cimbrabamos cimbrasemos
+cimbrear cimbrea cimbreare cimbrearia cimbreabamos cimbreasemos
+cimentar cimienta cimentare cimentaria cimentabamos cimentasemos
+cincelar cincelare cincelaria cincelabamos cincelasemos
+cinchar cinchare cincharia cinchabamos cinchasemos
+cinematografiar cinematografiare cinematografiaria cinematografiabamos cinematografiasemos
+cinglar cinglare cinglaria cinglabamos cinglasemos
+cintilar cintilare cintilaria cintilabamos cintilasemos
+circuir circui circuis circuira circuiria circuyera circuyese circuyeremos
+circular circulare circularia circulabamos circulasemos
+circuncidar circuncida circuncidare circuncidaria circuncidabamos circuncidasemos
+circundar circundare circundaria circundabamos circundasemos
+circunferir circunferencia circunferi circunferis circunfiera circunfiere circunfiras circunfirio circunferira circunferiria circunfiriere circunfiriesemos
+circunnavegar circunnavegare circunnavegaria circunnavegabamos circunnavegasemos
+circunscribir circunscripción circunscribi circunscrita circunscribis circunscripta circunscribira circunscribiere circunscribiria circunscribiesemos
+circunstanciar circunstancia circunstanciare circunstanciaria circunstanciabamos circunstanciasemos
+circunvalar circunvalare circunvalaria circunvalabamos circunvalasemos
+circunvenir circunven circunveni circunvine circunvenga circunvenis circunviene circunvendra circunvingas circunvendria circunviniere circunvinieremos circunviniesemos
+circunvolar circunvuela circunvolare circunvolaria circunvolabamos circunvolasemos
+ciscar cisque ciscare ciscaria ciscabamos ciscasemos
+citar citación citare citaria citabamos citasemos
+ciudadanizar ciudadanice ciudadanizare ciudadanizaria ciudadanizabamos ciudadanizasemos
+civilizar civilice civilizare civilizaria civilizabamos civilizasemos
+cizallar cizalladura cizallare cizallaria cizallabamos cizallasemos
+cizanar cizanare cizanaria cizanabamos cizanasemos
+cizanear cizanea cizaneare cizanearia cizaneabamos cizaneasemos
+clamar clamare clamaria clamabamos clamasemos
+clamorear clamorea clamoreare clamorearia clamoreabamos clamoreasemos
+clarear clarea clareare clarearia clareabamos clareasemos
+clarificar clarificación clarifique clarificare clarificaria clarificabamos clarificasemos
+clasificar clasificación clasifique clasificare clasificaria clasificabamos clasificasemos
+claudicar claudique claudicare claudicaria claudicabamos claudicasemos
+clausurar clausurare clausuraria clausurabamos clausurasemos
+clavar clavare clavaria clavabamos clavasemos
+clavetear clavetea claveteare clavetearia claveteabamos claveteasemos
+clicar clique clicare clicaria clicabamos clicasemos
+climatizar climatice climatizare climatizaria climatizabamos climatizasemos
+cliquear cliquea cliqueare cliquearia cliqueabamos cliqueasemos
+clocar cloque clueca clocare clueque clocaria clocabamos clocasemos
+clonar clonación clonare clonaria clonabamos clonasemos
+cloquear cloquea cloqueare cloquearia cloqueabamos cloqueasemos
+clorar cloración clorare cloraria clorabamos clorasemos
+clorinar clorinare clorinaria clorinabamos clorinasemos
+cloroformizar cloroformice cloroformizare cloroformizaria cloroformizabamos cloroformizasemos
+coaccionar coaccionare coaccionaria coaccionabamos coaccionasemos
+coactuar coactuación coactuare coactuaria coactuabamos coactuasemos
+coadyuvar coadyuvare coadyuvaria coadyuvabamos coadyuvasemos
+coagular coagulare coagularia coagulabamos coagulasemos
+coaligar coaligare coaligaria coaligabamos coaligasemos
+coanimar coanimare coanimaria coanimabamos coanimasemos
+coartar coartación coartare coartaria coartabamos coartasemos
+coauspiciar coauspiciare coauspiciaria coauspiciabamos coauspiciasemos
+cobijar cobijare cobijaria cobijabamos cobijasemos
+cobrar cobrare cobraria cobrabamos cobrasemos
+cocear cocea coceare cocearia coceabamos coceasemos
+cocer cocimiento coci cozas cuece cueza cocera coceria cociere cociesemos
+cocinar cocinare cocinaria cocinabamos cocinasemos
+codear codea codeare codearia codeabamos codeasemos
+codesarrollar codesarrollare codesarrollaria codesarrollabamos codesarrollasemos
+codescubrir codescubri codescubris codescubrira codescubierta codescubriere codescubriria codescubriesemos
+codiciar codiciare codiciaria codiciabamos codiciasemos
+codificar codificación codifique codificare codificaria codificabamos codificasemos
+codirigir codirigi codirija codirigis codirigira codirigiere codirigiria codirigiesemos
+coeditar coeditare coeditaria coeditabamos coeditasemos
+coescribir coescribi coescrita coescribis coescripta coescribira coescribiere coescribiria coescribiesemos
+coestructurar coestructurare coestructuraria coestructurabamos coestructurasemos
+coevolucionar coevoluciones coevolucionare coevolucionaria coevolucionabamos coevolucionasemos
+coexistir coexistencia coexiste coexisti coexistis coexistira coexistiere coexistiria coexistiesemos
+cofabricar cofabricación cofabrique cofabricare cofabricaria cofabricabamos cofabricasemos
+cofinanciar cofinancia cofinanciare cofinanciaria cofinanciabamos cofinanciasemos
+cofundar cofundare cofundaria cofundabamos cofundasemos
+coger cocción cogi coja cogera cogeria cogiere cogiesemos
+cogitar cogitare cogitaria cogitabamos cogitasemos
+cogobernar cogobierna cogobernare cogobernaria cogobernabamos cogobernasemos
+cohabitar cohabitare cohabitaria cohabitabamos cohabitasemos
+cohechar cohechare cohecharia cohechabamos cohechasemos
+cohesionar cohesionare cohesionaria cohesionabamos cohesionasemos
+cohibir cohibición cohibi cohibis cohibira cohibiere cohibiria cohibiesemos
+cohonder cohondi cohondera cohonderia cohondiere cohondiesemos
+cohonestar cohonestare cohonestaria cohonestabamos cohonestasemos
+coimear coimea coimeare coimearia coimeabamos coimeasemos
+coincidir coincidencia coincida coincidi coincidis coincidira coincidiere coincidiria coincidiesemos
+cojear cojea cojeare cojearia cojeabamos cojeasemos
+colaborar colaborare colaboraria colaborabamos colaborasemos
+colapsar colapsare colapsaria colapsabamos colapsasemos
+colar colación coladura cuela colare colaria colabamos colasemos
+colchar colchare colcharia colchabamos colchasemos
+colear colea coleare colearia coleabamos coleasemos
+coleccionar coleccionare coleccionaria coleccionabamos coleccionasemos
+colectar colectare colectaria colectabamos colectasemos
+colectivizar colectivice colectivizare colectivizaria colectivizabamos colectivizasemos
+colegiar colegiare colegiaria colegiabamos colegiasemos
+colegir colección colegi colige colija colegis coligio colegira colegiria coligiere coligiesemos
+coleguear coleguea colegueare coleguearia colegueabamos colegueasemos
+colgar colgadura colgamiento cuelga colgare colgaria colgabamos colgasemos
+coliderar coliderare colideraria colideremos coliderabamos coliderasemos
+colidir colisión colida colidi colidis colidira colidiere colidiria colidiesemos
+coligar coligare coligaria coligabamos coligasemos
+colimar colimare colimaria colimabamos colimasemos
+colindar colindare colindaria colindabamos colindasemos
+colisionar colisionare colisionaria colisionabamos colisionasemos
+colmar colmare colmaria colmabamos colmasemos
+colmatar colmatare colmataria colmatabamos colmatasemos
+colocar coloque colocare colocaria colocabamos colocasemos
+colonizar colonice colonizare colonizaria colonizabamos colonizasemos
+colorar colorare coloraria colorabamos colorasemos
+colorear colorea coloreare colorearia coloreabamos coloreasemos
+colorir colori coloris colorira coloriere coloriria coloriesemos
+coludir colusión coludi coludis coludira coludiere coludiria coludiesemos
+columbrar columbrare columbraria columbrabamos columbrasemos
+columpiar columpiare columpiaria columpiabamos columpiasemos
+comadrear comadrea comadreare comadrearia comadreabamos comadreasemos
+comandar comando comandare comandaria comandabamos comandasemos
+combar combadura combare combaria combabamos combasemos
+combatir combati combatis combatira combatiere combatiria combatiesemos
+combinar combinare combinaria combinabamos combinasemos
+comedir comedi comida comide comedis comidio comedira comediria comidiere comidiesemos
+comentar comentare comentaria comentabamos comentasemos
+comenzar comence comience comienza comenzare comenzaria comenzabamos comenzasemos
+comer comi comera comeria comiere comiesemos
+comercializar comercialice comercializare comercializaria comercializabamos comercializasemos
+comerciar comerciare comerciaria comerciabamos comerciasemos
+cometer cometi cometera cometeria cometiere cometiesemos
+comisar comisare comisaria comisabamos comisasemos
+comisariar comisariare comisariaria comisariabamos comisariasemos
+comiscar comisque comiscare comiscaria comiscabamos comiscasemos
+comisionar comisionare comisionaria comisionabamos comisionasemos
+comisquear comisquea comisqueare comisquearia comisqueabamos comisqueasemos
+commover commovi commueva commovera commoveria commoviere commoviesemos
+compactar compactare compactaria compactabamos compactasemos
+compadecer compadeci compadezca compadecera compadeceria compadeciere compadeciesemos
+compadrar compadrare compadraria compadrabamos compadrasemos
+compadrear compadrea compadreare compadrearia compadreabamos compadreasemos
+compaginar compaginare compaginaria compaginabamos compaginasemos
+comparar compara comparare compararia comparabamos comparasemos
+comparecer comparecencia compareci comparezca comparecera compareceria compareciere compareciesemos
+compartimentalizar compartimentalice compartimentalizare compartimentalizaria compartimentalizabamos compartimentalizasemos
+compartimentar compartimente compartimentare compartimentaria compartimentabamos compartimentasemos
+compartir compartición comparti compartis compartira compartiere compartiria compartiesemos
+compasar compase compasare compasaria compasabamos compasasemos
+compatibilizar compatibilice compatibilizare compatibilizaria compatibilizabamos compatibilizasemos
+compeler compeli compelera compeleria compeliere compeliesemos
+compendiar compendiare compendiaria compendiabamos compendiasemos
+compenetrar compenetrare compenetraria compenetrabamos compenetrasemos
+compensar compensare compensaria compensabamos compensasemos
+competer competencia competición competi competera competeria competiere competiesemos
+competir competencia competición competi compita competis compitio competira competiria compitiere compitiesemos
+compilar compilare compilaria compilabamos compilasemos
+complacer complacencia complaci complega complugo complazca complacera complaceria complaciere compluguiera compluguiere complaciesemos
+complejizar complejice complejizare complejizaria complejizabamos complejizasemos
+complementar complementare complementaria complementabamos complementasemos
+completar completare completaria completabamos completasemos
+complicar complique complicare complicaria complicabamos complicasemos
+complotar complotare complotaria complotabamos complotasemos
+componer composición compuse componga componia compondra compuesta compondria compusiere compusieremos compusiesemos
+comportar comportare comportaria comportabamos comportasemos
+compostar compostaje compostare compostaria compostabamos compostasemos
+comprar comprare compraria comprabamos comprasemos
+comprehender comprehensión comprehendi comprehendera comprehenderia comprehendiere comprehendiesemos
+comprender comprensión comprendi comprendera comprenderia comprendiere comprendiesemos
+comprimir compresión comprimi comprimis comprimira comprimiere comprimiria comprimiesemos
+comprobar comprueba comprobare comprobaria comprobabamos comprobasemos
+comprometer comprometi comprometera comprometeria comprometiere comprometiesemos
+compulsar compulsare compulsaria compulsabamos compulsasemos
+compungir compungi compunja compungis compungira compungiere compungiria compungiesemos
+compurgar compurgare compurgaria compurgabamos compurgasemos
+computar computare computaria computabamos computasemos
+computarizar computarice computarizare computarizaria computarizabamos computarizasemos
+computerizar computerice computerizare computerizaria computerizabamos computerizasemos
+comulgar comulgare comulgaria comulgabamos comulgasemos
+comunicar comunicación comunique comunicare comunicaria comunicabamos comunicasemos
+comunitarizar comunitarice comunitarizare comunitarizaria comunitarizabamos comunitarizasemos
+concadenar concadenare concadenaria concadenabamos concadenasemos
+concatenar concatenare concatenaria concatenabamos concatenasemos
+concebir concebi conciba concebis concibio concebira concebiria concibiere concibiesemos
+conceder concesión concedi concedera concederia concediere concediesemos
+concelebrar concelebrare concelebraria concelebrabamos concelebrasemos
+concentrar concentrare concentraria concentrabamos concentrasemos
+conceptualizar conceptualice conceptualizare conceptualizaria conceptualizabamos conceptualizasemos
+conceptuar conceptuare conceptuaria conceptuabamos conceptuasemos
+concernir concernia concierna concernira concerniere concerniria
+concertar concierta concertare concertaria concertabamos concertasemos
+concesionar concesionare concesionaria concesionabamos concesionasemos
+conchabar conchaba conchabare conchabaria conchababamos conchabasemos
+concienciar concienciare concienciaria concienciabamos concienciasemos
+concientizar concientice concientizare concientizaria concientizabamos concientizasemos
+conciliar conciliare conciliaria conciliabamos conciliasemos
+concitar concitare concitaria concitabamos concitasemos
+concluir conclusión conclui concluis concluira concluiria concluyera concluyese concluyeremos
+concordar concuerda concordare concordaria concordabamos concordasemos
+concretar concretare concretaria concretabamos concretasemos
+concretizar concretice concretizare concretizaria concretizabamos concretizasemos
+conculcar conculque conculcare conculcaria conculcabamos conculcasemos
+concurrir concurrencia concurri concurris concurrira concurriere concurriria concurriesemos
+concursar concursare concursaria concursabamos concursasemos
+condecir condeci condice condiga condije condira condecis condicha condiria condecira condijera condijese condeciria condijeron condiremos
+condecorar condecorare condecoraria condecorabamos condecorasemos
+condenar condenare condenaria condenabamos condenasemos
+condensar condensare condensaria condensabamos condensasemos
+condesar condesare condesaria condesabamos condesasemos
+condescender condescendencia condescendi condescienda condesciendo condescendera condescenderia condescendiere condescendiesemos
+condicionar condicionare condicionaria condicionabamos condicionasemos
+condimentar condimentare condimentaria condimentabamos condimentasemos
+condir condición condi condis condira condiere condiria condiesemos
+condonar condonare condonaria condonabamos condonasemos
+conducir conducción conduci conduje conducis conduzca conducira condujera condujese conduciria condujeron
+conectar conectare conectaria conectabamos conectasemos
+conexionar conexionare conexionaria conexionabamos conexionasemos
+confeccionar confeccionare confeccionaria confeccionabamos confeccionasemos
+confederar confederare confederaria confederemos confederabamos confederasemos
+conferenciar conferencia conferenciare conferenciaria conferenciabamos conferenciasemos
+conferir conferencia conferi conferis confiera confiere confiras confirio conferira conferiria confiriere confiriesemos
+confesar confiesa confiese confesare confesaria confesabamos confesasemos
+confiar confiare confiaria confiabamos confiasemos
+configurar configurare configuraria configurabamos configurasemos
+confinar confinare confinaria confinabamos confinasemos
+confirmar confirme confirmare confirmaria confirmabamos confirmasemos
+confiscar confisque confiscare confiscaria confiscabamos confiscasemos
+confitar confitare confitaria confitabamos confitasemos
+conflictuar conflictuare conflictuaria conflictuabamos conflictuasemos
+confligir confligi conflija confligis confligira confligiere confligiria confligiesemos
+confluir confluencia conflui confluis confluira confluiria confluyera confluyese confluyeremos
+conformar conformare conformaria conformabamos conformasemos
+confortar confortare confortaria confortabamos confortasemos
+confraternizar confraternice confraternizare confraternizaria confraternizabamos confraternizasemos
+confrontar confrontare confrontaria confrontabamos confrontasemos
+confundir confundi confundis confundira confundiere confundiria confundiesemos
+congelar congelare congelaria congelabamos congelasemos
+congeniar congeniare congeniaria congeniabamos congeniasemos
+congestionar congestionare congestionaria congestionabamos congestionasemos
+conglomerar conglomerare conglomeraria conglomeremos conglomerabamos conglomerasemos
+congojar congojare congojaria congojabamos congojasemos
+congraciar congraciare congraciaria congraciabamos congraciasemos
+congratular congratulare congratularia congratulabamos congratulasemos
+congregar congregare congregaria congregabamos congregasemos
+conhortar conhortare conhortaria conhortabamos conhortasemos
+conjeturar conjeturare conjeturaria conjeturabamos conjeturasemos
+conjugar conjugare conjugaria conjugabamos conjugasemos
+conjuntar conjuntare conjuntaria conjuntabamos conjuntasemos
+conjurar conjurare conjuraria conjurabamos conjurasemos
+conllevar conllevare conllevaria conllevabamos conllevasemos
+conmemorar conmemorare conmemoraria conmemorabamos conmemorasemos
+conmensurar conmensurare conmensuraria conmensurabamos conmensurasemos
+conminar conminare conminaria conminabamos conminasemos
+conmocionar conmocionare conmocionaria conmocionabamos conmocionasemos
+conmover conmoción conmovi conmueva conmovera conmoveria conmoviere conmoviesemos
+conmutar conmutaje conmutare conmutaria conmutabamos conmutasemos
+connaturalizar connaturalice connaturalizare connaturalizaria connaturalizabamos connaturalizasemos
+connotar connotare connotaria connotabamos connotasemos
+conocer file conoci conozca conocera conoceria conociere conociesemos
+conquistar conquiste conquistare conquistaria conquistabamos conquistasemos
+consagrar consagrare consagraria consagrabamos consagrasemos
+conseguir consiga consegui conseguis consiguio conseguira conseguiria consiguiera consiguiere consiguiesemos
+consejar consejare consejaria consejabamos consejasemos
+consensuar consensuare consensuaria consensuabamos consensuasemos
+consentir consenti consentis consienta consintas consintio consentira consentiria consintiere consintiesemos
+conservar conservare conservaria conservabamos conservasemos
+considerar considerare consideraria consideremos considerabamos considerasemos
+consignar consignare consignaria consignabamos consignasemos
+consistir consistencia consiste consisti consistis consistira consistiere consistiria consistiesemos
+consolar consuela consolare consolaria consolabamos consolasemos
+consolidar consolida consolidare consolidaria consolidabamos consolidasemos
+consonar consuena consonare consonaria consonabamos consonasemos
+conspirar conspirare conspiraria conspiremos conspirabamos conspirasemos
+constar constancia constare constaria constabamos constasemos
+constatar constatare constataria constatabamos constatasemos
+constelar constelare constelaria constelabamos constelasemos
+consternar consternare consternaria consternabamos consternasemos
+constipar constipare constiparia constipabamos constipasemos
+constitucionalizar constitucionalice constitucionalizare constitucionalizaria constitucionalizabamos constitucionalizasemos
+constituir constitui constituis constituira constituiria constituyera constituyese constituyeremos
+constrenir constreni constrina constrenis constrenira constrinera constrinese constreniria constrinendo constrineron
+construir construcción construi construis construira construiria construyera construyese construyeremos
+consultar consultare consultaria consultabamos consultasemos
+consumar consumare consumaria consumabamos consumasemos
+consumir consunción consumición consumi consumis consumira consumiere consumiria consumiesemos
+contabilizar contabilice contabilizare contabilizaria contabilizabamos contabilizasemos
+contactar contactare contactaria contactabamos contactasemos
+contagiar contagiare contagiaria contagiabamos contagiasemos
+contaminar contaminare contaminaria contaminabamos contaminasemos
+contar contaje cuenta contare contaria contabamos contasemos
+contecer conteci contezca contecera conteceria conteciere conteciesemos
+contemplar contemplare contemplaria contemplabamos contemplasemos
+contemporizar contemporice contemporizare contemporizaria contemporizabamos contemporizasemos
+contender contendi contienda contiendo contendera contenderia contendiere contendiesemos
+contener contención conten contuve contenga contenia contiene contendra contendria contuviere contuvieremos contuviesemos
+contentar contentare contentaria contentabamos contentasemos
+contestar contestare contestaria contestabamos contestasemos
+contextualizar contextualice contextualizare contextualizaria contextualizabamos contextualizasemos
+contextuar contextuare contextuaria contextuabamos contextuasemos
+continuar continuare continuaria continuabamos continuasemos
+contonear contonea contoneare contonearia contoneabamos contoneasemos
+contornar contornare contornaria contornabamos contornasemos
+contornear contornea contorneare contornearia contorneabamos contorneasemos
+contorsionar contorsionare contorsionaria contorsionabamos contorsionasemos
+contraargumentar contraargumente contraargumentare contraargumentaria contraargumentabamos contraargumentasemos
+contraatacar contraataque contraatacare contraatacaria contraatacabamos contraatacasemos
+contrabalancear contrabalancea contrabalanceare contrabalancearia contrabalanceabamos contrabalanceasemos
+contrabandear contrabandea contrabandeare contrabandearia contrabandeabamos contrabandeasemos
+contradecir contradeci contradice contradiga contradije contradira contradecis contradicha contradiria contradecira contradijera contradijese contradeciria contradijeron contradiremos
+contrademandar contrademando contrademandare contrademandaria contrademandabamos contrademandasemos
+contraer contracción contrae contraia contraje contraera contraiga contraeria contrajera contrajese contrajeron contrayendo
+contragolpear contragolpea contragolpeare contragolpearia contragolpeabamos contragolpeasemos
+contrahacer contrahaz contrahaga contrahara contrahare contrahice contrahizo contrahacia contraharia contrahecha contrahiciere contrahicieremos contrahiciesemos
+contraindicar contraindicación contraindique contraindicare contraindicaria contraindicabamos contraindicasemos
+contramandar contramando contramandare contramandaria contramandabamos contramandasemos
+contramarchar contramarchare contramarcharia contramarchabamos contramarchasemos
+contrapesar contrapesare contrapesaria contrapesabamos contrapesasemos
+contraponer contraposición contrapuse contraponga contraponia contrapondra contrapuesta contrapondria contrapusiere contrapusieremos contrapusiesemos
+contraprogramar contraprogramare contraprogramaria contraprogramabamos contraprogramasemos
+contrapuntear contrapuntea contrapunteare contrapuntearia contrapunteabamos contrapunteasemos
+contrargumentar contrargumente contrargumentare contrargumentaria contrargumentabamos contrargumentasemos
+contrariar contrariare contrariaria contrariabamos contrariasemos
+contrarrestar contrarrestare contrarrestaria contrarrestabamos contrarrestasemos
+contrastar contraste contrastare contrastaria contrastabamos contrastasemos
+contratacar contrataque contratacare contratacaria contratacabamos contratacasemos
+contratar contratare contrataria contratabamos contratasemos
+contravenir contravención contraven contraveni contravine contravenga contravenis contraviene contravendra contravingas contravendria contraviniere contravinieremos contraviniesemos
+contribuir contribui contribuis contribuira contribuiria contribuyera contribuyese contribuyeremos
+contristar contriste contristare contristaria contristabamos contristasemos
+controlar controlare controlaria controlabamos controlasemos
+controvertir controverti controvertis controvierta controvirtas controvirtio controvertira controvertiria controvirtiere controvirtiesemos
+contundir contundencia contundi contundis contundira contundiere contundiria contundiesemos
+conturbar conturbare conturbaria conturbabamos conturbasemos
+contusionar contusionare contusionaria contusionabamos contusionasemos
+convalecer convalecencia convaleci convalezca convalecera convaleceria convaleciere convaleciesemos
+convalidar convalida convalidare convalidaria convalidabamos convalidasemos
+convencer convenci convenza convencera convenceria convenciere convenciesemos
+convenir convención conven conveni convine convenga convenis conviene convendra convingas convendria conviniere convinieremos conviniesemos
+converger convergencia convergi converja convergera convergeria convergiere convergiesemos
+convergir convergencia convergi converja convergis convergira convergiere convergiria convergiesemos
+conversar converse conversare conversaria conversabamos conversasemos
+convertir conversión converti convertis convierta convirtas convirtio convertira convertiria convirtiere convirtiesemos
+convidar convida convidare convidaria convidabamos convidasemos
+convivir convivencia convivi convivis convivira conviviere conviviria conviviesemos
+convocar convoque convocare convocaria convocabamos convocasemos
+convulsionar convulsionare convulsionaria convulsionabamos convulsionasemos
+conzederar conzederare conzederaria conzederemos conzederabamos conzederasemos
+cooperar cooperare cooperaria cooperemos cooperabamos cooperasemos
+cooperativizar cooperativice cooperativizare cooperativizaria cooperativizabamos cooperativizasemos
+cooptar cooptación cooptare cooptaria cooptabamos cooptasemos
+coordinar coordinare coordinaria coordinabamos coordinasemos
+coorganizar coorganice coorganizare coorganizaria coorganizabamos coorganizasemos
+copar copamiento copare coparia copabamos copasemos
+copatrocinar copatrocinare copatrocinaria copatrocinabamos copatrocinasemos
+copear copea copeare copearia copeabamos copeasemos
+copetear copetea copeteare copetearia copeteabamos copeteasemos
+copiar copiare copiaria copiabamos copiasemos
+copilotar copilotare copilotaria copilotabamos copilotasemos
+copipegar copipegare copipegaria copipegabamos copipegasemos
+copresentar copresentare copresentaria copresentabamos copresentasemos
+copresidir copresidencia copresida copresidi copresidis copresidira copresidiere copresidiria copresidiesemos
+coproducir coproducción coproduci coproduje coproducis coproduzca coproducira coprodujera coprodujese coproduciria coprodujeron
+coprotagonizar coprotagonice coprotagonizare coprotagonizaria coprotagonizabamos coprotagonizasemos
+copular copulare copularia copulabamos copulasemos
+coquetear coquetea coqueteare coquetearia coqueteabamos coqueteasemos
+coquificar coquificación coquifique coquificare coquificaria coquificabamos coquificasemos
+corcovear corcovea corcoveare corcovearia corcoveabamos corcoveasemos
+corear corea coreare corearia coreabamos coreasemos
+coreografiar coreografiare coreografiaria coreografiabamos coreografiasemos
+corlar corlare corlaria corlabamos corlasemos
+corlear corlea corleare corlearia corleabamos corleasemos
+cornear cornea corneare cornearia corneabamos corneasemos
+coronar coronare coronaria coronabamos coronasemos
+corporizar corporice corporizare corporizaria corporizabamos corporizasemos
+corregir corrección corregencia corregi corrige corrija corregis corrigio corregira corregiria corrigiere corrigiesemos
+correlacionar correlaciones correlacionare correlacionaria correlacionabamos correlacionasemos
+correr corrimiento corri correra correria corriere corriesemos
+corresponder correspondencia correspondi correspondera corresponderia correspondiere correspondiesemos
+corresponsabilizar corresponsabilice corresponsabilizare corresponsabilizaria corresponsabilizabamos corresponsabilizasemos
+corretear corretea correteare corretearia correteabamos correteasemos
+corroborar corroborare corroboraria corroborabamos corroborasemos
+corroer corroa corroi corroya corroera corroiga corroeria corroyera corroyese corroyendo corroyeron
+corromper corrompi corrompera corromperia corrompiere corrompiesemos
+corrugar corrugare corrugaria corrugabamos corrugasemos
+cortar cortadura cortare cortaria cortabamos cortasemos
+cortejar cortejare cortejaria cortejabamos cortejasemos
+cortocircuitar cortocircuitare cortocircuitaria cortocircuitabamos cortocircuitasemos
+corvar corvadura corvare corvaria corvabamos corvasemos
+cosechar cosechare cosecharia cosechabamos cosechasemos
+coser cosi cosera coseria cosiere cosiesemos
+cosificar cosificación cosifique cosificare cosificaria cosificabamos cosificasemos
+cosmetizar cosmetice cosmetizare cosmetizaria cosmetizabamos cosmetizasemos
+cosquillear cosquillea cosquilleare cosquillearia cosquilleabamos cosquilleasemos
+costar cuesta costare costaria costabamos costasemos
+costear costea costeare costearia costeabamos costeasemos
+cotejar cotejare cotejaria cotejabamos cotejasemos
+cotillear cotillea cotilleare cotillearia cotilleabamos cotilleasemos
+cotizar cotice cotizare cotizaria cotizabamos cotizasemos
+cotorrear cotorrea cotorreare cotorrearia cotorreabamos cotorreasemos
+crackear crackea crackeare crackearia crackeabamos crackeasemos
+cranear cranea craneare cranearia craneabamos craneasemos
+crear creación file creare crearia creabamos creasemos
+crecer crecimiento creci crezca crecera creceria creciere creciesemos
+creer creencia crei creyo creera creeria creyera creyese creyendo creyeron
+cremar cremación cremare cremaria cremabamos cremasemos
+creosotar creosotare creosotaria creosotabamos creosotasemos
+crepitar crepitare crepitaria crepitabamos crepitasemos
+crespar crespare cresparia crespabamos crespasemos
+crevar crevare crevaria crevabamos crevasemos
+criar criare criaria criabamos criasemos
+cribar cribaje cribare cribaria cribabamos cribasemos
+criminalizar criminalice criminalizare criminalizaria criminalizabamos criminalizasemos
+criminar criminare criminaria criminabamos criminasemos
+crimpar crimpare crimparia crimpabamos crimpasemos
+crinar crinare crinaria crinabamos crinasemos
+criogenizar criogenice criogenizare criogenizaria criogenizabamos criogenizasemos
+criopreservar criopreservare criopreservaria criopreservabamos criopreservasemos
+crismar crismare crismaria crismabamos crismasemos
+crispar crispación crispare crisparia crispabamos crispasemos
+cristalizar cristalice cristalizare cristalizaria cristalizabamos cristalizasemos
+cristianar cristianare cristianaria cristianabamos cristianasemos
+cristianizar cristianice cristianizare cristianizaria cristianizabamos cristianizasemos
+cristinear cristinea cristineare cristinearia cristineabamos cristineasemos
+criticar critique criticare criticaria criticabamos criticasemos
+croar croare croaria croabamos croasemos
+cromar cromare cromaria cromabamos cromasemos
+cronificar cronificación cronifique cronificare cronificaria cronificabamos cronificasemos
+cronometrar cronometraje cronometrare cronometraria cronometrabamos cronometrasemos
+crotorar crotorare crotoraria crotorabamos crotorasemos
+crotorear crotorea crotoreare crotorearia crotoreabamos crotoreasemos
+crucificar crucifica crucifique crucificare crucificaria crucificabamos crucificasemos
+crujir cruji crujis crujira crujiere crujiria crujiesemos
+cruzar cruzamiento cruce cruzare cruzaria cruzabamos cruzasemos
+cuadrar cuadrare cuadraria cuadrabamos cuadrasemos
+cuadricular cuadriculare cuadricularia cuadriculabamos cuadriculasemos
+cuadriplicar cuadriplica cuadriplique cuadriplicare cuadriplicaria cuadriplicabamos cuadriplicasemos
+cuadruplicar cuadruplicación cuadruplique cuadruplicare cuadruplicaria cuadruplicabamos cuadruplicasemos
+cuajar cuajare cuajaria cuajabamos cuajasemos
+cualificar cualificación cualifique cualificare cualificaria cualificabamos cualificasemos
+cuantificar cuantificación cuantifique cuantificare cuantificaria cuantificabamos cuantificasemos
+cuantizar cuantice cuantizare cuantizaria cuantizabamos cuantizasemos
+cuartear cuarteadura cuartea cuarteare cuartearia cuarteabamos cuarteasemos
+cuartelar cuartelare cuartelaria cuartelabamos cuartelasemos
+cuatriplicar cuatriplica cuatriplique cuatriplicare cuatriplicaria cuatriplicabamos cuatriplicasemos
+cubanizar cubanice cubanizare cubanizaria cubanizabamos cubanizasemos
+cubicar cubicaje cubique cubicare cubicaria cubicabamos cubicasemos
+cubijar cubijare cubijaria cubijabamos cubijasemos
+cubrir cubrición cubrimiento cubri cubris cubrira cubierta cubriere cubriria cubriesemos
+cuchar cuchare cucharia cuchabamos cuchasemos
+cucharear cucharea cuchareare cucharearia cuchareabamos cuchareasemos
+cucharetear cucharetea cuchareteare cucharetearia cuchareteabamos cuchareteasemos
+cuchichear cuchichea cuchicheare cuchichearia cuchicheabamos cuchicheasemos
+cuchuchear cuchuchea cuchucheare cuchuchearia cuchucheabamos cuchucheasemos
+cuerear cuerea cuereare cuerearia cuereabamos cuereasemos
+cuerpear cuerpea cuerpeare cuerpearia cuerpeabamos cuerpeasemos
+cuestionar cuestionare cuestionaria cuestionabamos cuestionasemos
+cuetear cuetea cueteare cuetearia cueteabamos cueteasemos
+cuidar cuidare cuidaria cuidabamos cuidasemos
+cuitar cuitare cuitaria cuitabamos cuitasemos
+culear culea culeare culearia culeabamos culeasemos
+culebrear culebrea culebreare culebrearia culebreabamos culebreasemos
+culiar culiare culiaria culiabamos culiasemos
+culminar culminare culminaria culminabamos culminasemos
+culpabilizar culpabilice culpabilizare culpabilizaria culpabilizabamos culpabilizasemos
+culpar culpare culparia culpabamos culpasemos
+cultivar cultivare cultivaria cultivabamos cultivasemos
+culturalizar culturalice culturalizare culturalizaria culturalizabamos culturalizasemos
+culturar culturare culturaria culturabamos culturasemos
+culturizar culturice culturizare culturizaria culturizabamos culturizasemos
+cumplimentar cumplimentare cumplimentaria cumplimentabamos cumplimentasemos
+cumplir cumplimiento cumpli cumplis cumplira cumpliere cumpliria cumpliesemos
+cumular cumulare cumularia cumulabamos cumulasemos
+cunar cunare cunaria cunabamos cunasemos
+cundir cundi cundis cundira cundiere cundiria cundiesemos
+cunear cunea cuneare cunearia cuneabamos cuneasemos
+cuotear cuotea cuoteare cuotearia cuoteabamos cuoteasemos
+curar curación curare curaria curabamos curasemos
+curiosear curiosea curioseare curiosearia curioseabamos curioseasemos
+currar currare curraria currabamos currasemos
+currelar currelare currelaria currelabamos currelasemos
+cursar cursare cursaria cursabamos cursasemos
+curtir curti curtis curtira curtiere curtiria curtiesemos
+curvar curvare curvaria curvabamos curvasemos
+curvear curvea curveare curvearia curveabamos curveasemos
+custodiar custodiare custodiaria custodiabamos custodiasemos
+customizar customice customizare customizaria customizabamos customizasemos
+dactilografiar dactilografiare dactilografiaria dactilografiabamos dactilografiasemos
+damnificar damnifica damnifique damnificare damnificaria damnificabamos damnificasemos
+danar danare danaria danabamos danasemos
+daninear daninea danineare daninearia danineabamos danineasemos
+danzar dance danzare danzaria danzabamos danzasemos
+dar dación da di dan das den des dio doy daba dada damos dando daria demos diera diese dimos diste dieron
+darlusar darlusare darlusaria darlusabamos darlusasemos
+datar datación datare dataria databamos datasemos
+datear datea dateare datearia dateabamos dateasemos
+deambular deambulare deambularia deambulabamos deambulasemos
+debatir debati debatis debatira debatiere debatiria debatiesemos
+debelar debelare debelaria debelabamos debelasemos
+deber deuda debi debera deberia debiere debiesemos
+debilitar debilitare debilitaria debilitabamos debilitasemos
+debitar debitare debitaria debitabamos debitasemos
+debutar debutare debutaria debutabamos debutasemos
+decaer decaimiento decae decai decayo decaera decaiga decaeria decayera decayese decayendo decayeron
+decantar decantare decantaria decantabamos decantasemos
+decapar decapare decaparia decapabamos decapasemos
+decapitar decapitare decapitaria decapitabamos decapitasemos
+decebir decebi deciba decebis decibio decebira decebiria decibiere decibiesemos
+decelerar decelerare deceleraria deceleremos decelerabamos decelerasemos
+decepcionar decepcionare decepcionaria decepcionabamos decepcionasemos
+decidir decisión decida decidi decidis decidira decidiere decidiria decidiesemos
+decimalizar decimalice decimalizare decimalizaria decimalizabamos decimalizasemos
+decir decencia di deci dice diga dije dira decis dicha diria dijera dijese dijeron
+declamar declamare declamaria declamabamos declamasemos
+declarar declara declarare declararia declarabamos declarasemos
+declinar declinare declinaria declinabamos declinasemos
+decodificar decodificación decodifique decodificare decodificaria decodificabamos decodificasemos
+decolar decolaje decolare decolaria decolabamos decolasemos
+decolorar decolorare decoloraria decolorabamos decolorasemos
+decomisar decomisare decomisaria decomisabamos decomisasemos
+decomisionar decomisionare decomisionaria decomisionabamos decomisionasemos
+deconstruir deconstrucción deconstrui deconstruis deconstruira deconstruiria deconstruyera deconstruyese deconstruyeremos
+decorar decorare decoraria decorabamos decorasemos
+decrecer decreci decrezca decrecera decreceria decreciere decreciesemos
+decrementar decrementare decrementaria decrementabamos decrementasemos
+decretar decretare decretaria decretabamos decretasemos
+decuplar decuplare decuplaria decuplabamos decuplasemos
+decuplicar decuplica decuplique decuplicare decuplicaria decuplicabamos decuplicasemos
+dedear dedea dedeare dedearia dedeabamos dedeasemos
+dedicar dedique dedicare dedicaria dedicabamos dedicasemos
+deducir deducción deduci deduje deducis deduzca deducira dedujera dedujese deduciria dedujeron
+defecar defeque defecare defecaria defecabamos defecasemos
+defeccionar defeccionare defeccionaria defeccionabamos defeccionasemos
+defender defensión defendi defienda defiendo defendera defenderia defendiere defendiesemos
+defenestrar defenestrare defenestraria defenestrabamos defenestrasemos
+defensar defensare defensaria defensabamos defensasemos
+deferir deferencia deferi deferis defiera defiere defiras defirio deferira deferiria defiriere defiriesemos
+definir definición defini definis definira definiere definiria definiesemos
+deflactar deflactare deflactaria deflactabamos deflactasemos
+deflagrar deflagrare deflagraria deflagrabamos deflagrasemos
+deflectar deflectare deflectaria deflectabamos deflectasemos
+deflorar deflorare defloraria deflorabamos deflorasemos
+defoliar defoliare defoliaria defoliabamos defoliasemos
+deforestar deforestare deforestaria deforestabamos deforestasemos
+deformar deformare deformaria deformabamos deformasemos
+defosforilar defosforilare defosforilaria defosforilabamos defosforilasemos
+defraudar defraudare defraudaria defraudabamos defraudasemos
+degenerar degenerare degeneraria degeneremos degenerabamos degenerasemos
+deglutir degluti deglutis deglutira deglutiere deglutiria deglutiesemos
+degollar deguella degollare degollaria degollabamos degollasemos
+degradar degrada degradare degradaria degradabamos degradasemos
+degustar degustare degustaria degustabamos degustasemos
+deificar deifique deificare deificaria deificabamos deificasemos
+dejar dejación dejare dejaria dejabamos dejasemos
+delaminar delaminare delaminaria delaminabamos delaminasemos
+delatar delatare delataria delatabamos delatasemos
+delegar delegare delegaria delegabamos delegasemos
+deleitar deleitare deleitaria deleitabamos deleitasemos
+deletear deletea deleteare deletearia deleteabamos deleteasemos
+deletrear deletrea deletreare deletrearia deletreabamos deletreasemos
+deleznar deleznare deleznaria deleznabamos deleznasemos
+delgazar delgace delgazare delgazaria delgazabamos delgazasemos
+deliberar deliberare deliberaria deliberemos deliberabamos deliberasemos
+delimitar delimitare delimitaria delimitabamos delimitasemos
+delinear delinea delineare delinearia delineabamos delineasemos
+delinquir delinca delinqui delinquis delinquira delinquiere delinquiria delinquiesemos
+delirar delirare deliraria deliremos delirabamos delirasemos
+deludir deludi deludis deludira deludiere deludiria deludiesemos
+demacrar demacrare demacraria demacrabamos demacrasemos
+demandar demando demandare demandaria demandabamos demandasemos
+demaquillar demaquillare demaquillaria demaquillabamos demaquillasemos
+demarcar demarque demarcare demarcaria demarcabamos demarcasemos
+demarrar demarraje demarrare demarraria demarrabamos demarrasemos
+demediar demediare demediaria demediabamos demediasemos
+dementar dementare dementaria dementabamos dementasemos
+demeritar demeritare demeritaria demeritabamos demeritasemos
+democratizar democratice democratizare democratizaria democratizabamos democratizasemos
+demodular demodulare demodularia demodulabamos demodulasemos
+demoler demolición demoli demuela demolera demoleria demoliere demoliesemos
+demonizar demonice demonizare demonizaria demonizabamos demonizasemos
+demorar demorare demoraria demorabamos demorasemos
+demostrar demuestra demostrare demostraria demostrabamos demostrasemos
+demudar demudare demudaria demudabamos demudasemos
+denegar deniega denegare denegaria denegabamos denegasemos
+denigrar denigrare denigraria denigrabamos denigrasemos
+denominar denominare denominaria denominabamos denominasemos
+denostar denuesta denostare denostaria denostabamos denostasemos
+denotar denotare denotaria denotabamos denotasemos
+densificar densificación densifique densificare densificaria densificabamos densificasemos
+dentar dentadura dienta dentare dentaria dentabamos dentasemos
+dentellear dentellea dentelleare dentellearia dentelleabamos dentelleasemos
+dentrar dentrare dentraria dentrabamos dentrasemos
+denudar denudare denudaria denudabamos denudasemos
+denunciar denunciare denunciaria denunciabamos denunciasemos
+deparar depara deparare depararia deparabamos deparasemos
+departir departi departis departira departiere departiria departiesemos
+depauperar depauperare depauperaria depauperemos depauperabamos depauperasemos
+depender dependencia dependi dependera dependeria dependiere dependiesemos
+depilar depilare depilaria depilabamos depilasemos
+deplorar deplorare deploraria deplorabamos deplorasemos
+deponer deposición depuse deponga deponia depondra depuesta depondria depusiere depusieremos depusiesemos
+deportar deportare deportaria deportabamos deportasemos
+depositar depositare depositaria depositabamos depositasemos
+depravar depravare depravaria depravabamos depravasemos
+deprecar depreque deprecare deprecaria deprecabamos deprecasemos
+depreciar depreciare depreciaria depreciabamos depreciasemos
+depredar depredare depredaria depredabamos depredasemos
+deprimir depresión deprimi deprimis deprimira deprimiere deprimiria deprimiesemos
+depurar depurare depuraria depurabamos depurasemos
+deputar deputare deputaria deputabamos deputasemos
+derechizar derechice derechizare derechizaria derechizabamos derechizasemos
+derelinquir derelinca derelinqui derelinquis derelinquira derelinquiere derelinquiria derelinquiesemos
+derivar derivare derivaria derivabamos derivasemos
+derogar derogare derogaria derogabamos derogasemos
+derramar derramare derramaria derramabamos derramasemos
+derrapar derrapare derraparia derrapabamos derrapasemos
+derrelinquir derrelinca derrelinqui derrelinquis derrelinquira derrelinquiere derrelinquiria derrelinquiesemos
+derrengar derrengare derrengaria derrengabamos derrengasemos
+derretir derreti derrita derretis derritio derretira derretiria derritiere derritiesemos
+derribar derribare derribaria derribabamos derribasemos
+derrocar derroque derrocare derrocaria derrocabamos derrocasemos
+derrochar derrochare derrocharia derrochabamos derrochasemos
+derrotar derrotare derrotaria derrotabamos derrotasemos
+derruir derrui derruis derruira derruiria derruyera derruyese derruyeremos
+derrumbar derrumbare derrumbaria derrumbabamos derrumbasemos
+desabastecer desabasteci desabastezca desabastecera desabasteceria desabasteciere desabasteciesemos
+desabejar desabejare desabejaria desabejabamos desabejasemos
+desabotonar desabotonare desabotonaria desabotonabamos desabotonasemos
+desabrigar desabrigare desabrigaria desabrigabamos desabrigasemos
+desabrir desabri desabris desabrira desabriere desabriria desabriesemos
+desabrochar desabrochare desabrocharia desabrochabamos desabrochasemos
+desacatar desacatare desacataria desacatabamos desacatasemos
+desacelerar desacelerare desaceleraria desaceleremos desacelerabamos desacelerasemos
+desacertar desacierta desacertare desacertaria desacertabamos desacertasemos
+desacomodar desacomodare desacomodaria desacomodabamos desacomodasemos
+desaconsejar desaconsejare desaconsejaria desaconsejabamos desaconsejasemos
+desacoplar desacoplare desacoplaria desacoplabamos desacoplasemos
+desacordar desacuerda desacordare desacordaria desacordabamos desacordasemos
+desacostumbrar desacostumbrare desacostumbraria desacostumbrabamos desacostumbrasemos
+desacralizar desacralice desacralizare desacralizaria desacralizabamos desacralizasemos
+desacreditar desacreditare desacreditaria desacreditabamos desacreditasemos
+desactivar desactiva desactivare desactivaria desactivabamos desactivasemos
+desactualizar desactualice desactualizare desactualizaria desactualizabamos desactualizasemos
+desaduanizar desaduanice desaduanizare desaduanizaria desaduanizabamos desaduanizasemos
+desafectar desafectare desafectaria desafectabamos desafectasemos
+desafiar desafiare desafiaria desafiabamos desafiasemos
+desafilar desafilare desafilaria desafilabamos desafilasemos
+desafiliar desafiliare desafiliaria desafiliabamos desafiliasemos
+desafinar desafinare desafinaria desafinabamos desafinasemos
+desaforar desafuera desaforare desaforaria desaforabamos desaforasemos
+desagotar desagotare desagotaria desagotabamos desagotasemos
+desagradar desagrada desagradare desagradaria desagradabamos desagradasemos
+desagradecer desagradeci desagradezca desagradecera desagradeceria desagradeciere desagradeciesemos
+desagraviar desagraviare desagraviaria desagraviabamos desagraviasemos
+desagregar desagregare desagregaria desagregabamos desagregasemos
+desaguar desague desaguare desaguaria desaguabamos desaguasemos
+desahijar desahijare desahijaria desahijabamos desahijasemos
+desahogar desahogare desahogaria desahogabamos desahogasemos
+desahuciar desahuciare desahuciaria desahuciabamos desahuciasemos
+desainar desainare desainaria desainabamos desainasemos
+desairar desairare desairaria desairemos desairabamos desairasemos
+desajustar desajustare desajustaria desajustabamos desajustasemos
+desalar desalare desalaria desalabamos desalasemos
+desalentar desalienta desalentare desalentaria desalentabamos desalentasemos
+desalinar desalinare desalinaria desalinabamos desalinasemos
+desalinear desalinea desalineare desalinearia desalineabamos desalineasemos
+desalinizar desalinice desalinizare desalinizaria desalinizabamos desalinizasemos
+desalmacenar desalmacenaje desalmacenare desalmacenaria desalmacenabamos desalmacenasemos
+desalojar desalojare desalojaria desalojabamos desalojasemos
+desalquilar desalquilare desalquilaria desalquilabamos desalquilasemos
+desamar desamare desamaria desamabamos desamasemos
+desamarrar desamarrare desamarraria desamarrabamos desamarrasemos
+desambiguar desambigue desambiguare desambiguaria desambiguabamos desambiguasemos
+desamistar desamista desamistare desamistaria desamistabamos desamistasemos
+desamortizar desamortice desamortizare desamortizaria desamortizabamos desamortizasemos
+desamparar desampara desamparare desampararia desamparabamos desamparasemos
+desandar desando desandare desanduve desandaria desandabamos desanduviere desanduvieremos desanduviesemos
+desangrar desangrare desangraria desangrabamos desangrasemos
+desanimar desanimare desanimaria desanimabamos desanimasemos
+desanudar desanudare desanudaria desanudabamos desanudasemos
+desapalancar desapalanque desapalancare desapalancaria desapalancabamos desapalancasemos
+desaparear desaparea desapareare desaparearia desapareabamos desapareasemos
+desaparecer desapareci desaparezca desaparecera desapareceria desapareciere desapareciesemos
+desapasionar desapasionare desapasionaria desapasionabamos desapasionasemos
+desapegar desapegare desapegaria desapegabamos desapegasemos
+desaprender desaprensión desaprendi desaprendera desaprenderia desaprendiere desaprendiesemos
+desaprobar desaprueba desaprobare desaprobaria desaprobabamos desaprobasemos
+desaprovechar desaprovechare desaprovecharia desaprovechabamos desaprovechasemos
+desarbolar desarbolare desarbolaria desarbolabamos desarbolasemos
+desarchivar desarchiva desarchivare desarchivaria desarchivabamos desarchivasemos
+desarenar desarenare desarenaria desarenabamos desarenasemos
+desarmar desarme desarmare desarmaria desarmabamos desarmasemos
+desarraigar desarraigare desarraigaria desarraigabamos desarraigasemos
+desarreglar desarreglare desarreglaria desarreglabamos desarreglasemos
+desarrollar desarrollare desarrollaria desarrollabamos desarrollasemos
+desarropar desarropare desarroparia desarropabamos desarropasemos
+desarrugar desarrugare desarrugaria desarrugabamos desarrugasemos
+desarticular desarticulare desarticularia desarticulabamos desarticulasemos
+desasir desase desasi desasga desasis desasira desasiere desasiria desasiesemos
+desasnar desasnare desasnaria desasnabamos desasnasemos
+desasosegar desasosiega desasosegare desasosegaria desasosegabamos desasosegasemos
+desatar desatare desataria desatabamos desatasemos
+desatascar desatasque desatascare desatascaria desatascabamos desatascasemos
+desatender desatendi desatienda desatiendo desatendera desatenderia desatendiere desatendiesemos
+desatentar desatienta desatentare desatentaria desatentabamos desatentasemos
+desatinar desatinare desatinaria desatinabamos desatinasemos
+desatornillar desatornillare desatornillaria desatornillabamos desatornillasemos
+desatracar desatraque desatracare desatracaria desatracabamos desatracasemos
+desatraillar desatraillare desatraillaria desatraillabamos desatraillasemos
+desatrancar desatranque desatrancare desatrancaria desatrancabamos desatrancasemos
+desautorizar desautorice desautorizare desautorizaria desautorizabamos desautorizasemos
+desavenir desavenencia desaven desaveni desavine desavenga desavenis desaviene desavendra desavingas desavendria desaviniere desavinieremos desaviniesemos
+desayunar desayunare desayunaria desayunabamos desayunasemos
+desazolvar desazolvare desazolvaria desazolvabamos desazolvasemos
+desazonar desazonare desazonaria desazonabamos desazonasemos
+desballestar desballestare desballestaria desballestabamos desballestasemos
+desbancar desbanque desbancare desbancaria desbancabamos desbancasemos
+desbandar desbando desbandare desbandaria desbandabamos desbandasemos
+desbarajustar desbarajustare desbarajustaria desbarajustabamos desbarajustasemos
+desbaratar desbaratare desbarataria desbaratabamos desbaratasemos
+desbarrancar desbarranque desbarrancare desbarrancaria desbarrancabamos desbarrancasemos
+desbarrar desbarrare desbarraria desbarrabamos desbarrasemos
+desbastar desbaste desbastare desbastaria desbastabamos desbastasemos
+desbloquear desbloquea desbloqueare desbloquearia desbloqueabamos desbloqueasemos
+desbocar desboque desbocare desbocaria desbocabamos desbocasemos
+desbordar desbordare desbordaria desbordabamos desbordasemos
+desbotonar desbotonare desbotonaria desbotonabamos desbotonasemos
+desbravar desbravare desbravaria desbravabamos desbravasemos
+desbrozar desbroce desbrozare desbrozaria desbrozabamos desbrozasemos
+descabalgar descabalgare descabalgaria descabalgabamos descabalgasemos
+descabellar descabellare descabellaria descabellabamos descabellasemos
+descabezar descabece descabezare descabezaria descabezabamos descabezasemos
+descachar descachare descacharia descachabamos descachasemos
+descachimbar descachimbare descachimbaria descachimbabamos descachimbasemos
+descaecer descaeci descaezca descaecera descaeceria descaeciere descaeciesemos
+descafeinar descafeinare descafeinaria descafeinabamos descafeinasemos
+descalabrar descalabradura descalabrare descalabraria descalabrabamos descalabrasemos
+descalibrar descalibrare descalibraria descalibrabamos descalibrasemos
+descalificar descalificación descalifique descalificare descalificaria descalificabamos descalificasemos
+descalzar descalce descalzare descalzaria descalzabamos descalzasemos
+descambiar descambiare descambiaria descambiabamos descambiasemos
+descaminar descaminare descaminaria descaminabamos descaminasemos
+descampar descampare descamparia descampabamos descampasemos
+descansar descansare descansaria descansabamos descansasemos
+descapitalizar descapitalice descapitalizare descapitalizaria descapitalizabamos descapitalizasemos
+descarapelar descarapelare descarapelaria descarapelabamos descarapelasemos
+descarbonatar descarbonatare descarbonataria descarbonatabamos descarbonatasemos
+descarbonizar descarbonice descarbonizare descarbonizaria descarbonizabamos descarbonizasemos
+descarboxilar descarboxilare descarboxilaria descarboxilabamos descarboxilasemos
+descargar descargare descargaria descargabamos descargasemos
+descarnar descarnare descarnaria descarnabamos descarnasemos
+descarriar descarriare descarriaria descarriabamos descarriasemos
+descarrilar descarrilare descarrilaria descarrilabamos descarrilasemos
+descartar descartare descartaria descartabamos descartasemos
+descasar descase descasare descasaria descasabamos descasasemos
+descascarar descascara descascarare descascararia descascarabamos descascarasemos
+descascarillar descascarillare descascarillaria descascarillabamos descascarillasemos
+descastar descaste descastare descastaria descastabamos descastasemos
+descender descenso descendencia descendi descienda desciendo descendera descenderia descendiere descendiesemos
+descenir desceni descina descenis descenira descinera descinese desceniria descinendo descineron
+descentralizar descentralice descentralizare descentralizaria descentralizabamos descentralizasemos
+descentrar descentrare descentraria descentrabamos descentrasemos
+descerebrar descerebrare descerebraria descerebrabamos descerebrasemos
+descerrajar descerrajare descerrajaria descerrajabamos descerrajasemos
+descertificar descertifica descertifique descertificare descertificaria descertificabamos descertificasemos
+deschavar deschavare deschavaria deschavabamos deschavasemos
+deschongar deschongare deschongaria deschongabamos deschongasemos
+descifrar descifrare descifraria descifrabamos descifrasemos
+desclasar desclase desclasare desclasaria desclasabamos desclasasemos
+desclasificar desclasificación desclasifique desclasificare desclasificaria desclasificabamos desclasificasemos
+desclavar desclavare desclavaria desclavabamos desclavasemos
+descobijar descobijare descobijaria descobijabamos descobijasemos
+descocer descoci descozas descuece descueza descocera descoceria descociere descociesemos
+descodificar descodificación descodifique descodificare descodificaria descodificabamos descodificasemos
+descoger descogi descoja descogera descogeria descogiere descogiesemos
+descogollar descogollare descogollaria descogollabamos descogollasemos
+descohesionar descohesionare descohesionaria descohesionabamos descohesionasemos
+descojonar descojonare descojonaria descojonabamos descojonasemos
+descolgar descuelga descolgare descolgaria descolgabamos descolgasemos
+descollar descuella descollare descollaria descollabamos descollasemos
+descolocar descoloque descolocare descolocaria descolocabamos descolocasemos
+descolonizar descolonice descolonizare descolonizaria descolonizabamos descolonizasemos
+descombrar descombrare descombraria descombrabamos descombrasemos
+descomedir descomedi descomida descomide descomedis descomidio descomedira descomediria descomidiere descomidiesemos
+descomer descomi descomera descomeria descomiere descomiesemos
+descompensar descompensare descompensaria descompensabamos descompensasemos
+descompilar descompilare descompilaria descompilabamos descompilasemos
+descomponer descomposición descompuse descomponga descomponia descompondra descompuesta descompondria descompusiere descompusieremos descompusiesemos
+descompresionar descompresionare descompresionaria descompresionabamos descompresionasemos
+descomprimir descompresión descomprimi descomprimis descomprimira descomprimiere descomprimiria descomprimiesemos
+descomulgar descomulgare descomulgaria descomulgabamos descomulgasemos
+desconcentrar desconcentrare desconcentraria desconcentrabamos desconcentrasemos
+desconceptuar desconceptuare desconceptuaria desconceptuabamos desconceptuasemos
+desconcertar desconcierta desconcertare desconcertaria desconcertabamos desconcertasemos
+desconchar desconchare desconcharia desconchabamos desconchasemos
+desconectar desconectare desconectaria desconectabamos desconectasemos
+desconfiar desconfiare desconfiaria desconfiabamos desconfiasemos
+desconfinar desconfinare desconfinaria desconfinabamos desconfinasemos
+descongelar descongelare descongelaria descongelabamos descongelasemos
+descongestionar descongestionare descongestionaria descongestionabamos descongestionasemos
+desconocer desconoci desconozca desconocera desconoceria desconociere desconociesemos
+desconsagrar desconsagrare desconsagraria desconsagrabamos desconsagrasemos
+desconsiderar desconsiderare desconsideraria desconsideremos desconsiderabamos desconsiderasemos
+desconsolar desconsuela desconsolare desconsolaria desconsolabamos desconsolasemos
+desconsolidar desconsolida desconsolidare desconsolidaria desconsolidabamos desconsolidasemos
+descontaminar descontaminare descontaminaria descontaminabamos descontaminasemos
+descontar descuenta descontare descontaria descontabamos descontasemos
+descontentar descontentare descontentaria descontentabamos descontentasemos
+descontextualizar descontextualice descontextualizare descontextualizaria descontextualizabamos descontextualizasemos
+descontinuar descontinuare descontinuaria descontinuabamos descontinuasemos
+descontracturar descontracturare descontracturaria descontracturabamos descontracturasemos
+descontratar descontratare descontrataria descontratabamos descontratasemos
+descontrolar descontrolare descontrolaria descontrolabamos descontrolasemos
+desconvenir desconven desconveni desconvine desconvenga desconvenis desconviene desconvendra desconvingas desconvendria desconviniere desconvinieremos desconviniesemos
+desconvocar desconvoque desconvocare desconvocaria desconvocabamos desconvocasemos
+descoordinar descoordinare descoordinaria descoordinabamos descoordinasemos
+descorazonar descorazonare descorazonaria descorazonabamos descorazonasemos
+descorchar descorchare descorcharia descorchabamos descorchasemos
+descordar descuerda descordare descordaria descordabamos descordasemos
+descornar descuerna descornare descornaria descornabamos descornasemos
+descorreizar descorreice descorreizare descorreizaria descorreizabamos descorreizasemos
+descorrer descorri descorrera descorreria descorriere descorriesemos
+descortezar descortece descortezare descortezaria descortezabamos descortezasemos
+descoser descosa descosi descosera descoseria descosiere descosiesemos
+descostillar descostillare descostillaria descostillabamos descostillasemos
+descoyuntar descoyuntare descoyuntaria descoyuntabamos descoyuntasemos
+descreer descreimiento descrea descrei descreyo descreera descreeria descreyera descreyese descreyendo descreyeron
+describir descripción describi descrita describis descripta describira describiere describiria describiesemos
+descriminalizar descriminalice descriminalizare descriminalizaria descriminalizabamos descriminalizasemos
+descruzar descruce descruzare descruzaria descruzabamos descruzasemos
+descuadrar descuadrare descuadraria descuadrabamos descuadrasemos
+descuajar descuajare descuajaria descuajabamos descuajasemos
+descualificar descualifica descualifique descualificare descualificaria descualificabamos descualificasemos
+descuartizar descuartice descuartizare descuartizaria descuartizabamos descuartizasemos
+descubrir descubri descubris descubrira descubierta descubriere descubriria descubriesemos
+descuidar descuida descuidare descuidaria descuidabamos descuidasemos
+desdar desdi desdoy desdare desdaria desdiere desdabamos desdiesemos
+desdecir desdeci desdice desdiga desdije desdira desdecis desdicha desdiria desdecira desdijera desdijese desdeciria desdijeron desdiremos
+desdenar desdenare desdenaria desdenabamos desdenasemos
+desdibujar desdibujare desdibujaria desdibujabamos desdibujasemos
+desdoblar desdoblare desdoblaria desdoblabamos desdoblasemos
+desdolarizar desdolarice desdolarizare desdolarizaria desdolarizabamos desdolarizasemos
+desdorar desdorare desdoraria desdorabamos desdorasemos
+desdramatizar desdramatice desdramatizare desdramatizaria desdramatizabamos desdramatizasemos
+desear desea deseare desearia deseabamos deseasemos
+desecar deseque desecare desecaria desecabamos desecasemos
+desechar desechare desecharia desechabamos desechasemos
+deseleccionar deseleccionare deseleccionaria deseleccionabamos deseleccionasemos
+desembalar desembalare desembalaria desembalabamos desembalasemos
+desembalsar desembalsare desembalsaria desembalsabamos desembalsasemos
+desembarazar desembarace desembarazare desembarazaria desembarazabamos desembarazasemos
+desembarcar desembarque desembarcare desembarcaria desembarcabamos desembarcasemos
+desembargar desembargare desembargaria desembargabamos desembargasemos
+desembarrancar desembarranque desembarrancare desembarrancaria desembarrancabamos desembarrancasemos
+desembocar desembocadura desemboque desembocare desembocaria desembocabamos desembocasemos
+desembolsar desembolsare desembolsaria desembolsabamos desembolsasemos
+desembolsillar desembolsillare desembolsillaria desembolsillabamos desembolsillasemos
+desemborrachar desemborrachare desemborracharia desemborrachabamos desemborrachasemos
+desembozar desemboce desembozare desembozaria desembozabamos desembozasemos
+desembragar desembragare desembragaria desembragabamos desembragasemos
+desembriagar desembriagare desembriagaria desembriagabamos desembriagasemos
+desembrollar desembrollare desembrollaria desembrollabamos desembrollasemos
+desembrujar desembrujare desembrujaria desembrujabamos desembrujasemos
+desembuchar desembuchare desembucharia desembuchabamos desembuchasemos
+desempacar desempaque desempacare desempacaria desempacabamos desempacasemos
+desempalmar desempalmare desempalmaria desempalmabamos desempalmasemos
+desempanar desempanare desempanaria desempanabamos desempanasemos
+desempaquetar desempaquetare desempaquetaria desempaquetabamos desempaquetasemos
+desempatar desempatare desempataria desempatabamos desempatasemos
+desempedrar desempiedra desempedrare desempedraria desempedrabamos desempedrasemos
+desempenar desempenare desempenaria desempenabamos desempenasemos
+desempolvar desempolvare desempolvaria desempolvabamos desempolvasemos
+desenamorar desenamorare desenamoraria desenamorabamos desenamorasemos
+desencabestrar desencabestrare desencabestraria desencabestrabamos desencabestrasemos
+desencadenar desencadenare desencadenaria desencadenabamos desencadenasemos
+desencajar desencajare desencajaria desencajabamos desencajasemos
+desencallar desencallare desencallaria desencallabamos desencallasemos
+desencaminar desencaminare desencaminaria desencaminabamos desencaminasemos
+desencantar desencante desencantare desencantaria desencantabamos desencantasemos
+desencasillar desencasillare desencasillaria desencasillabamos desencasillasemos
+desencerrar desencierra desencerrare desencerraria desencerrabamos desencerrasemos
+desenchufar desenchufare desenchufaria desenchufabamos desenchufasemos
+desenclavar desenclavare desenclavaria desenclavabamos desenclavasemos
+desencorsetar desencorsetare desencorsetaria desencorsetabamos desencorsetasemos
+desencorvar desencorvare desencorvaria desencorvabamos desencorvasemos
+desencriptar desencriptare desencriptaria desencriptabamos desencriptasemos
+desendeudar desendeudare desendeudaria desendeudabamos desendeudasemos
+desenfadar desenfada desenfadare desenfadaria desenfadabamos desenfadasemos
+desenfardelar desenfardelare desenfardelaria desenfardelabamos desenfardelasemos
+desenfocar desenfoque desenfocare desenfocaria desenfocabamos desenfocasemos
+desenfrenar desenfrenare desenfrenaria desenfrenabamos desenfrenasemos
+desenfundar desenfundare desenfundaria desenfundabamos desenfundasemos
+desenganar desenganare desenganaria desenganabamos desenganasemos
+desenganchar desenganchare desengancharia desenganchabamos desenganchasemos
+desengrasar desengrase desengrasare desengrasaria desengrasabamos desengrasasemos
+desenlazar desenlace desenlazare desenlazaria desenlazabamos desenlazasemos
+desenmaranar desenmaranare desenmaranaria desenmaranabamos desenmaranasemos
+desenmascarar desenmascara desenmascarare desenmascararia desenmascarabamos desenmascarasemos
+desenojar desenojare desenojaria desenojabamos desenojasemos
+desenredar desenredare desenredaria desenredabamos desenredasemos
+desenrollar desenrollare desenrollaria desenrollabamos desenrollasemos
+desenroscar desenrosque desenroscare desenroscaria desenroscabamos desenroscasemos
+desensamblar desensamblaje desensamblare desensamblaria desensamblabamos desensamblasemos
+desensibilizar desensibilice desensibilizare desensibilizaria desensibilizabamos desensibilizasemos
+desensillar desensillare desensillaria desensillabamos desensillasemos
+desenterrar desentierra desenterrare desenterraria desenterrabamos desenterrasemos
+desentonar desentonare desentonaria desentonabamos desentonasemos
+desentranar desentranare desentranaria desentranabamos desentranasemos
+desentubar desentubare desentubaria desentubabamos desentubasemos
+desentumecer desentumeci desentumezca desentumecera desentumeceria desentumeciere desentumeciesemos
+desenvainar desenvainare desenvainaria desenvainabamos desenvainasemos
+desenvolver desenvolvi desenvuelta desenvuelva desenvolvera desenvolveria desenvolviere desenvolviesemos
+desequilibrar desequilibrare desequilibraria desequilibrabamos desequilibrasemos
+desertar desertare desertaria desertabamos desertasemos
+desertificar desertificación desertifique desertificare desertificaria desertificabamos desertificasemos
+desertizar desertice desertizare desertizaria desertizabamos desertizasemos
+desescalar desescalare desescalaria desescalabamos desescalasemos
+desescolarizar desescolarice desescolarizare desescolarizaria desescolarizabamos desescolarizasemos
+desescombrar desescombrare desescombraria desescombrabamos desescombrasemos
+desesperanzar desesperance desesperanza desesperanzare desesperanzaria desesperanzabamos desesperanzasemos
+desesperar desesperare desesperaria desesperemos desesperabamos desesperasemos
+desestabilizar desestabilice desestabilizare desestabilizaria desestabilizabamos desestabilizasemos
+desestacionalizar desestacionalice desestacionalizare desestacionalizaria desestacionalizabamos desestacionalizasemos
+desestimar desestimare desestimaria desestimabamos desestimasemos
+desestimular desestimulare desestimularia desestimulabamos desestimulasemos
+desestresar desestresare desestresaria desestresabamos desestresasemos
+desestructurar desestructurare desestructuraria desestructurabamos desestructurasemos
+desfalcar desfalque desfalcare desfalcaria desfalcabamos desfalcasemos
+desfallecer desfalleci desfallezca desfallecera desfalleceria desfalleciere desfalleciesemos
+desfasar desfasaje desfase desfasare desfasaria desfasabamos desfasasemos
+desfascistizar desfascistice desfascistizare desfascistizaria desfascistizabamos desfascistizasemos
+desfavorecer desfavoreci desfavorezca desfavorecera desfavoreceria desfavoreciere desfavoreciesemos
+desfigurar desfigurare desfiguraria desfigurabamos desfigurasemos
+desfilar desfilare desfilaria desfilabamos desfilasemos
+desfinanciar desfinancia desfinanciare desfinanciaria desfinanciabamos desfinanciasemos
+desflecar desfleque desflecare desflecaria desflecabamos desflecasemos
+desflorar desflorare desfloraria desflorabamos desflorasemos
+desfogar desfogare desfogaria desfogabamos desfogasemos
+desfondar desfondare desfondaria desfondabamos desfondasemos
+desforzar desforce desfuerce desfuerza desforzare desforzaria desforzabamos desforzasemos
+desfragmentar desfragmente desfragmentare desfragmentaria desfragmentabamos desfragmentasemos
+desgajar desgajare desgajaria desgajabamos desgajasemos
+desganar desganare desganaria desganabamos desganasemos
+desgarrar desgarrare desgarraria desgarrabamos desgarrasemos
+desgasificar desgasificación desgasifique desgasificare desgasificaria desgasificabamos desgasificasemos
+desgastar desgaste desgastare desgastaria desgastabamos desgastasemos
+desglasar desglase desglasare desglasaria desglasabamos desglasasemos
+desglosar desglosa desglosare desglosaria desglosabamos desglosasemos
+desgobernar desgobierna desgobernare desgobernaria desgobernabamos desgobernasemos
+desgonzar desgonce desgonzare desgonzaria desgonzabamos desgonzasemos
+desgraciar desgraciare desgraciaria desgraciabamos desgraciasemos
+desgranar desgranare desgranaria desgranabamos desgranasemos
+desgravar desgravare desgravaria desgravabamos desgravasemos
+desguanguanar desguanguanare desguanguanaria desguanguanabamos desguanguanasemos
+desguarnecer desguarneci desguarnezca desguarnecera desguarneceria desguarneciere desguarneciesemos
+desguazar desguace desguazare desguazaria desguazabamos desguazasemos
+desgubernamentalizar desgubernamentalice desgubernamentalizare desgubernamentalizaria desgubernamentalizabamos desgubernamentalizasemos
+desguinzar desguince desguinzare desguinzaria desguinzabamos desguinzasemos
+deshabilitar deshabilitare deshabilitaria deshabilitabamos deshabilitasemos
+deshabitar deshabitare deshabitaria deshabitabamos deshabitasemos
+deshabituar deshabituare deshabituaria deshabituabamos deshabituasemos
+deshacer deshaz deshaga deshara deshare deshice deshizo deshacia desharia deshecha deshiciere deshicieremos deshiciesemos
+deshebrar deshebrare deshebraria deshebrabamos deshebrasemos
+deshelar deshiela deshelare deshelaria deshelabamos deshelasemos
+desheredar desheredare desheredaria desheredabamos desheredasemos
+deshidratar deshidratare deshidrataria deshidratabamos deshidratasemos
+deshidrogenizar deshidrogenice deshidrogenizare deshidrogenizaria deshidrogenizabamos deshidrogenizasemos
+deshilachar deshilachare deshilacharia deshilachabamos deshilachasemos
+deshilar deshilare deshilaria deshilabamos deshilasemos
+deshilvanar deshilvanare deshilvanaria deshilvanabamos deshilvanasemos
+deshinchar deshinchare deshincharia deshinchabamos deshinchasemos
+deshojar deshojare deshojaria deshojabamos deshojasemos
+deshonorar deshonorare deshonoraria deshonorabamos deshonorasemos
+deshonrar deshonrare deshonraria deshonrabamos deshonrasemos
+deshuesar deshuesare deshuesaria deshuesabamos deshuesasemos
+deshumanizar deshumanice deshumanizare deshumanizaria deshumanizabamos deshumanizasemos
+deshumidificar deshumidificación deshumidifique deshumidificare deshumidificaria deshumidificabamos deshumidificasemos
+desidentificar desidentificación desidentifique desidentificare desidentificaria desidentificabamos desidentificasemos
+desideologizar desideologice desideologizare desideologizaria desideologizabamos desideologizasemos
+designar designare designaria designabamos designasemos
+desilusionar desilusionare desilusionaria desilusionabamos desilusionasemos
+desimpresionar desimpresionare desimpresionaria desimpresionabamos desimpresionasemos
+desimputar desimputare desimputaria desimputabamos desimputasemos
+desincentivar desincentiva desincentivare desincentivaria desincentivabamos desincentivasemos
+desincorporar desincorporare desincorporaria desincorporabamos desincorporasemos
+desincronizar desincronice desincronizare desincronizaria desincronizabamos desincronizasemos
+desincrustar desincrustare desincrustaria desincrustabamos desincrustasemos
+desindustrializar desindustrialice desindustrializare desindustrializaria desindustrializabamos desindustrializasemos
+desinfectar desinfectare desinfectaria desinfectabamos desinfectasemos
+desinflamar desinflamare desinflamaria desinflamabamos desinflamasemos
+desinflar desinflare desinflaria desinflabamos desinflasemos
+desinformar desinformare desinformaria desinformabamos desinformasemos
+desinhibir desinhibición desinhibi desinhibis desinhibira desinhibiere desinhibiria desinhibiesemos
+desinsectar desinsectare desinsectaria desinsectabamos desinsectasemos
+desinstalar desinstalare desinstalaria desinstalabamos desinstalasemos
+desintegrar desintegrare desintegraria desintegrabamos desintegrasemos
+desinteresar desinteresare desinteresaria desinteresabamos desinteresasemos
+desintoxicar desintoxicación desintoxique desintoxicare desintoxicaria desintoxicabamos desintoxicasemos
+desinvertir desinversión desinverti desinvertis desinvierta desinvirtas desinvirtio desinvertira desinvertiria desinvirtiere desinvirtiesemos
+desionizar desionice desionizare desionizaria desionizabamos desionizasemos
+desistir desistencia desiste desisti desistis desistira desistiere desistiria desistiesemos
+desjarretar desjarretare desjarretaria desjarretabamos desjarretasemos
+desjudicializar desjudicialice desjudicializare desjudicializaria desjudicializabamos desjudicializasemos
+deslastrar deslastrare deslastraria deslastrabamos deslastrasemos
+deslavar deslavare deslavaria deslavabamos deslavasemos
+deslegitimar deslegitimare deslegitimaria deslegitimabamos deslegitimasemos
+desleir deslei deslia desleis desleira desliere desleiria desliesemos
+deslenguar deslengue deslenguare deslenguaria deslenguabamos deslenguasemos
+desliar desliare desliaria desliabamos desliasemos
+desligar desligare desligaria desligabamos desligasemos
+deslindar deslindare deslindaria deslindabamos deslindasemos
+deslizar deslice deslizare deslizaria deslizabamos deslizasemos
+deslocalizar deslocalice deslocalizare deslocalizaria deslocalizabamos deslocalizasemos
+deslomar deslomare deslomaria deslomabamos deslomasemos
+deslucir desluci deslucis desluzca deslucira desluciere desluciria desluciesemos
+deslumbrar deslumbrare deslumbraria deslumbrabamos deslumbrasemos
+deslustrar deslustrare deslustraria deslustrabamos deslustrasemos
+desmadejar desmadejare desmadejaria desmadejabamos desmadejasemos
+desmadrar desmadrare desmadraria desmadrabamos desmadrasemos
+desmalezar desmalece desmalezare desmalezaria desmalezabamos desmalezasemos
+desmandar desmando desmandare desmandaria desmandabamos desmandasemos
+desmantelar desmantelare desmantelaria desmantelabamos desmantelasemos
+desmaquillar desmaquillare desmaquillaria desmaquillabamos desmaquillasemos
+desmarcar desmarque desmarcare desmarcaria desmarcabamos desmarcasemos
+desmarimbar desmarimbare desmarimbaria desmarimbabamos desmarimbasemos
+desmasculinizar desmasculinice desmasculinizare desmasculinizaria desmasculinizabamos desmasculinizasemos
+desmaterializar desmaterialice desmaterializare desmaterializaria desmaterializabamos desmaterializasemos
+desmayar desmayare desmayaria desmayabamos desmayasemos
+desmedrar desmedrare desmedraria desmedrabamos desmedrasemos
+desmejorar desmejorare desmejoraria desmejorabamos desmejorasemos
+desmelenar desmelenare desmelenaria desmelenabamos desmelenasemos
+desmembrar desmiembra desmembrare desmembraria desmembrabamos desmembrasemos
+desmentir desmenti desmentis desmienta desmintas desmintio desmentira desmentiria desmintiere desmintiesemos
+desmenuzar desmenuce desmenuzare desmenuzaria desmenuzabamos desmenuzasemos
+desmerecer desmereci desmerezca desmerecera desmereceria desmereciere desmereciesemos
+desmeritar desmeritare desmeritaria desmeritabamos desmeritasemos
+desmesurar desmesurare desmesuraria desmesurabamos desmesurasemos
+desmigajar desmigajare desmigajaria desmigajabamos desmigajasemos
+desmigar desmigare desmigaria desmigabamos desmigasemos
+desmilitarizar desmilitarice desmilitarizare desmilitarizaria desmilitarizabamos desmilitarizasemos
+desminar desminare desminaria desminabamos desminasemos
+desmineralizar desmineralice desmineralizare desmineralizaria desmineralizabamos desmineralizasemos
+desmitificar desmitificación desmitifique desmitificare desmitificaria desmitificabamos desmitificasemos
+desmochar desmochare desmocharia desmochabamos desmochasemos
+desmoldar desmoldare desmoldaria desmoldabamos desmoldasemos
+desmonetizar desmonetice desmonetizare desmonetizaria desmonetizabamos desmonetizasemos
+desmontar desmontaje desmontadura desmontare desmontaria desmontabamos desmontasemos
+desmoralizar desmoralice desmoralizare desmoralizaria desmoralizabamos desmoralizasemos
+desmorir desmori desmoris desmuera desmuras desmurio desmorira desmuerta desmoriria desmuriere desmuriesemos
+desmoronar desmoronare desmoronaria desmoronabamos desmoronasemos
+desmotar desmotare desmotaria desmotabamos desmotasemos
+desmotivar desmotiva desmotivare desmotivaria desmotivabamos desmotivasemos
+desmovilizar desmovilice desmovilizare desmovilizaria desmovilizabamos desmovilizasemos
+desnacer desnaci desnazca desnacera desnaceria desnaciere desnaciesemos
+desnacionalizar desnacionalice desnacionalizare desnacionalizaria desnacionalizabamos desnacionalizasemos
+desnatar desnatare desnataria desnatabamos desnatasemos
+desnaturalizar desnaturalice desnaturalizare desnaturalizaria desnaturalizabamos desnaturalizasemos
+desnivelar desnivelare desnivelaria desnivelabamos desnivelasemos
+desnucar desnuque desnucare desnucaria desnucabamos desnucasemos
+desnuclearizar desnuclearice desnuclearizare desnuclearizaria desnuclearizabamos desnuclearizasemos
+desnudar desnudare desnudaria desnudabamos desnudasemos
+desnutrir desnutrición desnutri desnutris desnutrira desnutriere desnutriria desnutriesemos
+desobedecer desobedeci desobedezca desobedecera desobedeceria desobedeciere desobedeciesemos
+desobligar desobligare desobligaria desobligabamos desobligasemos
+desobstruir desobstrucción desobstrui desobstruis desobstruira desobstruiria desobstruyera desobstruyese desobstruyeremos
+desoccidentalizar desoccidentalice desoccidentalizare desoccidentalizaria desoccidentalizabamos desoccidentalizasemos
+desocupar desocupare desocuparia desocupabamos desocupasemos
+desodorizar desodorice desodorizare desodorizaria desodorizabamos desodorizasemos
+desoir desoi desois desoye desoiga desoira desoiria desoyera desoyese desoyendo desoyeron
+desolar desuela desolare desolaria desolabamos desolasemos
+desoldar desuelda desoldare desoldaria desoldabamos desoldasemos
+desollar desuella desollare desollaria desollabamos desollasemos
+desorbitar desorbitare desorbitaria desorbitabamos desorbitasemos
+desordenar desordenare desordenaria desordenabamos desordenasemos
+desorejar desorejare desorejaria desorejabamos desorejasemos
+desorganizar desorganice desorganizare desorganizaria desorganizabamos desorganizasemos
+desorientar desorientare desorientaria desorientabamos desorientasemos
+desornamentar desornamente desornamentare desornamentaria desornamentabamos desornamentasemos
+desosar desosa deshuesa desosare desosaria desosabamos desosasemos
+desosegar desosiega desosegare desosegaria desosegabamos desosegasemos
+desovar desovare desovaria desovabamos desovasemos
+desovillar desovillare desovillaria desovillabamos desovillasemos
+desoxigenar desoxigenare desoxigenaria desoxigenabamos desoxigenasemos
+despabilar despabiladura despabilare despabilaria despabilabamos despabilasemos
+despachar despachare despacharia despachabamos despachasemos
+despachurrar despachurrare despachurraria despachurrabamos despachurrasemos
+despampanar despampanare despampanaria despampanabamos despampanasemos
+despanzurrar despanzurrare despanzurraria despanzurrabamos despanzurrasemos
+desparasitar desparasitare desparasitaria desparasitabamos desparasitasemos
+desparecer despareci desparezca desparecera despareceria despareciere despareciesemos
+desparpajar desparpajare desparpajaria desparpajabamos desparpajasemos
+desparramar desparramare desparramaria desparramabamos desparramasemos
+despartidizar despartidice despartidizare despartidizaria despartidizabamos despartidizasemos
+despatarrar despatarrare despatarraria despatarrabamos despatarrasemos
+despechar despechare despecharia despechabamos despechasemos
+despedazar despedace despedazare despedazaria despedazabamos despedazasemos
+despedir despedi despida despide despedis despidio despedira despediria despidiere despidiesemos
+despegar despegare despegaria despegabamos despegasemos
+despeinar despeinare despeinaria despeinabamos despeinasemos
+despejar despejare despejaria despejabamos despejasemos
+despellejar despellejare despellejaria despellejabamos despellejasemos
+despelotar despelotare despelotaria despelotabamos despelotasemos
+despeluzar despeluce despeluzare despeluzaria despeluzabamos despeluzasemos
+despenalizar despenalice despenalizare despenalizaria despenalizabamos despenalizasemos
+despenar despenare despenaria despenabamos despenasemos
+despepitar despepitare despepitaria despepitabamos despepitasemos
+desperar desperare desperaria desperemos desperabamos desperasemos
+despercudir despercudi despercudis despercudira despercudiere despercudiria despercudiesemos
+desperdiciar desperdiciare desperdiciaria desperdiciabamos desperdiciasemos
+desperdigar desperdigare desperdigaria desperdigabamos desperdigasemos
+desperecer despereci desperezca desperecera despereceria despereciere despereciesemos
+desperezar desperece desperezare desperezaria desperezabamos desperezasemos
+despersonalizar despersonalice despersonalizare despersonalizaria despersonalizabamos despersonalizasemos
+despertar despierta despertare despertaria despertabamos despertasemos
+despezar despece despiece despieza despezare despezaria despezabamos despezasemos
+despicar despique despicare despicaria despicabamos despicasemos
+despiezar despiece despiezare despiezaria despiezabamos despiezasemos
+despilfarrar despilfarrare despilfarraria despilfarrabamos despilfarrasemos
+despintar despintare despintaria despintabamos despintasemos
+despiojar despiojare despiojaria despiojabamos despiojasemos
+despistar despistaje despiste despistare despistaria despistabamos despistasemos
+desplantar desplantare desplantaria desplantabamos desplantasemos
+desplazar desplace desplazare desplazaria desplazabamos desplazasemos
+desplegar despliega desplegare desplegaria desplegabamos desplegasemos
+desplomar desplomare desplomaria desplomabamos desplomasemos
+desplumar desplumare desplumaria desplumabamos desplumasemos
+despoblar despuebla despoblare despoblaria despoblabamos despoblasemos
+despoetizar despoetice despoetizare despoetizaria despoetizabamos despoetizasemos
+despojar despojare despojaria despojabamos despojasemos
+despolarizar despolarice despolarizare despolarizaria despolarizabamos despolarizasemos
+despolitizar despolitice despolitizare despolitizaria despolitizabamos despolitizasemos
+despolvar despolvare despolvaria despolvabamos despolvasemos
+despolvorear despolvorea despolvoreare despolvorearia despolvoreabamos despolvoreasemos
+desportillar desportillare desportillaria desportillabamos desportillasemos
+desposar desposa desposare desposaria desposabamos desposasemos
+desposeer desposea desposei desposeyo desposeera desposeeria desposeyera desposeyese desposeyendo desposeyeron
+despotizar despotice despotizare despotizaria despotizabamos despotizasemos
+despotricar despotrica despotrique despotricare despotricaria despotricabamos despotricasemos
+despreciar despreciare despreciaria despreciabamos despreciasemos
+desprecintar desprecintare desprecintaria desprecintabamos desprecintasemos
+desprender desprendi desprendera desprenderia desprendiere desprendiesemos
+desprestigiar desprestigiare desprestigiaria desprestigiabamos desprestigiasemos
+despresurizar despresurice despresurizare despresurizaria despresurizabamos despresurizasemos
+desprivatizar desprivatice desprivatizare desprivatizaria desprivatizabamos desprivatizasemos
+desprofesionalizar desprofesionalice desprofesionalizare desprofesionalizaria desprofesionalizabamos desprofesionalizasemos
+desprogramar desprogramare desprogramaria desprogramabamos desprogramasemos
+desproteger desprotección desprotegi desproteja desprotegera desprotegeria desprotegiere desprotegiesemos
+desprotonar desprotonare desprotonaria desprotonabamos desprotonasemos
+desproveer desprovea desprovei desproveyo desproveera desprovisto desproveeria desproveyera desproveyese desproveyendo desproveyeron
+despuntar despuntare despuntaria despuntabamos despuntasemos
+desquebrajar desquebrajare desquebrajaria desquebrajabamos desquebrajasemos
+desquiciar desquiciare desquiciaria desquiciabamos desquiciasemos
+desquitar desquitare desquitaria desquitabamos desquitasemos
+desrabar desraba desrabare desrabaria desrababamos desrabasemos
+desrabotar desrabotare desrabotaria desrabotabamos desrabotasemos
+desratizar desratice desratizare desratizaria desratizabamos desratizasemos
+desregular desregulare desregularia desregulabamos desregulasemos
+desregularizar desregularice desregularizare desregularizaria desregularizabamos desregularizasemos
+destacar destaque destacare destacaria destacabamos destacasemos
+destapar destapare destaparia destapabamos destapasemos
+destartalar destartalare destartalaria destartalabamos destartalasemos
+destazar destace destazare destazaria destazabamos destazasemos
+destechar destechare destecharia destechabamos destechasemos
+destejer desteji destejera destejeria destejiere destejiesemos
+destellar destellare destellaria destellabamos destellasemos
+destemplar destemplare destemplaria destemplabamos destemplasemos
+destender destensión destendi destienda destiendo destendera destenderia destendiere destendiesemos
+destenir desteni destina destenis destenira destinera destinese desteniria destinendo destineron
+destensar destensare destensaria destensabamos destensasemos
+desternillar desternillare desternillaria desternillabamos desternillasemos
+desterrar destierra desterrare desterraria desterrabamos desterrasemos
+destetar destetare destetaria destetabamos destetasemos
+destilar destilare destilaria destilabamos destilasemos
+destinar destinare destinaria destinabamos destinasemos
+destituir destitui destituis destituira destituiria destituyera destituyese destituyeremos
+destocar destoque destocare destocaria destocabamos destocasemos
+destorcer destorci destorzas destuerce destuerza destorcera destorceria destorciere destorciesemos
+destornillar destornillare destornillaria destornillabamos destornillasemos
+destorvar destorvare destorvaria destorvabamos destorvasemos
+destrabar destraba destrabare destrabaria destrababamos destrabasemos
+destrancar destranque destrancare destrancaria destrancabamos destrancasemos
+destratar destratare destrataria destratabamos destratasemos
+destrenzar destrence destrenzare destrenzaria destrenzabamos destrenzasemos
+destrepar destrepare destreparia destrepabamos destrepasemos
+destripar destripare destriparia destripabamos destripasemos
+destrocar destroque destrueca destrocare destrueque destrocaria destrocabamos destrocasemos
+destronar destronare destronaria destronabamos destronasemos
+destroncar destronque destroncare destroncaria destroncabamos destroncasemos
+destrozar destroce destrozare destrozaria destrozabamos destrozasemos
+destruir destrucción destrui destruis destruira destruiria destruyera destruyese destruyeremos
+destupir destupi destupis destupira destupiere destupiria destupiesemos
+desturcar desturque desturcare desturcaria desturcabamos desturcasemos
+desubicar desubicación desubique desubicare desubicaria desubicabamos desubicasemos
+desunir desuni desunis desunira desuniere desuniria desuniesemos
+desuscribir desuscripción desuscribi desuscrita desuscribis desuscripta desuscribira desuscribiere desuscribiria desuscribiesemos
+desvainar desvainare desvainaria desvainabamos desvainasemos
+desvair desvai desvais desvayo desvaira desvairia desvayera desvayese desvayendo desvayeron
+desvalijar desvalijare desvalijaria desvalijabamos desvalijasemos
+desvalorizar desvalorice desvalorizare desvalorizaria desvalorizabamos desvalorizasemos
+desvanecer desvaneci desvanezca desvanecera desvaneceria desvaneciere desvaneciesemos
+desvariar desvariare desvariaria desvariabamos desvariasemos
+desvasar desvase desvasare desvasaria desvasabamos desvasasemos
+desvelar desvelare desvelaria desvelabamos desvelasemos
+desvenar desvenare desvenaria desvenabamos desvenasemos
+desvencijar desvencijare desvencijaria desvencijabamos desvencijasemos
+desventar desvienta desventare desventaria desventabamos desventasemos
+desventrar desventrare desventraria desventrabamos desventrasemos
+desvertebrar desvertebrare desvertebraria desvertebrabamos desvertebrasemos
+desvestir desvesti desvista desviste desvestis desvistio desvestira desvestiria desvistiere desvistiesemos
+desviar desviación desviare desviaria desviabamos desviasemos
+desvincular desvinculare desvincularia desvinculabamos desvinculasemos
+desvirgar desvirgare desvirgaria desvirgabamos desvirgasemos
+desvirtuar desvirtuare desvirtuaria desvirtuabamos desvirtuasemos
+detallar detallare detallaria detallabamos detallasemos
+detectar detectare detectaria detectabamos detectasemos
+detener detención deten detuve detenga detenia detiene detendra detendria detuviere detuvieremos detuviesemos
+detentar detentare detentaria detentabamos detentasemos
+deterger detergi deterja detergera detergeria detergiere detergiesemos
+deteriorar deteriorare deterioraria deteriorabamos deteriorasemos
+determinar determinare determinaria determinabamos determinasemos
+detestar detestare detestaria detestabamos detestasemos
+detonar detonare detonaria detonabamos detonasemos
+detoxificar detoxificación detoxifique detoxificare detoxificaria detoxificabamos detoxificasemos
+detraer detracción detrae detraia detraje detraera detraiga detraeria detrajera detrajese detrajeron detrayendo
+deturpar deturpare deturparia deturpabamos deturpasemos
+devaluar devaluare devaluaria devaluabamos devaluasemos
+devanar devanare devanaria devanabamos devanasemos
+devastar devaste devastare devastaria devastabamos devastasemos
+develar develare develaria develabamos develasemos
+devengar devengare devengaria devengabamos devengasemos
+devenir deven deveni devine devenga devenis deviene devendra devingas devendria deviniere devinieremos deviniesemos
+dever devi devera deveria deviere deviesemos
+devisar devisare devisaria devisabamos devisasemos
+devolver devolución devolvi devuelta devuelva devolvera devolveria devolviere devolviesemos
+devorar devorare devoraria devorabamos devorasemos
+dexar dexare dexaria dexabamos dexasemos
+dezmar dezmare dezmaria dezmabamos dezmasemos
+diabolizar diabolice diabolizare diabolizaria diabolizabamos diabolizasemos
+diafragmar diafragmare diafragmaria diafragmabamos diafragmasemos
+diagnosticar diagnostica diagnostique diagnosticare diagnosticaria diagnosticabamos diagnosticasemos
+diagonalizar diagonalice diagonalizare diagonalizaria diagonalizabamos diagonalizasemos
+diagramar diagramare diagramaria diagramabamos diagramasemos
+dializar dialice dializare dializaria dializabamos dializasemos
+dialogar dialogare dialogaria dialogabamos dialogasemos
+diamantar diamantare diamantaria diamantabamos diamantasemos
+dibujar dibujare dibujaria dibujabamos dibujasemos
+dicotomizar dicotomice dicotomizare dicotomizaria dicotomizabamos dicotomizasemos
+dictaminar dictaminare dictaminaria dictaminabamos dictaminasemos
+dictar dictación dictadura dictare dictaria dictabamos dictasemos
+dietar dietare dietaria dietabamos dietasemos
+diezmar diezmamiento diezmare diezmaria diezmabamos diezmasemos
+difamar difamare difamaria difamabamos difamasemos
+diferenciar diferencia diferenciare diferenciaria diferenciabamos diferenciasemos
+diferir diferencia diferi diferis difiera difiere difiras difirio diferira diferiria difiriere difiriesemos
+dificultar dificultare dificultaria dificultabamos dificultasemos
+difractar difractare difractaria difractabamos difractasemos
+difuminar difuminare difuminaria difuminabamos difuminasemos
+difundir difundi difundis difundira difundiere difundiria difundiesemos
+digerir digeri digeris digiera digiere digiras digirio digerira digeriria digiriere digiriesemos
+digitalizar digitalice digitalizare digitalizaria digitalizabamos digitalizasemos
+digitar digitare digitaria digitabamos digitasemos
+dignar dignación dignare dignaria dignabamos dignasemos
+dignificar dignificación dignifique dignificare dignificaria dignificabamos dignificasemos
+dilapidar dilapida dilapidare dilapidaria dilapidabamos dilapidasemos
+dilatar dilatare dilataria dilatabamos dilatasemos
+diligenciar diligencia diligenciare diligenciaria diligenciabamos diligenciasemos
+dilucidar dilucida dilucidare dilucidaria dilucidabamos dilucidasemos
+diluir dilui diluis diluira diluiria diluyera diluyese diluyeremos
+diluviar diluviare diluviaria
+dimanar dimanare dimanaria dimanabamos dimanasemos
+dimensionar dimensionare dimensionaria dimensionabamos dimensionasemos
+dimerizar dimerice dimerizare dimerizaria dimerizabamos dimerizasemos
+dimidiar dimidiare dimidiaria dimidiabamos dimidiasemos
+dimisionar dimisionare dimisionaria dimisionabamos dimisionasemos
+dimitir dimisión dimiti dimitis dimitira dimitiere dimitiria dimitiesemos
+dinamitar dinamitare dinamitaria dinamitabamos dinamitasemos
+dinamizar dinamice dinamizare dinamizaria dinamizabamos dinamizasemos
+dinar dinare dinaria dinabamos dinasemos
+diplomar diplomare diplomaria diplomabamos diplomasemos
+dippear dippea dippeare dippearia dippeabamos dippeasemos
+diptongar diptongare diptongaria diptongabamos diptongasemos
+diputar diputare diputaria diputabamos diputasemos
+direccionar direccionare direccionaria direccionabamos direccionasemos
+dirigir dirigencia dirigi dirija dirigis dirigira dirigiere dirigiria dirigiesemos
+dirimir dirimi dirimis dirimira dirimiere dirimiria dirimiesemos
+discapacitar discapacitare discapacitaria discapacitabamos discapacitasemos
+discar disque discare discaria discabamos discasemos
+discernir discerni discernis discierna discernira discerniere discerniria discerniesemos
+disciplinar disciplinare disciplinaria disciplinabamos disciplinasemos
+discontinuar discontinuare discontinuaria discontinuabamos discontinuasemos
+discordar discuerda discordare discordaria discordabamos discordasemos
+discrepar discrepare discreparia discrepabamos discrepasemos
+discretear discretea discreteare discretearia discreteabamos discreteasemos
+discriminar discriminare discriminaria discriminabamos discriminasemos
+disculpar disculpare disculparia disculpabamos disculpasemos
+discurrir discurri discurris discurrira discurriere discurriria discurriesemos
+discursar discursare discursaria discursabamos discursasemos
+discursear discursea discurseare discursearia discurseabamos discurseasemos
+discutir discusión discuti discutis discutira discutiere discutiria discutiesemos
+disecar diseque disecare disecaria disecabamos disecasemos
+diseccionar diseccionare diseccionaria diseccionabamos diseccionasemos
+diseminar diseminare diseminaria diseminabamos diseminasemos
+disenar disenare disenaria disenabamos disenasemos
+disentir disensión disenti disentis disienta disintas disintio disentira disentiria disintiere disintiesemos
+disertar disertare disertaria disertabamos disertasemos
+disfamar disfamare disfamaria disfamabamos disfamasemos
+disfrazar disfrace disfrazare disfrazaria disfrazabamos disfrazasemos
+disfrutar disfrutare disfrutaria disfrutabamos disfrutasemos
+disgregar disgregare disgregaria disgregabamos disgregasemos
+disgustar disgustare disgustaria disgustabamos disgustasemos
+disimular disimulare disimularia disimulabamos disimulasemos
+disipar disipare disiparia disipabamos disipasemos
+dislocar disloque dislocare dislocaria dislocabamos dislocasemos
+disminuir disminui disminuis disminuira disminuiria disminuyera disminuyese disminuyeremos
+disociar disociare disociaria disociabamos disociasemos
+disolver disolución disolvi disuelta disuelva disolvera disolveria disolviere disolviesemos
+disonar disuena disonare disonaria disonabamos disonasemos
+disparar dispara disparare dispararia disparabamos disparasemos
+disparatar disparatare disparataria disparatabamos disparatasemos
+dispensar dispensare dispensaria dispensabamos dispensasemos
+dispensarizar dispensarice dispensarizare dispensarizaria dispensarizabamos dispensarizasemos
+dispersar disperse dispersare dispersaria dispersabamos dispersasemos
+dispertar dispierta dispertare dispertaria dispertabamos dispertasemos
+disponer disposición dispuse disponga disponia dispondra dispuesta dispondria dispusiere dispusieremos dispusiesemos
+disputar disputare disputaria disputabamos disputasemos
+distanciar distanciare distanciaria distanciabamos distanciasemos
+distar distancia distare distaria distabamos distasemos
+distender distensión distendi distienda distiendo distendera distenderia distendiere distendiesemos
+distilar distilare distilaria distilabamos distilasemos
+distinguir distinga distingui distinguis distinguira distinguiere distinguiria distinguiesemos
+distorsionar distorsionare distorsionaria distorsionabamos distorsionasemos
+distraer distracción distrae distraia distraje distraera distraiga distraeria distrajera distrajese distrajeron distrayendo
+distribuir distribui distribuis distribuira distribuiria distribuyera distribuyese distribuyeremos
+disturbar disturbare disturbaria disturbabamos disturbasemos
+disuadir disuasión disuada disuadi disuadis disuadira disuadiere disuadiria disuadiesemos
+divagar divagare divagaria divagabamos divagasemos
+divergir divergencia divergi diverja divergis divergira divergiere divergiria divergiesemos
+diversificar diversificación diversifique diversificare diversificaria diversificabamos diversificasemos
+divertir diversión diverti divertis divierta divirtas divirtio divertira divertiria divirtiere divirtiesemos
+dividir división divida dividi dividis dividira dividiere dividiria dividiesemos
+divinar divinare divinaria divinabamos divinasemos
+divinizar divinice divinizare divinizaria divinizabamos divinizasemos
+divisar divisare divisaria divisabamos divisasemos
+divorciar divorciare divorciaria divorciabamos divorciasemos
+divulgar divulgare divulgaria divulgabamos divulgasemos
+doblar doblaje dobladura doblamiento doblare doblaria doblabamos doblasemos
+doblegar doblegare doblegaria doblegabamos doblegasemos
+dobletear dobletea dobleteare dobletearia dobleteabamos dobleteasemos
+doctorar doctorare doctoraria doctorabamos doctorasemos
+doctrinar doctrinare doctrinaria doctrinabamos doctrinasemos
+documentar documentare documentaria documentabamos documentasemos
+dogmatizar dogmatice dogmatizare dogmatizaria dogmatizabamos dogmatizasemos
+dolar duela dolare dolaria dolabamos dolasemos
+dolarizar dolarice dolarizare dolarizaria dolarizabamos dolarizasemos
+doler dolencia doli duela dolera doleria doliere doliesemos
+domar domare domaria domabamos domasemos
+domenar domenare domenaria domenabamos domenasemos
+domesticar domesticación domestique domesticare domesticaria domesticabamos domesticasemos
+domiciliar domiciliare domiciliaria domiciliabamos domiciliasemos
+dominar dominare dominaria dominabamos dominasemos
+donar donación donare donaria donabamos donasemos
+donear donea doneare donearia doneabamos doneasemos
+dopar dopaje dopare doparia dopabamos dopasemos
+dorar dorare doraria dorabamos dorasemos
+dormir dormición dormi dormis duerma durmas durmio dormira dormiria durmiere durmiesemos
+dormitar dormitare dormitaria dormitabamos dormitasemos
+dosificar dosificación dosifique dosificare dosificaria dosificabamos dosificasemos
+dotar dotación dotare dotaria dotabamos dotasemos
+dovelar dovelaje dovelare dovelaria dovelabamos dovelasemos
+draftear draftea drafteare draftearia drafteabamos drafteasemos
+dragar dragare dragaria dragabamos dragasemos
+dragonear dragonea dragoneare dragonearia dragoneabamos dragoneasemos
+dramatizar dramatice dramatizare dramatizaria dramatizabamos dramatizasemos
+drapear drapea drapeare drapearia drapeabamos drapeasemos
+drenar drenaje drenare drenaria drenabamos drenasemos
+driblar driblare driblaria driblabamos driblasemos
+driblear driblea dribleare driblearia dribleabamos dribleasemos
+drogar drogare drogaria drogabamos drogasemos
+dubdar dubdare dubdaria dubdabamos dubdasemos
+duchar duchare ducharia duchabamos duchasemos
+dudar dudare dudaria dudabamos dudasemos
+dulcificar dulcificación dulcifique dulcificare dulcificaria dulcificabamos dulcificasemos
+duplicar duplique duplicare duplicaria duplicabamos duplicasemos
+durar duración durare duraria durabamos durasemos
+echar echa eche echo echan echas echen eches echaba echada echamos echando echaria echaron echaste echemos
+eclipsar eclipsare eclipsaria eclipsabamos eclipsasemos
+eclosionar eclosionare eclosionaria eclosionabamos eclosionasemos
+economizar economice economizare economizaria economizabamos economizasemos
+ecualizar ecualice ecualizare ecualizaria ecualizabamos ecualizasemos
+edificar edificación edifique edificare edificaria edificabamos edificasemos
+editar editare editaria editabamos editasemos
+editorializar editorialice editorializare editorializaria editorializabamos editorializasemos
+educar eduque educare educaria educabamos educasemos
+educir educi eduje educis eduzca educira edujera edujese educiria edujeron
+edulcorar edulcorare edulcoraria edulcorabamos edulcorasemos
+efectivizar efectivice efectivizare efectivizaria efectivizabamos efectivizasemos
+efectuar efectuare efectuaria efectuabamos efectuasemos
+eficientar eficientare eficientaria eficientabamos eficientasemos
+eficientizar eficientice eficientizare eficientizaria eficientizabamos eficientizasemos
+efundir efundi efundis efundira efundiere efundiria efundiesemos
+egresar egresare egresaria egresabamos egresasemos
+ejecutar ejecutare ejecutaria ejecutabamos ejecutasemos
+ejecutoriar ejecutoriare ejecutoriaria ejecutoriabamos ejecutoriasemos
+ejemplarizar ejemplarice ejemplarizare ejemplarizaria ejemplarizabamos ejemplarizasemos
+ejemplificar ejemplificación ejemplifique ejemplificare ejemplificaria ejemplificabamos ejemplificasemos
+ejercer ejerci ejerza ejercera ejerceria ejerciere ejerciesemos
+ejercitar ejercitare ejercitaria ejercitabamos ejercitasemos
+elaborar elaborare elaboraria elaborabamos elaborasemos
+electoralizar electoralice electoralizare electoralizaria electoralizabamos electoralizasemos
+electrificar electrificación electrifique electrificare electrificaria electrificabamos electrificasemos
+electrizar electrice electrizare electrizaria electrizabamos electrizasemos
+electrocutar electrocutare electrocutaria electrocutabamos electrocutasemos
+elegir elección elegi elige elija electa elegis eligio elegira elegiria eligiere eligiesemos
+elevar elevare elevaria elevabamos elevasemos
+elidir elisión elidi elidis elidira elidiere elidiria elidiesemos
+eligir eligi elija eligis eligira eligiere eligiria eligiesemos
+elijar elijare elijaria elijabamos elijasemos
+eliminar eliminare eliminaria eliminabamos eliminasemos
+elogiar elogiare elogiaria elogiabamos elogiasemos
+elongar elongare elongaria elongabamos elongasemos
+elucidar elucida elucidare elucidaria elucidabamos elucidasemos
+elucubrar elucubrare elucubraria elucubrabamos elucubrasemos
+eludir elusión eludi eludis eludira eludiere eludiria eludiesemos
+eluir elui eluis eluira eluiria eluyera eluyese eluyeremos
+emanar emanare emanaria emanabamos emanasemos
+emancipar emancipare emanciparia emancipabamos emancipasemos
+emascular emasculare emascularia emasculabamos emasculasemos
+embadurnar embadurnare embadurnaria embadurnabamos embadurnasemos
+embair embaimiento embai embais embayo embaira embairia embayera embayese embayendo embayeron
+embalar embalaje embalare embalaria embalabamos embalasemos
+embaldosar embaldose embaldosare embaldosaria embaldosabamos embaldosasemos
+embaldosinar embaldosinare embaldosinaria embaldosinabamos embaldosinasemos
+embalsamar embalsamare embalsamaria embalsamabamos embalsamasemos
+embalsar embalsare embalsaria embalsabamos embalsasemos
+embanderar embanderare embanderaria embanderemos embanderabamos embanderasemos
+embarazar embarace embarazare embarazaria embarazabamos embarazasemos
+embarcar embarque embarcare embarcaria embarcabamos embarcasemos
+embargar embargare embargaria embargabamos embargasemos
+embarrancar embarranque embarrancare embarrancaria embarrancabamos embarrancasemos
+embarrar embarrare embarraria embarrabamos embarrasemos
+embarullar embarullare embarullaria embarullabamos embarullasemos
+embastar embastare embastaria embastabamos embastasemos
+embaucar embauque embaucare embaucaria embaucabamos embaucasemos
+embaular embaulare embaularia embaulabamos embaulasemos
+embazar embace embazare embazaria embazabamos embazasemos
+embeber embebi embebera embeberia embebiere embebiesemos
+embejucar embejuque embejucare embejucaria embejucabamos embejucasemos
+embelecar embeleque embelecare embelecaria embelecabamos embelecasemos
+embelesar embelesare embelesaria embelesabamos embelesasemos
+embellecer embelleci embellezca embellecera embelleceria embelleciere embelleciesemos
+embestir embesti embista embestis embistio embestira embestiria embistiere embistiesemos
+embetunar embetunare embetunaria embetunabamos embetunasemos
+emblanquecer emblanqueci emblanquezca emblanquecera emblanqueceria emblanqueciere emblanqueciesemos
+embobaliconar embobaliconare embobaliconaria embobaliconabamos embobaliconasemos
+embobar embobare embobaria embobabamos embobasemos
+embocar embocadura emboque embocare embocaria embocabamos embocasemos
+embodegar embodegare embodegaria embodegabamos embodegasemos
+embolar embolare embolaria embolabamos embolasemos
+embolizar embolice embolizare embolizaria embolizabamos embolizasemos
+embolsar embolsare embolsaria embolsabamos embolsasemos
+embolsillar embolsillare embolsillaria embolsillabamos embolsillasemos
+embonar embonare embonaria embonabamos embonasemos
+emboquillar emboquillare emboquillaria emboquillabamos emboquillasemos
+emborrachar emborrachare emborracharia emborrachabamos emborrachasemos
+emborronar emborronare emborronaria emborronabamos emborronasemos
+emboscar embosque emboscare emboscaria emboscabamos emboscasemos
+embotar embotare embotaria embotabamos embotasemos
+embotellar embotellare embotellaria embotellabamos embotellasemos
+embovedar embovedare embovedaria embovedabamos embovedasemos
+embozalar embozalare embozalaria embozalabamos embozalasemos
+embozar emboce embozare embozaria embozabamos embozasemos
+embragar embragare embragaria embragabamos embragasemos
+embravecer embraveci embravezca embravecera embraveceria embraveciere embraveciesemos
+embrazar embrace embrazare embrazaria embrazabamos embrazasemos
+embrear embreare embrearia embreabamos embreasemos
+embretar embretare embretaria embretabamos embretasemos
+embriagar embriagare embriagaria embriagabamos embriagasemos
+embridar embridare embridaria embridabamos embridasemos
+embrollar embrollare embrollaria embrollabamos embrollasemos
+embromar embromare embromaria embromabamos embromasemos
+embrujar embrujare embrujaria embrujabamos embrujasemos
+embrutecer embruteci embrutezca embrutecera embruteceria embruteciere embruteciesemos
+embuchar embuchare embucharia embuchabamos embuchasemos
+embullar embullare embullaria embullabamos embullasemos
+embustear embustea embusteare embustearia embusteabamos embusteasemos
+embustir embusti embustis embustira embustiere embustiria embustiesemos
+embutir embutición embuti embutis embutira embutiere embutiria embutiesemos
+emerger emergencia emergi emerja emergera emergeria emergiere emergiesemos
+emigrar emigrare emigraria emigrabamos emigrasemos
+emitir emisión emiti emitis emitira emitiere emitiria emitiesemos
+emocionar emocionare emocionaria emocionabamos emocionasemos
+empacar empaque empacare empacaria empacabamos empacasemos
+empachar empachare empacharia empachabamos empachasemos
+empadronar empadronare empadronaria empadronabamos empadronasemos
+empalagar empalagare empalagaria empalagabamos empalagasemos
+empalar empalare empalaria empalabamos empalasemos
+empalidecer empalideci empalidezca empalidecera empalideceria empalideciere empalideciesemos
+empalizar empalice empalizare empalizaria empalizabamos empalizasemos
+empalmar empalmadura empalmare empalmaria empalmabamos empalmasemos
+empanar empanare empanaria empanabamos empanasemos
+empanizar empanice empanizare empanizaria empanizabamos empanizasemos
+empantanar empantanare empantanaria empantanabamos empantanasemos
+empapar empapare empaparia empapabamos empapasemos
+empapelar empapelare empapelaria empapelabamos empapelasemos
+empapuciar empapuciare empapuciaria empapuciabamos empapuciasemos
+empapuzar empapuce empapuzare empapuzaria empapuzabamos empapuzasemos
+empaquetar empaquetadura empaquetare empaquetaria empaquetabamos empaquetasemos
+emparedar emparedare emparedaria emparedabamos emparedasemos
+emparejar emparejare emparejaria emparejabamos emparejasemos
+emparentar emparienta emparentare emparentaria emparentabamos emparentasemos
+emparrillar emparrillare emparrillaria emparrillabamos emparrillasemos
+empastar empastare empastaria empastabamos empastasemos
+empastillar empastillare empastillaria empastillabamos empastillasemos
+empatar empatare empataria empatabamos empatasemos
+empatizar empatice empatizare empatizaria empatizabamos empatizasemos
+empavar empavare empavaria empavabamos empavasemos
+empavesar empavesare empavesaria empavesabamos empavesasemos
+empecer empecia empezca empecera empeceria empeciere
+empecinar empecinare empecinaria empecinabamos empecinasemos
+empedernir empederni empedernis empedernira empederniere empederniria empederniesemos
+empedrar empiedra empedrare empedraria empedrabamos empedrasemos
+empelar empelare empelaria empelabamos empelasemos
+empellar empellare empellaria empellabamos empellasemos
+empeller empelli empellera empellese empellendo empelleria empelleron
+empenachar empenachare empenacharia empenachabamos empenachasemos
+empenar empenaje empenare empenaria empenabamos empenasemos
+empeorar empeorare empeoraria empeorabamos empeorasemos
+empequenecer empequeneci empequenezca empequenecera empequeneceria empequeneciere empequeneciesemos
+emperar emperare emperaria emperabamos emperasemos
+emperchar emperchare empercharia emperchabamos emperchasemos
+emperejilar emperejilare emperejilaria emperejilabamos emperejilasemos
+emperifollar emperifollare emperifollaria emperifollabamos emperifollasemos
+emperrar emperrare emperraria emperrabamos emperrasemos
+empezar empece empiece empieza empezare empezaria empezabamos empezasemos
+empinar empinare empinaria empinabamos empinasemos
+empingorotar empingorotare empingorotaria empingorotabamos empingorotasemos
+empitonar empitonare empitonaria empitonabamos empitonasemos
+emplatar emplatare emplataria emplatabamos emplatasemos
+emplazar emplace emplazare emplazaria emplazabamos emplazasemos
+emplear empleare emplearia empleabamos empleasemos
+emplomar emplomare emplomaria emplomabamos emplomasemos
+emplumar emplumare emplumaria emplumabamos emplumasemos
+empobrecer empobreci empobrezca empobrecera empobreceria empobreciere empobreciesemos
+empoderar empoderare empoderaria empoderemos empoderabamos empoderasemos
+empodrecer empodreci empodrezca empodrecera empodreceria empodreciere empodreciesemos
+empollar empollare empollaria empollabamos empollasemos
+empolvar empolvare empolvaria empolvabamos empolvasemos
+emponzonar emponzonare emponzonaria emponzonabamos emponzonasemos
+empotrar empotrare empotraria empotrabamos empotrasemos
+empozar empoce empozare empozaria empozabamos empozasemos
+emprenar emprenare emprenaria emprenabamos emprenasemos
+emprender emprendi emprendera emprenderia emprendiere emprendiesemos
+emprestar emprestare emprestaria emprestabamos emprestasemos
+emproblemar emproblemare emproblemaria emproblemabamos emproblemasemos
+empujar empujare empujaria empujabamos empujasemos
+empunar empunadura empunare empunaria empunabamos empunasemos
+emputar emputare emputaria emputabamos emputasemos
+emputecer emputeci emputezca emputecera emputeceria emputeciere emputeciesemos
+emular emulare emularia emulabamos emulasemos
+emulger emulgi emulja emulgera emulgeria emulgiere emulgiesemos
+emulsificar emulsifica emulsifique emulsificare emulsificaria emulsificabamos emulsificasemos
+emulsionar emulsionare emulsionaria emulsionabamos emulsionasemos
+emunger emungi emunja emungera emungeria emungiere emungiesemos
+enajenar enajenare enajenaria enajenabamos enajenasemos
+enalmagrar enalmagrare enalmagraria enalmagrabamos enalmagrasemos
+enaltecer enalteci enaltezca enaltecera enalteceria enalteciere enalteciesemos
+enamorar enamorare enamoraria enamorabamos enamorasemos
+enarbolar enarbolare enarbolaria enarbolabamos enarbolasemos
+enarcar enarque enarcare enarcaria enarcabamos enarcasemos
+enardecer enardeci enardezca enardecera enardeceria enardeciere enardeciesemos
+enarenar enarenare enarenaria enarenabamos enarenasemos
+enastar enastare enastaria enastabamos enastasemos
+enbiar enbiare enbiaria enbiabamos enbiasemos
+encabalgar encabalgare encabalgaria encabalgabamos encabalgasemos
+encabar encabare encabaria encababamos encabasemos
+encabestrar encabestrare encabestraria encabestrabamos encabestrasemos
+encabezar encabece encabezare encabezaria encabezabamos encabezasemos
+encabritar encabritare encabritaria encabritabamos encabritasemos
+encabronar encabronare encabronaria encabronabamos encabronasemos
+encadenar encadenare encadenaria encadenabamos encadenasemos
+encajar encajadura encajare encajaria encajabamos encajasemos
+encajonar encajonare encajonaria encajonabamos encajonasemos
+encalabozar encalaboce encalabozare encalabozaria encalabozabamos encalabozasemos
+encalabrinar encalabrinare encalabrinaria encalabrinabamos encalabrinasemos
+encalar encalare encalaria encalabamos encalasemos
+encallar encallare encallaria encallabamos encallasemos
+encallecer encalleci encallezca encallecera encalleceria encalleciere encalleciesemos
+encalmar encalmare encalmaria encalmabamos encalmasemos
+encalzar encalce encalzare encalzaria encalzabamos encalzasemos
+encamar encamare encamaria encamabamos encamasemos
+encaminar encaminare encaminaria encaminabamos encaminasemos
+encandilar encandilare encandilaria encandilabamos encandilasemos
+encanecer encaneci encanezca encanecera encaneceria encaneciere encaneciesemos
+encanijar encanijare encanijaria encanijabamos encanijasemos
+encanonar encanonare encanonaria encanonabamos encanonasemos
+encantar encantare encantaria encantabamos encantasemos
+encaperuzar encaperuce encaperuzare encaperuzaria encaperuzabamos encaperuzasemos
+encapotar encapotare encapotaria encapotabamos encapotasemos
+encapsular encapsulare encapsularia encapsulabamos encapsulasemos
+encapuchar encapuchare encapucharia encapuchabamos encapuchasemos
+encapuzar encapuce encapuzare encapuzaria encapuzabamos encapuzasemos
+encaramar encaramare encaramaria encaramabamos encaramasemos
+encarar encarare encararia encarabamos encarasemos
+encarcelar encarcelare encarcelaria encarcelabamos encarcelasemos
+encarecer encareci encarezca encarecera encareceria encareciere encareciesemos
+encargar encargare encargaria encargabamos encargasemos
+encarnar encarnare encarnaria encarnabamos encarnasemos
+encarnecer encarneci encarnezca encarnecera encarneceria encarneciere encarneciesemos
+encarnizar encarnice encarnizare encarnizaria encarnizabamos encarnizasemos
+encarrilar encarrilare encarrilaria encarrilabamos encarrilasemos
+encartar encartare encartaria encartabamos encartasemos
+encasillar encasillare encasillaria encasillabamos encasillasemos
+encasquetar encasquetare encasquetaria encasquetabamos encasquetasemos
+encasquillar encasquillare encasquillaria encasquillabamos encasquillasemos
+encastar encastare encastaria encastabamos encastasemos
+encastillar encastillare encastillaria encastillabamos encastillasemos
+encastrar encastrare encastraria encastrabamos encastrasemos
+encatusar encatusare encatusaria encatusabamos encatusasemos
+encausar encausare encausaria encausabamos encausasemos
+encauzar encauce encauzare encauzaria encauzabamos encauzasemos
+encebar encebare encebaria encebabamos encebasemos
+enceguecer encegueci enceguezca enceguecera encegueceria encegueciere encegueciesemos
+encelar encelare encelaria encelabamos encelasemos
+encenagar encenagare encenagaria encenagabamos encenagasemos
+encender encendi encienda encendera encenderia encendiere encendiesemos
+encenizar encenice encenizare encenizaria encenizabamos encenizasemos
+encentar encentare encentaria encentabamos encentasemos
+encerar encerare enceraria encerabamos encerasemos
+encerrar encierra encerrare encerraria encerrabamos encerrasemos
+encestar encestare encestaria encestabamos encestasemos
+enchachar enchachare enchacharia enchachabamos enchachasemos
+enchapar enchapare enchaparia enchapabamos enchapasemos
+enchapopotar enchapopotare enchapopotaria enchapopotabamos enchapopotasemos
+encharcar encharque encharcare encharcaria encharcabamos encharcasemos
+enchilar enchilare enchilaria enchilabamos enchilasemos
+enchinar enchinare enchinaria enchinabamos enchinasemos
+enchiquerar enchiquerare enchiqueraria enchiqueremos enchiquerabamos enchiquerasemos
+enchironar enchironare enchironaria enchironabamos enchironasemos
+enchuecar enchueque enchuecare enchuecaria enchuecabamos enchuecasemos
+enchufar enchufare enchufaria enchufabamos enchufasemos
+enchuflar enchuflare enchuflaria enchuflabamos enchuflasemos
+encimar encimare encimaria encimabamos encimasemos
+encintar encintare encintaria encintabamos encintasemos
+enclaustrar enclaustrare enclaustraria enclaustrabamos enclaustrasemos
+enclavar enclavare enclavaria enclavabamos enclavasemos
+encofrar encofrare encofraria encofrabamos encofrasemos
+encoger encogi encoja encogera encogeria encogiere encogiesemos
+encolar encolare encolaria encolabamos encolasemos
+encolerizar encolerice encolerizare encolerizaria encolerizabamos encolerizasemos
+encolumnar encolumnare encolumnaria encolumnabamos encolumnasemos
+encomendar encomienda encomiendo encomendare encomendaria encomendabamos encomendasemos
+encomenzar encomence encomience encomienza encomenzare encomenzaria encomenzabamos encomenzasemos
+encomiar encomiare encomiaria encomiabamos encomiasemos
+enconar enconare enconaria enconabamos enconasemos
+enconchar enconchare enconcharia enconchabamos enconchasemos
+encontrar encuentra encontrare encontraria encontrabamos encontrasemos
+encopetar encopetare encopetaria encopetabamos encopetasemos
+encorajinar encorajinare encorajinaria encorajinabamos encorajinasemos
+encorazar encorace encorazare encorazaria encorazabamos encorazasemos
+encordar encuerda encordare encordaria encordabamos encordasemos
+encornudar encornudare encornudaria encornudabamos encornudasemos
+encorsetar encorsetare encorsetaria encorsetabamos encorsetasemos
+encorvar encorvadura encorvare encorvaria encorvabamos encorvasemos
+encostalar encostalare encostalaria encostalabamos encostalasemos
+encrespar encrespare encresparia encrespabamos encrespasemos
+encriptar encriptare encriptaria encriptabamos encriptasemos
+encuadernar encuadernare encuadernaria encuadernabamos encuadernasemos
+encuadrar encuadrare encuadraria encuadrabamos encuadrasemos
+encuartelar encuartelare encuartelaria encuartelabamos encuartelasemos
+encubar encubare encubaria encubabamos encubasemos
+encubertar encubertare encubertaria encubertabamos encubertasemos
+encubrir encubri encubris encubrira encubierta encubriere encubriria encubriesemos
+encuerar encuerare encueraria encueremos encuerabamos encuerasemos
+encuestar encuestare encuestaria encuestabamos encuestasemos
+encular enculare encularia enculabamos enculasemos
+encumbrar encumbrare encumbraria encumbrabamos encumbrasemos
+encunetar encunetare encunetaria encunetabamos encunetasemos
+encurtir encurti encurtis encurtira encurtiere encurtiria encurtiesemos
+endechar endechare endecharia endechabamos endechasemos
+endemoniar endemoniare endemoniaria endemoniabamos endemoniasemos
+endentecer endenteci endentezca endentecera endenteceria endenteciere endenteciesemos
+enderezar enderece enderezare enderezaria enderezabamos enderezasemos
+endeudar endeudare endeudaria endeudabamos endeudasemos
+endiablar endiablare endiablaria endiablabamos endiablasemos
+endilgar endilgare endilgaria endilgabamos endilgasemos
+endinar endinare endinaria endinabamos endinasemos
+endiosar endiosa endiosare endiosaria endiosabamos endiosasemos
+endosar endosare endosaria endosabamos endosasemos
+endulzar endulce endulzare endulzaria endulzabamos endulzasemos
+endurecer endureci endurezca endurecera endureceria endureciere endureciesemos
+enemistar enemista enemistare enemistaria enemistabamos enemistasemos
+energizar energice energizare energizaria energizabamos energizasemos
+enervar enervare enervaria enervabamos enervasemos
+enfadar enfadare enfadaria enfadabamos enfadasemos
+enfangar enfangare enfangaria enfangabamos enfangasemos
+enfardar enfardare enfardaria enfardabamos enfardasemos
+enfatizar enfatice enfatizare enfatizaria enfatizabamos enfatizasemos
+enfebrecer enfebreci enfebrezca enfebrecera enfebreceria enfebreciere enfebreciesemos
+enfermar enfermare enfermaria enfermabamos enfermasemos
+enfervorizar enfervorice enfervorizare enfervorizaria enfervorizabamos enfervorizasemos
+enfeudar enfeudare enfeudaria enfeudabamos enfeudasemos
+enfilar enfilare enfilaria enfilabamos enfilasemos
+enflacar enflaque enflacare enflacaria enflacabamos enflacasemos
+enflaquecer enflaqueci enflaquezca enflaquecera enflaqueceria enflaqueciere enflaqueciesemos
+enflorar enfloraje enflorare enfloraria enflorabamos enflorasemos
+enfocar enfoque enfocare enfocaria enfocabamos enfocasemos
+enforcar enforque enforcare enforcaria enforcabamos enforcasemos
+enfoscar enfosque enfoscare enfoscaria enfoscabamos enfoscasemos
+enfrascar enfrasque enfrascare enfrascaria enfrascabamos enfrascasemos
+enfrenar enfrenare enfrenaria enfrenabamos enfrenasemos
+enfrentar enfrentare enfrentaria enfrentabamos enfrentasemos
+enfriar enfriamiento enfriare enfriaria enfriabamos enfriasemos
+enfrontar enfrontare enfrontaria enfrontabamos enfrontasemos
+enfundar enfundare enfundaria enfundabamos enfundasemos
+enfurecer enfureci enfurezca enfurecera enfureceria enfureciere enfureciesemos
+engalanar engalanare engalanaria engalanabamos engalanasemos
+engalgar engalgare engalgaria engalgabamos engalgasemos
+enganar enganare enganaria enganabamos enganasemos
+enganchar enganchare engancharia enganchabamos enganchasemos
+engangrenar engangrenare engangrenaria engangrenabamos engangrenasemos
+engarruchar engarruchare engarrucharia engarruchabamos engarruchasemos
+engarzar engarce engarzare engarzaria engarzabamos engarzasemos
+engastar engastare engastaria engastabamos engastasemos
+engatillar engatillare engatillaria engatillabamos engatillasemos
+engatusar engatusare engatusaria engatusabamos engatusasemos
+engavetar engavetare engavetaria engavetabamos engavetasemos
+engendrar engendrare engendraria engendrabamos engendrasemos
+englobar englobare englobaria englobabamos englobasemos
+engolfar engolfare engolfaria engolfabamos engolfasemos
+engolosinar engolosinare engolosinaria engolosinabamos engolosinasemos
+engomar engomare engomaria engomabamos engomasemos
+engominar engominare engominaria engominabamos engominasemos
+engordar engordare engordaria engordabamos engordasemos
+engranar engranaje engranare engranaria engranabamos engranasemos
+engrandar engrandare engrandaria engrandabamos engrandasemos
+engrandecer engrandeci engrandezca engrandecera engrandeceria engrandeciere engrandeciesemos
+engrapar engrapare engraparia engrapabamos engrapasemos
+engrasar engrasare engrasaria engrasabamos engrasasemos
+engravecer engraveci engravezca engravecera engraveceria engraveciere engraveciesemos
+engreir engreimiento engrei engria engreis engreira engriera engriese engreiria engriendo engrieron
+engrillar engrillare engrillaria engrillabamos engrillasemos
+engrilletar engrilletare engrilletaria engrilletabamos engrilletasemos
+engrosar engruesa engrosare engrosaria engrosabamos engrosasemos
+engrudar engrudare engrudaria engrudabamos engrudasemos
+engruesar engruesare engruesaria engruesabamos engruesasemos
+engrupir engrupi engrupis engrupira engrupiere engrupiria engrupiesemos
+enguacalar enguacalare enguacalaria enguacalabamos enguacalasemos
+enguantar enguantare enguantaria enguantabamos enguantasemos
+enguatar enguatare enguataria enguatabamos enguatasemos
+enguirnaldar enguirnaldare enguirnaldaria enguirnaldabamos enguirnaldasemos
+engullir engulli engullis engullera engullese engullira engullendo engulleron engulliria
+enharinar enharinare enharinaria enharinabamos enharinasemos
+enhebrar enhebrare enhebraria enhebrabamos enhebrasemos
+enherbolar enherbolare enherbolaria enherbolabamos enherbolasemos
+enhilar enhilare enhilaria enhilabamos enhilasemos
+enhornar enhornare enhornaria enhornabamos enhornasemos
+enjabonar enjabonare enjabonaria enjabonabamos enjabonasemos
+enjaezar enjaece enjaezare enjaezaria enjaezabamos enjaezasemos
+enjaguar enjague enjaguare enjaguaria enjaguabamos enjaguasemos
+enjalbegar enjalbegare enjalbegaria enjalbegabamos enjalbegasemos
+enjalmar enjalmare enjalmaria enjalmabamos enjalmasemos
+enjambrar enjambrare enjambraria enjambrabamos enjambrasemos
+enjaretar enjaretare enjaretaria enjaretabamos enjaretasemos
+enjaular enjaulare enjaularia enjaulabamos enjaulasemos
+enjoyar enjoyare enjoyaria enjoyabamos enjoyasemos
+enjuagar enjuagare enjuagaria enjuagabamos enjuagasemos
+enjugar enjugare enjugaria enjugabamos enjugasemos
+enjuiciar enjuiciare enjuiciaria enjuiciabamos enjuiciasemos
+enjuncar enjunque enjuncare enjuncaria enjuncabamos enjuncasemos
+enjutar enjutare enjutaria enjutabamos enjutasemos
+enlaciar enlaciare enlaciaria enlaciabamos enlaciasemos
+enladrillar enladrillare enladrillaria enladrillabamos enladrillasemos
+enlatar enlatare enlataria enlatabamos enlatasemos
+enlazar enlace enlazare enlazaria enlazabamos enlazasemos
+enlentecer enlenteci enlentezca enlentecera enlenteceria enlenteciere enlenteciesemos
+enlenzar enlence enlience enlienza enlenzare enlenzaria enlenzabamos enlenzasemos
+enlistar enlistare enlistaria enlistabamos enlistasemos
+enllavar enllavare enllavaria enllavabamos enllavasemos
+enlodar enlodare enlodaria enlodabamos enlodasemos
+enloquecer enloqueci enloquezca enloquecera enloqueceria enloqueciere enloqueciesemos
+enlosar enlosare enlosaria enlosabamos enlosasemos
+enlucir enluci enlucis enluzca enlucira enluciere enluciria enluciesemos
+enlutar enlutare enlutaria enlutabamos enlutasemos
+enmaderar enmaderare enmaderaria enmaderemos enmaderabamos enmaderasemos
+enmallar enmallare enmallaria enmallabamos enmallasemos
+enmanillar enmanillare enmanillaria enmanillabamos enmanillasemos
+enmaranar enmaranare enmaranaria enmaranabamos enmaranasemos
+enmarcar enmarque enmarcare enmarcaria enmarcabamos enmarcasemos
+enmarrocar enmarroque enmarrocare enmarrocaria enmarrocabamos enmarrocasemos
+enmascarar enmascara enmascarare enmascararia enmascarabamos enmascarasemos
+enmasillar enmasillare enmasillaria enmasillabamos enmasillasemos
+enmendar enmendadura enmienda enmendare enmendaria enmendabamos enmendasemos
+enmicar enmique enmicare enmicaria enmicabamos enmicasemos
+enmohecer enmoheci enmohezca enmohecera enmoheceria enmoheciere enmoheciesemos
+enmoquetar enmoquetare enmoquetaria enmoquetabamos enmoquetasemos
+enmudecer enmudeci enmudezca enmudecera enmudeceria enmudeciere enmudeciesemos
+enmugrar enmugrare enmugraria enmugrabamos enmugrasemos
+ennegrecer ennegreci ennegrezca ennegrecera ennegreceria ennegreciere ennegreciesemos
+ennoblecer ennobleci ennoblezca ennoblecera ennobleceria ennobleciere ennobleciesemos
+ennudecer ennudeci ennudezca ennudecera ennudeceria ennudeciere ennudeciesemos
+enojar enojare enojaria enojabamos enojasemos
+enorgullecer enorgulleci enorgullezca enorgullecera enorgulleceria enorgulleciere enorgulleciesemos
+enquistar enquiste enquistare enquistaria enquistabamos enquistasemos
+enrabietar enrabietare enrabietaria enrabietabamos enrabietasemos
+enraizar enraice enraizare enraizaria enraizabamos enraizasemos
+enramar enramare enramaria enramabamos enramasemos
+enranciar enranciare enranciaria enranciabamos enranciasemos
+enrarecer enrareci enrarezca enrarecera enrareceria enrareciere enrareciesemos
+enrasar enrasare enrasaria enrasabamos enrasasemos
+enredar enredare enredaria enredabamos enredasemos
+enrejar enrejare enrejaria enrejabamos enrejasemos
+enrevesar enrevesare enrevesaria enrevesabamos enrevesasemos
+enrielar enrielare enrielaria enrielabamos enrielasemos
+enripiar enripiare enripiaria enripiabamos enripiasemos
+enriquecer enriqueci enriquezca enriquecera enriqueceria enriqueciere enriqueciesemos
+enriscar enrisque enriscare enriscaria enriscabamos enriscasemos
+enristrar enristrare enristraria enristrabamos enristrasemos
+enrocar enroque enrueca enrocare enrueque enrocaria enrocabamos enrocasemos
+enrojecer enrojeci enrojezca enrojecera enrojeceria enrojeciere enrojeciesemos
+enrolar enrolare enrolaria enrolabamos enrolasemos
+enrollar enrollare enrollaria enrollabamos enrollasemos
+enronquecer enronqueci enronquezca enronquecera enronqueceria enronqueciere enronqueciesemos
+enroscar enroscadura enrosque enroscare enroscaria enroscabamos enroscasemos
+enrostrar enrostrare enrostraria enrostrabamos enrostrasemos
+enrubiar enrubiare enrubiaria enrubiabamos enrubiasemos
+enrumbar enrumbare enrumbaria enrumbabamos enrumbasemos
+enrutar enrutare enrutaria enrutabamos enrutasemos
+ensalzar ensalce ensalzare ensalzaria ensalzabamos ensalzasemos
+ensamblar ensamblaje ensambladura ensamblare ensamblaria ensamblabamos ensamblasemos
+ensanar ensanare ensanaria ensanabamos ensanasemos
+ensanchar ensanchare ensancharia ensanchabamos ensanchasemos
+ensangrentar ensangrienta ensangrentare ensangrentaria ensangrentabamos ensangrentasemos
+ensartar ensartare ensartaria ensartabamos ensartasemos
+ensayar ensayare ensayaria ensayabamos ensayasemos
+ensebar ensebare ensebaria ensebabamos ensebasemos
+ensecar enseque ensecare ensecaria ensecabamos ensecasemos
+ensenar ensenare ensenaria ensenabamos ensenasemos
+ensenorear ensenorea ensenoreare ensenorearia ensenoreabamos ensenoreasemos
+ensillar ensillare ensillaria ensillabamos ensillasemos
+ensoberbecer ensoberbeci ensoberbezca ensoberbecera ensoberbeceria ensoberbeciere ensoberbeciesemos
+ensobrar ensobrare ensobraria ensobrabamos ensobrasemos
+ensogar ensogare ensogaria ensogabamos ensogasemos
+ensombrecer ensombreci ensombrezca ensombrecera ensombreceria ensombreciere ensombreciesemos
+ensonar ensuena ensonare ensonaria ensonabamos ensonasemos
+ensopar ensopare ensoparia ensopabamos ensopasemos
+ensordecer ensordeci ensordezca ensordecera ensordeceria ensordeciere ensordeciesemos
+ensortijar ensortijare ensortijaria ensortijabamos ensortijasemos
+ensuciar ensuciare ensuciaria ensuciabamos ensuciasemos
+entablar entablare entablaria entablabamos entablasemos
+entablillar entablillare entablillaria entablillabamos entablillasemos
+entallar entalladura entallare entallaria entallabamos entallasemos
+entapizar entapice entapizare entapizaria entapizabamos entapizasemos
+entecar enteque entecare entecaria entecabamos entecasemos
+entender entendi entienda entendera entenderia entendiere entendiesemos
+entenebrecer entenebreci entenebrezca entenebrecera entenebreceria entenebreciere entenebreciesemos
+enterar enterare enteraria enterabamos enterasemos
+enternecer enterneci enternezca enternecera enterneceria enterneciere enterneciesemos
+enterrar entierra enterrare enterraria enterrabamos enterrasemos
+entesar entesare entesaria entesabamos entesasemos
+entibiar entibiare entibiaria entibiabamos entibiasemos
+entiesar entiesare entiesaria entiesabamos entiesasemos
+entintar entintare entintaria entintabamos entintasemos
+entoldar entoldare entoldaria entoldabamos entoldasemos
+entomatar entomatare entomataria entomatabamos entomatasemos
+entonar entonare entonaria entonabamos entonasemos
+entontecer entonteci entontezca entontecera entonteceria entonteciere entonteciesemos
+entorchar entorchare entorcharia entorchabamos entorchasemos
+entornar entornare entornaria entornabamos entornasemos
+entorpecer entorpeci entorpezca entorpecera entorpeceria entorpeciere entorpeciesemos
+entortijar entortijare entortijaria entortijabamos entortijasemos
+entrabar entrabare entrabaria entrababamos entrabasemos
+entramar entramare entramaria entramabamos entramasemos
+entrampar entrampare entramparia entrampabamos entrampasemos
+entranar entranare entranaria entranabamos entranasemos
+entrar entrada entra entro entran entras entren entres entraba entramos entrando entraria entraron entraste entremos
+entreabrir entreabri entreabris entreabrira entreabierta entreabriere entreabriria entreabriesemos
+entrecerrar entrecierra entrecerrare entrecerraria entrecerrabamos entrecerrasemos
+entrechocar entrechoque entrechocare entrechocaria entrechocabamos entrechocasemos
+entrecomillar entrecomillare entrecomillaria entrecomillabamos entrecomillasemos
+entrecortar entrecortare entrecortaria entrecortabamos entrecortasemos
+entrecruzar entrecruce entrecruzare entrecruzaria entrecruzabamos entrecruzasemos
+entredecir entredi entredeci entredice entrediga entredije entredira entredecis entredicha entrediria entredijera entredijese entredijeron entrediremos
+entregar entregare entregaria entregabamos entregasemos
+entrelazar entrelace entrelazare entrelazaria entrelazabamos entrelazasemos
+entremezclar entremezclare entremezclaria entremezclabamos entremezclasemos
+entrenar entrenare entrenaria entrenabamos entrenasemos
+entreoir entreoi entreois entreoye entreoiga entreoira entreoiria entreoyera entreoyese entreoyendo entreoyeron
+entresacar entresaque entresacare entresacaria entresacabamos entresacasemos
+entretejer entreteji entretejera entretejeria entretejiere entretejiesemos
+entretener entretención entreten entretuve entretenga entretenia entretiene entretendra entretendria entretuviere entretuvieremos entretuviesemos
+entrevenir entreven entreveni entrevine entrevenga entrevenis entreviene entrevendra entrevingas entrevendria entreviniere entrevinieremos entreviniesemos
+entrever entrevi entrevea entreveia entrevera entreveria entreviere entrevisto entreviesemos
+entreverar entreverare entreveraria entreveremos entreverabamos entreverasemos
+entrevistar entrevista entrevistare entrevistaria entrevistabamos entrevistasemos
+entripar entripare entriparia entripabamos entripasemos
+entristecer entristeci entristezca entristecera entristeceria entristeciere entristeciesemos
+entrojar entrojare entrojaria entrojabamos entrojasemos
+entronar entronare entronaria entronabamos entronasemos
+entroncar entronque entroncare entroncaria entroncabamos entroncasemos
+entronizar entronice entronizare entronizaria entronizabamos entronizasemos
+entropezar entropece entropiece entropieza entropezare entropezaria entropezabamos entropezasemos
+entrujar entrujare entrujaria entrujabamos entrujasemos
+entubar entubare entubaria entubabamos entubasemos
+entumecer entumeci entumezca entumecera entumeceria entumeciere entumeciesemos
+entunicar entunica entunique entunicare entunicaria entunicabamos entunicasemos
+enturbiar enturbiare enturbiaria enturbiabamos enturbiasemos
+entusiasmar entusiasmare entusiasmaria entusiasmabamos entusiasmasemos
+enumerar enumerare enumeraria enumeremos enumerabamos enumerasemos
+enunciar enunciare enunciaria enunciabamos enunciasemos
+envainar envainare envainaria envainabamos envainasemos
+envalentonar envalentonare envalentonaria envalentonabamos envalentonasemos
+envanecer envaneci envanezca envanecera envaneceria envaneciere envaneciesemos
+envarar envarare envararia envarabamos envarasemos
+envasar envasare envasaria envasabamos envasasemos
+envejecer envejeci envejezca envejecera envejeceria envejeciere envejeciesemos
+envenenar envenenare envenenaria envenenabamos envenenasemos
+enverar enverare enveraria enverabamos enverasemos
+envergar envergadura envergare envergaria envergabamos envergasemos
+envergonzar envergonce enverguence enverguenza envergonzare envergonzaria envergonzabamos envergonzasemos
+envestir envesti envista envestis envistio envestira envestiria envistiere envistiesemos
+enviar enviare enviaria enviabamos enviasemos
+enviciar enviciare enviciaria enviciabamos enviciasemos
+envidar envidare envidaria envidabamos envidasemos
+envidiar envidiare envidiaria envidiabamos envidiasemos
+envigar envigare envigaria envigabamos envigasemos
+envilecer envileci envilezca envilecera envileceria envileciere envileciesemos
+envinar envinare envinaria envinabamos envinasemos
+enviscar envisque enviscare enviscaria enviscabamos enviscasemos
+enviudar enviudare enviudaria enviudabamos enviudasemos
+envolver envolvi envuelta envuelva envolvera envolveria envolviere envolviesemos
+enyerbar enyerbare enyerbaria enyerbabamos enyerbasemos
+enyesar enyesare enyesaria enyesabamos enyesasemos
+enzacatar enzacatare enzacataria enzacatabamos enzacatasemos
+enzarzar enzarce enzarzare enzarzaria enzarzabamos enzarzasemos
+epatar epatare epataria epatabamos epatasemos
+epitomar epitomare epitomaria epitomabamos epitomasemos
+equidistar equidista equidistare equidistaria equidistabamos equidistasemos
+equilibrar equilibrare equilibraria equilibrabamos equilibrasemos
+equipar equipaje equipare equiparia equipabamos equipasemos
+equiparar equipara equiparare equipararia equiparabamos equiparasemos
+equivaler equivalencia equivali equivalga equivaldra equivaldria equivaliere equivaliesemos
+equivocar equivoque equivocare equivocaria equivocabamos equivocasemos
+erguir irga irgo ergui irgan irgas irgue yerga erguis irguen irguio erguira irgamos erguiria irguiere irguiesemos
+erigir erigi erija erigis erigira erigiere erigiria erigiesemos
+erizar erice erizare erizaria erizabamos erizasemos
+erogar erogare erogaria erogabamos erogasemos
+erosionar erosionare erosionaria erosionabamos erosionasemos
+erotizar erotice erotizare erotizaria erotizabamos erotizasemos
+erradicar erradicación erradique erradicare erradicaria erradicabamos erradicasemos
+errar erra erre erro erran erras erren erres yerra erraba errada erramos errando erraria erraron erraste erremos
+eructar eructare eructaria eructabamos eructasemos
+erupcionar erupcionare erupcionaria erupcionabamos erupcionasemos
+esbarar esbarare esbararia esbarabamos esbarasemos
+esbozar esboce esbozare esbozaria esbozabamos esbozasemos
+escabechar escabechare escabecharia escabechabamos escabechasemos
+escabiar escabiare escabiaria escabiabamos escabiasemos
+escabullir escabulli escabullis escabullera escabullese escabullira escabullendo escabulleron escabulliria
+escachar escachare escacharia escachabamos escachasemos
+escaecer escaeci escaezca escaecera escaeceria escaeciere escaeciesemos
+escalar escalare escalaria escalabamos escalasemos
+escaldar escaldadura escaldare escaldaria escaldabamos escaldasemos
+escalentar escalienta escalentare escalentaria escalentabamos escalentasemos
+escalfar escalfare escalfaria escalfabamos escalfasemos
+escalofriar escalofriare escalofriaria escalofriabamos escalofriasemos
+escalonar escalonare escalonaria escalonabamos escalonasemos
+escamar escamare escamaria escamabamos escamasemos
+escamotear escamotea escamoteare escamotearia escamoteabamos escamoteasemos
+escampar escampare escamparia escampabamos escampasemos
+escanciar escanciare escanciaria escanciabamos escanciasemos
+escandalizar escandalice escandalizare escandalizaria escandalizabamos escandalizasemos
+escandir escansión escandi escandis escandira escandiere escandiria escandiesemos
+escanear escanea escaneare escanearia escaneabamos escaneasemos
+escapar escapare escaparia escapabamos escapasemos
+escarabajear escarabajea escarabajeare escarabajearia escarabajeabamos escarabajeasemos
+escaramuzar escaramuce escaramuzare escaramuzaria escaramuzabamos escaramuzasemos
+escarapelar escarapelare escarapelaria escarapelabamos escarapelasemos
+escarbar escarbare escarbaria escarbabamos escarbasemos
+escarchar escarchare escarcharia escarchabamos escarchasemos
+escardar escardare escardaria escardabamos escardasemos
+escariar escariare escariaria escariabamos escariasemos
+escarificar escarificación escarifique escarificare escarificaria escarificabamos escarificasemos
+escarmenar escarmenare escarmenaria escarmenabamos escarmenasemos
+escarmentar escarmente escarmienta escarmentare escarmentaria escarmentabamos escarmentasemos
+escarnecer escarneci escarnezca escarnecera escarneceria escarneciere escarneciesemos
+escarpar escarpadura escarpare escarparia escarpabamos escarpasemos
+escasear escasea escaseare escasearia escaseabamos escaseasemos
+escatimar escatimare escatimaria escatimabamos escatimasemos
+escavar escavare escavaria escavabamos escavasemos
+escayolar escayolare escayolaria escayolabamos escayolasemos
+escenificar escenificación escenifique escenificare escenificaria escenificabamos escenificasemos
+escenografiar escenografiare escenografiaria escenografiabamos escenografiasemos
+escindir escindi escindis escindira escindiere escindiria escindiesemos
+esclarecer esclareci esclarezca esclarecera esclareceria esclareciere esclareciesemos
+esclavizar esclavice esclavizare esclavizaria esclavizabamos esclavizasemos
+esclerosar esclerose esclerosare esclerosaria esclerosabamos esclerosasemos
+esclerotizar esclerotice esclerotizare esclerotizaria esclerotizabamos esclerotizasemos
+escobar escobare escobaria escobabamos escobasemos
+escobillar escobillare escobillaria escobillabamos escobillasemos
+escocer escoci escozas escuece escueza escocera escoceria escociere escociesemos
+escodar escodare escodaria escodabamos escodasemos
+escofinar escofinare escofinaria escofinabamos escofinasemos
+escoger escogencia escogi escoja escogera escogeria escogiere escogiesemos
+escolar escuela escolare escolaria escolabamos escolasemos
+escolarizar escolarice escolarizare escolarizaria escolarizabamos escolarizasemos
+escoltar escoltare escoltaria escoltabamos escoltasemos
+escombrar escombrare escombraria escombrabamos escombrasemos
+esconar esconare esconaria esconabamos esconasemos
+esconder escondi escondera esconderia escondiere escondiesemos
+escoplear escoplea escopleare escoplearia escopleabamos escopleasemos
+escorar escorare escoraria escorabamos escorasemos
+escoriar escoriare escoriaria escoriabamos escoriasemos
+escorzar escorce escorzare escorzaria escorzabamos escorzasemos
+escotar escotadura escotare escotaria escotabamos escotasemos
+escrachar escrachare escracharia escrachabamos escrachasemos
+escribir escribi escrita escribis escripta escribira escribiere escribiria escribiesemos
+escriturar escriturare escrituraria escriturabamos escriturasemos
+escrudinar escrudinare escrudinaria escrudinabamos escrudinasemos
+escrupulizar escrupulice escrupulizare escrupulizaria escrupulizabamos escrupulizasemos
+escrutar escrutare escrutaria escrutabamos escrutasemos
+escuadrar escuadrare escuadraria escuadrabamos escuadrasemos
+escuadronar escuadronare escuadronaria escuadronabamos escuadronasemos
+escuchar escuchare escucharia escuchabamos escuchasemos
+escudar escudare escudaria escudabamos escudasemos
+escudrinar escudrinare escudrinaria escudrinabamos escudrinasemos
+escuelear escuelea escueleare escuelearia escueleabamos escueleasemos
+esculcar esculque esculcare esculcaria esculcabamos esculcasemos
+esculpir esculpi esculpis esculpira esculpiere esculpiria esculpiesemos
+escupir escupi escupis escupira escupiere escupiria escupiesemos
+escurrir escurri escurris escurrira escurriere escurriria escurriesemos
+escusar escusare escusaria escusabamos escusasemos
+esencializar esencialice esencializare esencializaria esencializabamos esencializasemos
+esfollar esfollare esfollaria esfollabamos esfollasemos
+esforzar esforce esfuerce esfuerza esforzare esforzaria esforzabamos esforzasemos
+esfumar esfumare esfumaria esfumabamos esfumasemos
+esgrafiar esgrafiare esgrafiaria esgrafiabamos esgrafiasemos
+esgrimir esgrimi esgrimis esgrimira esgrimiere esgrimiria esgrimiesemos
+esguazar esguace esguazare esguazaria esguazabamos esguazasemos
+eslabonar eslabonare eslabonaria eslabonabamos eslabonasemos
+esleir eslei eslia esleis esleira esliera esliese esleiria esliendo eslieron
+esmachar esmachare esmacharia esmachabamos esmachasemos
+esmaltar esmaltare esmaltaria esmaltabamos esmaltasemos
+esmerar esmerare esmeraria esmerabamos esmerasemos
+esmerilar esmerilare esmerilaria esmerilabamos esmerilasemos
+esmorecer esmoreci esmorezca esmorecera esmoreceria esmoreciere esmoreciesemos
+esnifar esnifare esnifaria esnifabamos esnifasemos
+espabilar espabilare espabilaria espabilabamos espabilasemos
+espachurrar espachurrare espachurraria espachurrabamos espachurrasemos
+espacializar espacialice espacializare espacializaria espacializabamos espacializasemos
+espaciar espaciare espaciaria espaciabamos espaciasemos
+espalar espalare espalaria espalabamos espalasemos
+espanolizar espanolice espanolizare espanolizaria espanolizabamos espanolizasemos
+espantar espantare espantaria espantabamos espantasemos
+esparcir esparci esparza esparcis esparcira esparciere esparciria esparciesemos
+espartar espartare espartaria espartabamos espartasemos
+especializar especialice especializare especializaria especializabamos especializasemos
+especiar especiare especiaria especiabamos especiasemos
+especificar especificación especifique especificare especificaria especificabamos especificasemos
+especular especulare especularia especulabamos especulasemos
+espejear espejea espejeare espejearia espejeabamos espejeasemos
+espeluznar espeluznare espeluznaria espeluznabamos espeluznasemos
+esperanzar esperance esperanza esperanzare esperanzaria esperanzabamos esperanzasemos
+esperar esperare esperaria esperabamos esperasemos
+espesar espesare espesaria espesabamos espesasemos
+espetar espetare espetaria espetabamos espetasemos
+espiar espiare espiaria espiabamos espiasemos
+espichar espichare espicharia espichabamos espichasemos
+espigar espigare espigaria espigabamos espigasemos
+espinar espinare espinaria espinabamos espinasemos
+espirar espirare espiraria espirabamos espirasemos
+espiritualizar espiritualice espiritualizare espiritualizaria espiritualizabamos espiritualizasemos
+esplanar esplanare esplanaria esplanabamos esplanasemos
+esplender esplendi esplendera esplenderia esplendiere esplendiesemos
+esplicar esplique esplicare esplicaria esplicabamos esplicasemos
+espolear espolea espoleare espolearia espoleabamos espoleasemos
+espoliar espoliare espoliaria espoliabamos espoliasemos
+espolvorear espolvorea espolvoreare espolvorearia espolvoreabamos espolvoreasemos
+esponjar esponjare esponjaria esponjabamos esponjasemos
+esponsorizar esponsorice esponsorizare esponsorizaria esponsorizabamos esponsorizasemos
+esposar esposare esposaria esposabamos esposasemos
+esprintar esprintare esprintaria esprintabamos esprintasemos
+espulgar espulgare espulgaria espulgabamos espulgasemos
+espumar espumare espumaria espumabamos espumasemos
+espumear espumea espumeare espumearia espumeabamos espumeasemos
+esputar esputare esputaria esputabamos esputasemos
+esquematizar esquematice esquematizare esquematizaria esquematizabamos esquematizasemos
+esquiar esquiare esquiaria esquiabamos esquiasemos
+esquilar esquilare esquilaria esquilabamos esquilasemos
+esquilmar esquilmare esquilmaria esquilmabamos esquilmasemos
+esquinar esquinare esquinaria esquinabamos esquinasemos
+esquinzar esquince esquinzare esquinzaria esquinzabamos esquinzasemos
+esquivar esquivare esquivaria esquivabamos esquivasemos
+estabilizar estabilice estabilizare estabilizaria estabilizabamos estabilizasemos
+establecer estableci establezca establecera estableceria estableciere estableciesemos
+estabular estabulare estabularia estabulabamos estabulasemos
+estacar estaque estacare estacaria estacabamos estacasemos
+estacionalizar estacionalice estacionalizare estacionalizaria estacionalizabamos estacionalizasemos
+estacionar estacionare estacionaria estacionabamos estacionasemos
+estafar estafare estafaria estafabamos estafasemos
+estallar estallare estallaria estallabamos estallasemos
+estampar estampare estamparia estampabamos estampasemos
+estampillar estampillare estampillaria estampillabamos estampillasemos
+estanar estanare estanaria estanabamos estanasemos
+estancar estanque estancare estancaria estancabamos estancasemos
+estandarizar estandarice estandarizare estandarizaria estandarizabamos estandarizasemos
+estanear estanea estaneare estanearia estaneabamos estaneasemos
+estaquillar estaquillare estaquillaria estaquillabamos estaquillasemos
+estarcir estarci estarza estarcis estarcira estarciere estarciria estarciesemos
+estatizar estatice estatizare estatizaria estatizabamos estatizasemos
+estatuir estatui estatuis estatuira estatuiria estatuyera estatuyese estatuyeremos
+estelarizar estelarice estelarizare estelarizaria estelarizabamos estelarizasemos
+estender estendi estienda estendera estenderia estendiere estendiesemos
+esterar esterare esteraria esterabamos esterasemos
+estercolar estercolare estercolaria estercolabamos estercolasemos
+estereotipar estereotipare estereotiparia estereotipabamos estereotipasemos
+esterificar esterificación esterifique esterificare esterificaria esterificabamos esterificasemos
+esterilizar esterilice esterilizare esterilizaria esterilizabamos esterilizasemos
+estetizar estetice estetizare estetizaria estetizabamos estetizasemos
+estibar estibare estibaria estibabamos estibasemos
+estigmatizar estigmatice estigmatizare estigmatizaria estigmatizabamos estigmatizasemos
+estilar estilare estilaria estilabamos estilasemos
+estilizar estilice estilizare estilizaria estilizabamos estilizasemos
+estimar estimare estimaria estimabamos estimasemos
+estimular estimulare estimularia estimulabamos estimulasemos
+estipular estipulare estipularia estipulabamos estipulasemos
+estirar estirare estiraria estirabamos estirasemos
+estofar estofare estofaria estofabamos estofasemos
+estoquear estoquea estoqueare estoquearia estoqueabamos estoqueasemos
+estorbar estorbare estorbaria estorbabamos estorbasemos
+estornudar estornudare estornudaria estornudabamos estornudasemos
+estozolar estozolare estozolaria estozolabamos estozolasemos
+estragar estragare estragaria estragabamos estragasemos
+estrangular estrangulare estrangularia estrangulabamos estrangulasemos
+estratificar estratificación estratifique estratificare estratificaria estratificabamos estratificasemos
+estrechar estrechare estrecharia estrechabamos estrechasemos
+estregar estriega estregare estregaria estregabamos estregasemos
+estrellar estrellare estrellaria estrellabamos estrellasemos
+estremecer estremeci estremezca estremecera estremeceria estremeciere estremeciesemos
+estrenar estrenare estrenaria estrenabamos estrenasemos
+estrenir estreni estrina estrenis estrenira estrinera estrinese estreniria estrinendo estrineron
+estresar estresare estresaria estresabamos estresasemos
+estriar estriación estriare estriaria estriabamos estriasemos
+estribar estribare estribaria estribabamos estribasemos
+estropear estropea estropeare estropearia estropeabamos estropeasemos
+estruchar estruchare estrucharia estruchabamos estruchasemos
+estructurar estructurare estructuraria estructurabamos estructurasemos
+estrujar estrujadura estrujare estrujaria estrujabamos estrujasemos
+estucar estuque estucare estucaria estucabamos estucasemos
+estudiar estudiare estudiaria estudiabamos estudiasemos
+esvarar esvarare esvararia esvarabamos esvarasemos
+eterizar eterice eterizare eterizaria eterizabamos eterizasemos
+eternizar eternice eternizare eternizaria eternizabamos eternizasemos
+etimologizar etimologice etimologizare etimologizaria etimologizabamos etimologizasemos
+etiquetar etiquetaje etiquetare etiquetaria etiquetabamos etiquetasemos
+etoxilar etoxilare etoxilaria etoxilabamos etoxilasemos
+europeizar europeice europeizare europeizaria europeizabamos europeizasemos
+euscaldunizar euscaldunice euscaldunizare euscaldunizaria euscaldunizabamos euscaldunizasemos
+euskaldunizar euskaldunice euskaldunizare euskaldunizaria euskaldunizabamos euskaldunizasemos
+eutanasiar eutanasiare eutanasiaria eutanasiabamos eutanasiasemos
+evacuar evacuare evacuaria evacuabamos evacuasemos
+evadir evasión evadi evadis evadira evadiere evadiria evadiesemos
+evaluar evaluare evaluaria evaluabamos evaluasemos
+evanescer evanescencia evanesci evanescera evanesceria evanesciere evanesciesemos
+evangelizar evangelice evangelizare evangelizaria evangelizabamos evangelizasemos
+evaporar evaporare evaporaria evaporabamos evaporasemos
+evidenciar evidencia evidenciare evidenciaria evidenciabamos evidenciasemos
+eviscerar eviscerare evisceraria evisceremos eviscerabamos eviscerasemos
+evitar evitare evitaria evitabamos evitasemos
+evocar evoque evocare evocaria evocabamos evocasemos
+evolucionar evoluciones evolucionare evolucionaria evolucionabamos evolucionasemos
+exacerbar exacerbare exacerbaria exacerbabamos exacerbasemos
+exagerar exagerare exageraria exageremos exagerabamos exagerasemos
+exaltar exaltare exaltaria exaltabamos exaltasemos
+examinar examinare examinaria examinabamos examinasemos
+exasperar exasperare exasperaria exasperemos exasperabamos exasperasemos
+excarcelar excarcelare excarcelaria excarcelabamos excarcelasemos
+excavar excavare excavaria excavabamos excavasemos
+exceder exceso excedencia excedi excedera excederia excediere excediesemos
+exceptuar exceptuare exceptuaria exceptuabamos exceptuasemos
+excitar excitare excitaria excitabamos excitasemos
+exclamar exclamare exclamaria exclamabamos exclamasemos
+exclaustrar exclaustrare exclaustraria exclaustrabamos exclaustrasemos
+excluir exclusión exclui excluis excluira excluiria excluyera excluyese excluyeremos
+excomulgar excomulgare excomulgaria excomulgabamos excomulgasemos
+excoriar excoriare excoriaria excoriabamos excoriasemos
+excretar excretare excretaria excretabamos excretasemos
+exculpar exculpare exculparia exculpabamos exculpasemos
+excusar excusare excusaria excusabamos excusasemos
+execrar execrare execraria execrabamos execrasemos
+executar executare executaria executabamos executasemos
+exentar exentare exentaria exentabamos exentasemos
+exercitar exercitare exercitaria exercitabamos exercitasemos
+exfiltrar exfiltrare exfiltraria exfiltrabamos exfiltrasemos
+exfoliar exfoliare exfoliaria exfoliabamos exfoliasemos
+exhalar exhalare exhalaria exhalabamos exhalasemos
+exhibir exhibición exhibi exhibis exhibira exhibiere exhibiria exhibiesemos
+exhortar exhortare exhortaria exhortabamos exhortasemos
+exhumar exhumare exhumaria exhumabamos exhumasemos
+exigir exigencia exigi exija exigis exigira exigiere exigiria exigiesemos
+exilar exilare exilaria exilabamos exilasemos
+exiliar exiliare exiliaria exiliabamos exiliasemos
+eximir eximición eximi eximis eximira eximiere eximiria eximiesemos
+existimar existimare existimaria existimabamos existimasemos
+existir existencia existi existis existira existiere existiria existiesemos
+exonerar exonerare exoneraria exoneremos exonerabamos exonerasemos
+exorcizar exorcice exorcizare exorcizaria exorcizabamos exorcizasemos
+exornar exornare exornaria exornabamos exornasemos
+expandir expansión expandi expandis expandira expandiere expandiria expandiesemos
+expansionar expansionare expansionaria expansionabamos expansionasemos
+expatriar expatriare expatriaria expatriabamos expatriasemos
+expectar expectare expectaria expectabamos expectasemos
+expectorar expectorare expectoraria expectorabamos expectorasemos
+expedicionar expedicionare expedicionaria expedicionabamos expedicionasemos
+expedientar expedientare expedientaria expedientabamos expedientasemos
+expedir expedición expedi expida expedis expidio expedira expediria expidiere expidiesemos
+expeditar expeditare expeditaria expeditabamos expeditasemos
+expeler expeli expelera expeleria expeliere expeliesemos
+expender expendi expendera expenderia expendiere expendiesemos
+experienciar experiencia experienciare experienciaria experienciabamos experienciasemos
+experimentar experimente experimentare experimentaria experimentabamos experimentasemos
+expiar expiación expiare expiaria expiabamos expiasemos
+expirar expirare expiraria expirabamos expirasemos
+explanar explanare explanaria explanabamos explanasemos
+explayar explayare explayaria explayabamos explayasemos
+explicar explique explicare explicaria explicabamos explicasemos
+explicitar explicitare explicitaria explicitabamos explicitasemos
+explorar explorare exploraria explorabamos explorasemos
+explosionar explosionare explosionaria explosionabamos explosionasemos
+explotar explotare explotaria explotabamos explotasemos
+expoliar expoliare expoliaria expoliabamos expoliasemos
+exponenciar exponencia exponenciare exponenciaria exponenciabamos exponenciasemos
+exponer exposición expuse exponga exponia expondra expuesta expondria expusiere expusieremos expusiesemos
+exportar exportare exportaria exportabamos exportasemos
+expresar expresare expresaria expresabamos expresasemos
+exprimir expresión exprimi exprimis exprimira exprimiere exprimiria exprimiesemos
+expropiar expropiare expropiaria expropiabamos expropiasemos
+expugnar expugnare expugnaria expugnabamos expugnasemos
+expulsar expulsare expulsaria expulsabamos expulsasemos
+expurgar expurgare expurgaria expurgabamos expurgasemos
+exsudar exsudare exsudaria exsudabamos exsudasemos
+extasiar extasiare extasiaria extasiabamos extasiasemos
+extender extensión extendi extienda extendera extenderia extendiere extendiesemos
+extenuar extenuare extenuaria extenuabamos extenuasemos
+exteriorizar exteriorice exteriorizare exteriorizaria exteriorizabamos exteriorizasemos
+exterminar exterminare exterminaria exterminabamos exterminasemos
+externalizar externalice externalizare externalizaria externalizabamos externalizasemos
+externar externare externaria externabamos externasemos
+extinguir extinga extingui extinguis extinguira extinguiere extinguiria extinguiesemos
+extirpar extirpare extirparia extirpabamos extirpasemos
+extorsionar extorsionare extorsionaria extorsionabamos extorsionasemos
+extractar extractare extractaria extractabamos extractasemos
+extraditar extraditare extraditaria extraditabamos extraditasemos
+extraer extracción extraia extraje extraera extraiga extraeria extrajera extrajese extrajeron extrayendo
+extranar extranare extranaria extranabamos extranasemos
+extrapolar extrapolare extrapolaria extrapolabamos extrapolasemos
+extraviar extraviare extraviaria extraviabamos extraviasemos
+extremar extremare extremaria extremabamos extremasemos
+extrudir extrusión extrudi extrudis extrudira extrudiere extrudiria extrudiesemos
+extruir extrui extruis extruira extruiria extruyera extruyese extruyeremos
+extubar extubare extubaria extubabamos extubasemos
+exudar exudare exudaria exudabamos exudasemos
+exulcerar exulcerare exulceraria exulceremos exulcerabamos exulcerasemos
+exultar exultare exultaria exultabamos exultasemos
+eyacular eyaculare eyacularia eyaculabamos eyaculasemos
+eyectar eyectare eyectaria eyectabamos eyectasemos
+fabricar fabrique fabricare fabricaria fabricabamos fabricasemos
+fabular fabulare fabularia fabulabamos fabulasemos
+facer facción faz faga fara fice fizo facia faria fecha ficiere ficieremos ficiesemos
+fachar fachare facharia fachabamos fachasemos
+facilitar facilitare facilitaria facilitabamos facilitasemos
+factorizar factorice factorizare factorizaria factorizabamos factorizasemos
+facturar facturare facturaria facturabamos facturasemos
+facultar facultare facultaria facultabamos facultasemos
+faenar faenamiento faenare faenaria faenabamos faenasemos
+fagocitar fagocitare fagocitaria fagocitabamos fagocitasemos
+fajar fajare fajaria fajabamos fajasemos
+falagar falagare falagaria falagabamos falagasemos
+falcacear falcacea falcaceare falcacearia falcaceabamos falcaceasemos
+faldear faldea faldeare faldearia faldeabamos faldeasemos
+fallar fallamiento fallare fallaria fallabamos fallasemos
+fallecer falleci fallezca fallecera falleceria falleciere falleciesemos
+falsar falsación falsare falsaria falsabamos falsasemos
+falsear falseamiento falsea falseare falsearia falseabamos falseasemos
+falsificar falsificación falsifique falsificare falsificaria falsificabamos falsificasemos
+faltar faltare faltaria faltabamos faltasemos
+familiarizar familiarice familiarizare familiarizaria familiarizabamos familiarizasemos
+fanatizar fanatice fanatizare fanatizaria fanatizabamos fanatizasemos
+fanfarronear fanfarronea fanfarroneare fanfarronearia fanfarroneabamos fanfarroneasemos
+fantasear fantasea fantaseare fantasearia fantaseabamos fantaseasemos
+fantasiar fantasiare fantasiaria fantasiabamos fantasiasemos
+fantasmear fantasmea fantasmeare fantasmearia fantasmeabamos fantasmeasemos
+farandulear farandulea faranduleare farandulearia faranduleabamos faranduleasemos
+fardar fardare fardaria fardabamos fardasemos
+farfullar farfullare farfullaria farfullabamos farfullasemos
+farolear farolea faroleare farolearia faroleabamos faroleasemos
+farrear farrea farreare farrearia farreabamos farreasemos
+fascinar fascinare fascinaria fascinabamos fascinasemos
+fastidiar fastidiare fastidiaria fastidiabamos fastidiasemos
+fatigar fatigare fatigaria fatigabamos fatigasemos
+favelizar favelice favelizare favelizaria favelizabamos favelizasemos
+favorecer favoreci favorezca favorecera favoreceria favoreciere favoreciesemos
+fechar fechamiento fechare fecharia fechabamos fechasemos
+fecundar fecundare fecundaria fecundabamos fecundasemos
+fecundizar fecundice fecundizare fecundizaria fecundizabamos fecundizasemos
+fedatar fedatare fedataria fedatabamos fedatasemos
+fedatear fedatea fedateare fedatearia fedateabamos fedateasemos
+federalizar federalice federalizare federalizaria federalizabamos federalizasemos
+federar federare federaria federemos federabamos federasemos
+felicitar felicitare felicitaria felicitabamos felicitasemos
+femar femare femaria femabamos femasemos
+feminizar feminice feminizare feminizaria feminizabamos feminizasemos
+fenecer feneci fenezca fenecera feneceria feneciere feneciesemos
+feriar feriare feriaria feriabamos feriasemos
+fermentar fermentare fermentaria fermentabamos fermentasemos
+ferrar fierra ferrare ferraria ferrabamos ferrasemos
+fertilizar fertilice fertilizare fertilizaria fertilizabamos fertilizasemos
+fervorizar fervorice fervorizare fervorizaria fervorizabamos fervorizasemos
+festejar festejare festejaria festejabamos festejasemos
+festinar festinare festinaria festinabamos festinasemos
+festonar festonare festonaria festonabamos festonasemos
+festonear festonea festoneare festonearia festoneabamos festoneasemos
+fetichizar fetichice fetichizare fetichizaria fetichizabamos fetichizasemos
+fiar fia fie fio fian fias fien fies fiaba fiada fiamos fiando fiaria fiaron fiaste fiemos
+fibrilar fibrilare fibrilaria fibrilabamos fibrilasemos
+ficar fique ficare ficaria ficabamos ficasemos
+ficcionalizar ficcionalice ficcionalizare ficcionalizaria ficcionalizabamos ficcionalizasemos
+ficcionar ficcionare ficcionaria ficcionabamos ficcionasemos
+fichar fichaje fichare ficharia fichabamos fichasemos
+fidelizar fidelice fidelizare fidelizaria fidelizabamos fidelizasemos
+figurar figurare figuraria figurabamos figurasemos
+fijar fijación fijare fijaria fijabamos fijasemos
+filar filare filaria filabamos filasemos
+fildear fildea fildeare fildearia fildeabamos fildeasemos
+filetear filetea fileteare filetearia fileteabamos fileteasemos
+filiar filiación filiare filiaria filiabamos filiasemos
+filmar filmación filmare filmaria filmabamos filmasemos
+filosofar filosofare filosofaria filosofabamos filosofasemos
+filtrar filtraje filtración filtrare filtraria filtrabamos filtrasemos
+finalizar finalice finalizare finalizaria finalizabamos finalizasemos
+financiar financiare financiaria financiabamos financiasemos
+finar finare finaria finabamos finasemos
+fincar finque fincare fincaria fincabamos fincasemos
+fingir fingimiento fingi finja fingis fingira fingiere fingiria fingiesemos
+finiquitar finiquitare finiquitaria finiquitabamos finiquitasemos
+finir fini finis finira finiere finiria finiesemos
+fintar fintare fintaria fintabamos fintasemos
+firmar firmare firmaria firmabamos firmasemos
+fiscalizar fiscalice fiscalizare fiscalizaria fiscalizabamos fiscalizasemos
+fisgar fisgare fisgaria fisgabamos fisgasemos
+fisgonear fisgonea fisgoneare fisgonearia fisgoneabamos fisgoneasemos
+fisionar fisionare fisionaria fisionabamos fisionasemos
+fisurar fisurare fisuraria fisurabamos fisurasemos
+flagelar flagelare flagelaria flagelabamos flagelasemos
+flambear flambea flambeare flambearia flambeabamos flambeasemos
+flamear flamea flameare flamearia flameabamos flameasemos
+flanquear flanquea flanqueare flanquearia flanqueabamos flanqueasemos
+flaquear flaquea flaqueare flaquearia flaqueabamos flaqueasemos
+flechar flechamiento flechare flecharia flechabamos flechasemos
+fletar fletare fletaria fletabamos fletasemos
+flexear flexea flexeare flexearia flexeabamos flexeasemos
+flexibilizar flexibilice flexibilizare flexibilizaria flexibilizabamos flexibilizasemos
+flexionar flexionare flexionaria flexionabamos flexionasemos
+flipar flipare fliparia flipabamos flipasemos
+flirtear flirtea flirteare flirtearia flirteabamos flirteasemos
+flojear flojea flojeare flojearia flojeabamos flojeasemos
+florar floración florare floraria florabamos florasemos
+florear florea floreare florearia floreabamos floreasemos
+florecer floreci florezca florecera floreceria floreciere floreciesemos
+floretear floretea floreteare floretearia floreteabamos floreteasemos
+flotar flotación file audio flotare flotaria flotabamos flotasemos
+fluctuar fluctuación fluctuare fluctuaria fluctuabamos fluctuasemos
+fluidizar fluidice fluidizare fluidizaria fluidizabamos fluidizasemos
+fluir fluencia flui fluis fluira fluiria fluyera fluyese fluyeremos
+fluorar fluoración fluorare fluoraria fluorabamos fluorasemos
+fluorizar fluorice fluorizare fluorizaria fluorizabamos fluorizasemos
+focalizar focalice focalizare focalizaria focalizabamos focalizasemos
+foguear foguea fogueare foguearia fogueabamos fogueasemos
+folgar fuelga folgare folgaria folgabamos folgasemos
+foliar foliación foliare foliaria foliabamos foliasemos
+follar follaje fuella follare follaria follabamos follasemos
+folletear folletea folleteare folletearia folleteabamos folleteasemos
+fomentar fomentare fomentaria fomentabamos fomentasemos
+fondear fondea fondeare fondearia fondeabamos fondeasemos
+forcegear forcegea forcegeare forcegearia forcegeabamos forcegeasemos
+forcejar forcejare forcejaria forcejabamos forcejasemos
+forcejear forcejea forcejeare forcejearia forcejeabamos forcejeasemos
+forestar forestare forestaria forestabamos forestasemos
+forjar forjare forjaria forjabamos forjasemos
+formalizar formalice formalizare formalizaria formalizabamos formalizasemos
+formar formaje formación formare formaria formabamos formasemos
+formatear formatea formateare formatearia formateabamos formateasemos
+formular formulare formularia formulabamos formulasemos
+fornicar fornique fornicare fornicaria fornicabamos fornicasemos
+forrajear forrajea forrajeare forrajearia forrajeabamos forrajeasemos
+forrar forraje forrare forraria forrabamos forrasemos
+fortalecer fortaleci fortalezca fortalecera fortaleceria fortaleciere fortaleciesemos
+fortificar fortificación fortifique fortificare fortificaria fortificabamos fortificasemos
+forzar forzamiento force fuerce fuerza forzare forzaria forzabamos forzasemos
+fosfatar fosfatare fosfataria fosfatabamos fosfatasemos
+fosfatizar fosfatice fosfatizare fosfatizaria fosfatizabamos fosfatizasemos
+fosforecer fosforeci fosforezca fosforecera fosforeceria fosforeciere fosforeciesemos
+fosforescer fosforescencia fosforesci fosforescera fosforesceria fosforesciere fosforesciesemos
+fosforilar fosforilare fosforilaria fosforilabamos fosforilasemos
+fotocopiar fotocopiare fotocopiaria fotocopiabamos fotocopiasemos
+fotografiar fotografiare fotografiaria fotografiabamos fotografiasemos
+fotoshopear fotoshopea fotoshopeare fotoshopearia fotoshopeabamos fotoshopeasemos
+fracasar fracase fracasare fracasaria fracasabamos fracasasemos
+fraccionar fraccionare fraccionaria fraccionabamos fraccionasemos
+fracturar fracturare fracturaria fracturabamos fracturasemos
+fragilizar fragilice fragilizare fragilizaria fragilizabamos fragilizasemos
+fragmentar fragmentare fragmentaria fragmentabamos fragmentasemos
+fraguar frague fraguare fraguaria fraguabamos fraguasemos
+franelear franelea franeleare franelearia franeleabamos franeleasemos
+frangir frangi franja frangis frangira frangiere frangiria frangiesemos
+franjear franjea franjeare franjearia franjeabamos franjeasemos
+franquear franquea franqueare franquearia franqueabamos franqueasemos
+franquiciar franquiciare franquiciaria franquiciabamos franquiciasemos
+frasear frasea fraseare frasearia fraseabamos fraseasemos
+fraternizar fraternice fraternizare fraternizaria fraternizabamos fraternizasemos
+frecuentar frecuentare frecuentaria frecuentabamos frecuentasemos
+fregar fregadura friega fregare fregaria fregabamos fregasemos
+fregotear fregotea fregoteare fregotearia fregoteabamos fregoteasemos
+freir frei fria freis frita freira friera friese freiria friendo frieron
+frenar frenaje frenare frenaria frenabamos frenasemos
+frentear frentea frenteare frentearia frenteabamos frenteasemos
+fresar fresare fresaria fresabamos fresasemos
+frezar frece frezare frezaria frezabamos frezasemos
+friccionar friccionare friccionaria friccionabamos friccionasemos
+frisar frisare frisaria frisabamos frisasemos
+fritar fritare fritaria fritabamos fritasemos
+frivolizar frivolice frivolizare frivolizaria frivolizabamos frivolizasemos
+frizar frice frizare frizaria frizabamos frizasemos
+frotar frotación frotamiento file audio frotare frotaria frotabamos frotasemos
+fructificar fructificación fructifique fructificare fructificaria fructificabamos fructificasemos
+fruir fruición frui fruis fruira fruiria fruyera fruyese fruyeremos
+fruncir fruncimiento frunci frunza fruncis fruncira frunciere frunciria frunciesemos
+frustrar frustración frustrare frustraria frustrabamos frustrasemos
+frutar frutare frutaria frutabamos frutasemos
+fufar fufare fufaria fufabamos fufasemos
+fugar fugare fugaria fugabamos fugasemos
+fulgir fulgi fulja fulgis fulgira fulgiere fulgiria fulgiesemos
+fulgurar fulgurare fulguraria fulgurabamos fulgurasemos
+fulminar fulminare fulminaria fulminabamos fulminasemos
+fumar fumare fumaria fumabamos fumasemos
+fumblear fumblea fumbleare fumblearia fumbleabamos fumbleasemos
+fumigar fumigare fumigaria fumigabamos fumigasemos
+funar funare funaria funabamos funasemos
+funcar funque funcare funcaria funcabamos funcasemos
+funcionar funcionare funcionaria funcionabamos funcionasemos
+fundamentar fundamente fundamentare fundamentaria fundamentabamos fundamentasemos
+fundar fundación fundare fundaria fundabamos fundasemos
+fundir fundición fundi fundis fundira fundiere fundiria fundiesemos
+fungir fungi funja fungis fungira fungiere fungiria fungiesemos
+funir funi funis funera funese funira funendo funeron funiria
+furtar furtare furtaria furtabamos furtasemos
+furular furulare furularia furulabamos furulasemos
+fusilar fusilare fusilaria fusilabamos fusilasemos
+fusionar fusionare fusionaria fusionabamos fusionasemos
+fustigar fustigare fustigaria fustigabamos fustigasemos
+gafar gafare gafaria gafabamos gafasemos
+gaguear gaguea gagueare gaguearia gagueabamos gagueasemos
+galantear galantea galanteare galantearia galanteabamos galanteasemos
+galardonar galardonare galardonaria galardonabamos galardonasemos
+galguear galguea galgueare galguearia galgueabamos galgueasemos
+gallardear gallardea gallardeare gallardearia gallardeabamos gallardeasemos
+gallear gallea galleare gallearia galleabamos galleasemos
+gallofear gallofea gallofeare gallofearia gallofeabamos gallofeasemos
+galonear galonea galoneare galonearia galoneabamos galoneasemos
+galopar galopare galoparia galopabamos galopasemos
+galopear galopea galopeare galopearia galopeabamos galopeasemos
+galvanizar galvanice galvanizare galvanizaria galvanizabamos galvanizasemos
+gamberrear gamberrea gamberreare gamberrearia gamberreabamos gamberreasemos
+gambetear gambetea gambeteare gambetearia gambeteabamos gambeteasemos
+ganar ganancia ganare ganaria ganabamos ganasemos
+gandujar gandujare gandujaria gandujabamos gandujasemos
+gandulear gandulea ganduleare gandulearia ganduleabamos ganduleasemos
+gangrenar gangrenare gangrenaria gangrenabamos gangrenasemos
+ganguear ganguea gangueare ganguearia gangueabamos gangueasemos
+ganir gani ganis ganera ganese ganira ganendo ganeron ganiria
+garabatear garabatea garabateare garabatearia garabateabamos garabateasemos
+garantir garanti garantis garantira garantiere garantiria garantiesemos
+garantizar garantice garantizare garantizaria garantizabamos garantizasemos
+garapinar garapinare garapinaria garapinabamos garapinasemos
+garbar garbare garbaria garbabamos garbasemos
+garchar garchare garcharia garchabamos garchasemos
+gargarizar gargarice gargarizare gargarizaria gargarizabamos gargarizasemos
+garlar garlare garlaria garlabamos garlasemos
+garpar garpare garparia garpabamos garpasemos
+garrapatear garrapatea garrapateare garrapatearia garrapateabamos garrapateasemos
+garrapinar garrapinare garrapinaria garrapinabamos garrapinasemos
+garronear garronea garroneare garronearia garroneabamos garroneasemos
+garrotear garrotea garroteare garrotearia garroteabamos garroteasemos
+gasear gaseamiento gasea gaseare gasearia gaseabamos gaseasemos
+gasificar gasificación gasifique gasificare gasificaria gasificabamos gasificasemos
+gastar gastamiento gastare gastaria gastabamos gastasemos
+gatear gateamiento gatea gateare gatearia gateabamos gateasemos
+gatillar gatillare gatillaria gatillabamos gatillasemos
+gayar gayare gayaria gayabamos gayasemos
+gelatinizar gelatinice gelatinizare gelatinizaria gelatinizabamos gelatinizasemos
+geminar geminare geminaria geminabamos geminasemos
+gemir gemi gima gemis gimio gemira gemiria gimiere gimiesemos
+generalizar generalice generalizare generalizaria generalizabamos generalizasemos
+generar generare generaria generemos generabamos generasemos
+genotipar genotipare genotiparia genotipabamos genotipasemos
+gentrificar gentrificación gentrifique gentrificare gentrificaria gentrificabamos gentrificasemos
+geobloquear geobloquea geobloqueare geobloquearia geobloqueabamos geobloqueasemos
+geolocalizar geolocalice geolocalizare geolocalizaria geolocalizabamos geolocalizasemos
+georeferenciar georeferencia georeferenciare georeferenciaria georeferenciabamos georeferenciasemos
+georreferenciar georreferencia georreferenciare georreferenciaria georreferenciabamos georreferenciasemos
+gerenciar gerenciare gerenciaria gerenciabamos gerenciasemos
+germanizar germanice germanizare germanizaria germanizabamos germanizasemos
+germinar germinare germinaria germinabamos germinasemos
+gestar gestación gestare gestaria gestabamos gestasemos
+gesticular gesticulare gesticularia gesticulabamos gesticulasemos
+gestionar gestionare gestionaria gestionabamos gestionasemos
+gibar gibare gibaria gibabamos gibasemos
+gilipollear gilipollea gilipolleare gilipollearia gilipolleabamos gilipolleasemos
+gimotear gimotea gimoteare gimotearia gimoteabamos gimoteasemos
+girar giramiento girare giraria girabamos girasemos
+giroelongar giroelongare giroelongaria giroelongabamos giroelongasemos
+gitanear gitanea gitaneare gitanearia gitaneabamos gitaneasemos
+glasear glasea glaseare glasearia glaseabamos glaseasemos
+globalizar globalice globalizare globalizaria globalizabamos globalizasemos
+gloriar gloriare gloriaria gloriabamos gloriasemos
+glorificar glorificación glorifique glorificare glorificaria glorificabamos glorificasemos
+glosar glosare glosaria glosabamos glosasemos
+glotalizar glotalice glotalizare glotalizaria glotalizabamos glotalizasemos
+glotonear glotonea glotoneare glotonearia glotoneabamos glotoneasemos
+gobernar file gobierna gobernare gobernaria gobernabamos gobernasemos
+golear golea goleare golearia goleabamos goleasemos
+golfear golfea golfeare golfearia golfeabamos golfeasemos
+golosear golosea goloseare golosearia goloseabamos goloseasemos
+golpear golpea golpeare golpearia golpeabamos golpeasemos
+golpetear golpetea golpeteare golpetearia golpeteabamos golpeteasemos
+googlear googlea googleare googlearia googleabamos googleasemos
+gorgotear gorgotea gorgoteare gorgotearia gorgoteabamos gorgoteasemos
+gorjear gorjea gorjeare gorjearia gorjeabamos gorjeasemos
+gorrear gorrea gorreare gorrearia gorreabamos gorreasemos
+gorronear gorronea gorroneare gorronearia gorroneabamos gorroneasemos
+gostear gostea gosteare gostearia gosteabamos gosteasemos
+gotear gotea goteare gotearia goteabamos goteasemos
+gozar goce gozare gozaria gozabamos gozasemos
+grabar grabación grabare grabaria grababamos grabasemos
+gradar gradación gradare gradaria gradabamos gradasemos
+graduar graduación graduare graduaria graduabamos graduasemos
+graffitear graffitea graffiteare graffitearia graffiteabamos graffiteasemos
+graficar grafique graficare graficaria graficabamos graficasemos
+grafitear grafitea grafiteare grafitearia grafiteabamos grafiteasemos
+granar granare granaria granabamos granasemos
+granear granea graneare granearia graneabamos graneasemos
+granizar granice granizare granizaria granizabamos granizasemos
+granjear granjea granjeare granjearia granjeabamos granjeasemos
+granular granulare granularia granulabamos granulasemos
+grapar grapare graparia grapabamos grapasemos
+gratificar gratificación gratifique gratificare gratificaria gratificabamos gratificasemos
+gratinar gratinare gratinaria gratinabamos gratinasemos
+gravar gravare gravaria gravabamos gravasemos
+gravitar gravitare gravitaria gravitabamos gravitasemos
+graznar graznare graznaria graznabamos graznasemos
+grillar grillare grillaria grillabamos grillasemos
+grinotar grinotare grinotaria grinotabamos grinotasemos
+gritar gritare gritaria gritabamos gritasemos
+grunir grunimiento gruni grunis grunera grunese grunira grunendo gruneron gruniria
+guabinear guabinea guabineare guabinearia guabineabamos guabineasemos
+guacarear guacarea guacareare guacarearia guacareabamos guacareasemos
+guadanar guadanare guadanaria guadanabamos guadanasemos
+guantear guantea guanteare guantearia guanteabamos guanteasemos
+guapear guapea guapeare guapearia guapeabamos guapeasemos
+guarachear guarachea guaracheare guarachearia guaracheabamos guaracheasemos
+guardar guardamiento guardare guardaria guardabamos guardasemos
+guarecer guareci guarezca guarecera guareceria guareciere guareciesemos
+guarnecer guarneci guarnezca guarnecera guarneceria guarneciere guarneciesemos
+guarnir guarnición guarni guarnis guarnira guarniere guarniria guarniesemos
+guasapear guasapea guasapeare guasapearia guasapeabamos guasapeasemos
+guataquear guataquea guataqueare guataquearia guataqueabamos guataqueasemos
+guayar guayare guayaria guayabamos guayasemos
+guerrear guerrea guerreare guerrearia guerreabamos guerreasemos
+guglear guglea gugleare guglearia gugleabamos gugleasemos
+guiar guiare guiaria guiabamos guiasemos
+guillotinar guillotinare guillotinaria guillotinabamos guillotinasemos
+guinar guinare guinaria guinabamos guinasemos
+guinchar guinchare guincharia guinchabamos guinchasemos
+guindar guindare guindaria guindabamos guindasemos
+guionar guionare guionaria guionabamos guionasemos
+guionizar guionice guionizare guionizaria guionizabamos guionizasemos
+guisar guisare guisaria guisabamos guisasemos
+guitarrear guitarrea guitarreare guitarrearia guitarreabamos guitarreasemos
+gulusmear gulusmea gulusmeare gulusmearia gulusmeabamos gulusmeasemos
+gustar gustación gustare gustaria gustabamos gustasemos
+habilitar habilitare habilitaria habilitabamos habilitasemos
+habitar habitare habitaria habitabamos habitasemos
+habituar habituare habituaria habituabamos habituasemos
+hablar hablare hablaria hablabamos hablasemos
+hacendar hacienda haciendo hacendare hacendaria hacendabamos hacendasemos
+hacer haz haga hara hice hizo hacia haria hecha hiciere hicieremos hiciesemos
+hachar hachare hacharia hachabamos hachasemos
+hacinar hacinare hacinaria hacinabamos hacinasemos
+hackear hackea hackeare hackearia hackeabamos hackeasemos
+halagar halagare halagaria halagabamos halagasemos
+halar halare halaria halabamos halasemos
+hallar hallare hallaria hallabamos hallasemos
+halogenar halogenare halogenaria halogenabamos halogenasemos
+hamacar hamaque hamacare hamacaria hamacabamos hamacasemos
+hamaquear hamaquea hamaqueare hamaquearia hamaqueabamos hamaqueasemos
+hambrear hambrea hambreare hambrearia hambreabamos hambreasemos
+hanguear hanguea hangueare hanguearia hangueabamos hangueasemos
+haraganear haraganea haraganeare haraganearia haraganeabamos haraganeasemos
+hartar hartare hartaria hartabamos hartasemos
+hastiar hastiare hastiaria hastiabamos hastiasemos
+hechizar hechice hechizare hechizaria hechizabamos hechizasemos
+heder hedi hieda hedera hederia hediere hediesemos
+hegemonizar hegemonice hegemonizare hegemonizaria hegemonizabamos hegemonizasemos
+helar hiela helare helaria helabamos helasemos
+helenizar helenice helenizare helenizaria helenizabamos helenizasemos
+helitransportar helitransportare helitransportaria helitransportabamos helitransportasemos
+henchir henchi hincha henchis hinchio henchira henchiria hinchiere hinchiesemos
+hender hendi hienda hendera henderia hendiere hendiesemos
+hendir hendi hendis hienda hendira hendiere hendiria hendiesemos
+henir heni hina henis henira hinera hinese heniria hinendo hineron
+herbar herbaje hierba herbare herbaria herbabamos herbasemos
+herbolar herbolare herbolaria herbolabamos herbolasemos
+herborizar herborice herborizare herborizaria herborizabamos herborizasemos
+heredar heredare heredaria heredabamos heredasemos
+herir herencia heri heris hiera hiras hirio herira heriria hiriere hiriesemos
+hermanar hermanare hermanaria hermanabamos hermanasemos
+hermandar hermando hermandare hermandaria hermandabamos hermandasemos
+hermetizar hermetice hermetizare hermetizaria hermetizabamos hermetizasemos
+hermosear hermosea hermoseare hermosearia hermoseabamos hermoseasemos
+herrar herraje herradura hierra herrare herraria herrabamos herrasemos
+herrumbrar herrumbrare herrumbraria herrumbrabamos herrumbrasemos
+hervir hervi hervis hierva hirvas hirvio hervira herviria hirviere hirviesemos
+hesitar hesitare hesitaria hesitabamos hesitasemos
+hibernar hibernare hibernaria hibernabamos hibernasemos
+hibridar hibrida hibridare hibridaria hibridabamos hibridasemos
+hidratar hidratare hidrataria hidratabamos hidratasemos
+hidrogenar hidrogenare hidrogenaria hidrogenabamos hidrogenasemos
+hidrolizar hidrolice hidrolizare hidrolizaria hidrolizabamos hidrolizasemos
+higienizar higienice higienizare higienizaria higienizabamos higienizasemos
+hilar hilare hilaria hilabamos hilasemos
+hilvanar hilvanare hilvanaria hilvanabamos hilvanasemos
+hincar hinque hincare hincaria hincabamos hincasemos
+hinchar hinchamiento hinchare hincharia hinchabamos hinchasemos
+hipar hipare hiparia hipabamos hipasemos
+hiperactivar hiperactiva hiperactivare hiperactivaria hiperactivabamos hiperactivasemos
+hiperbolizar hiperbolice hiperbolizare hiperbolizaria hiperbolizabamos hiperbolizasemos
+hipertrofiar hipertrofiare hipertrofiaria hipertrofiabamos hipertrofiasemos
+hiperventilar hiperventilare hiperventilaria hiperventilabamos hiperventilasemos
+hipnotizar hipnotice hipnotizare hipnotizaria hipnotizabamos hipnotizasemos
+hipotecar hipoteque hipotecare hipotecaria hipotecabamos hipotecasemos
+hipotetizar hipotetice hipotetizare hipotetizaria hipotetizabamos hipotetizasemos
+hirmar hirmare hirmaria hirmabamos hirmasemos
+hisopar hisopare hisoparia hisopabamos hisopasemos
+hispanizar hispanice hispanizare hispanizaria hispanizabamos hispanizasemos
+hispir hispi hispis hispira hispiere hispiria hispiesemos
+historiar historiare historiaria historiabamos historiasemos
+hocicar hocique hocicare hocicaria hocicabamos hocicasemos
+hociquear hociquea hociqueare hociquearia hociqueabamos hociqueasemos
+hojaldrar hojaldrare hojaldraria hojaldrabamos hojaldrasemos
+hojear hojea hojeare hojearia hojeabamos hojeasemos
+holgar huelga holgare holgaria holgabamos holgasemos
+holgazanear holgazanea holgazaneare holgazanearia holgazaneabamos holgazaneasemos
+hollar huella hollare hollaria hollabamos hollasemos
+hombrear hombrea hombreare hombrearia hombreabamos hombreasemos
+homenajear homenajea homenajeare homenajearia homenajeabamos homenajeasemos
+homogeneizar homogeneice homogeneizare homogeneizaria homogeneizabamos homogeneizasemos
+homologar homologare homologaria homologabamos homologasemos
+homosexualizar homosexualice homosexualizare homosexualizaria homosexualizabamos homosexualizasemos
+honestar honestare honestaria honestabamos honestasemos
+honorar honorare honoraria honorabamos honorasemos
+honrar honrare honraria honrabamos honrasemos
+horadar horada horadare horadaria horadabamos horadasemos
+horizontalizar horizontalice horizontalizare horizontalizaria horizontalizabamos horizontalizasemos
+hormigonar hormigonare hormigonaria hormigonabamos hormigonasemos
+hormiguear hormiguea hormigueare hormiguearia hormigueabamos hormigueasemos
+hornear hornea horneare hornearia horneabamos horneasemos
+horripilar horripilare horripilaria horripilabamos horripilasemos
+horrorizar horrorice horrorizare horrorizaria horrorizabamos horrorizasemos
+hospedar hospedaje hospedare hospedaria hospedabamos hospedasemos
+hospitalizar hospitalice hospitalizare hospitalizaria hospitalizabamos hospitalizasemos
+hostiar hostiare hostiaria hostiabamos hostiasemos
+hostigar hostigare hostigaria hostigabamos hostigasemos
+hostilizar hostilice hostilizare hostilizaria hostilizabamos hostilizasemos
+hozar hoce hozare hozaria hozabamos hozasemos
+huevear huevea hueveare huevearia hueveabamos hueveasemos
+huir huida hui huis huya huimos huiria huiste huyera huyese huyendo huyeron
+humanar humanare humanaria humanabamos humanasemos
+humanizar humanice humanizare humanizaria humanizabamos humanizasemos
+humar humare humaria humabamos humasemos
+humear humea humeare humearia humeabamos humeasemos
+humectar humectare humectaria humectabamos humectasemos
+humedecer humedeci humedezca humedecera humedeceria humedeciere humedeciesemos
+humidificar humidificación humidifique humidificare humidificaria humidificabamos humidificasemos
+humillar humillare humillaria humillabamos humillasemos
+hundir hundimiento hundi hundis hundira hundiere hundiria hundiesemos
+hurgar hurgare hurgaria hurgabamos hurgasemos
+huronear huronea huroneare huronearia huroneabamos huroneasemos
+hurtar hurtare hurtaria hurtabamos hurtasemos
+husmar husmare husmaria husmabamos husmasemos
+husmear husmea husmeare husmearia husmeabamos husmeasemos
+idealizar idealice idealizare idealizaria idealizabamos idealizasemos
+idear ideación ideare idearia ideabamos ideasemos
+identificar identificación identifique identificare identificaria identificabamos identificasemos
+ideologizar ideologice ideologizare ideologizaria ideologizabamos ideologizasemos
+idiotizar idiotice idiotizare idiotizaria idiotizabamos idiotizasemos
+idolatrar idolatrare idolatraria idolatrabamos idolatrasemos
+ignorar ignorare ignoraria ignorabamos ignorasemos
+igualar igualare igualaria igualabamos igualasemos
+ilegalizar ilegalice ilegalizare ilegalizaria ilegalizabamos ilegalizasemos
+ilegitimar ilegitimare ilegitimaria ilegitimabamos ilegitimasemos
+iludir ilusión iludi iludis iludira iludiere iludiria iludiesemos
+iluminar iluminare iluminaria iluminabamos iluminasemos
+ilusionar ilusionare ilusionaria ilusionabamos ilusionasemos
+ilustrar ilustrare ilustraria ilustrabamos ilustrasemos
+imaginar imaginare imaginaria imaginabamos imaginasemos
+imanar imanare imanaria imanabamos imanasemos
+imantar imantare imantaria imantabamos imantasemos
+imbecilizar imbecilice imbecilizare imbecilizaria imbecilizabamos imbecilizasemos
+imbricar imbrique imbricare imbricaria imbricabamos imbricasemos
+imbuir imbui imbuis imbuira imbuiria imbuyera imbuyese imbuyeremos
+imitar imitare imitaria imitabamos imitasemos
+impacientar impacientare impacientaria impacientabamos impacientasemos
+impactar impactare impactaria impactabamos impactasemos
+impagar impagare impagaria impagabamos impagasemos
+impartir impartición imparti impartis impartira impartiere impartiria impartiesemos
+impedir impedi impida impedis impidio impedira impediria impidiere impidiesemos
+impeler impeli impelera impeleria impeliere impeliesemos
+impender impendi impendera impenderia impendiere impendiesemos
+imperar imperare imperaria imperabamos imperasemos
+impermeabilizar impermeabilice impermeabilizare impermeabilizaria impermeabilizabamos impermeabilizasemos
+impersonalizar impersonalice impersonalizare impersonalizaria impersonalizabamos impersonalizasemos
+impetrar impetrare impetraria impetrabamos impetrasemos
+implantar implantare implantaria implantabamos implantasemos
+implementar implementare implementaria implementabamos implementasemos
+implicar implique implicare implicaria implicabamos implicasemos
+implorar implorare imploraria implorabamos implorasemos
+implosionar implosionare implosionaria implosionabamos implosionasemos
+imponer imponencia imposición impuse imponga imponia impondra impuesta impondria impusiere impusieremos impusiesemos
+importar importare importaria importabamos importasemos
+importunar importunare importunaria importunabamos importunasemos
+imposibilitar imposibilitare imposibilitaria imposibilitabamos imposibilitasemos
+impostar impostare impostaria impostabamos impostasemos
+imprecar impreque imprecare imprecaria imprecabamos imprecasemos
+impregnar impregnare impregnaria impregnabamos impregnasemos
+impresionar impresionare impresionaria impresionabamos impresionasemos
+imprimar imprimare imprimaria imprimabamos imprimasemos
+imprimir impresión impresa imprimi imprimis imprimira imprimiere imprimiria imprimiesemos
+improbar imprueba improbare improbaria improbabamos improbasemos
+improvisar improvisare improvisaria improvisabamos improvisasemos
+impugnar impugnare impugnaria impugnabamos impugnasemos
+impulsar impulsare impulsaria impulsabamos impulsasemos
+impurificar impurifica impurifique impurificare impurificaria impurificabamos impurificasemos
+imputar imputare imputaria imputabamos imputasemos
+inactivar inactiva inactivare inactivaria inactivabamos inactivasemos
+inadmitir inadmiti inadmitis inadmitira inadmitiere inadmitiria inadmitiesemos
+inaugurar inaugurare inauguraria inaugurabamos inaugurasemos
+incapacitar incapacitare incapacitaria incapacitabamos incapacitasemos
+incardinar incardinare incardinaria incardinabamos incardinasemos
+incautar incautare incautaria incautabamos incautasemos
+incendiar incendiare incendiaria incendiabamos incendiasemos
+incensar inciensa incensare incensaria incensabamos incensasemos
+incentivar incentiva incentivare incentivaria incentivabamos incentivasemos
+incidentar incidentare incidentaria incidentabamos incidentasemos
+incidir incisión incidencia incidi incidis incidira incidiere incidiria incidiesemos
+incinerar incinerare incineraria incineremos incinerabamos incinerasemos
+incitar incitare incitaria incitabamos incitasemos
+inclinar inclinare inclinaria inclinabamos inclinasemos
+incluir inclusión inclui incluis incluira incluiria incluyera incluyese incluyeremos
+incoar incoación incoare incoaria incoabamos incoasemos
+incomodar incomodare incomodaria incomodabamos incomodasemos
+incomunicar incomunicación incomunique incomunicare incomunicaria incomunicabamos incomunicasemos
+incordiar incordiare incordiaria incordiabamos incordiasemos
+incorporar incorporare incorporaria incorporabamos incorporasemos
+incrementar incrementare incrementaria incrementabamos incrementasemos
+increpar increpare increparia increpabamos increpasemos
+incriminar incriminare incriminaria incriminabamos incriminasemos
+incrustar incrustare incrustaria incrustabamos incrustasemos
+incubar incubare incubaria incubabamos incubasemos
+inculcar inculque inculcare inculcaria inculcabamos inculcasemos
+inculpar inculpare inculparia inculpabamos inculpasemos
+incumbir incumbencia incumbi incumbis incumbira incumbiere incumbiria incumbiesemos
+incumplir incumpli incumplis incumplira incumpliere incumpliria incumpliesemos
+incurrir incurri incurris incurrira incurriere incurriria incurriesemos
+incursionar incursionare incursionaria incursionabamos incursionasemos
+indagar indagare indagaria indagabamos indagasemos
+indemnizar indemnice indemnizare indemnizaria indemnizabamos indemnizasemos
+independizar independice independizare independizaria independizabamos independizasemos
+indexar indexare indexaria indexabamos indexasemos
+indicar indique indicare indicaria indicabamos indicasemos
+indiciar indiciare indiciaria indiciabamos indiciasemos
+indigestar indigestare indigestaria indigestabamos indigestasemos
+indignar indignare indignaria indignabamos indignasemos
+indisponer indisposición indispuse indisponga indisponia indispondra indispuesta indispondria indispusiere indispusieremos indispusiesemos
+individualizar individualice individualizare individualizaria individualizabamos individualizasemos
+indizar indice indizare indizaria indizabamos indizasemos
+inducir inducción induci induje inducis induzca inducira indujera indujese induciria indujeron
+indultar indultare indultaria indultabamos indultasemos
+industrializar industrialice industrializare industrializaria industrializabamos industrializasemos
+industriar industriare industriaria industriabamos industriasemos
+inejecutar inejecutare inejecutaria inejecutabamos inejecutasemos
+inervar inervare inervaria inervabamos inervasemos
+infamar infamare infamaria infamabamos infamasemos
+infantilizar infantilice infantilizare infantilizaria infantilizabamos infantilizasemos
+infatuar infatuare infatuaria infatuabamos infatuasemos
+infeccionar infeccionare infeccionaria infeccionabamos infeccionasemos
+infectar infectare infectaria infectabamos infectasemos
+inferir inferencia inferi inferis infiera infiras infirio inferira inferiria infiriere infiriesemos
+infestar infestare infestaria infestabamos infestasemos
+inficionar inficionare inficionaria inficionabamos inficionasemos
+infiltrar infiltrare infiltraria infiltrabamos infiltrasemos
+inflacionar inflacionare inflacionaria inflacionabamos inflacionasemos
+inflamar inflamare inflamaria inflamabamos inflamasemos
+inflar inflación infla infle inflo inflan inflas inflen infles inflaba inflada inflamos inflando inflaria inflaron inflaste inflemos
+infligir inflicción infligi inflija infligis infligira infligiere infligiria infligiesemos
+influenciar influenciare influenciaria influenciabamos influenciasemos
+influir influencia influi influis influira influiria influyera influyese influyeremos
+informalizar informalice informalizare informalizaria informalizabamos informalizasemos
+informar informare informaria informabamos informasemos
+informatizar informatice informatizare informatizaria informatizabamos informatizasemos
+infraccionar infraccionare infraccionaria infraccionabamos infraccionasemos
+infraexplotar infraexplotare infraexplotaria infraexplotabamos infraexplotasemos
+infrautilizar infrautilice infrautilizare infrautilizaria infrautilizabamos infrautilizasemos
+infravalorar infravalorare infravaloraria infravalorabamos infravalorasemos
+infringir infringi infrinja infringis infringira infringiere infringiria infringiesemos
+infundir infundi infundis infundira infundiere infundiria infundiesemos
+infusionar infusionare infusionaria infusionabamos infusionasemos
+ingeniar ingeniare ingeniaria ingeniabamos ingeniasemos
+ingerir ingeri ingeris ingiera ingiras ingirio ingerira ingeriria ingiriere ingiriesemos
+ingresar ingresare ingresaria ingresabamos ingresasemos
+ingurgitar ingurgitare ingurgitaria ingurgitabamos ingurgitasemos
+inhabilitar inhabilitare inhabilitaria inhabilitabamos inhabilitasemos
+inhalar inhalare inhalaria inhalabamos inhalasemos
+inhibir inhibición inhibi inhibis inhibira inhibiere inhibiria inhibiesemos
+inhumar inhumare inhumaria inhumabamos inhumasemos
+inicializar inicialice inicializare inicializaria inicializabamos inicializasemos
+iniciar iniciare iniciaria iniciabamos iniciasemos
+injerir injerencia injeri injeris injiera injiras injirio injerira injeriria injiriere injiriesemos
+injertar injertare injertaria injertabamos injertasemos
+injuriar injuriare injuriaria injuriabamos injuriasemos
+inmatricular inmatriculare inmatricularia inmatriculabamos inmatriculasemos
+inmigrar inmigrare inmigraria inmigrabamos inmigrasemos
+inmolar inmolare inmolaria inmolabamos inmolasemos
+inmortalizar inmortalice inmortalizare inmortalizaria inmortalizabamos inmortalizasemos
+inmovilizar inmovilice inmovilizare inmovilizaria inmovilizabamos inmovilizasemos
+inmunizar inmunice inmunizare inmunizaria inmunizabamos inmunizasemos
+inmutar inmutare inmutaria inmutabamos inmutasemos
+innovar innovare innovaria innovabamos innovasemos
+inobservar inobservare inobservaria inobservabamos inobservasemos
+inocer inocencia inoci inozca inocera inoceria inociere inociesemos
+inocular inoculare inocularia inoculabamos inoculasemos
+inquietar inquietare inquietaria inquietabamos inquietasemos
+inquinar inquinare inquinaria inquinabamos inquinasemos
+inquirir inquisición inquiri inquiera inquiere inquiris inquirira inquiriere inquiriria inquiriesemos
+inscribir inscripción inscribi inscrita inscribis inscripta inscribira inscribiere inscribiria inscribiesemos
+inseminar inseminare inseminaria inseminabamos inseminasemos
+insensibilizar insensibilice insensibilizare insensibilizaria insensibilizabamos insensibilizasemos
+insertar insertare insertaria insertabamos insertasemos
+insidiar insidiare insidiaria insidiabamos insidiasemos
+insinuar insinuare insinuaria insinuabamos insinuasemos
+insistir insistencia insisti insistis insistira insistiere insistiria insistiesemos
+insolentar insolentare insolentaria insolentabamos insolentasemos
+insonorizar insonorice insonorizare insonorizaria insonorizabamos insonorizasemos
+inspeccionar inspeccionare inspeccionaria inspeccionabamos inspeccionasemos
+inspirar inspirare inspiraria inspirabamos inspirasemos
+instalar instalare instalaria instalabamos instalasemos
+instanciar instanciare instanciaria instanciabamos instanciasemos
+instar instancia insta inste insto instan instas insten instes instaba instada instamos instando instaria instaron instaste instemos
+instaurar instaurare instauraria instaurabamos instaurasemos
+instigar instigare instigaria instigabamos instigasemos
+instilar instilare instilaria instilabamos instilasemos
+institucionalizar institucionalice institucionalizare institucionalizaria institucionalizabamos institucionalizasemos
+instituir institui instituis instituira instituiria instituyera instituyese instituyeremos
+instruir instrucción instrui instruis instruira instruiria instruyera instruyese instruyeremos
+instrumentalizar instrumentalice instrumentalizare instrumentalizaria instrumentalizabamos instrumentalizasemos
+instrumentar instrumentare instrumentaria instrumentabamos instrumentasemos
+insubordinar insubordinare insubordinaria insubordinabamos insubordinasemos
+insuflar insuflare insuflaria insuflabamos insuflasemos
+insultar insultare insultaria insultabamos insultasemos
+insumir insumi insumis insumira insumiere insumiria insumiesemos
+insurreccionar insurreccionare insurreccionaria insurreccionabamos insurreccionasemos
+integrar integrare integraria integrabamos integrasemos
+inteligir inteligencia inteligi intelija inteligis inteligira inteligiere inteligiria inteligiesemos
+intender intensión intendencia intendi intienda intendera intenderia intendiere intendiesemos
+intensificar intensificación intensifique intensificare intensificaria intensificabamos intensificasemos
+intentar intentare intentaria intentabamos intentasemos
+interaccionar interaccionare interaccionaria interaccionabamos interaccionasemos
+interactuar interactuare interactuaria interactuabamos interactuasemos
+intercalar intercalare intercalaria intercalabamos intercalasemos
+intercambiar intercambiare intercambiaria intercambiabamos intercambiasemos
+interceder intercesión intercedi intercedera intercederia intercediere intercediesemos
+interceptar interceptare interceptaria interceptabamos interceptasemos
+interconectar interconectare interconectaria interconectabamos interconectasemos
+interconvertir interconversión interconverti interconvertis interconvierta interconvirtas interconvirtio interconvertira interconvertiria interconvirtiere interconvirtiesemos
+interdecir interdeci interdice interdiga interdije interdira interdecis interdicha interdiria interdijera interdijese interdijeron interdiremos
+interesar interesare interesaria interesabamos interesasemos
+interferir interferencia interferi interferis interfiera interfiere interfiras interfirio interferira interferiria interfiriere interfiriesemos
+interfoliar interfoliare interfoliaria interfoliabamos interfoliasemos
+intergradar intergrada intergradare intergradaria intergradabamos intergradasemos
+interiorizar interiorice interiorizare interiorizaria interiorizabamos interiorizasemos
+interlocutar interlocutare interlocutaria interlocutabamos interlocutasemos
+intermediar intermediare intermediaria intermediabamos intermediasemos
+intermezclar intermezclare intermezclaria intermezclabamos intermezclasemos
+internacionalizar internacionalice internacionalizare internacionalizaria internacionalizabamos internacionalizasemos
+internalizar internalice internalizare internalizaria internalizabamos internalizasemos
+internar internare internaria internabamos internasemos
+interoperar interoperare interoperaria interoperemos interoperabamos interoperasemos
+interpelar interpelare interpelaria interpelabamos interpelasemos
+interpolar interpolare interpolaria interpolabamos interpolasemos
+interponer interposición interpuse interponga interponia interpondra interpuesta interpondria interpusiere interpusieremos interpusiesemos
+interpretar interpretare interpretaria interpretabamos interpretasemos
+interrelacionar interrelaciones interrelacionare interrelacionaria interrelacionabamos interrelacionasemos
+interrogar interrogare interrogaria interrogabamos interrogasemos
+interrumpir interrumpi interrumpis interrumpira interrumpiere interrumpiria interrumpiesemos
+intersecar interseque intersecare intersecaria intersecabamos intersecasemos
+intersectar intersectare intersectaria intersectabamos intersectasemos
+intervenir intervención interven interveni intervine intervenga intervenis interviene intervendra intervingas intervendria interviniere intervinieremos interviniesemos
+intestar intestare intestaria intestabamos intestasemos
+intimar intimare intimaria intimabamos intimasemos
+intimidar intimida intimidare intimidaria intimidabamos intimidasemos
+intitular intitulare intitularia intitulabamos intitulasemos
+intoxicar intoxicación intoxique intoxicare intoxicaria intoxicabamos intoxicasemos
+intranquilizar intranquilice intranquilizare intranquilizaria intranquilizabamos intranquilizasemos
+intricar intrique intricare intricaria intricabamos intricasemos
+intrigar intrigare intrigaria intrigabamos intrigasemos
+intrincar intrinque intrincare intrincaria intrincabamos intrincasemos
+introducir introducción introduci introduje introducis introduzca introducira introdujera introdujese introduciria introdujeron
+intrusar intrusare intrusaria intrusabamos intrusasemos
+intubar intubare intubaria intubabamos intubasemos
+intuir intuición intui intuis intuira intuiria intuyera intuyese intuyeremos
+inundar inundare inundaria inundabamos inundasemos
+inutilizar inutilice inutilizare inutilizaria inutilizabamos inutilizasemos
+invadir invasión invadi invadis invadira invadiere invadiria invadiesemos
+invaginar invaginare invaginaria invaginabamos invaginasemos
+invalidar invalida invalidare invalidaria invalidabamos invalidasemos
+invenir invención inveni invine invenga invenis inviene invendra invingas invendria inviniere invinieremos inviniesemos
+inventar inventare inventaria inventabamos inventasemos
+inventariar inventariare inventariaria inventariabamos inventariasemos
+invernar invierna invernare invernaria invernabamos invernasemos
+invertir inversión inverti invertis invierta invirtas invirtio invertira invertiria invirtiere invirtiesemos
+investigar investigare investigaria investigabamos investigasemos
+investir investi invista investis invistio investira investiria invistiere invistiesemos
+inviabilizar inviabilice inviabilizare inviabilizaria inviabilizabamos inviabilizasemos
+invisibilizar invisibilice invisibilizare invisibilizaria invisibilizabamos invisibilizasemos
+invitar invitare invitaria invitabamos invitasemos
+invocar invoque invocare invocaria invocabamos invocasemos
+involucionar involuciones involucionare involucionaria involucionabamos involucionasemos
+involucrar involucrare involucraria involucrabamos involucrasemos
+inyectar inyectare inyectaria inyectabamos inyectasemos
+ionizar ionice ionizare ionizaria ionizabamos ionizasemos
+irisar irisare irisaria irisabamos irisasemos
+ironizar ironice ironizare ironizaria ironizabamos ironizasemos
+irradiar irradiare irradiaria irradiabamos irradiasemos
+irrespetar irrespetare irrespetaria irrespetabamos irrespetasemos
+irrigar irrigare irrigaria irrigabamos irrigasemos
+irritar irritare irritaria irritabamos irritasemos
+irrogar irrogare irrogaria irrogabamos irrogasemos
+irrumpir irrumpi irrumpis irrumpira irrumpiere irrumpiria irrumpiesemos
+islamizar islamice islamizare islamizaria islamizabamos islamizasemos
+isomerizar isomerice isomerizare isomerizaria isomerizabamos isomerizasemos
+italianizar italianice italianizare italianizaria italianizabamos italianizasemos
+iterar iterare iteraria iterabamos iterasemos
+itinerar itinerare itineraria itineremos itinerabamos itinerasemos
+izar izamiento ice iza izo icen ices izan izas izaba izada icemos izamos izando izaria izaron izaste
+izquierdizar izquierdice izquierdizare izquierdizaria izquierdizabamos izquierdizasemos
+jabonar jabonadura jabonare jabonaria jabonabamos jabonasemos
+jacer jaz jaga jara jice jizo jacia jaria jecha jiciere jicieremos jiciesemos
+jactar jactación jactancia jactare jactaria jactabamos jactasemos
+jadear jadea jadeare jadearia jadeabamos jadeasemos
+jalar jalare jalaria jalabamos jalasemos
+jalbegar jalbegare jalbegaria jalbegabamos jalbegasemos
+jalear jalea jaleare jalearia jaleabamos jaleasemos
+jalonar jalonare jalonaria jalonabamos jalonasemos
+jalonear jalonea jaloneare jalonearia jaloneabamos jaloneasemos
+janguear janguea jangueare janguearia jangueabamos jangueasemos
+jaquear jaquea jaqueare jaquearia jaqueabamos jaqueasemos
+jaquir jaca jaqui jaquis jaquira jaquiere jaquiria jaquiesemos
+jaranear jaranea jaraneare jaranearia jaraneabamos jaraneasemos
+jarrear jarrea jarreare jarrearia jarreabamos jarreasemos
+jaspear jaspeación jaspea jaspeare jaspearia jaspeabamos jaspeasemos
+jerarquizar jerarquice jerarquizare jerarquizaria jerarquizabamos jerarquizasemos
+jeringar jeringare jeringaria jeringabamos jeringasemos
+jibarizar jibarice jibarizare jibarizaria jibarizabamos jibarizasemos
+jimar jimare jimaria jimabamos jimasemos
+jinar jinare jinaria jinabamos jinasemos
+jinetear jinetea jineteare jinetearia jineteabamos jineteasemos
+joder jodi jodera joderia jodiere jodiesemos
+jonronear jonronea jonroneare jonronearia jonroneabamos jonroneasemos
+jorobar jorobare jorobaria jorobabamos jorobasemos
+josear josea joseare josearia joseabamos joseasemos
+jotear jotea joteare jotearia joteabamos joteasemos
+juagar juagare juagaria juagabamos juagasemos
+jubilar jubilare jubilaria jubilabamos jubilasemos
+judaizar judaice judaizare judaizaria judaizabamos judaizasemos
+judicializar judicialice judicializare judicializaria judicializabamos judicializasemos
+jugar juega jugare jugaria jugabamos jugasemos
+juguetear juguetea jugueteare juguetearia jugueteabamos jugueteasemos
+juntar juntare juntaria juntabamos juntasemos
+juramentar juramente juramentare juramentaria juramentabamos juramentasemos
+jurar jurare juraria jurabamos jurasemos
+justar justare justaria justabamos justasemos
+justificar justificación justifique justificare justificaria justificabamos justificasemos
+justipreciar justipreciare justipreciaria justipreciabamos justipreciasemos
+juzgar juzgamiento juzgare juzgaria juzgabamos juzgasemos
+labializar labialice labializare labializaria labializabamos labializasemos
+laborar laborare laboraria laborabamos laborasemos
+labrar labrare labraria labrabamos labrasemos
+laburar laburare laburaria laburabamos laburasemos
+lacar laque lacare lacaria lacabamos lacasemos
+lacear lacea laceare lacearia laceabamos laceasemos
+lacerar lacerare laceraria laceremos lacerabamos lacerasemos
+lacrar lacrare lacraria lacrabamos lacrasemos
+lacrimar lacrimare lacrimaria lacrimabamos lacrimasemos
+lactar lactación lactancia lactare lactaria lactabamos lactasemos
+ladear ladea ladeare ladearia ladeabamos ladeasemos
+ladrar ladrare ladraria ladrabamos ladrasemos
+lagartear lagartea lagarteare lagartearia lagarteabamos lagarteasemos
+lagrimar lagrimare lagrimaria lagrimabamos lagrimasemos
+lagrimear lagrimea lagrimeare lagrimearia lagrimeabamos lagrimeasemos
+laicizar laicice laicizare laicizaria laicizabamos laicizasemos
+lalar lalare lalaria lalabamos lalasemos
+lamber lambi lambera lamberia lambiere lambiesemos
+lambiscar lambisque lambiscare lambiscaria lambiscabamos lambiscasemos
+lamentar lamentare lamentaria lamentabamos lamentasemos
+lamer lami lamera lameria lamiere lamiesemos
+laminar laminare laminaria laminabamos laminasemos
+lampar lampare lamparia lampabamos lampasemos
+lampasear lampasea lampaseare lampasearia lampaseabamos lampaseasemos
+lancear lancea lanceare lancearia lanceabamos lanceasemos
+languidecer languideci languidezca languidecera languideceria languideciere languideciesemos
+lanzar lanzamiento lance lanzare lanzaria lanzabamos lanzasemos
+lapidar lapida lapidare lapidaria lapidabamos lapidasemos
+lapizar lapice lapizare lapizaria lapizabamos lapizasemos
+laquear laquea laqueare laquearia laqueabamos laqueasemos
+largar largare largaria largabamos largasemos
+lascar lasque lascare lascaria lascabamos lascasemos
+lastimar lastimadura lastimare lastimaria lastimabamos lastimasemos
+lastrar lastrare lastraria lastrabamos lastrasemos
+lateralizar lateralice lateralizare lateralizaria lateralizabamos lateralizasemos
+latiguear latiguea latigueare latiguearia latigueabamos latigueasemos
+latinar latinare latinaria latinabamos latinasemos
+latinizar latinice latinizare latinizaria latinizabamos latinizasemos
+latir latencia lati latis latira latiere latiria latiesemos
+laudar laudare laudaria laudabamos laudasemos
+laurear laurea laureare laurearia laureabamos laureasemos
+lavar lavaje lavare lavaria lavabamos lavasemos
+laxar laxare laxaria laxabamos laxasemos
+lazar lace lazare lazaria lazabamos lazasemos
+lechar lechare lecharia lechabamos lechasemos
+leer lea lee lei leo lean leas leen lees leyo leida leamos leemos leeria leimos leiste leyera leyese leyendo leyeron
+legalizar legalice legalizare legalizaria legalizabamos legalizasemos
+legar legación legare legaria legabamos legasemos
+legislar legislare legislaria legislabamos legislasemos
+legitimar legitimare legitimaria legitimabamos legitimasemos
+legitimizar legitimice legitimizare legitimizaria legitimizabamos legitimizasemos
+lematizar lematice lematizare lematizaria lematizabamos lematizasemos
+lenar lenare lenaria lenabamos lenasemos
+lenguetear lenguetea lengueteare lenguetearia lengueteabamos lengueteasemos
+lentificar lentifica lentifique lentificare lentificaria lentificabamos lentificasemos
+lesear lesea leseare lesearia leseabamos leseasemos
+lesionar lesionare lesionaria lesionabamos lesionasemos
+leudar leudare leudaria leudabamos leudasemos
+levantar levantare levantaria levantabamos levantasemos
+levar levadura levare levaria levabamos levasemos
+levigar levigare levigaria levigabamos levigasemos
+levitar levitare levitaria levitabamos levitasemos
+lexicalizar lexicalice lexicalizare lexicalizaria lexicalizabamos lexicalizasemos
+liar lia lie lio lian lias lien lies liaba liada liamos liando liaria liaron liaste liemos
+libar libación libare libaria libabamos libasemos
+liberalizar liberalice liberalizare liberalizaria liberalizabamos liberalizasemos
+liberar liberare liberaria liberemos liberabamos liberasemos
+libertar libertare libertaria libertabamos libertasemos
+librar libración libramiento librare libraria librabamos librasemos
+licenciar licenciare licenciaria licenciabamos licenciasemos
+licitar licitare licitaria licitabamos licitasemos
+licuar licuación licuare licuaria licuabamos licuasemos
+liderar liderare lideraria lideremos liderabamos liderasemos
+liderear liderea lidereare liderearia lidereabamos lidereasemos
+liderizar liderice liderizare liderizaria liderizabamos liderizasemos
+lidiar lidiare lidiaria lidiabamos lidiasemos
+ligar ligación ligadura ligamiento ligare ligaria ligabamos ligasemos
+lignificar lignificación lignifique lignificare lignificaria lignificabamos lignificasemos
+lijar lijare lijaria lijabamos lijasemos
+likear likea likeare likearia likeabamos likeasemos
+limar limadura limare limaria limabamos limasemos
+limitar limitare limitaria limitabamos limitasemos
+limosnear limosnea limosneare limosnearia limosneabamos limosneasemos
+limpiar limpiare limpiaria limpiabamos limpiasemos
+linchar linchamiento linchare lincharia linchabamos linchasemos
+lindar lindare lindaria lindabamos lindasemos
+linealizar linealice linealizare linealizaria linealizabamos linealizasemos
+linear lineamiento linea lineare linearia lineabamos lineasemos
+linquear linquea linqueare linquearia linqueabamos linqueasemos
+liofilizar liofilice liofilizare liofilizaria liofilizabamos liofilizasemos
+liquenizar liquenice liquenizare liquenizaria liquenizabamos liquenizasemos
+liquidar liquida liquidare liquidaria liquidabamos liquidasemos
+lisar lisare lisaria lisabamos lisasemos
+lisiar lisiare lisiaria lisiabamos lisiasemos
+lisonjear lisonjea lisonjeare lisonjearia lisonjeabamos lisonjeasemos
+listar listare listaria listabamos listasemos
+litar litare litaria litabamos litasemos
+litigar litigare litigaria litigabamos litigasemos
+litografiar litografiare litografiaria litografiabamos litografiasemos
+lixiviar lixiviare lixiviaria lixiviabamos lixiviasemos
+llagar llagare llagaria llagabamos llagasemos
+llamar llamamiento llamare llamaria llamabamos llamasemos
+llamear llamea llameare llamearia llameabamos llameasemos
+llavear llavea llaveare llavearia llaveabamos llaveasemos
+llegar llegare llegaria llegabamos llegasemos
+llenar llenare llenaria llenabamos llenasemos
+llevar llevare llevaria llevabamos llevasemos
+llorar file audio llorare lloraria llorabamos llorasemos
+lloriquear lloriquea lloriqueare lloriquearia lloriqueabamos lloriqueasemos
+llover llovi llueva llovera lloveria lloviere lloviesemos
+lloviznar lloviznare lloviznaria lloviznabamos lloviznasemos
+loar loa loe loo loan loas loen loes loaba loada loamos loando loaria loaron loaste loemos
+lobotomizar lobotomice lobotomizare lobotomizaria lobotomizabamos lobotomizasemos
+localizar localice localizare localizaria localizabamos localizasemos
+locutar locutare locutaria locutabamos locutasemos
+logar logare logaria logabamos logasemos
+lograr lograre lograria lograbamos lograsemos
+loguear loguea logueare loguearia logueabamos logueasemos
+lonchear lonchea loncheare lonchearia loncheabamos loncheasemos
+loncotear loncotea loncoteare loncotearia loncoteabamos loncoteasemos
+loquear loquea loqueare loquearia loqueabamos loqueasemos
+lotear lotea loteare lotearia loteabamos loteasemos
+lotificar lotificación lotifique lotificare lotificaria lotificabamos lotificasemos
+lubricar lubrique lubricare lubricaria lubricabamos lubricasemos
+lubrificar lubrificación lubrifique lubrificare lubrificaria lubrificabamos lubrificasemos
+luchar luchare lucharia luchabamos luchasemos
+lucir lucimiento luci lucis luzca lucira luciere luciria luciesemos
+lucrar lucrare lucraria lucrabamos lucrasemos
+ludificar ludificación ludifique ludificare ludificaria ludificabamos ludificasemos
+ludir ludi ludis ludira ludiere ludiria ludiesemos
+lustrar lustrare lustraria lustrabamos lustrasemos
+luxar luxación luxare luxaria luxabamos luxasemos
+macar maque macare macaria macabamos macasemos
+macerar macerare maceraria maceremos macerabamos macerasemos
+machacar machaque machacare machacaria machacabamos machacasemos
+machar machare macharia machabamos machasemos
+machetear machetea macheteare machetearia macheteabamos macheteasemos
+machihembrar machihembrare machihembraria machihembrabamos machihembrasemos
+machucar machuque machucare machucaria machucabamos machucasemos
+macizar macice macizare macizaria macizabamos macizasemos
+macollar macollare macollaria macollabamos macollasemos
+macular maculare macularia maculabamos maculasemos
+madrear madrea madreare madrearia madreabamos madreasemos
+madrugar madrugare madrugaria madrugabamos madrugasemos
+madurar madurare maduraria madurabamos madurasemos
+magancear magancea maganceare magancearia maganceabamos maganceasemos
+magnetizar magnetice magnetizare magnetizaria magnetizabamos magnetizasemos
+magnificar magnificación magnifique magnificare magnificaria magnificabamos magnificasemos
+magrear magrea magreare magrearia magreabamos magreasemos
+magular magulare magularia magulabamos magulasemos
+magullar magulladura magullare magullaria magullabamos magullasemos
+maicear maicea maiceare maicearia maiceabamos maiceasemos
+majar majare majaria majabamos majasemos
+malabarear malabarea malabareare malabarearia malabareabamos malabareasemos
+malacostumbrar malacostumbrare malacostumbraria malacostumbrabamos malacostumbrasemos
+malbaratar malbaratare malbarataria malbaratabamos malbaratasemos
+malcriar malcriare malcriaria malcriabamos malcriasemos
+maldecir maldeci maldice maldiga maldije maldita maldecis maldecira maldijera maldijese maldeciria maldijeron
+malear malea maleare malearia maleabamos maleasemos
+maleducar maleduque maleducare maleducaria maleducabamos maleducasemos
+maleficiar maleficiare maleficiaria maleficiabamos maleficiasemos
+malentender malentendi malentienda malentiendo malentendera malentenderia malentendiere malentendiesemos
+malfuncionar malfuncionare malfuncionaria malfuncionabamos malfuncionasemos
+malgastar malgaste malgastare malgastaria malgastabamos malgastasemos
+malherir malheri malheris malhiera malhiere malhiras malhirio malherira malheriria malhiriere malhiriesemos
+maliciar maliciare maliciaria maliciabamos maliciasemos
+malinterpretar malinterpretare malinterpretaria malinterpretabamos malinterpretasemos
+mallar mallare mallaria mallabamos mallasemos
+malmatar malmatare malmataria malmatabamos malmatasemos
+malograr malograre malograria malograbamos malograsemos
+malparar malpara malparare malpararia malparabamos malparasemos
+malparir malpara malpari malparis malparira malpariere malpariria malpariesemos
+malponer malposición malpuse malponga malponia malpondra malpuesta malpondria malpusiere malpusieremos malpusiesemos
+malquerer malquerencia malquise malqueria malquerra malquiera malquiere malquerria malquisiere malquisieremos malquisiesemos
+malquistar malquiste malquistare malquistaria malquistabamos malquistasemos
+malrotar malrotare malrotaria malrotabamos malrotasemos
+maltear maltea malteare maltearia malteabamos malteasemos
+maltraer maltrae maltraia maltraje maltraera maltraiga maltraeria maltrajera maltrajese maltrajeron maltrayendo
+maltratar maltratare maltrataria maltratabamos maltratasemos
+malvender malvendi malvendera malvenderia malvendiere malvendiesemos
+malversar malverse malversare malversaria malversabamos malversasemos
+malvivir malvivi malvivis malvivira malviviere malviviria malviviesemos
+mamar mamare mamaria mamabamos mamasemos
+mamonear mamonea mamoneare mamonearia mamoneabamos mamoneasemos
+mampostear mampostea mamposteare mampostearia mamposteabamos mamposteasemos
+mananear mananea mananeare mananearia mananeabamos mananeasemos
+manar manare manaria manabamos manasemos
+mancar manque mancare mancaria mancabamos mancasemos
+manchar manchare mancharia manchabamos manchasemos
+mancillar mancillare mancillaria mancillabamos mancillasemos
+mancomunar mancomunare mancomunaria mancomunabamos mancomunasemos
+mancornar mancuerna mancornare mancornaria mancornabamos mancornasemos
+mandar mandamiento mandare mandaria mandabamos mandasemos
+mandatar mandatare mandataria mandatabamos mandatasemos
+mandonear mandonea mandoneare mandonearia mandoneabamos mandoneasemos
+mandrilar mandrilare mandrilaria mandrilabamos mandrilasemos
+manducar manduque manducare manducaria manducabamos manducasemos
+manear manea maneare manearia maneabamos maneasemos
+manejar manejare manejaria manejabamos manejasemos
+mangar mangancia mangare mangaria mangabamos mangasemos
+mangonear mangonea mangoneare mangonearia mangoneabamos mangoneasemos
+maniatar maniatare maniataria maniatabamos maniatasemos
+manifestar manifiesta manifestare manifestaria manifestabamos manifestasemos
+maniobrar maniobrare maniobraria maniobrabamos maniobrasemos
+manipular manipulare manipularia manipulabamos manipulasemos
+manosear manosea manoseare manosearia manoseabamos manoseasemos
+manotear manotea manoteare manotearia manoteabamos manoteasemos
+mantear manteamiento mantea manteare mantearia manteabamos manteasemos
+mantener mantención manten mantuve mantenga mantenia mantiene mantendra mantendria mantuviere mantuvieremos mantuviesemos
+manufacturar manufacturare manufacturaria manufacturabamos manufacturasemos
+manumitir manumisión manumiti manumitis manumitira manumitiere manumitiria manumitiesemos
+manuscribir manuscribi manuscrita manuscribis manuscripta manuscribira manuscribiere manuscribiria manuscribiesemos
+manutener manutención manuten manutuve manutenga manutenia manutiene manutendra manutendria manutuviere manutuvieremos manutuviesemos
+mapear mapea mapeare mapearia mapeabamos mapeasemos
+mapuchizar mapuchice mapuchizare mapuchizaria mapuchizabamos mapuchizasemos
+maquear maquea maqueare maquearia maqueabamos maqueasemos
+maquetar maquetare maquetaria maquetabamos maquetasemos
+maquilar maquilare maquilaria maquilabamos maquilasemos
+maquillar maquillaje maquillare maquillaria maquillabamos maquillasemos
+maquinar maquinare maquinaria maquinabamos maquinasemos
+maravillar maravillare maravillaria maravillabamos maravillasemos
+marcar marcaje marcación marque marcare marcaria marcabamos marcasemos
+marchar marchare marcharia marchabamos marchasemos
+marchitar marchitare marchitaria marchitabamos marchitasemos
+marcir rfv marci marza marcis marcira marciere marciria marciesemos
+marear marea mareare marearia mareabamos mareasemos
+marginalizar marginalice marginalizare marginalizaria marginalizabamos marginalizasemos
+marginar marginare marginaria marginabamos marginasemos
+maridar maridaje marida maridare maridaria maridabamos maridasemos
+marinar marinaje marinare marinaria marinabamos marinasemos
+mariposear mariposea mariposeare mariposearia mariposeabamos mariposeasemos
+mariscar marisque mariscare mariscaria mariscabamos mariscasemos
+marmolear marmolea marmoleare marmolearia marmoleabamos marmoleasemos
+marrar marrare marraria marrabamos marrasemos
+martillar martillare martillaria martillabamos martillasemos
+martillear martillea martilleare martillearia martilleabamos martilleasemos
+martirizar martirice martirizare martirizaria martirizabamos martirizasemos
+masacrar masacrare masacraria masacrabamos masacrasemos
+masajear masajea masajeare masajearia masajeabamos masajeasemos
+masar masaje masare masaria masabamos masasemos
+mascar masque mascare mascaria mascabamos mascasemos
+mascujar mascujare mascujaria mascujabamos mascujasemos
+masculinizar masculinice masculinizare masculinizaria masculinizabamos masculinizasemos
+mascullar mascullare mascullaria mascullabamos mascullasemos
+masificar masificación masifique masificare masificaria masificabamos masificasemos
+masterizar masterice masterizare masterizaria masterizabamos masterizasemos
+masticar mastique masticare masticaria masticabamos masticasemos
+masturbar masturbare masturbaria masturbabamos masturbasemos
+matar matadura matare mataria matabamos matasemos
+matasellar matasellare matasellaria matasellabamos matasellasemos
+matear matea mateare matearia mateabamos mateasemos
+materializar materialice materializare materializaria materializabamos materializasemos
+matizar matice matizare matizaria matizabamos matizasemos
+matonear matonea matoneare matonearia matoneabamos matoneasemos
+matraquear matraquea matraqueare matraquearia matraqueabamos matraqueasemos
+matricular matriculare matricularia matriculabamos matriculasemos
+matrimoniar matrimoniare matrimoniaria matrimoniabamos matrimoniasemos
+maullar maullare maullaria maullabamos maullasemos
+maximizar maximice maximizare maximizaria maximizabamos maximizasemos
+mayar mayare mayaria mayabamos mayasemos
+mazar mace mazare mazaria mazabamos mazasemos
+maznar maznare maznaria maznabamos maznasemos
+mear meada mea mee meo mean meas meen mees meaba meamos meando mearia mearon measte meemos
+mecanizar mecanice mecanizare mecanizaria mecanizabamos mecanizasemos
+mecanografiar mecanografiare mecanografiaria mecanografiabamos mecanografiasemos
+mecatear mecatea mecateare mecatearia mecateabamos mecateasemos
+mecer meci meza mecera meceria meciere meciesemos
+mechar mechare mecharia mechabamos mechasemos
+mediar mediación mediare mediaria mediabamos mediasemos
+mediatizar mediatice mediatizare mediatizaria mediatizabamos mediatizasemos
+medicalizar medicalice medicalizare medicalizaria medicalizabamos medicalizasemos
+medicar medique medicare medicaria medicabamos medicasemos
+medicinar medicinare medicinaria medicinabamos medicinasemos
+medir medición medi mida medis midio medira mediria midiere midiesemos
+meditar meditare meditaria meditabamos meditasemos
+medrar medrare medraria medrabamos medrasemos
+mejorar mejorare mejoraria mejorabamos mejorasemos
+melar miela melare melaria melabamos melasemos
+melezinar melezinare melezinaria melezinabamos melezinasemos
+melgar melgare melgaria melgabamos melgasemos
+mellar mellare mellaria mellabamos mellasemos
+membretar membretare membretaria membretabamos membretasemos
+memorar memorare memoraria memorabamos memorasemos
+memorializar memorialice memorializare memorializaria memorializabamos memorializasemos
+memorizar memorice memorizare memorizaria memorizabamos memorizasemos
+menar menaje menare menaria menabamos menasemos
+mencionar mencionare mencionaria mencionabamos mencionasemos
+mendigar mendigare mendigaria mendigabamos mendigasemos
+menear menea meneare menearia meneabamos meneasemos
+menguar mengue menguare menguaria menguabamos menguasemos
+menoscabar menoscaba menoscabare menoscabaria menoscababamos menoscabasemos
+menospreciar menospreciare menospreciaria menospreciabamos menospreciasemos
+mensajear mensajea mensajeare mensajearia mensajeabamos mensajeasemos
+menstruar menstruación menstruare menstruaria menstruabamos menstruasemos
+mensurar mensurare mensuraria mensurabamos mensurasemos
+mentalizar mentalice mentalizare mentalizaria mentalizabamos mentalizasemos
+mentar mienta mentare mentaria mentabamos mentasemos
+mentir menti mentis mienta mintas mintio mentira mentiria mintiere mintiesemos
+mentorizar mentorice mentorizare mentorizaria mentorizabamos mentorizasemos
+menudear menudea menudeare menudearia menudeabamos menudeasemos
+menuzar menuce menuzare menuzaria menuzabamos menuzasemos
+mercadear mercadea mercadeare mercadearia mercadeabamos mercadeasemos
+mercantilizar mercantilice mercantilizare mercantilizaria mercantilizabamos mercantilizasemos
+mercar mercancia merque mercare mercaria mercabamos mercasemos
+mercerizar mercerice mercerizare mercerizaria mercerizabamos mercerizasemos
+merecer mereci merezca merecera mereceria mereciere mereciesemos
+merendar merienda meriendo merendare merendaria merendabamos merendasemos
+merengar merengare merengaria merengabamos merengasemos
+meritar meritare meritaria meritabamos meritasemos
+mermar mermare mermaria mermabamos mermasemos
+merodear merodea merodeare merodearia merodeabamos merodeasemos
+mesar mesare mesaria mesabamos mesasemos
+mestizar mestizaje mestice mestizare mestizaria mestizabamos mestizasemos
+mesturar mesturare mesturaria mesturabamos mesturasemos
+mesurar mesurare mesuraria mesurabamos mesurasemos
+metabolizar metabolice metabolizare metabolizaria metabolizabamos metabolizasemos
+metaforizar metaforice metaforizare metaforizaria metaforizabamos metaforizasemos
+metalizar metalice metalizare metalizaria metalizabamos metalizasemos
+metamorfizar metamorfice metamorfizare metamorfizaria metamorfizabamos metamorfizasemos
+metamorfosear metamorfosea metamorfoseare metamorfosearia metamorfoseabamos metamorfoseasemos
+metastatizar metastatice metastatizare metastatizaria metastatizabamos metastatizasemos
+metastizar metastice metastizare metastizaria metastizabamos metastizasemos
+meteorizar meteorice meteorizare meteorizaria meteorizabamos meteorizasemos
+meter metimiento meti metera meteria metiere metiesemos
+metilar metilare metilaria metilabamos metilasemos
+metodizar metodice metodizare metodizaria metodizabamos metodizasemos
+metrificar metrificación metrifique metrificare metrificaria metrificabamos metrificasemos
+mexicanizar mexicanice mexicanizare mexicanizaria mexicanizabamos mexicanizasemos
+mezclar mezclare mezclaria mezclabamos mezclasemos
+mezquinar mezquinare mezquinaria mezquinabamos mezquinasemos
+microfilmar microfilmare microfilmaria microfilmabamos microfilmasemos
+microfinanciar microfinancia microfinanciare microfinanciaria microfinanciabamos microfinanciasemos
+microperforar microperforare microperforaria microperforabamos microperforasemos
+microscopiar microscopiare microscopiaria microscopiabamos microscopiasemos
+mielinizar mielinice mielinizare mielinizaria mielinizabamos mielinizasemos
+migar migare migaria migabamos migasemos
+migrar migración migrare migraria migrabamos migrasemos
+militar militare militaria militabamos militasemos
+militarizar militarice militarizare militarizaria militarizabamos militarizasemos
+mimar mimare mimaria mimabamos mimasemos
+mimbrear mimbrea mimbreare mimbrearia mimbreabamos mimbreasemos
+mimeografiar mimeografiare mimeografiaria mimeografiabamos mimeografiasemos
+mimetizar mimetice mimetizare mimetizaria mimetizabamos mimetizasemos
+mimir mimi mimis mimira mimiere mimiria mimiesemos
+minar minare minaria minabamos minasemos
+mineralizar mineralice mineralizare mineralizaria mineralizabamos mineralizasemos
+minger mingi minja mingera mingeria mingiere mingiesemos
+miniar miniare miniaria miniabamos miniasemos
+miniaturizar miniaturice miniaturizare miniaturizaria miniaturizabamos miniaturizasemos
+minimalizar minimalice minimalizare minimalizaria minimalizabamos minimalizasemos
+minimizar minimice minimizare minimizaria minimizabamos minimizasemos
+ministerializar ministerialice ministerializare ministerializaria ministerializabamos ministerializasemos
+ministrar ministrare ministraria ministrabamos ministrasemos
+minorar minorare minoraria minorabamos minorasemos
+minusvalorar minusvalorare minusvaloraria minusvalorabamos minusvalorasemos
+mirar miramiento mirare miraria mirabamos mirasemos
+misar misare misaria misabamos misasemos
+misionar misionare misionaria misionabamos misionasemos
+mistificar mistificación mistifique mistificare mistificaria mistificabamos mistificasemos
+mitificar mitificación mitifique mitificare mitificaria mitificabamos mitificasemos
+mitigar mitigare mitigaria mitigabamos mitigasemos
+mixturar mixturare mixturaria mixturabamos mixturasemos
+mocar moque mocare mocaria mocabamos mocasemos
+mochar mochare mocharia mochabamos mochasemos
+mochilear mochilea mochileare mochilearia mochileabamos mochileasemos
+mocionar mocionare mocionaria mocionabamos mocionasemos
+modelar modelaje modelare modelaria modelabamos modelasemos
+modelizar modelice modelizare modelizaria modelizabamos modelizasemos
+moderar moderare moderaria moderemos moderabamos moderasemos
+modernizar modernice modernizare modernizaria modernizabamos modernizasemos
+modificar modificación modifique modificare modificaria modificabamos modificasemos
+modorrar modorrare modorraria modorrabamos modorrasemos
+modular modulare modularia modulabamos modulasemos
+modularizar modularice modularizare modularizaria modularizabamos modularizasemos
+mofar mofare mofaria mofabamos mofasemos
+mojar mojadura mojare mojaria mojabamos mojasemos
+mojonar mojonare mojonaria mojonabamos mojonasemos
+mojonear mojonea mojoneare mojonearia mojoneabamos mojoneasemos
+molar molare molaria molabamos molasemos
+moldear moldeamiento moldea moldeare moldearia moldeabamos moldeasemos
+moldurar moldurare molduraria moldurabamos moldurasemos
+moler molimiento moli muela molera moleria moliere moliesemos
+molestar molestare molestaria molestabamos molestasemos
+molinar molinare molinaria molinabamos molinasemos
+momificar momificación momifique momificare momificaria momificabamos momificasemos
+mondar mondare mondaria mondabamos mondasemos
+monetarizar monetarice monetarizare monetarizaria monetarizabamos monetarizasemos
+monetizar monetice monetizare monetizaria monetizabamos monetizasemos
+monitorear monitorea monitoreare monitorearia monitoreabamos monitoreasemos
+monitorizar monitorice monitorizare monitorizaria monitorizabamos monitorizasemos
+monologar monologare monologaria monologabamos monologasemos
+monopolizar monopolice monopolizare monopolizaria monopolizabamos monopolizasemos
+montar montaje montare montaria montabamos montasemos
+montear montea monteare montearia monteabamos monteasemos
+mopear mopea mopeare mopearia mopeabamos mopeasemos
+moquear moquea moqueare moquearia moqueabamos moqueasemos
+moralizar moralice moralizare moralizaria moralizabamos moralizasemos
+morar morare moraria morabamos morasemos
+morder mordi muerda mordera morderia mordiere mordiesemos
+mordiscar mordisque mordiscare mordiscaria mordiscabamos mordiscasemos
+mordisquear mordisquea mordisqueare mordisquearia mordisqueabamos mordisqueasemos
+morfar morfare morfaria morfabamos morfasemos
+morigerar morigerare morigeraria morigeremos morigerabamos morigerasemos
+morir muerte file mori audio moris muera muras murio morira moriria muriere muriesemos
+morrear morrea morreare morrearia morreabamos morreasemos
+mortificar mortificación mortifique mortificare mortificaria mortificabamos mortificasemos
+moscar mosque moscare moscaria moscabamos moscasemos
+mosquear mosquea mosqueare mosquearia mosqueabamos mosqueasemos
+mostrar mostración muestra mostrare mostraria mostrabamos mostrasemos
+mostrear mostrea mostreare mostrearia mostreabamos mostreasemos
+motear motea moteare motearia moteabamos moteasemos
+motejar motejare motejaria motejabamos motejasemos
+motivar motivare motivaria motivabamos motivasemos
+motorizar motorice motorizare motorizaria motorizabamos motorizasemos
+mover moción movimiento movi mueva movera moveria moviere moviesemos
+movilizar movilice movilizare movilizaria movilizabamos movilizasemos
+mudar mudare mudaria mudabamos mudasemos
+muertear muertea muerteare muertearia muerteabamos muerteasemos
+muestrear muestrea muestreare muestrearia muestreabamos muestreasemos
+mugir mugi muja mugis mugira mugiere mugiria mugiesemos
+mulcer mulci mulza mulcera mulceria mulciere mulciesemos
+muletear muletea muleteare muletearia muleteabamos muleteasemos
+mulger mulgi mulja mulgera mulgeria mulgiere mulgiesemos
+mullir mulli mullis mullera mullese mullira mullendo mulleron mulliria
+multar multare multaria multabamos multasemos
+multiplexar multiplexare multiplexaria multiplexabamos multiplexasemos
+multiplicar multiplicación multiplique multiplicare multiplicaria multiplicabamos multiplicasemos
+mundializar mundialice mundializare mundializaria mundializabamos mundializasemos
+municionar municionare municionaria municionabamos municionasemos
+municipalizar municipalice municipalizare municipalizaria municipalizabamos municipalizasemos
+munir munición muni munis munera munese munira munendo muneron muniere muniria muniesemos
+murar murare muraria murabamos murasemos
+murmurar murmurare murmuraria murmurabamos murmurasemos
+musealizar musealice musealizare musealizaria musealizabamos musealizasemos
+musicalizar musicalice musicalizare musicalizaria musicalizabamos musicalizasemos
+musicar musique musicare musicaria musicabamos musicasemos
+musir musi musis musira musiere musiria musiesemos
+musitar musitare musitaria musitabamos musitasemos
+mutar mutación mutare mutaria mutabamos mutasemos
+mutear mutea muteare mutearia muteabamos muteasemos
+mutilar mutilare mutilaria mutilabamos mutilasemos
+nacer nacimiento naci nazca nacera naceria naciere naciesemos
+nacionalizar nacionalice nacionalizare nacionalizaria nacionalizabamos nacionalizasemos
+nadar nadare nadaria nadabamos nadasemos
+nalguear nalguea nalgueare nalguearia nalgueabamos nalgueasemos
+nangotar nangotare nangotaria nangotabamos nangotasemos
+narcotizar narcotice narcotizare narcotizaria narcotizabamos narcotizasemos
+narrar narración narrare narraria narrabamos narrasemos
+nasalizar nasalice nasalizare nasalizaria nasalizabamos nasalizasemos
+naturalizar naturalice naturalizare naturalizaria naturalizabamos naturalizasemos
+naufragar naufragare naufragaria naufragabamos naufragasemos
+navalizar navalice navalizare navalizaria navalizabamos navalizasemos
+navegar navegare navegaria navegabamos navegasemos
+nebulizar nebulice nebulizare nebulizaria nebulizabamos nebulizasemos
+necear necea neceare necearia neceabamos neceasemos
+necesitar necesitare necesitaria necesitabamos necesitasemos
+negar negación niega negare negaria negabamos negasemos
+negligir negligencia negligi neglija negligis negligira negligiere negligiria negligiesemos
+negociar negociare negociaria negociabamos negociasemos
+negrear negrea negreare negrearia negreabamos negreasemos
+negrecer negreci negrezca negrecera negreceria negreciere negreciesemos
+negrificar negrifica negrifique negrificare negrificaria negrificabamos negrificasemos
+neocolonizar neocolonice neocolonizare neocolonizaria neocolonizabamos neocolonizasemos
+neutralizar neutralice neutralizare neutralizaria neutralizabamos neutralizasemos
+nevar nieva nevare nevaria nevabamos nevasemos
+neviscar nevisque neviscare neviscaria
+nidificar nidificación nidifique nidificare nidificaria nidificabamos nidificasemos
+nimbar nimbare nimbaria nimbabamos nimbasemos
+ningunear ningunea ninguneare ningunearia ninguneabamos ninguneasemos
+niquelar niquelare niquelaria niquelabamos niquelasemos
+nitrificar nitrificación nitrifique nitrificare nitrificaria nitrificabamos nitrificasemos
+nivelar nivelare nivelaria nivelabamos nivelasemos
+nixtamalizar nixtamalice nixtamalizare nixtamalizaria nixtamalizabamos nixtamalizasemos
+nombrar nombramiento nombrare nombraria nombrabamos nombrasemos
+nominalizar nominalice nominalizare nominalizaria nominalizabamos nominalizasemos
+nominar nominare nominaria nominabamos nominasemos
+nonear nonea noneare nonearia noneabamos noneasemos
+noquear noquea noqueare noquearia noqueabamos noqueasemos
+normalizar normalice normalizare normalizaria normalizabamos normalizasemos
+normar normare normaria normabamos normasemos
+normativizar normativice normativizare normativizaria normativizabamos normativizasemos
+notar notación notare notaria notabamos notasemos
+notariar notariare notariaria notariabamos notariasemos
+notarizar notarice notarizare notarizaria notarizabamos notarizasemos
+noticiar noticiare noticiaria noticiabamos noticiasemos
+notificar notificación notifique notificare notificaria notificabamos notificasemos
+novar novación novare novaria novabamos novasemos
+novelar novelare novelaria novelabamos novelasemos
+novelizar novelice novelizare novelizaria novelizabamos novelizasemos
+noviar noviare noviaria noviabamos noviasemos
+nublar nublare nublaria nublabamos nublasemos
+nuclear nucleación nucleamiento nuclea nucleare nuclearia nucleabamos nucleasemos
+nuclearizar nuclearice nuclearizare nuclearizaria nuclearizabamos nuclearizasemos
+nudrir nudri nudris nudrira nudriere nudriria nudriesemos
+nukear nukea nukeare nukearia nukeabamos nukeasemos
+nulificar nulifica nulifique nulificare nulificaria nulificabamos nulificasemos
+numerar numerare numeraria numeremos numerabamos numerasemos
+nutrir nutrición nutri nutris nutrira nutriere nutriria nutriesemos
+obcecar obceque obcecare obcecaria obcecabamos obcecasemos
+obedecer obedeci obedezca obedecera obedeceria obedeciere obedeciesemos
+obispar obispare obisparia obispabamos obispasemos
+objetar objetare objetaria objetabamos objetasemos
+objetivar objetiva objetivare objetivaria objetivabamos objetivasemos
+obligar obligare obligaria obligabamos obligasemos
+obliterar obliterare obliteraria obliteremos obliterabamos obliterasemos
+obnubilar obnubilare obnubilaria obnubilabamos obnubilasemos
+obrar obraje obra obre obro obran obras obren obres obraba obrada obramos obrando obraria obraron obraste obremos
+obscurecer obscureci obscurezca obscurecera obscureceria obscureciere obscureciesemos
+obsequiar obsequiare obsequiaria obsequiabamos obsequiasemos
+observar observare observaria observabamos observasemos
+obsesionar obsesionare obsesionaria obsesionabamos obsesionasemos
+obstaculizar obstaculice obstaculizare obstaculizaria obstaculizabamos obstaculizasemos
+obstar obsta obste obsto obstan obsten obstaba obstada obstase obstando obstaria obstaron
+obstinar obstinare obstinaria obstinabamos obstinasemos
+obstruir obstrucción obstrui obstruis obstruira obstruiria obstruyera obstruyese obstruyeremos
+obtener obtención obtuve obtenga obtenia obtiene obtendra obtendria obtuviere obtuvieremos obtuviesemos
+obturar obturare obturaria obturabamos obturasemos
+obviar obviare obviaria obviabamos obviasemos
+ocasionar ocasionare ocasionaria ocasionabamos ocasionasemos
+occidentalizar occidentalice occidentalizare occidentalizaria occidentalizabamos occidentalizasemos
+ocluir oclusión oclui ocluis ocluira ocluiria ocluyera ocluyese ocluyeremos
+ocultar ocultare ocultaria ocultabamos ocultasemos
+ocupar ocupare ocuparia ocupabamos ocupasemos
+ocurrir ocurrencia ocurri ocurris ocurrira ocurriere ocurriria ocurriesemos
+odiar odiare odiaria odiabamos odiasemos
+ofender ofendi ofendera ofenderia ofendiere ofendiesemos
+ofertar ofertare ofertaria ofertabamos ofertasemos
+oficializar oficialice oficializare oficializaria oficializabamos oficializasemos
+oficiar oficiare oficiaria oficiabamos oficiasemos
+ofrecer ofreci ofrezca ofrecera ofreceria ofreciere ofreciesemos
+ofrendar ofrendare ofrendaria ofrendabamos ofrendasemos
+ofuscar ofusque ofuscare ofuscaria ofuscabamos ofuscasemos
+oir oi oia ois oye oyo file oian oias oida oiga oyen oyes audio oimos oiria oiste oyera oiamos oyendo oyeron
+ojear ojeare ojearia ojeabamos ojeasemos
+okupar okupare okuparia okupabamos okupasemos
+olear oleaje oleare olearia oleabamos oleasemos
+oler ole oli olas oles huela olida olamos olemos oleria oliera oliese olimos oliste oliendo olieron
+olfatear olfatea olfateare olfatearia olfateabamos olfateasemos
+oliscar olisque oliscare oliscaria oliscabamos oliscasemos
+olisquear olisquea olisqueare olisquearia olisqueabamos olisqueasemos
+olvidar olvidare olvidaria olvidabamos olvidasemos
+ominar ominare ominaria ominabamos ominasemos
+omitir omisión omiti omitis omitira omitiere omitiria omitiesemos
+ondear ondeare ondearia ondeabamos ondeasemos
+ondular ondulare ondularia ondulabamos ondulasemos
+opacar opaque opacare opacaria opacabamos opacasemos
+operar operare operaria operabamos operasemos
+operativizar operativice operativizare operativizaria operativizabamos operativizasemos
+opinar opinare opinaria opinabamos opinasemos
+oponer oposición opuse oponga oponia opondra opuesta opondria opusiere opusieremos opusiesemos
+opositar opositare opositaria opositabamos opositasemos
+opresar opresare opresaria opresabamos opresasemos
+oprimir opresión oprimi oprimis oprimira oprimiere oprimiria oprimiesemos
+opsonizar opsonice opsonizare opsonizaria opsonizabamos opsonizasemos
+optar opta opte opto optan optas opten optes optaba optada optamos optando optaria optaron optaste optemos
+optimar optimare optimaria optimabamos optimasemos
+optimizar optimice optimizare optimizaria optimizabamos optimizasemos
+opugnar opugnare opugnaria opugnabamos opugnasemos
+oralizar oralice oralizare oralizaria oralizabamos oralizasemos
+orar oraje oración ora ore oro oran oras oren ores oraba orada oramos orando oraria oraron oraste oremos
+orbitar orbitare orbitaria orbitabamos orbitasemos
+ordenar ordenare ordenaria ordenabamos ordenasemos
+orear oreare orearia oreabamos oreasemos
+organizar organice organizare organizaria organizabamos organizasemos
+orientar orientare orientaria orientabamos orientasemos
+orificar orifica orifique orificare orificaria orificabamos orificasemos
+originar originare originaria originabamos originasemos
+orillar orillare orillaria orillabamos orillasemos
+orinar orinare orinaria orinabamos orinasemos
+orlar orla orle orlo orlan orlas orlen orles orlaba orlada orlamos orlando orlaria orlaron orlaste orlemos
+ornamentar ornamente ornamentare ornamentaria ornamentabamos ornamentasemos
+ornar orna orne orno ornan ornas ornen ornes ornaba ornada ornamos ornando ornaria ornaron ornaste ornemos
+orquestar orquestare orquestaria orquestabamos orquestasemos
+ortigar ortigare ortigaria ortigabamos ortigasemos
+osar osa ose oso osan osas osen oses osaba osada osamos osando osaria osaron osaste osemos
+oscilar oscilare oscilaria oscilabamos oscilasemos
+oscurecer oscureci oscurezca oscurecera oscureceria oscureciere oscureciesemos
+osear oseare osearia oseabamos oseasemos
+osificar osificación osifique osificare osificaria osificabamos osificasemos
+ostentar ostentare ostentaria ostentabamos ostentasemos
+otar ota ote oto otan otas oten otes otaba otada otamos otando otaria otaron otaste otemos
+otear oteare otearia oteabamos oteasemos
+otorgar otorgare otorgaria otorgabamos otorgasemos
+ovacionar ovacionare ovacionaria ovacionabamos ovacionasemos
+ovar ovación ova ove ovo ovan ovas oven oves ovaba ovada ovamos ovando ovaria ovaron ovaste ovemos
+ovillar ovillare ovillaria ovillabamos ovillasemos
+ovular ovulare ovularia ovulabamos ovulasemos
+oxear oxeare oxearia oxeabamos oxeasemos
+oxidar oxidare oxidaria oxidabamos oxidasemos
+oxigenar oxigenare oxigenaria oxigenabamos oxigenasemos
+pacer paci pazca pacera paceria paciere paciesemos
+pacificar pacificación pacifique pacificare pacificaria pacificabamos pacificasemos
+pactar pactare pactaria pactabamos pactasemos
+padecer padeci padezca padecera padeceria padeciere padeciesemos
+pagar pagare pagaria pagabamos pagasemos
+paginar paginare paginaria paginabamos paginasemos
+pajarear pajarea pajareare pajarearia pajareabamos pajareasemos
+pajaronear pajaronea pajaroneare pajaronearia pajaroneabamos pajaroneasemos
+pajear pajea pajeare pajearia pajeabamos pajeasemos
+palabrear palabrea palabreare palabrearia palabreabamos palabreasemos
+paladear paladea paladeare paladearia paladeabamos paladeasemos
+palatalizar palatalice palatalizare palatalizaria palatalizabamos palatalizasemos
+palear palea paleare palearia paleabamos paleasemos
+paletizar paletice paletizare paletizaria paletizabamos paletizasemos
+paliar paliación paliare paliaria paliabamos paliasemos
+palidecer palideci palidezca palidecera palideceria palideciere palideciesemos
+paliquear paliquea paliqueare paliquearia paliqueabamos paliqueasemos
+pallar pallare pallaria pallabamos pallasemos
+palmar palmare palmaria palmabamos palmasemos
+palmear palmea palmeare palmearia palmeabamos palmeasemos
+palmotear palmotea palmoteare palmotearia palmoteabamos palmoteasemos
+palpar palpación palpare palparia palpabamos palpasemos
+palpitar palpitare palpitaria palpitabamos palpitasemos
+pandear pandea pandeare pandearia pandeabamos pandeasemos
+panificar panificación panifique panificare panificaria panificabamos panificasemos
+papar papare paparia papabamos papasemos
+parabolizar parabolice parabolizare parabolizaria parabolizabamos parabolizasemos
+parafrasear parafrasea parafraseare parafrasearia parafraseabamos parafraseasemos
+paragonar paragonare paragonaria paragonabamos paragonasemos
+paralelar paralelare paralelaria paralelabamos paralelasemos
+paralelizar paralelice paralelizare paralelizaria paralelizabamos paralelizasemos
+paralizar paralice paralizare paralizaria paralizabamos paralizasemos
+parametrar parametrare parametraria parametrabamos parametrasemos
+parametrizar parametrice parametrizare parametrizaria parametrizabamos parametrizasemos
+parangonar parangonare parangonaria parangonabamos parangonasemos
+parapetar parapetare parapetaria parapetabamos parapetasemos
+parapetear parapetea parapeteare parapetearia parapeteabamos parapeteasemos
+parar paraje parare pararia parabamos parasemos
+parasitar parasitare parasitaria parasitabamos parasitasemos
+parcelar parcelare parcelaria parcelabamos parcelasemos
+parchar parchare parcharia parchabamos parchasemos
+parchear parchea parcheare parchearia parcheabamos parcheasemos
+parcializar parcialice parcializare parcializaria parcializabamos parcializasemos
+parear parea pareare parearia pareabamos pareasemos
+parecer pareci parezca parecera pareceria pareciere pareciesemos
+parir pari paris parira pariere pariria pariesemos
+parlamentar parlamente parlamentare parlamentaria parlamentabamos parlamentasemos
+parlar parlare parlaria parlabamos parlasemos
+parlotear parlotea parloteare parlotearia parloteabamos parloteasemos
+parodiar parodiare parodiaria parodiabamos parodiasemos
+parpadear parpadea parpadeare parpadearia parpadeabamos parpadeasemos
+parpar parpare parparia parpabamos parpasemos
+parquear parquea parqueare parquearia parqueabamos parqueasemos
+parquizar parquice parquizare parquizaria parquizabamos parquizasemos
+parrandear parrandea parrandeare parrandearia parrandeabamos parrandeasemos
+partear partea parteare partearia parteabamos parteasemos
+particionar particionare particionaria particionabamos particionasemos
+participar participare participaria participabamos participasemos
+particularizar particularice particularizare particularizaria particularizabamos particularizasemos
+partidizar partidice partidizare partidizaria partidizabamos partidizasemos
+partir partición parti partis partira partiere partiria partiesemos
+pasar pasaje pasamiento pasare pasaria pasabamos pasasemos
+pasear pasea paseare pasearia paseabamos paseasemos
+pasmar pasmare pasmaria pasmabamos pasmasemos
+pastar pastare pastaria pastabamos pastasemos
+pastear pastea pasteare pastearia pasteabamos pasteasemos
+pastelear pastelea pasteleare pastelearia pasteleabamos pasteleasemos
+pasterizar pasterice pasterizare pasterizaria pasterizabamos pasterizasemos
+pasteurizar pasteurice pasteurizare pasteurizaria pasteurizabamos pasteurizasemos
+pastorear pastorea pastoreare pastorearia pastoreabamos pastoreasemos
+patalear patalea pataleare patalearia pataleabamos pataleasemos
+patear pateadura patea pateare patearia pateabamos pateasemos
+patentar patentare patentaria patentabamos patentasemos
+patentizar patentice patentizare patentizaria patentizabamos patentizasemos
+patinar patinaje patinare patinaria patinabamos patinasemos
+patologizar patologice patologizare patologizaria patologizabamos patologizasemos
+patrimonializar patrimonialice patrimonializare patrimonializaria patrimonializabamos patrimonializasemos
+patrocinar patrocinare patrocinaria patrocinabamos patrocinasemos
+patronear patronea patroneare patronearia patroneabamos patroneasemos
+patronizar patronice patronizare patronizaria patronizabamos patronizasemos
+patrullar patrullaje patrullare patrullaria patrullabamos patrullasemos
+patullar patullare patullaria patullabamos patullasemos
+pauperizar pauperice pauperizare pauperizaria pauperizabamos pauperizasemos
+pausar pausare pausaria pausabamos pausasemos
+pautar pautaje pautare pautaria pautabamos pautasemos
+pavimentar pavimentare pavimentaria pavimentabamos pavimentasemos
+pavonar pavonare pavonaria pavonabamos pavonasemos
+pavonear pavonea pavoneare pavonearia pavoneabamos pavoneasemos
+payasear payasea payaseare payasearia payaseabamos payaseasemos
+peatonalizar peatonalice peatonalizare peatonalizaria peatonalizabamos peatonalizasemos
+pecar peque pecare pecaria pecabamos pecasemos
+pechar pechare pecharia pechabamos pechasemos
+pedalear pedalea pedaleare pedalearia pedaleabamos pedaleasemos
+pedir pedi pida pedis pidio pedira pediria pidiere pidiesemos
+pedorrear pedorrea pedorreare pedorrearia pedorreabamos pedorreasemos
+peer pea pee pei peo pean peas peen pees peyo peida peamos peemos peeria peimos peiste peyera peyese peyendo peyeron
+pegar pegamiento pegare pegaria pegabamos pegasemos
+pegotear pegotea pegoteare pegotearia pegoteabamos pegoteasemos
+peinar peinadura peinare peinaria peinabamos peinasemos
+pelar pelaje peladura pelare pelaria pelabamos pelasemos
+pelear pelea peleare pelearia peleabamos peleasemos
+pelechar pelechare pelecharia pelechabamos pelechasemos
+peletizar peletice peletizare peletizaria peletizabamos peletizasemos
+peligrar peligrare peligraria peligrabamos peligrasemos
+pellizcar pellizque pellizcare pellizcaria pellizcabamos pellizcasemos
+pelotear pelotea peloteare pelotearia peloteabamos peloteasemos
+peluquear peluquea peluqueare peluquearia peluqueabamos peluqueasemos
+penalizar penalice penalizare penalizaria penalizabamos penalizasemos
+penar penare penaria penabamos penasemos
+pendejear pendejea pendejeare pendejearia pendejeabamos pendejeasemos
+pender pensión pendencia pendi pendera penderia pendiere pendiesemos
+pendonear pendonea pendoneare pendonearia pendoneabamos pendoneasemos
+penetrar penetrare penetraria penetrabamos penetrasemos
+penitenciar penitencia penitenciare penitenciaria penitenciabamos penitenciasemos
+penizcar penizque penizcare penizcaria penizcabamos penizcasemos
+pensar pensamiento piensa pensare pensaria pensabamos pensasemos
+pensionar pensionare pensionaria pensionabamos pensionasemos
+pepear pepea pepeare pepearia pepeabamos pepeasemos
+pepenar pepenare pepenaria pepenabamos pepenasemos
+peraltar peraltare peraltaria peraltabamos peraltasemos
+percatar percatare percataria percatabamos percatasemos
+perchar perchare percharia perchabamos perchasemos
+percibir percibi percibis percibira percibiere percibiria percibiesemos
+percolar percolare percolaria percolabamos percolasemos
+percudir percusión percudi percudis percudira percudiere percudiria percudiesemos
+percutar percutare percutaria percutabamos percutasemos
+percutir percusión percuti percutis percutira percutiere percutiria percutiesemos
+perder perdición perdimiento perdi pierda perdera perderia perdiere perdiesemos
+perdigar perdigare perdigaria perdigabamos perdigasemos
+perdonar perdonare perdonaria perdonabamos perdonasemos
+perdurar perdurare perduraria perdurabamos perdurasemos
+perecear perecea pereceare perecearia pereceabamos pereceasemos
+perecer pereci perezca perecera pereceria pereciere pereciesemos
+peregrinar peregrinaje peregrinare peregrinaria peregrinabamos peregrinasemos
+perennizar perennice perennizare perennizaria perennizabamos perennizasemos
+perfeccionar perfeccionare perfeccionaria perfeccionabamos perfeccionasemos
+perfilar perfilare perfilaria perfilabamos perfilasemos
+perforar perforare perforaria perforabamos perforasemos
+performar performare performaria performabamos performasemos
+perfumar perfumare perfumaria perfumabamos perfumasemos
+pergenar pergenare pergenaria pergenabamos pergenasemos
+periclitar periclitare periclitaria periclitabamos periclitasemos
+perifonear perifonea perifoneare perifonearia perifoneabamos perifoneasemos
+perimetrar perimetrare perimetraria perimetrabamos perimetrasemos
+periodizar periodice periodizare periodizaria periodizabamos periodizasemos
+peritar peritaje peritare peritaria peritabamos peritasemos
+perjudicar perjudica perjudique perjudicare perjudicaria perjudicabamos perjudicasemos
+perjurar perjurare perjuraria perjurabamos perjurasemos
+perlar perlare perlaria perlabamos perlasemos
+permanecer permaneci permanezca permanecera permaneceria permaneciere permaneciesemos
+permeabilizar permeabilice permeabilizare permeabilizaria permeabilizabamos permeabilizasemos
+permear permea permeare permearia permeabamos permeasemos
+permitir permiso permisión permiti permitis permitira permitiere permitiria permitiesemos
+permutar permutare permutaria permutabamos permutasemos
+pernear pernea perneare pernearia perneabamos perneasemos
+pernoctar pernoctare pernoctaria pernoctabamos pernoctasemos
+peronizar peronice peronizare peronizaria peronizabamos peronizasemos
+perorar perorare peroraria perorabamos perorasemos
+perpetrar perpetrare perpetraria perpetrabamos perpetrasemos
+perpetuar perpetuare perpetuaria perpetuabamos perpetuasemos
+perquirir perquiri perquiera perquiere perquiris perquirira perquiriere perquiriria perquiriesemos
+perrear perrea perreare perrearia perreabamos perreasemos
+perseguir persiga persegui perseguis persiguio perseguira perseguiria persiguiera persiguiere persiguiesemos
+perseverar perseverare perseveraria perseveremos perseverabamos perseverasemos
+persignar persignare persignaria persignabamos persignasemos
+persistir persistencia persiste persisti persistis persistira persistiere persistiria persistiesemos
+personalizar personalice personalizare personalizaria personalizabamos personalizasemos
+personificar personificación personifique personificare personificaria personificabamos personificasemos
+persuadir persuasión persuada persuadi persuadis persuadira persuadiere persuadiria persuadiesemos
+pertenecer perteneci pertenezca pertenecera perteneceria perteneciere perteneciesemos
+pertener pertenencia perten pertuve pertenga pertenia pertiene pertendra pertendria pertuviere pertuvieremos pertuviesemos
+pertrechar pertrechare pertrecharia pertrechabamos pertrechasemos
+perturbar perturbare perturbaria perturbabamos perturbasemos
+pervertir perversión perverti pervertis pervierta pervirtas pervirtio pervertira pervertiria pervirtiere pervirtiesemos
+pervivir pervivencia pervivi pervivis pervivira perviviere perviviria perviviesemos
+pesar pesaje pesare pesaria pesabamos pesasemos
+pescar pesque pescare pescaria pescabamos pescasemos
+pescuecear pescuecea pescueceare pescuecearia pescueceabamos pescueceasemos
+pespuntar pespuntare pespuntaria pespuntabamos pespuntasemos
+pespuntear pespuntea pespunteare pespuntearia pespunteabamos pespunteasemos
+pesquirir pesquiri pesquiera pesquiere pesquiris pesquirira pesquiriere pesquiriria pesquiriesemos
+pesquisar pesquisaje pesquisare pesquisaria pesquisabamos pesquisasemos
+pestanear pestanea pestaneare pestanearia pestaneabamos pestaneasemos
+petar petare petaria petabamos petasemos
+petardear petardea petardeare petardearia petardeabamos petardeasemos
+petear petea peteare petearia peteabamos peteasemos
+peticionar peticionare peticionaria peticionabamos peticionasemos
+petrificar petrificación petrifique petrificare petrificaria petrificabamos petrificasemos
+photoshopear photoshopea photoshopeare photoshopearia photoshopeabamos photoshopeasemos
+piafar piafare piafaria piafabamos piafasemos
+pialar pialare pialaria pialabamos pialasemos
+piar piada pia pie pio pian pias pien pies piaba piamos piando piaria piaron piaste piemos
+picar picadura pique picare picaria picabamos picasemos
+pichar pichadura pichare picharia pichabamos pichasemos
+pichicatear pichicatea pichicateare pichicatearia pichicateabamos pichicateasemos
+pichulear pichulea pichuleare pichulearia pichuleabamos pichuleasemos
+picotear picotea picoteare picotearia picoteabamos picoteasemos
+pifear pifea pifeare pifearia pifeabamos pifeasemos
+pifiar pifiare pifiaria pifiabamos pifiasemos
+pigmentar pigmentare pigmentaria pigmentabamos pigmentasemos
+pignorar pignorare pignoraria pignorabamos pignorasemos
+pilar pilare pilaria pilabamos pilasemos
+pillar pillaje pillare pillaria pillabamos pillasemos
+pilotar pilotaje pilotare pilotaria pilotabamos pilotasemos
+pilotear pilotea piloteare pilotearia piloteabamos piloteasemos
+pimplar pimplare pimplaria pimplabamos pimplasemos
+pincelar pincelare pincelaria pincelabamos pincelasemos
+pinchar pinchare pincharia pinchabamos pinchasemos
+pintar pintare pintaria pintabamos pintasemos
+pintarrajear pintarrajea pintarrajeare pintarrajearia pintarrajeabamos pintarrajeasemos
+pintear pintea pinteare pintearia pinteabamos pinteasemos
+pintorrear pintorrea pintorreare pintorrearia pintorreabamos pintorreasemos
+pintorretear pintorretea pintorreteare pintorretearia pintorreteabamos pintorreteasemos
+pinzar pinzamiento pince pinzare pinzaria pinzabamos pinzasemos
+pipar pipare piparia pipabamos pipasemos
+pipetear pipetea pipeteare pipetearia pipeteabamos pipeteasemos
+pipiar pipiare pipiaria pipiabamos pipiasemos
+piquetear piquetea piqueteare piquetearia piqueteabamos piqueteasemos
+pirar pirare piraria pirabamos pirasemos
+piratear piratea pirateare piratearia pirateabamos pirateasemos
+pirograbar pirograba pirograbare pirograbaria pirogrababamos pirograbasemos
+piropear piropea piropeare piropearia piropeabamos piropeasemos
+pisar pisare pisaria pisabamos pisasemos
+pisotear pisotea pisoteare pisotearia pisoteabamos pisoteasemos
+pispar pispare pisparia pispabamos pispasemos
+pispear pispea pispeare pispearia pispeabamos pispeasemos
+pistear pistea pisteare pistearia pisteabamos pisteasemos
+pitar pitare pitaria pitabamos pitasemos
+pitchear pitchea pitcheare pitchearia pitcheabamos pitcheasemos
+pivotar pivotare pivotaria pivotabamos pivotasemos
+pivotear pivotea pivoteare pivotearia pivoteabamos pivoteasemos
+pixelar pixelare pixelaria pixelabamos pixelasemos
+pizcar pizque pizcare pizcaria pizcabamos pizcasemos
+placar placaje plaque placare placaria placabamos placasemos
+placear placea placeare placearia placeabamos placeasemos
+placer placi plega plugo plazca placera placeria placiere pluguiera pluguiere placiesemos
+plagar plagare plagaria plagabamos plagasemos
+plagiar plagiare plagiaria plagiabamos plagiasemos
+planchar planchare plancharia planchabamos planchasemos
+planchear planchea plancheare planchearia plancheabamos plancheasemos
+planear planeación planeamiento planea planeare planearia planeabamos planeasemos
+planificar planificación planifique planificare planificaria planificabamos planificasemos
+planillar planillare planillaria planillabamos planillasemos
+planir plani planis planera planese planira planendo planeron planiria
+plantar plantación plantare plantaria plantabamos plantasemos
+plantear planteamiento plantea planteare plantearia planteabamos planteasemos
+plasmar plasmación plasmare plasmaria plasmabamos plasmasemos
+plastificar plastificación plastifique plastificare plastificaria plastificabamos plastificasemos
+platear platea plateare platearia plateabamos plateasemos
+platicar platique platicare platicaria platicabamos platicasemos
+plebiscitar plebiscitare plebiscitaria plebiscitabamos plebiscitasemos
+plegar plegadura plegamiento pliega plegare plegaria plegabamos plegasemos
+pleitear pleitea pleiteare pleitearia pleiteabamos pleiteasemos
+plisar plisare plisaria plisabamos plisasemos
+plorar plorare ploraria plorabamos plorasemos
+pluralizar pluralice pluralizare pluralizaria pluralizabamos pluralizasemos
+pluriemplear pluriemplea pluriempleare pluriemplearia pluriempleabamos pluriempleasemos
+plurinacionalizar plurinacionalice plurinacionalizare plurinacionalizaria plurinacionalizabamos plurinacionalizasemos
+poblar población poblamiento puebla poblare poblaria poblabamos poblasemos
+pochar pochare pocharia pochabamos pochasemos
+pochear pochea pocheare pochearia pocheabamos pocheasemos
+podar podare podaria podabamos podasemos
+podemizar podemice podemizare podemizaria podemizabamos podemizasemos
+poder pude podia podra pueda podria pudiere pudieremos pudiesemos
+poetizar poetice poetizare poetizaria poetizabamos poetizasemos
+polarizar polarice polarizare polarizaria polarizabamos polarizasemos
+polemizar polemice polemizare polemizaria polemizabamos polemizasemos
+policromar policromare policromaria policromabamos policromasemos
+polimerizar polimerice polimerizare polimerizaria polimerizabamos polimerizasemos
+polinizar polinice polinizare polinizaria polinizabamos polinizasemos
+polir poli polis polira poliere poliria poliesemos
+politiquear politiquea politiqueare politiquearia politiqueabamos politiqueasemos
+politizar politice politizare politizaria politizabamos politizasemos
+pololear pololea pololeare pololearia pololeabamos pololeasemos
+polvorear polvorea polvoreare polvorearia polvoreabamos polvoreasemos
+ponchar ponchare poncharia ponchabamos ponchasemos
+ponderar ponderare ponderaria ponderemos ponderabamos ponderasemos
+poner ponencia posición puse ponga ponia pondra puesta pondria pusiere pusieremos pusiesemos
+pontificar pontifica pontifique pontificare pontificaria pontificabamos pontificasemos
+ponzonar ponzonare ponzonaria ponzonabamos ponzonasemos
+popularizar popularice popularizare popularizaria popularizabamos popularizasemos
+pordiosear pordiosea pordioseare pordiosearia pordioseabamos pordioseasemos
+porfiar porfiare porfiaria porfiabamos porfiasemos
+pormenorizar pormenorice pormenorizare pormenorizaria pormenorizabamos pormenorizasemos
+portar portaje portación portare portaria portabamos portasemos
+portear portea porteare portearia porteabamos porteasemos
+posar posare posaria posabamos posasemos
+poseer posea posei poseyo poseera poseeria poseyera poseyese poseyendo poseyeron
+posesionar posesionare posesionaria posesionabamos posesionasemos
+posibilitar posibilitare posibilitaria posibilitabamos posibilitasemos
+posicionar posicionare posicionaria posicionabamos posicionasemos
+positivar positiva positivare positivaria positivabamos positivasemos
+posponer posposición pospuse posponga posponia pospondra pospuesta pospondria pospusiere pospusieremos pospusiesemos
+postear postea posteare postearia posteabamos posteasemos
+postensar postensare postensaria postensabamos postensasemos
+postergar postergare postergaria postergabamos postergasemos
+postponer postposición postpuse postponga postponia postpondra postpuesta postpondria postpusiere postpusieremos postpusiesemos
+postproducir postproducción postproduci postproduje postproducis postproduzca postproducira postprodujera postprodujese postproduciria postprodujeron
+postrar postración postrare postraria postrabamos postrasemos
+postular postulare postularia postulabamos postulasemos
+posturear posturea postureare posturearia postureabamos postureasemos
+potabilizar potabilice potabilizare potabilizaria potabilizabamos potabilizasemos
+potar potaje potare potaria potabamos potasemos
+potear potea poteare potearia poteabamos poteasemos
+potencializar potencialice potencializare potencializaria potencializabamos potencializasemos
+potenciar potenciare potenciaria potenciabamos potenciasemos
+practicar practicaje practique practicare practicaria practicabamos practicasemos
+preagrupar preagrupare preagruparia preagrupabamos preagrupasemos
+prealimentar prealimentare prealimentaria prealimentabamos prealimentasemos
+preanunciar preanunciare preanunciaria preanunciabamos preanunciasemos
+preaprobar preaprobare preaprobaria preaprobabamos preaprobasemos
+prear preare prearia preabamos preasemos
+prearmar prearme prearmare prearmaria prearmabamos prearmasemos
+preavisar preavisare preavisaria preavisabamos preavisasemos
+prebendar prebendare prebendaria prebendabamos prebendasemos
+precalentar precalienta precalentare precalentaria precalentabamos precalentasemos
+precalificar precalificación precalifique precalificare precalificaria precalificabamos precalificasemos
+precargar precargare precargaria precargabamos precargasemos
+precarizar precarice precarizare precarizaria precarizabamos precarizasemos
+precautelar precautelare precautelaria precautelabamos precautelasemos
+precaver precavi precavera precaveria precaviere precaviesemos
+preceder precesión precedencia precedi precedera precederia precediere precediesemos
+preceptuar preceptuare preceptuaria preceptuabamos preceptuasemos
+preciar preciare preciaria preciabamos preciasemos
+precintar precintare precintaria precintabamos precintasemos
+precipitar precipitare precipitaria precipitabamos precipitasemos
+precisar precisare precisaria precisabamos precisasemos
+precocer precoci precozas precuece precueza precocera precoceria precociere precociesemos
+precocinar precocinare precocinaria precocinabamos precocinasemos
+precompilar precompilare precompilaria precompilabamos precompilasemos
+precomprar precomprare precompraria precomprabamos precomprasemos
+preconcebir preconcebi preconciba preconcebis preconcibio preconcebira preconcebiria preconcibiere preconcibiesemos
+preconfigurar preconfigurare preconfiguraria preconfigurabamos preconfigurasemos
+preconizar preconice preconizare preconizaria preconizabamos preconizasemos
+preconocer preconoci preconozca preconocera preconoceria preconociere preconociesemos
+preconstituir preconstitui preconstituis preconstituira preconstituiria preconstituyera preconstituyese preconstituyeremos
+preconvocar preconvoque preconvocare preconvocaria preconvocabamos preconvocasemos
+predar predación predare predaria predabamos predasemos
+predecir predeci predice prediga predije predira predecis predicha prediria predecira predijera predijese predeciria predijeron prediremos
+predestinar predestinare predestinaria predestinabamos predestinasemos
+predeterminar predeterminare predeterminaria predeterminabamos predeterminasemos
+predicar predique predicare predicaria predicabamos predicasemos
+predisenar predisenare predisenaria predisenabamos predisenasemos
+predisponer predisposición predispuse predisponga predisponia predispondra predispuesta predispondria predispusiere predispusieremos predispusiesemos
+predominar predominare predominaria predominabamos predominasemos
+preelaborar preelaborare preelaboraria preelaborabamos preelaborasemos
+preenvasar preenvase preenvasare preenvasaria preenvasabamos preenvasasemos
+preestablecer preestableci preestablezca preestablecera preestableceria preestableciere preestableciesemos
+preestrenar preestrenare preestrenaria preestrenabamos preestrenasemos
+preexistir preexistencia preexiste preexisti preexistis preexistira preexistiere preexistiria preexistiesemos
+preferir preferencia preferi preferis prefiera prefiere prefiras prefirio preferira preferiria prefiriere prefiriesemos
+prefigurar prefigurare prefiguraria prefigurabamos prefigurasemos
+prefijar prefijare prefijaria prefijabamos prefijasemos
+preformar preformare preformaria preformabamos preformasemos
+pregar pregare pregaria pregabamos pregasemos
+pregonar pregonare pregonaria pregonabamos pregonasemos
+preguntar preguntare preguntaria preguntabamos preguntasemos
+pregustar pregustare pregustaria pregustabamos pregustasemos
+preinscribir preinscripción preinscribi preinscrita preinscribis preinscripta preinscribira preinscribiere preinscribiria preinscribiesemos
+preinstalar preinstalare preinstalaria preinstalabamos preinstalasemos
+prejubilar prejubilare prejubilaria prejubilabamos prejubilasemos
+prejuiciar prejuiciare prejuiciaria prejuiciabamos prejuiciasemos
+prejuzgar prejuzgare prejuzgaria prejuzgabamos prejuzgasemos
+preludiar preludiare preludiaria preludiabamos preludiasemos
+premeditar premeditare premeditaria premeditabamos premeditasemos
+premiar premiación premiare premiaria premiabamos premiasemos
+premorir premori premoris premuera premuras premurio premorira premuerta premoriria premuriere premuriesemos
+premostrar premuestra premostrare premostraria premostrabamos premostrasemos
+premunir premuni premunis premunira premuniere premuniria premuniesemos
+prenar prenare prenaria prenabamos prenasemos
+prenasalizar prenasalice prenasalizare prenasalizaria prenasalizabamos prenasalizasemos
+prendar prendare prendaria prendabamos prendasemos
+prender prensión prendimiento prendi prendera prenderia prendiere prendiesemos
+prensar prensaje prensare prensaria prensabamos prensasemos
+preocupar preocupare preocuparia preocupabamos preocupasemos
+preordenar preordenare preordenaria preordenabamos preordenasemos
+prepagar prepagare prepagaria prepagabamos prepagasemos
+preparar prepara preparare prepararia preparabamos preparasemos
+prepintar prepintare prepintaria prepintabamos prepintasemos
+preponderar preponderare preponderaria preponderemos preponderabamos preponderasemos
+preprocesar preprocesare preprocesaria preprocesabamos preprocesasemos
+preprogramar preprogramare preprogramaria preprogramabamos preprogramasemos
+presagiar presagiare presagiaria presagiabamos presagiasemos
+prescindir prescindencia prescindi prescindis prescindira prescindiere prescindiria prescindiesemos
+prescribir prescripción prescribi prescrita prescribis prescripta prescribira prescribiere prescribiria prescribiesemos
+preseleccionar preseleccionare preseleccionaria preseleccionabamos preseleccionasemos
+presenciar presenciare presenciaria presenciabamos presenciasemos
+presentar presentare presentaria presentabamos presentasemos
+presentir presenti presentis presienta presintas presintio presentira presentiria presintiere presintiesemos
+preservar preservare preservaria preservabamos preservasemos
+presidir presidencia presida presidi presidis presidira presidiere presidiria presidiesemos
+presionar presionare presionaria presionabamos presionasemos
+presolicitar presolicitare presolicitaria presolicitabamos presolicitasemos
+prestar prestamo prestación prestancia prestare prestaria prestabamos prestasemos
+prestigiar prestigiare prestigiaria prestigiabamos prestigiasemos
+presumir presunción presumi presumis presumira presumiere presumiria presumiesemos
+presuponer presuposición presupuse presuponga presuponia presupondra presupuesta presupondria presupusiere presupusieremos presupusiesemos
+presupuestar presupuestare presupuestaria presupuestabamos presupuestasemos
+presurizar presurice presurizare presurizaria presurizabamos presurizasemos
+pretender pretensión pretendi pretendera pretenderia pretendiere pretendiesemos
+pretensar pretensare pretensaria pretensabamos pretensasemos
+preterir preterición preteri preteris pretirio preterira preteriria pretiriera pretiriere pretiriesemos
+pretermitir pretermisión pretermiti pretermitis pretermitira pretermitiere pretermitiria pretermitiesemos
+pretextar pretextare pretextaria pretextabamos pretextasemos
+prevalecer prevaleci prevalezca prevalecera prevaleceria prevaleciere prevaleciesemos
+prevaler prevalencia prevali prevalga prevaldra prevaldria prevaliere prevaliesemos
+prevaricar prevaricación prevarique prevaricare prevaricaria prevaricabamos prevaricasemos
+prevenir prevención preven preveni previne prevenga prevenis previene prevendra previngas prevendria previniere previnieremos previniesemos
+prever previ prevea preveia prevera preveria previere prevista previesemos
+previsionar previsionare previsionaria previsionabamos previsionasemos
+previsualizar previsualice previsualizare previsualizaria previsualizabamos previsualizasemos
+primar primare primaria primabamos primasemos
+principalizar principalice principalizare principalizaria principalizabamos principalizasemos
+principiar principiare principiaria principiabamos principiasemos
+pringar pringare pringaria pringabamos pringasemos
+printear printea printeare printearia printeabamos printeasemos
+priorizar priorice priorizare priorizaria priorizabamos priorizasemos
+privar privación privare privaria privabamos privasemos
+privatizar privatice privatizare privatizaria privatizabamos privatizasemos
+privilegiar privilegiare privilegiaria privilegiabamos privilegiasemos
+probar probación probadura prueba probare probaria probabamos probasemos
+problematizar problematice problematizare problematizaria problematizabamos problematizasemos
+proceder proceso procesión procedencia procedi procedera procederia procediere procediesemos
+procesar procesare procesaria procesabamos procesasemos
+procesionar procesionare procesionaria procesionabamos procesionasemos
+proclamar proclamare proclamaria proclamabamos proclamasemos
+procrastinar procrastinare procrastinaria procrastinabamos procrastinasemos
+procrear procreación procrea procreare procrearia procreabamos procreasemos
+procurar procurare procuraria procurabamos procurasemos
+prodigar prodigare prodigaria prodigabamos prodigasemos
+producir producción produci produje producis produzca producira produjera produjese produciria produjeron
+profanar profanare profanaria profanabamos profanasemos
+proferir proferi proferis profiera profiere profiras profirio proferira proferiria profiriere profiriesemos
+profesar profesare profesaria profesabamos profesasemos
+profesionalizar profesionalice profesionalizare profesionalizaria profesionalizabamos profesionalizasemos
+profetizar profetice profetizare profetizaria profetizabamos profetizasemos
+profugar profugare profugaria profugabamos profugasemos
+profundar profundare profundaria profundabamos profundasemos
+profundizar profundice profundizare profundizaria profundizabamos profundizasemos
+programar programare programaria programabamos programasemos
+progresar progresare progresaria progresabamos progresasemos
+prohibir prohibición prohibi prohibis prohibira prohibiere prohibiria prohibiesemos
+prohijar prohijare prohijaria prohijabamos prohijasemos
+proletarizar proletarice proletarizare proletarizaria proletarizabamos proletarizasemos
+proliferar proliferare proliferaria proliferemos proliferabamos proliferasemos
+prologar prologare prologaria prologabamos prologasemos
+prolongar prolongare prolongaria prolongabamos prolongasemos
+promediar promediare promediaria promediabamos promediasemos
+promesar promesare promesaria promesabamos promesasemos
+prometer prometi prometera prometeria prometiere prometiesemos
+promiscuar promiscuare promiscuaria promiscuabamos promiscuasemos
+promocionar promocionare promocionaria promocionabamos promocionasemos
+promover promoción promovi promueva promovera promoveria promoviere promoviesemos
+promulgar promulgare promulgaria promulgabamos promulgasemos
+pronominalizar pronominalice pronominalizare pronominalizaria pronominalizabamos pronominalizasemos
+pronosticar pronosticación pronostique pronosticare pronosticaria pronosticabamos pronosticasemos
+pronunciar pronunciare pronunciaria pronunciabamos pronunciasemos
+propagar propagare propagaria propagabamos propagasemos
+propalar propalare propalaria propalabamos propalasemos
+propasar propase propasare propasaria propasabamos propasasemos
+propender propensión propendi propendera propenderia propendiere propendiesemos
+propiciar propiciare propiciaria propiciabamos propiciasemos
+propinar propinare propinaria propinabamos propinasemos
+proponer proposición propuse proponga proponia propondra propuesta propondria propusiere propusieremos propusiesemos
+proporcionar proporcionare proporcionaria proporcionabamos proporcionasemos
+propugnar propugnare propugnaria propugnabamos propugnasemos
+propulsar propulsare propulsaria propulsabamos propulsasemos
+prorratear prorratea prorrateare prorratearia prorrateabamos prorrateasemos
+prorrogar prorrogare prorrogaria prorrogabamos prorrogasemos
+prorrumpir prorrumpi prorrumpis prorrumpira prorrumpiere prorrumpiria prorrumpiesemos
+proscribir proscripción proscribi proscrita proscribis proscripta proscribira proscribiere proscribiria proscribiesemos
+proseguir prosiga prosegui proseguis prosiguio proseguira proseguiria prosiguiera prosiguiere prosiguiesemos
+prospectar prospectare prospectaria prospectabamos prospectasemos
+prosperar prosperare prosperaria prosperemos prosperabamos prosperasemos
+prosternar prosternare prosternaria prosternabamos prosternasemos
+prostituir prostitui prostituis prostituira prostituiria prostituyera prostituyese prostituyeremos
+protagonizar protagonice protagonizare protagonizaria protagonizabamos protagonizasemos
+proteger protección protegi proteja protegera protegeria protegiere protegiesemos
+protestar protestare protestaria protestabamos protestasemos
+protocolizar protocolice protocolizare protocolizaria protocolizabamos protocolizasemos
+protonar protonare protonaria protonabamos protonasemos
+prototipar prototipare prototiparia prototipabamos prototipasemos
+protruir protrui protruis protruira protruiria protruyera protruyese protruyeremos
+proveer provea provei proveyo proveera provista proveeria proveyera proveyese proveyendo proveyeron
+provenir proven proveni provine provenga provenis proviene provendra provingas provendria proviniere provinieremos proviniesemos
+provincializar provincialice provincializare provincializaria provincializabamos provincializasemos
+provisionar provisionare provisionaria provisionabamos provisionasemos
+provocar provoque provocare provocaria provocabamos provocasemos
+proyectar proyectare proyectaria proyectabamos proyectasemos
+psicoanalizar psicoanalice psicoanalizare psicoanalizaria psicoanalizabamos psicoanalizasemos
+publicar publique publicare publicaria publicabamos publicasemos
+publicitar publicitare publicitaria publicitabamos publicitasemos
+pudrir pudrición pudrimiento pudri pudris podrida pudrira pudriere pudriria pudriesemos
+puentear puentea puenteare puentearia puenteabamos puenteasemos
+pugnar pugnare pugnaria pugnabamos pugnasemos
+pujar pujare pujaria pujabamos pujasemos
+pulimentar pulimentare pulimentaria pulimentabamos pulimentasemos
+pulir pulimiento puli pulis pulira puliere puliria puliesemos
+pulsar pulsación pulsare pulsaria pulsabamos pulsasemos
+pulsear pulsea pulseare pulsearia pulseabamos pulseasemos
+pulular pululare pulularia pululabamos pululasemos
+pulverizar pulverice pulverizare pulverizaria pulverizabamos pulverizasemos
+punar punare punaria punabamos punasemos
+punchar punchare puncharia punchabamos punchasemos
+puncionar puncionare puncionaria puncionabamos puncionasemos
+punetear punetea puneteare punetearia puneteabamos puneteasemos
+pungir pungencia pungi punja pungis pungira pungiere pungiria pungiesemos
+punir punición puni punis punira puniere puniria puniesemos
+puntar puntaje puntación puntare puntaria puntabamos puntasemos
+puntear puntea punteare puntearia punteabamos punteasemos
+puntualizar puntualice puntualizare puntualizaria puntualizabamos puntualizasemos
+puntuar puntuación puntuare puntuaria puntuabamos puntuasemos
+punzar punce punzare punzaria punzabamos punzasemos
+punzonar punzonare punzonaria punzonabamos punzonasemos
+purgar purgación purgare purgaria purgabamos purgasemos
+purificar purificación purifique purificare purificaria purificabamos purificasemos
+purpurar purpurare purpuraria purpurabamos purpurasemos
+putanear putanea putaneare putanearia putaneabamos putaneasemos
+putear putea puteare putearia puteabamos puteasemos
+puyar puyare puyaria puyabamos puyasemos
+quebrantar quebrantadura quebrantare quebrantaria quebrantabamos quebrantasemos
+quebrar quebradura quiebra quebrare quebraria quebrabamos quebrasemos
+quedar quedare quedaria quedabamos quedasemos
+quejar quejare quejaria quejabamos quejasemos
+quelar quelación quelare quelaria quelabamos quelasemos
+quemar quemadura file audio quemare quemaria quemabamos quemasemos
+querer querencia quise queria querra quiera querria quisiere quisieremos quisiesemos
+quietar quietare quietaria quietabamos quietasemos
+quilatar quilatare quilataria quilatabamos quilatasemos
+quimbar quimbare quimbaria quimbabamos quimbasemos
+quintaesenciar quintaesencia quintaesenciare quintaesenciaria quintaesenciabamos quintaesenciasemos
+quintuplicar quintuplicación quintuplique quintuplicare quintuplicaria quintuplicabamos quintuplicasemos
+quitar quitare quitaria quitabamos quitasemos
+rabear rabea rabeare rabearia rabeabamos rabeasemos
+rabiar rabiare rabiaria rabiabamos rabiasemos
+racanear racanea racaneare racanearia racaneabamos racaneasemos
+racializar racialice racializare racializaria racializabamos racializasemos
+raciocinar raciocinare raciocinaria raciocinabamos raciocinasemos
+racionalizar racionalice racionalizare racionalizaria racionalizabamos racionalizasemos
+racionar racionare racionaria racionabamos racionasemos
+radiar radiación radiancia radiare radiaria radiabamos radiasemos
+radicalizar radicalice radicalizare radicalizaria radicalizabamos radicalizasemos
+radicar radique radicare radicaria radicabamos radicasemos
+radiodifundir radiodifundi radiodifundis radiodifundira radiodifundiere radiodifundiria radiodifundiesemos
+radiografiar radiografiare radiografiaria radiografiabamos radiografiasemos
+raer rae rai raen raes raya raida raiga raemos raeria raimos raiste rayera rayese rayendo rayeron
+rafaguear rafaguea rafagueare rafaguearia rafagueabamos rafagueasemos
+raitiar raitiare raitiaria raitiabamos raitiasemos
+rajar rajadura rajare rajaria rajabamos rajasemos
+rajunar rajunare rajunaria rajunabamos rajunasemos
+ralbar ralbare ralbaria ralbabamos ralbasemos
+ralear ralea raleare ralearia raleabamos raleasemos
+ralentizar ralentice ralentizare ralentizaria ralentizabamos ralentizasemos
+rallar ralladura rallare rallaria rallabamos rallasemos
+ramblear ramblea rambleare ramblearia rambleabamos rambleasemos
+ramificar ramificación ramifique ramificare ramificaria ramificabamos ramificasemos
+ramonear ramonea ramoneare ramonearia ramoneabamos ramoneasemos
+rancar ranque rancare rancaria rancabamos rancasemos
+ranchar ranchare rancharia ranchabamos ranchasemos
+ranchear ranchea rancheare ranchearia rancheabamos rancheasemos
+randomizar randomice randomizare randomizaria randomizabamos randomizasemos
+rankear rankea rankeare rankearia rankeabamos rankeasemos
+ranquear ranquea ranqueare ranquearia ranqueabamos ranqueasemos
+ranurar ranurare ranuraria ranurabamos ranurasemos
+rapar rapadura rapamiento rapare raparia rapabamos rapasemos
+rapear rapea rapeare rapearia rapeabamos rapeasemos
+rapinar rapinare rapinaria rapinabamos rapinasemos
+raptar raptare raptaria raptabamos raptasemos
+raquear raquea raqueare raquearia raqueabamos raqueasemos
+rarificar rarifica rarifique rarificare rarificaria rarificabamos rarificasemos
+rasar rasare rasaria rasabamos rasasemos
+rascanar rascanare rascanaria rascanabamos rascanasemos
+rascar rascadura rasque rascare rascaria rascabamos rascasemos
+rascunar rascunare rascunaria rascunabamos rascunasemos
+rasgar rasgadura rasgare rasgaria rasgabamos rasgasemos
+rasguear rasguea rasgueare rasguearia rasgueabamos rasgueasemos
+rasgunar rasgunare rasgunaria rasgunabamos rasgunasemos
+rasmillar rasmilladura rasmillare rasmillaria rasmillabamos rasmillasemos
+raspar raspadura raspare rasparia raspabamos raspasemos
+rasquetear rasquetea rasqueteare rasquetearia rasqueteabamos rasqueteasemos
+rasterizar rasterice rasterizare rasterizaria rasterizabamos rasterizasemos
+rastrar rastrare rastraria rastrabamos rastrasemos
+rastrear rastrea rastreare rastrearia rastreabamos rastreasemos
+rastrillar rastrillaje rastrillare rastrillaria rastrillabamos rastrillasemos
+rasurar rasurare rasuraria rasurabamos rasurasemos
+ratear ratea rateare ratearia rateabamos rateasemos
+ratificar ratificación ratifique ratificare ratificaria ratificabamos ratificasemos
+ratonar ratonare ratonaria ratonabamos ratonasemos
+rayar rayadura rayare rayaria rayabamos rayasemos
+razonar razonare razonaria razonabamos razonasemos
+reabastecer reabasteci reabastezca reabastecera reabasteceria reabasteciere reabasteciesemos
+reabrir reabri reabris reabrira reabierta reabriere reabriria reabriesemos
+reabsorber reabsorbi reabsorbera reabsorberia reabsorbiere reabsorbiesemos
+reaccionar reaccionare reaccionaria reaccionabamos reaccionasemos
+reacomodar reacomodare reacomodaria reacomodabamos reacomodasemos
+reacondicionar reacondicionare reacondicionaria reacondicionabamos reacondicionasemos
+reactivar reactivare reactivaria reactivabamos reactivasemos
+reactualizar reactualice reactualizare reactualizaria reactualizabamos reactualizasemos
+readaptar readaptare readaptaria readaptabamos readaptasemos
+readecuar readecuare readecuaria readecuabamos readecuasemos
+readiestrar readiestrare readiestraria readiestrabamos readiestrasemos
+readmitir readmisión readmiti readmitis readmitira readmitiere readmitiria readmitiesemos
+readquirir readquisición readquiri readquiera readquiere readquiris readquirira readquiriere readquiriria readquiriesemos
+reafirmar reafirme reafirmare reafirmaria reafirmabamos reafirmasemos
+reagrupar reagrupare reagruparia reagrupabamos reagrupasemos
+reajustar reajustare reajustaria reajustabamos reajustasemos
+realimentar realimentare realimentaria realimentabamos realimentasemos
+realinear realinea realineare realinearia realineabamos realineasemos
+realistar realiste realistare realistaria realistabamos realistasemos
+realizar realice realizare realizaria realizabamos realizasemos
+realojar realojare realojaria realojabamos realojasemos
+realquilar realquilare realquilaria realquilabamos realquilasemos
+realzar realce realzare realzaria realzabamos realzasemos
+reanimar reanimare reanimaria reanimabamos reanimasemos
+reanudar reanudare reanudaria reanudabamos reanudasemos
+reaparecer reapareci reaparezca reaparecera reapareceria reapareciere reapareciesemos
+reaplicar reaplique reaplicare reaplicaria reaplicabamos reaplicasemos
+reaprender reaprendi reaprendera reaprenderia reaprendiere reaprendiesemos
+reapropiar reapropiare reapropiaria reapropiabamos reapropiasemos
+reaprovechar reaprovechare reaprovecharia reaprovechabamos reaprovechasemos
+reaprovisionar reaprovisionare reaprovisionaria reaprovisionabamos reaprovisionasemos
+rearguir reargui rearguis rearguira rearguiria rearguyera rearguyese rearguyeremos
+rearmar rearmare rearmaria rearmabamos rearmasemos
+rearticular rearticulare rearticularia rearticulabamos rearticulasemos
+reasegurar reasegurare reaseguraria reasegurabamos reasegurasemos
+reasentar reasienta reasentare reasentaria reasentabamos reasentasemos
+reasfaltar reasfaltare reasfaltaria reasfaltabamos reasfaltasemos
+reasignar reasignare reasignaria reasignabamos reasignasemos
+reasumir reasunción reasumi reasumis reasumira reasumiere reasumiria reasumiesemos
+reatar reatare reataria reatabamos reatasemos
+reautorizar reautorice reautorizare reautorizaria reautorizabamos reautorizasemos
+reavivar reavivare reavivaria reavivabamos reavivasemos
+rebajar rebajare rebajaria rebajabamos rebajasemos
+rebalancear rebalancea rebalanceare rebalancearia rebalanceabamos rebalanceasemos
+rebalsar rebalsare rebalsaria rebalsabamos rebalsasemos
+rebanar rebanare rebanaria rebanabamos rebanasemos
+rebasar rebase rebasare rebasaria rebasabamos rebasasemos
+rebatar rebatare rebataria rebatabamos rebatasemos
+rebatir rebati rebatis rebatira rebatiere rebatiria rebatiesemos
+rebautizar rebautice rebautizare rebautizaria rebautizabamos rebautizasemos
+rebelar rebelare rebelaria rebelabamos rebelasemos
+reblandecer reblandeci reblandezca reblandecera reblandeceria reblandeciere reblandeciesemos
+rebobinar rebobinare rebobinaria rebobinabamos rebobinasemos
+rebordar rebordare rebordaria rebordabamos rebordasemos
+rebordear rebordea rebordeare rebordearia rebordeabamos rebordeasemos
+rebosar rebosa rebosare rebosaria rebosabamos rebosasemos
+rebotar rebotare rebotaria rebotabamos rebotasemos
+rebozar reboce rebozare rebozaria rebozabamos rebozasemos
+rebramar rebramare rebramaria rebramabamos rebramasemos
+rebrillar rebrillare rebrillaria rebrillabamos rebrillasemos
+rebrincar rebrinque rebrincare rebrincaria rebrincabamos rebrincasemos
+rebrotar rebrotare rebrotaria rebrotabamos rebrotasemos
+rebujar rebujare rebujaria rebujabamos rebujasemos
+rebullir rebulli rebullis rebullera rebullese rebullira rebullendo rebulleron rebulliria
+rebuscar rebusque rebuscare rebuscaria rebuscabamos rebuscasemos
+rebuznar rebuznare rebuznaria rebuznabamos rebuznasemos
+recabar recaba recabare recabaria recababamos recabasemos
+recaer recae recai recayo recaera recaiga recaeria recayera recayese recayendo recayeron
+recalar recalare recalaria recalabamos recalasemos
+recalcar recalque recalcare recalcaria recalcabamos recalcasemos
+recalcular recalculare recalcularia recalculabamos recalculasemos
+recalendarizar recalendarice recalendarizare recalendarizaria recalendarizabamos recalendarizasemos
+recalentar recalienta recalentare recalentaria recalentabamos recalentasemos
+recalibrar recalibrare recalibraria recalibrabamos recalibrasemos
+recalificar recalificación recalifique recalificare recalificaria recalificabamos recalificasemos
+recamar recamare recamaria recamabamos recamasemos
+recambiar recambiare recambiaria recambiabamos recambiasemos
+recapacitar recapacitare recapacitaria recapacitabamos recapacitasemos
+recapitalizar recapitalice recapitalizare recapitalizaria recapitalizabamos recapitalizasemos
+recapitular recapitulare recapitularia recapitulabamos recapitulasemos
+recapturar recapturare recapturaria recapturabamos recapturasemos
+recargar recargare recargaria recargabamos recargasemos
+recatar recatare recataria recatabamos recatasemos
+recatear recatea recateare recatearia recateabamos recateasemos
+recategorizar recategorice recategorizare recategorizaria recategorizabamos recategorizasemos
+recauchutar recauchutare recauchutaria recauchutabamos recauchutasemos
+recaudar recaudare recaudaria recaudabamos recaudasemos
+recelar recelare recelaria recelabamos recelasemos
+recentar recienta recentare recentaria recentabamos recentasemos
+recentralizar recentralice recentralizare recentralizaria recentralizabamos recentralizasemos
+recepcionar recepcionare recepcionaria recepcionabamos recepcionasemos
+receptar receptare receptaria receptabamos receptasemos
+recercar recerque recercare recercaria recercabamos recercasemos
+recertificar recertificación recertifique recertificare recertificaria recertificabamos recertificasemos
+recesar recesare recesaria recesabamos recesasemos
+recetar recetare recetaria recetabamos recetasemos
+rechazar rechace rechazare rechazaria rechazabamos rechazasemos
+rechinar rechinare rechinaria rechinabamos rechinasemos
+rechistar rechiste rechistare rechistaria rechistabamos rechistasemos
+recibir recibi recibis recibira recibiere recibiria recibiesemos
+reciclar reciclaje reciclare reciclaria reciclabamos reciclasemos
+reciprocar reciproque reciprocare reciprocaria reciprocabamos reciprocasemos
+recircular recirculare recircularia recirculabamos recirculasemos
+recitar recitare recitaria recitabamos recitasemos
+reclamar reclamare reclamaria reclamabamos reclamasemos
+reclasificar reclasificación reclasifique reclasificare reclasificaria reclasificabamos reclasificasemos
+reclinar reclinare reclinaria reclinabamos reclinasemos
+recluir reclusión reclui recluis recluira recluiria recluyera recluyese recluyeremos
+reclutar reclutare reclutaria reclutabamos reclutasemos
+recobrar recobrare recobraria recobrabamos recobrasemos
+recocer recoci recozas recuece recueza recocera recoceria recociere recociesemos
+recocinar recocinare recocinaria recocinabamos recocinasemos
+recodar recodare recodaria recodabamos recodasemos
+recodificar recodificación recodifique recodificare recodificaria recodificabamos recodificasemos
+recoger recogi recoja recogera recogeria recogiere recogiesemos
+recolar recuela recolare recolaria recolabamos recolasemos
+recolectar recolectare recolectaria recolectabamos recolectasemos
+recolegir recolección recolegi recolige recolija recolegis recoligio recolegira recolegiria recoligiere recoligiesemos
+recolocar recoloque recolocare recolocaria recolocabamos recolocasemos
+recolonizar recolonice recolonizare recolonizaria recolonizabamos recolonizasemos
+recombinar recombinare recombinaria recombinabamos recombinasemos
+recomendar recomienda recomiendo recomendare recomendaria recomendabamos recomendasemos
+recomenzar recomence recomience recomienza recomenzare recomenzaria recomenzabamos recomenzasemos
+recomisionar recomisionare recomisionaria recomisionabamos recomisionasemos
+recompensar recompensare recompensaria recompensabamos recompensasemos
+recompilar recompilare recompilaria recompilabamos recompilasemos
+recomponer recomposición recompuse recomponga recomponia recompondra recompuesta recompondria recompusiere recompusieremos recompusiesemos
+recomprar recomprare recompraria recomprabamos recomprasemos
+reconcentrar reconcentrare reconcentraria reconcentrabamos reconcentrasemos
+reconceptualizar reconceptualice reconceptualizare reconceptualizaria reconceptualizabamos reconceptualizasemos
+reconciliar reconciliare reconciliaria reconciliabamos reconciliasemos
+reconcomer reconcomi reconcomera reconcomeria reconcomiere reconcomiesemos
+reconducir reconducción reconduci reconduje reconducis reconduzca reconducira recondujera recondujese reconduciria recondujeron
+reconectar reconectare reconectaria reconectabamos reconectasemos
+reconfigurar reconfigurare reconfiguraria reconfigurabamos reconfigurasemos
+reconfirmar reconfirme reconfirmare reconfirmaria reconfirmabamos reconfirmasemos
+reconfortar reconfortare reconfortaria reconfortabamos reconfortasemos
+reconocer reconoci reconozca reconocera reconoceria reconociere reconociesemos
+reconquistar reconquista reconquistare reconquistaria reconquistabamos reconquistasemos
+reconsagrar reconsagrare reconsagraria reconsagrabamos reconsagrasemos
+reconsiderar reconsiderare reconsideraria reconsideremos reconsiderabamos reconsiderasemos
+reconstituir reconstitui reconstituis reconstituira reconstituiria reconstituyera reconstituyese reconstituyeremos
+reconstruir reconstrucción reconstrui reconstruis reconstruira reconstruiria reconstruyera reconstruyese reconstruyeremos
+recontar recuenta recontare recontaria recontabamos recontasemos
+recontextualizar recontextualice recontextualizare recontextualizaria recontextualizabamos recontextualizasemos
+recontratar recontratare recontrataria recontratabamos recontratasemos
+reconvenir reconvención reconven reconveni reconvine reconvenga reconvenis reconviene reconvendra reconvingas reconvendria reconviniere reconvinieremos reconviniesemos
+reconvertir reconversión reconverti reconvertis reconvierta reconvirtas reconvirtio reconvertira reconvertiria reconvirtiere reconvirtiesemos
+recopilar recopilare recopilaria recopilabamos recopilasemos
+recordar recuerda recordare recordaria recordabamos recordasemos
+recorrer recorri recorrera recorreria recorriere recorriesemos
+recortar recortadura recortare recortaria recortabamos recortasemos
+recoser recosa recosi recosera recoseria recosiere recosiesemos
+recostar recuesta recostare recostaria recostabamos recostasemos
+recovar recovare recovaria recovabamos recovasemos
+recrear recreación recrea recreare recrearia recreabamos recreasemos
+recrecer recreci recrezca recrecera recreceria recreciere recreciesemos
+recriar recriare recriaria recriabamos recriasemos
+recriminar recriminare recriminaria recriminabamos recriminasemos
+recristalizar recristalice recristalizare recristalizaria recristalizabamos recristalizasemos
+recrudecer recrudeci recrudezca recrudecera recrudeceria recrudeciere recrudeciesemos
+rectificar rectificación rectifique rectificare rectificaria rectificabamos rectificasemos
+rectorar rectorare rectoraria rectorabamos rectorasemos
+recuadrar recuadrare recuadraria recuadrabamos recuadrasemos
+recubrir recubri recubris recubrira recubierta recubriere recubriria recubriesemos
+recudir recudi recudis recudira recudiere recudiria recudiesemos
+recular reculare recularia reculabamos reculasemos
+recuperar recuperare recuperaria recuperemos recuperabamos recuperasemos
+recurrir recurrencia recurri recurris recurrira recurriere recurriria recurriesemos
+recurvar recurvare recurvaria recurvabamos recurvasemos
+recusar recusare recusaria recusabamos recusasemos
+redactar redactare redactaria redactabamos redactasemos
+redarguir redargui redarguis redarguira redarguiria redarguyera redarguyese redarguyeremos
+redecir redi redeci redice rediga redije redira redecis redicha rediria redijera redijese redijeron rediremos
+redecorar redecorare redecoraria redecorabamos redecorasemos
+rededicar rededicación rededique rededicare rededicaria rededicabamos rededicasemos
+redefinir redefinición redefini redefinis redefinira redefiniere redefiniria redefiniesemos
+redemocratizar redemocratice redemocratizare redemocratizaria redemocratizabamos redemocratizasemos
+redenominar redenominare redenominaria redenominabamos redenominasemos
+redensificar redensifica redensifique redensificare redensificaria redensificabamos redensificasemos
+redescribir redescripción redescribi redescrita redescribis redescripta redescribira redescribiere redescribiria redescribiesemos
+redescubrir redescubri redescubris redescubrira redescubierta redescubriere redescubriria redescubriesemos
+redesignar redesignare redesignaria redesignabamos redesignasemos
+redibujar redibujare redibujaria redibujabamos redibujasemos
+redimensionar redimensionare redimensionaria redimensionabamos redimensionasemos
+redimir redimi redimis redimira redimiere redimiria redimiesemos
+redireccionar redireccionare redireccionaria redireccionabamos redireccionasemos
+redirigir redirigi redirija redirigis redirigira redirigiere redirigiria redirigiesemos
+rediscutir rediscuti rediscutis rediscutira rediscutiere rediscutiria rediscutiesemos
+redisenar redisenare redisenaria redisenabamos redisenasemos
+redistribuir redistribui redistribuis redistribuira redistribuiria redistribuyera redistribuyese redistribuyeremos
+redituar redituare redituaria redituabamos redituasemos
+redoblar redoblaje redobladura redoblare redoblaria redoblabamos redoblasemos
+redondear redondea redondeare redondearia redondeabamos redondeasemos
+reducir reducción reduci reduje reducis reduzca reducira redujera redujese reduciria redujeron
+redundar redundare redundaria redundabamos redundasemos
+reedificar reedificación reedifique reedificare reedificaria reedificabamos reedificasemos
+reeditar reeditare reeditaria reeditabamos reeditasemos
+reeducar reeduque reeducare reeducaria reeducabamos reeducasemos
+reelaborar reelaborare reelaboraria reelaborabamos reelaborasemos
+reelegir reelección reelegi reelige reelija reelecta reelegis reeligio reelegira reelegiria reeligiere reeligiesemos
+reembarcar reembarque reembarcare reembarcaria reembarcabamos reembarcasemos
+reembolsar reembolsare reembolsaria reembolsabamos reembolsasemos
+reemitir reemisión reemiti reemitis reemitira reemitiere reemitiria reemitiesemos
+reemplazar reemplace reemplazare reemplazaria reemplazabamos reemplazasemos
+reemprender reemprendi reemprendera reemprenderia reemprendiere reemprendiesemos
+reenamorar reenamorare reenamoraria reenamorabamos reenamorasemos
+reencaminar reencaminare reencaminaria reencaminabamos reencaminasemos
+reencantar reencantare reencantaria reencantabamos reencantasemos
+reencarnar reencarnare reencarnaria reencarnabamos reencarnasemos
+reencauzar reencauce reencauzare reencauzaria reencauzabamos reencauzasemos
+reencontrar reencuentra reencontrare reencontraria reencontrabamos reencontrasemos
+reencuadernar reencuadernare reencuadernaria reencuadernabamos reencuadernasemos
+reenergizar reenergice reenergizare reenergizaria reenergizabamos reenergizasemos
+reenfocar reenfoque reenfocare reenfocaria reenfocabamos reenfocasemos
+reenganchar reenganchare reengancharia reenganchabamos reenganchasemos
+reenmarcar reenmarque reenmarcare reenmarcaria reenmarcabamos reenmarcasemos
+reensamblar reensamblaje reensamblare reensamblaria reensamblabamos reensamblasemos
+reenterrar reentierra reenterrare reenterraria reenterrabamos reenterrasemos
+reentrar reentrare reentraria reentrabamos reentrasemos
+reentrenar reentrenare reentrenaria reentrenabamos reentrenasemos
+reenvasar reenvase reenvasare reenvasaria reenvasabamos reenvasasemos
+reenviar reenviare reenviaria reenviabamos reenviasemos
+reequilibrar reequilibrare reequilibraria reequilibrabamos reequilibrasemos
+reequipar reequipare reequiparia reequipabamos reequipasemos
+reescalar reescalare reescalaria reescalabamos reescalasemos
+reescribir reescribi reescrita reescribis reescripta reescribira reescribiere reescribiria reescribiesemos
+reestabilizar reestabilice reestabilizare reestabilizaria reestabilizabamos reestabilizasemos
+reestablecer reestableci reestablezca reestablecera reestableceria reestableciere reestableciesemos
+reestatizar reestatice reestatizare reestatizaria reestatizabamos reestatizasemos
+reestilizar reestilice reestilizare reestilizaria reestilizabamos reestilizasemos
+reestrenar reestrenare reestrenaria reestrenabamos reestrenasemos
+reestructurar reestructurare reestructuraria reestructurabamos reestructurasemos
+reevaluar reevaluare reevaluaria reevaluabamos reevaluasemos
+reexaminar reexaminare reexaminaria reexaminabamos reexaminasemos
+reexpedir reexpedi reexpida reexpide reexpedis reexpidio reexpedira reexpediria reexpidiere reexpidiesemos
+refabricar refabricación refabrique refabricare refabricaria refabricabamos refabricasemos
+refaccionar refaccionare refaccionaria refaccionabamos refaccionasemos
+refacturar refacturare refacturaria refacturabamos refacturasemos
+refanfinflar refanfinflare refanfinflaria refanfinflabamos refanfinflasemos
+referenciar referencia referenciare referenciaria referenciabamos referenciasemos
+referir referencia referi referis refiera refiere refiras refirio referira referiria refiriere refiriesemos
+refigurar refigurare refiguraria refigurabamos refigurasemos
+refilar refilare refilaria refilabamos refilasemos
+refinanciar refinancia refinanciare refinanciaria refinanciabamos refinanciasemos
+refinar refinadura refinare refinaria refinabamos refinasemos
+reflectar reflectare reflectaria reflectabamos reflectasemos
+reflejar reflejare reflejaria reflejabamos reflejasemos
+reflexionar reflexionare reflexionaria reflexionabamos reflexionasemos
+reflotar reflotare reflotaria reflotabamos reflotasemos
+refluir reflui refluis refluira refluiria refluyera refluyese refluyeremos
+refocilar refocilare refocilaria refocilabamos refocilasemos
+reforestar reforestare reforestaria reforestabamos reforestasemos
+reforjar reforjare reforjaria reforjabamos reforjasemos
+reformalizar reformalice reformalizare reformalizaria reformalizabamos reformalizasemos
+reformar reformare reformaria reformabamos reformasemos
+reformatear reformatea reformateare reformatearia reformateabamos reformateasemos
+reformular reformulare reformularia reformulabamos reformulasemos
+reforzar reforce refuerce refuerza reforzare reforzaria reforzabamos reforzasemos
+refotografiar refotografiare refotografiaria refotografiabamos refotografiasemos
+refractar refractare refractaria refractabamos refractasemos
+refregar refriega refregare refregaria refregabamos refregasemos
+refreir refrei refria refreis refrita refreira refriere refreiria refriesemos
+refrenar refrenare refrenaria refrenabamos refrenasemos
+refrendar refrendare refrendaria refrendabamos refrendasemos
+refrescar refresque refrescare refrescaria refrescabamos refrescasemos
+refrigerar refrigerare refrigeraria refrigeremos refrigerabamos refrigerasemos
+refugiar refugiare refugiaria refugiabamos refugiasemos
+refulgir refulgencia refulgi refulja refulgis refulgira refulgiere refulgiria refulgiesemos
+refundar refundare refundaria refundabamos refundasemos
+refundir refundición refundi refundis refundira refundiere refundiria refundiesemos
+refunfunar refunfunare refunfunaria refunfunabamos refunfunasemos
+refutar refutare refutaria refutabamos refutasemos
+regalar regalare regalaria regalabamos regalasemos
+regalonear regalonea regaloneare regalonearia regaloneabamos regaloneasemos
+reganar reganare reganaria reganabamos reganasemos
+regar riega regare regaria regabamos regasemos
+regatear regatea regateare regatearia regateabamos regateasemos
+regazar regace regazare regazaria regazabamos regazasemos
+regenerar regenerare regeneraria regeneremos regenerabamos regenerasemos
+regentar regentare regentaria regentabamos regentasemos
+regentear regentea regenteare regentearia regenteabamos regenteasemos
+regimentar regimienta regimentare regimentaria regimentabamos regimentasemos
+regionalizar regionalice regionalizare regionalizaria regionalizabamos regionalizasemos
+regir rección regencia regimiento regi rige rija regis rigio regira regiria rigiere rigiesemos
+registrar registrare registraria registrabamos registrasemos
+reglamentar reglamente reglamentare reglamentaria reglamentabamos reglamentasemos
+reglar reglaje reglare reglaria reglabamos reglasemos
+regobernar regobierna regobernare regobernaria regobernabamos regobernasemos
+regocijar regocijare regocijaria regocijabamos regocijasemos
+regodear regodea regodeare regodearia regodeabamos regodeasemos
+regoldar reguelda regoldare regoldaria regoldabamos regoldasemos
+regrabar regraba regrabare regrabaria regrababamos regrabasemos
+regresar regresare regresaria regresabamos regresasemos
+reguetonear reguetonea reguetoneare reguetonearia reguetoneabamos reguetoneasemos
+regular regulare regularia regulabamos regulasemos
+regularizar regularice regularizare regularizaria regularizabamos regularizasemos
+regurgitar regurgitare regurgitaria regurgitabamos regurgitasemos
+rehabilitar rehabilitare rehabilitaria rehabilitabamos rehabilitasemos
+rehacer rehaz rehaga rehara rehare rehice rehizo rehacia reharia rehecha rehiciere rehicieremos rehiciesemos
+rehidratar rehidratare rehidrataria rehidratabamos rehidratasemos
+rehilar rehilare rehilaria rehilabamos rehilasemos
+rehogar rehogare rehogaria rehogabamos rehogasemos
+rehuir rehui rehuis rehuira rehuiria rehuyera rehuyese rehuyeremos
+rehundir rehundi rehundis rehundira rehundiere rehundiria rehundiesemos
+rehusar rehusare rehusaria rehusabamos rehusasemos
+reimaginar reimaginare reimaginaria reimaginabamos reimaginasemos
+reimplantar reimplantare reimplantaria reimplantabamos reimplantasemos
+reimponer reimposición reimpuse reimponga reimponia reimpondra reimpuesta reimpondria reimpusiere reimpusieremos reimpusiesemos
+reimprimir reimpresión reimpresa reimprimi reimprimis reimprimira reimprimiere reimprimiria reimprimiesemos
+reimpulsar reimpulsare reimpulsaria reimpulsabamos reimpulsasemos
+reinar reinare reinaria reinabamos reinasemos
+reinaugurar reinaugurare reinauguraria reinaugurabamos reinaugurasemos
+reincidir reincidencia reincida reincidi reincidis reincidira reincidiere reincidiria reincidiesemos
+reincorporar reincorporare reincorporaria reincorporabamos reincorporasemos
+reindustrializar reindustrialice reindustrializare reindustrializaria reindustrializabamos reindustrializasemos
+reingresar reingresare reingresaria reingresabamos reingresasemos
+reiniciar reiniciare reiniciaria reiniciabamos reiniciasemos
+reinscribir reinscripción reinscribi reinscrita reinscribis reinscripta reinscribira reinscribiere reinscribiria reinscribiesemos
+reinsertar reinsertare reinsertaria reinsertabamos reinsertasemos
+reinstalar reinstalare reinstalaria reinstalabamos reinstalasemos
+reinstaurar reinstaurare reinstauraria reinstaurabamos reinstaurasemos
+reinstitucionalizar reinstitucionalice reinstitucionalizare reinstitucionalizaria reinstitucionalizabamos reinstitucionalizasemos
+reintegrar reintegrare reintegraria reintegrabamos reintegrasemos
+reintensificar reintensifica reintensifique reintensificare reintensificaria reintensificabamos reintensificasemos
+reintentar reintentare reintentaria reintentabamos reintentasemos
+reinterpretar reinterpretare reinterpretaria reinterpretabamos reinterpretasemos
+reintroducir reintroducción reintroduci reintroduje reintroducis reintroduzca reintroducira reintrodujera reintrodujese reintroduciria reintrodujeron
+reinventar reinventare reinventaria reinventabamos reinventasemos
+reinvertir reinversión reinverti reinvertis reinvierta reinvirtas reinvirtio reinvertira reinvertiria reinvirtiere reinvirtiesemos
+reir rei ria rie rio reis rian rias rien ries reida riera reimos reiria reiste riamos riendo rieron
+reiterar reiterare reiteraria reiteremos reiterabamos reiterasemos
+reivindicar reivindicación reivindique reivindicare reivindicaria reivindicabamos reivindicasemos
+rejuvenecer rejuveneci rejuvenezca rejuvenecera rejuveneceria rejuveneciere rejuveneciesemos
+relacionar relacionare relacionaria relacionabamos relacionasemos
+relajar relajare relajaria relajabamos relajasemos
+relamer relami relamera relameria relamiere relamiesemos
+relampaguear relampaguea relampagueare relampaguearia relampagueabamos relampagueasemos
+relanzar relance relanzare relanzaria relanzabamos relanzasemos
+relatar relatare relataria relatabamos relatasemos
+relativizar relativice relativizare relativizaria relativizabamos relativizasemos
+releer relea relei releyo releera releeria releyera releyese releyendo releyeron
+relegar relegare relegaria relegabamos relegasemos
+relegitimar relegitimare relegitimaria relegitimabamos relegitimasemos
+relevar relevare relevaria relevabamos relevasemos
+religar religare religaria religabamos religasemos
+relinchar relinchare relincharia relinchabamos relinchasemos
+rellamar rellamare rellamaria rellamabamos rellamasemos
+rellenar rellenare rellenaria rellenabamos rellenasemos
+relocalizar relocalice relocalizare relocalizaria relocalizabamos relocalizasemos
+relojear relojea relojeare relojearia relojeabamos relojeasemos
+reluchar reluchare relucharia reluchabamos reluchasemos
+relucir reluci relucis reluzca relucira reluciere reluciria reluciesemos
+relumbrar relumbrare relumbraria relumbrabamos relumbrasemos
+remachar remachare remacharia remachabamos remachasemos
+remangar remangare remangaria remangabamos remangasemos
+remar remare remaria remabamos remasemos
+remarcar remarque remarcare remarcaria remarcabamos remarcasemos
+remasterizar remasterice remasterizare remasterizaria remasterizabamos remasterizasemos
+rematar rematare remataria rematabamos rematasemos
+rembolsar rembolsare rembolsaria rembolsabamos rembolsasemos
+remecer remeci remeza remecera remeceria remeciere remeciesemos
+remedar remedare remedaria remedabamos remedasemos
+remediar remediare remediaria remediabamos remediasemos
+rememorar rememorare rememoraria rememorabamos rememorasemos
+remendar remienda remiendo remendare remendaria remendabamos remendasemos
+remezclar remezclare remezclaria remezclabamos remezclasemos
+remirar remirare remiraria remiremos remirabamos remirasemos
+remitir remisión remiti remitis remitira remitiere remitiria remitiesemos
+remixar remixare remixaria remixabamos remixasemos
+remodelar remodelare remodelaria remodelabamos remodelasemos
+remojar remojare remojaria remojabamos remojasemos
+remolcar remolque remolcare remolcaria remolcabamos remolcasemos
+remoldear remoldea remoldeare remoldearia remoldeabamos remoldeasemos
+remolinear remolinea remolineare remolinearia remolineabamos remolineasemos
+remolonear remolonea remoloneare remolonearia remoloneabamos remoloneasemos
+remontar remontaje remontare remontaria remontabamos remontasemos
+remorder remordi remuerda remordera remorderia remordiere remordiesemos
+remotorizar remotorice remotorizare remotorizaria remotorizabamos remotorizasemos
+remover remoción removi remueva removera removeria removiere removiesemos
+remozar remoce remozare remozaria remozabamos remozasemos
+remplazar remplace remplazare remplazaria remplazabamos remplazasemos
+rempujar rempujare rempujaria rempujabamos rempujasemos
+remudar remudare remudaria remudabamos remudasemos
+remunerar remunerare remuneraria remuneremos remunerabamos remunerasemos
+remusgar remusgare remusgaria remusgabamos remusgasemos
+renacer renaci renazca renacera renaceria renaciere renaciesemos
+renacionalizar renacionalice renacionalizare renacionalizaria renacionalizabamos renacionalizasemos
+renderizar renderice renderizare renderizaria renderizabamos renderizasemos
+rendir rendición rendimiento rendi rinda rendis rindio rendira rendiria rindiere rindiesemos
+renegar reniega renegare renegaria renegabamos renegasemos
+renegociar renegociare renegociaria renegociabamos renegociasemos
+renguear renguea rengueare renguearia rengueabamos rengueasemos
+renir reni rina renis renira rinera rinese reniria rinendo rineron
+renombrar renombrare renombraria renombrabamos renombrasemos
+renovar renueva renovare renovaria renovabamos renovasemos
+renquear renquea renqueare renquearia renqueabamos renqueasemos
+rentabilizar rentabilice rentabilizare rentabilizaria rentabilizabamos rentabilizasemos
+rentar rentare rentaria rentabamos rentasemos
+renumerar renumerare renumeraria renumeremos renumerabamos renumerasemos
+renunciar renunciare renunciaria renunciabamos renunciasemos
+reocupar reocupare reocuparia reocupabamos reocupasemos
+reordenar reordenare reordenaria reordenabamos reordenasemos
+reorganizar reorganice reorganizare reorganizaria reorganizabamos reorganizasemos
+reorientar reorientare reorientaria reorientabamos reorientasemos
+repagar repagare repagaria repagabamos repagasemos
+reparar repara reparare repararia reparabamos reparasemos
+repartir repartición reparti repartis repartira repartiere repartiria repartiesemos
+repasar repase repasare repasaria repasabamos repasasemos
+repatear repatea repateare repatearia repateabamos repateasemos
+repatriar repatriare repatriaria repatriabamos repatriasemos
+repautar repautare repautaria repautabamos repautasemos
+repavimentar repavimente repavimentare repavimentaria repavimentabamos repavimentasemos
+repechar repechaje repechare repecharia repechabamos repechasemos
+repelar repelare repelaria repelabamos repelasemos
+repeler repeli repelera repeleria repeliere repeliesemos
+repensar repiensa repensare repensaria repensabamos repensasemos
+repentizar repentice repentizare repentizaria repentizabamos repentizasemos
+repercutir repercusión repercuti repercutis repercutira repercutiere repercutiria repercutiesemos
+reperfilar reperfilare reperfilaria reperfilabamos reperfilasemos
+repescar repesque repescare repescaria repescabamos repescasemos
+repetir repetición repeti repita repetis repitio repetira repetiria repitiere repitiesemos
+repicar repique repicare repicaria repicabamos repicasemos
+repintar repintare repintaria repintabamos repintasemos
+repiquetear repiquetea repiqueteare repiquetearia repiqueteabamos repiqueteasemos
+replantar replantare replantaria replantabamos replantasemos
+replantear replantea replanteare replantearia replanteabamos replanteasemos
+replegar repliega replegare replegaria replegabamos replegasemos
+repletar repletare repletaria repletabamos repletasemos
+replicar replique replicare replicaria replicabamos replicasemos
+repoblar repuebla repoblare repoblaria repoblabamos repoblasemos
+repolarizar repolarice repolarizare repolarizaria repolarizabamos repolarizasemos
+repolitizar repolitice repolitizare repolitizaria repolitizabamos repolitizasemos
+repollar repollare repollaria repollabamos repollasemos
+reponer reposición repuse reponga reponia repondra repuesta repondria repusiere repusieremos repusiesemos
+reportar reportaje reportare reportaria reportabamos reportasemos
+reportear reportea reporteare reportearia reporteabamos reporteasemos
+reposar reposa reposare reposaria reposabamos reposasemos
+reposicionar reposicionare reposicionaria reposicionabamos reposicionasemos
+repostar repostaje repostare repostaria repostabamos repostasemos
+repostear repostea reposteare repostearia reposteabamos reposteasemos
+repostular repostulare repostularia repostulabamos repostulasemos
+repotenciar repotencia repotenciare repotenciaria repotenciabamos repotenciasemos
+repreguntar repreguntare repreguntaria repreguntabamos repreguntasemos
+reprehender reprehensión reprehendi reprehendera reprehenderia reprehendiere reprehendiesemos
+reprender reprensión reprendi reprendera reprenderia reprendiere reprendiesemos
+represaliar represaliare represaliaria represaliabamos represaliasemos
+represar represare represaria represabamos represasemos
+representar representare representaria representabamos representasemos
+reprimir represión reprimi reprimis reprimira reprimiere reprimiria reprimiesemos
+reprobar reprueba reprobare reprobaria reprobabamos reprobasemos
+reprocesar reprocesare reprocesaria reprocesabamos reprocesasemos
+reprochar reprochare reprocharia reprochabamos reprochasemos
+reproducir reproducción reproduci reproduje reproducis reproduzca reproducira reprodujera reprodujese reproduciria reprodujeron
+reprogramar reprogramare reprogramaria reprogramabamos reprogramasemos
+reptar reptación reptare reptaria reptabamos reptasemos
+republicar republicación republique republicare republicaria republicabamos republicasemos
+repudiar repudiare repudiaria repudiabamos repudiasemos
+repugnar repugnare repugnaria repugnabamos repugnasemos
+repujar repujare repujaria repujabamos repujasemos
+repulsar repulsare repulsaria repulsabamos repulsasemos
+repuntar repuntare repuntaria repuntabamos repuntasemos
+reputar reputare reputaria reputabamos reputasemos
+requebrar requiebra requebrare requebraria requebrabamos requebrasemos
+requemar requemare requemaria requemabamos requemasemos
+requerir requeri requeris requiera requiere requiras requirio requerira requeriria requiriere requiriesemos
+requintar requintare requintaria requintabamos requintasemos
+requisar requisare requisaria requisabamos requisasemos
+resaber rese resepa resupe resabia resabra resabria resupiere resupieremos resupiesemos
+resacar resaque resacare resacaria resacabamos resacasemos
+resaltar resaltare resaltaria resaltabamos resaltasemos
+resanar resanare resanaria resanabamos resanasemos
+resarcir resarci resarza resarcis resarcira resarciere resarciria resarciesemos
+resbalar resbalare resbalaria resbalabamos resbalasemos
+rescaldar rescaldare rescaldaria rescaldabamos rescaldasemos
+rescatar rescatare rescataria rescatabamos rescatasemos
+rescindir rescindi rescindis rescindira rescindiere rescindiria rescindiesemos
+resecar reseque resecare resecaria resecabamos resecasemos
+reseguir resiga resegui reseguis resiguio reseguira reseguiria resiguiera resiguiere resiguiesemos
+resellar resellare resellaria resellabamos resellasemos
+resemblar resemblare resemblaria resemblabamos resemblasemos
+resembrar resiembra resembrare resembraria resembrabamos resembrasemos
+resenar resenare resenaria resenabamos resenasemos
+reservar reservare reservaria reservabamos reservasemos
+resetear resetea reseteare resetearia reseteabamos reseteasemos
+resfriar resfriamiento resfriare resfriaria resfriabamos resfriasemos
+resguardar resguardare resguardaria resguardabamos resguardasemos
+residenciar residencia residenciare residenciaria residenciabamos residenciasemos
+residir residencia resida residi residis residira residiere residiria residiesemos
+resignar resignare resignaria resignabamos resignasemos
+resignificar resignificación resignifique resignificare resignificaria resignificabamos resignificasemos
+resincronizar resincronice resincronizare resincronizaria resincronizabamos resincronizasemos
+resintonizar resintonice resintonizare resintonizaria resintonizabamos resintonizasemos
+resistir resistencia resiste resisti resistis resistira resistiere resistiria resistiesemos
+resituar resituare resituaria resituabamos resituasemos
+resobar resobare resobaria resobabamos resobasemos
+resocializar resocialice resocializare resocializaria resocializabamos resocializasemos
+resollar resuella resollare resollaria resollabamos resollasemos
+resolver resolución resolvi resuelta resuelva resolvera resolveria resolviere resolviesemos
+resonar resuena resonare resonaria resonabamos resonasemos
+resondrar resondrare resondraria resondrabamos resondrasemos
+resoplar resoplare resoplaria resoplabamos resoplasemos
+resorber resorbi resorbera resorberia resorbiere resorbiesemos
+respaldar respaldare respaldaria respaldabamos respaldasemos
+respectar respectare respectaria respectabamos respectasemos
+respetar respetare respetaria respetabamos respetasemos
+respingar respingare respingaria respingabamos respingasemos
+respirar respirare respiraria respiremos respirabamos respirasemos
+resplandecer resplandeci resplandezca resplandecera resplandeceria resplandeciere resplandeciesemos
+responder responso respondi respondera responderia respondiere respondiesemos
+responsabilizar responsabilice responsabilizare responsabilizaria responsabilizabamos responsabilizasemos
+resquebrajar resquebrajare resquebrajaria resquebrajabamos resquebrajasemos
+resquebrar resquebradura resquiebra resquebrare resquebraria resquebrabamos resquebrasemos
+restablecer restableci restablezca restablecera restableceria restableciere restableciesemos
+restallar restallare restallaria restallabamos restallasemos
+restanar restanare restanaria restanabamos restanasemos
+restar restare restaria restabamos restasemos
+restaurar restaurare restauraria restaurabamos restaurasemos
+restear restea resteare restearia resteabamos resteasemos
+restituir restitui restituis restituira restituiria restituyera restituyese restituyeremos
+restregar restriega restregare restregaria restregabamos restregasemos
+restringir restringi restrinja restringis restringira restringiere restringiria restringiesemos
+restructurar restructurare restructuraria restructurabamos restructurasemos
+resucitar resucitare resucitaria resucitabamos resucitasemos
+resultar resultare resultaria resultabamos resultasemos
+resumir resumi resumis resumira resumiere resumiria resumiesemos
+resurgir resurgencia resurgi resurja resurgis resurgira resurgiere resurgiria resurgiesemos
+retar retare retaria retabamos retasemos
+retardar retardare retardaria retardabamos retardasemos
+retemblar retiembla retemblare retemblaria retemblabamos retemblasemos
+retemplar retemplare retemplaria retemplabamos retemplasemos
+retener retención reten retuve retenga retenia retiene retendra retendria retuviere retuvieremos retuviesemos
+retenir reteni retina retenis retenira retinera retinese reteniria retinendo retineron
+retimbrar retimbrare retimbraria retimbrabamos retimbrasemos
+retipificar retipifica retipifique retipificare retipificaria retipificabamos retipificasemos
+retirar retirare retiraria retiremos retirabamos retirasemos
+retitular retitulare retitularia retitulabamos retitulasemos
+retocar retoque retocare retocaria retocabamos retocasemos
+retomar retomare retomaria retomabamos retomasemos
+retonar retonare retonaria retonabamos retonasemos
+retorcer retorci retorzas retuerce retuerza retorcera retorceria retorciere retorciesemos
+retornar retornare retornaria retornabamos retornasemos
+retortijar retortijare retortijaria retortijabamos retortijasemos
+retozar retoce retozare retozaria retozabamos retozasemos
+retractar retractare retractaria retractabamos retractasemos
+retraducir retraducción retraduci retraduje retraducis retraduzca retraducira retradujera retradujese retraduciria retradujeron
+retraer retracción retraimiento retrae retraia retraje retraera retraiga retraeria retrajera retrajese retrajeron retrayendo
+retranquear retranquea retranqueare retranquearia retranqueabamos retranqueasemos
+retransmitir retransmisión retransmiti retransmitis retransmitira retransmitiere retransmitiria retransmitiesemos
+retrasar retrase retrasare retrasaria retrasabamos retrasasemos
+retrasmitir retrasmiti retrasmitis retrasmitira retrasmitiere retrasmitiria retrasmitiesemos
+retratar retratare retrataria retratabamos retratasemos
+retrepar retrepare retreparia retrepabamos retrepasemos
+retribuir retribui retribuis retribuira retribuiria retribuyera retribuyese retribuyeremos
+retroalimentar retroalimente retroalimentare retroalimentaria retroalimentabamos retroalimentasemos
+retrocar retroque retrueca retrocare retrueque retrocaria retrocabamos retrocasemos
+retroceder retroceso retrocesión retrocedi retrocedera retrocederia retrocediere retrocediesemos
+retrogradar retrograda retrogradare retrogradaria retrogradabamos retrogradasemos
+retroiluminar retroiluminare retroiluminaria retroiluminabamos retroiluminasemos
+retrotraer retrotracción retrotrae retrotraia retrotraje retrotraera retrotraiga retrotraeria retrotrajera retrotrajese retrotrajeron retrotrayendo
+retrovender retroventa retrovendi retrovendera retrovenderia retrovendiere retrovendiesemos
+retrucar retruque retrucare retrucaria retrucabamos retrucasemos
+retuitear retuitea retuiteare retuitearia retuiteabamos retuiteasemos
+retumbar retumbare retumbaria retumbabamos retumbasemos
+retundir retundi retundis retundira retundiere retundiria retundiesemos
+retwitear retwitea retwiteare retwitearia retwiteabamos retwiteasemos
+retwittear retwittea retwitteare retwittearia retwitteabamos retwitteasemos
+reubicar reubique reubicare reubicaria reubicabamos reubicasemos
+reunificar reunificación reunifique reunificare reunificaria reunificabamos reunificasemos
+reunir reuni reunis reunira reuniere reuniria reuniesemos
+reurbanizar reurbanice reurbanizare reurbanizaria reurbanizabamos reurbanizasemos
+reusar reusare reusaria reusabamos reusasemos
+reutilizar reutilice reutilizare reutilizaria reutilizabamos reutilizasemos
+revacunar revacunare revacunaria revacunabamos revacunasemos
+revalidar revalida revalidare revalidaria revalidabamos revalidasemos
+revalorar revalorare revaloraria revalorabamos revalorasemos
+revalorizar revalorice revalorizare revalorizaria revalorizabamos revalorizasemos
+revaluar revaluare revaluaria revaluabamos revaluasemos
+revelar revelare revelaria revelabamos revelasemos
+revencer revenci revenza revencera revenceria revenciere revenciesemos
+revender reventa revendi revendera revenderia revendiere revendiesemos
+revenir reven reveni revine revenga revenis reviene revendra revingas revendria reviniere revinieremos reviniesemos
+reventar revienta reventare reventaria reventabamos reventasemos
+rever revi revea reveia revera reveria reviere revista reviesemos
+reverberar reverberare reverberaria reverberemos reverberabamos reverberasemos
+reverdecer reverdeci reverdezca reverdecera reverdeceria reverdeciere reverdeciesemos
+reverenciar reverencia reverenciare reverenciaria reverenciabamos reverenciasemos
+reversar reverse reversare reversaria reversabamos reversasemos
+reversionar reversionare reversionaria reversionabamos reversionasemos
+revertir reversión reverti revertis revierta revirtas revirtio revertira revertiria revirtiere revirtiesemos
+revesar revesare revesaria revesabamos revesasemos
+revestir revesti revista reviste revestis revistio revestira revestiria revistiere revistiesemos
+revictimizar revictimice revictimizare revictimizaria revictimizabamos revictimizasemos
+revincular revinculare revincularia revinculabamos revinculasemos
+revirar revirare reviraria reviremos revirabamos revirasemos
+revisar revisare revisaria revisabamos revisasemos
+revisionar revisionare revisionaria revisionabamos revisionasemos
+revisitar revisitare revisitaria revisitabamos revisitasemos
+revistar reviste revistare revistaria revistabamos revistasemos
+revitalizar revitalice revitalizare revitalizaria revitalizabamos revitalizasemos
+revivificar revivifica revivifique revivificare revivificaria revivificabamos revivificasemos
+revivir revivi revivis revivira reviviere reviviria reviviesemos
+revocar revoque revocare revocaria revocabamos revocasemos
+revolar revuela revolare revolaria revolabamos revolasemos
+revolcar revolque revuelca revolcare revuelque revolcaria revolcabamos revolcasemos
+revolear revolea revoleare revolearia revoleabamos revoleasemos
+revolotear revolotea revoloteare revolotearia revoloteabamos revoloteasemos
+revolucionar revoluciones revolucionare revolucionaria revolucionabamos revolucionasemos
+revolver revuelta revolución revolvi revuelva revolvera revolveria revolviere revolviesemos
+rezagar rezagare rezagaria rezagabamos rezagasemos
+rezar rece rezare rezaria rezabamos rezasemos
+rezongar rezongare rezongaria rezongabamos rezongasemos
+rezumar rezumare rezumaria rezumabamos rezumasemos
+rezurcir rezurci rezurza rezurcis rezurcira rezurciere rezurciria rezurciesemos
+ribetear ribetea ribeteare ribetearia ribeteabamos ribeteasemos
+ridear ridea rideare ridearia rideabamos rideasemos
+ridiculizar ridiculice ridiculizare ridiculizaria ridiculizabamos ridiculizasemos
+rielar rielare rielaria rielabamos rielasemos
+rifar rifare rifaria rifabamos rifasemos
+rimar rimare rimaria rimabamos rimasemos
+rimbombar rimbombare rimbombaria rimbombabamos rimbombasemos
+ringar ringare ringaria ringabamos ringasemos
+ripear ripea ripeare ripearia ripeabamos ripeasemos
+ripiar ripiare ripiaria ripiabamos ripiasemos
+ripostar ripostare ripostaria ripostabamos ripostasemos
+ritualizar ritualice ritualizare ritualizaria ritualizabamos ritualizasemos
+rivalizar rivalice rivalizare rivalizaria rivalizabamos rivalizasemos
+rizar rice rizare rizaria rizabamos rizasemos
+robar robare robaria robabamos robasemos
+robotizar robotice robotizare robotizaria robotizabamos robotizasemos
+robustecer robusteci robustezca robustecera robusteceria robusteciere robusteciesemos
+rochar rochare rocharia rochabamos rochasemos
+rociar rociare rociaria rociabamos rociasemos
+rockanrolear rockanrolea rockanroleare rockanrolearia rockanroleabamos rockanroleasemos
+rockear rockea rockeare rockearia rockeabamos rockeasemos
+rodar rodaje rodadura rodamiento rueda rodare rodaria rodabamos rodasemos
+rodear rodea rodeare rodearia rodeabamos rodeasemos
+roer roa roe roi roo roan roas roen roes roya roida roiga roamos roemos roeria roimos roiste royera royese royendo royeron
+rogar rogación ruega rogare rogaria rogabamos rogasemos
+rojear rojea rojeare rojearia rojeabamos rojeasemos
+rolar rolare rolaria rolabamos rolasemos
+romancear romancea romanceare romancearia romanceabamos romanceasemos
+romanizar romanice romanizare romanizaria romanizabamos romanizasemos
+romantizar romantice romantizare romantizaria romantizabamos romantizasemos
+romanzar romance romanzare romanzaria romanzabamos romanzasemos
+romper ruptura rompimiento rota rompi rompera romperia rompiere rompiesemos
+roncar ronque roncare roncaria roncabamos roncasemos
+rondar rondare rondaria rondabamos rondasemos
+ronear ronea roneare ronearia roneabamos roneasemos
+ronronear ronronea ronroneare ronronearia ronroneabamos ronroneasemos
+ronzar ronce ronzare ronzaria ronzabamos ronzasemos
+rootear rootea rooteare rootearia rooteabamos rooteasemos
+roquear roquea roqueare roquearia roqueabamos roqueasemos
+roscar rosque roscare roscaria roscabamos roscasemos
+rosear rosea roseare rosearia roseabamos roseasemos
+rostir rosti rostis rostira rostiere rostiria rostiesemos
+rostizar rostice rostizare rostizaria rostizabamos rostizasemos
+rotar rotación rotare rotaria rotabamos rotasemos
+rotomoldear rotomoldea rotomoldeare rotomoldearia rotomoldeabamos rotomoldeasemos
+rotular rotulare rotularia rotulabamos rotulasemos
+roturar roturare roturaria roturabamos roturasemos
+rozar rozadura rozamiento roce rozare rozaria rozabamos rozasemos
+ruborizar ruborice ruborizare ruborizaria ruborizabamos ruborizasemos
+rubricar rubrique rubricare rubricaria rubricabamos rubricasemos
+rugar rugare rugaria rugabamos rugasemos
+rugir rugi ruja rugis rugira rugiere rugiria rugiesemos
+ruinar ruinare ruinaria ruinabamos ruinasemos
+rular rulare rularia rulabamos rulasemos
+rumbear rumbea rumbeare rumbearia rumbeabamos rumbeasemos
+rumbiar rumbiare rumbiaria rumbiabamos rumbiasemos
+rumiar rumiación rumiare rumiaria rumiabamos rumiasemos
+rumorar rumorare rumoraria rumorabamos rumorasemos
+rumorear rumorea rumoreare rumorearia rumoreabamos rumoreasemos
+runrunear runrunea runruneare runrunearia runruneabamos runruneasemos
+ruralizar ruralice ruralizare ruralizaria ruralizabamos ruralizasemos
+rusificar rusificación rusifique rusificare rusificaria rusificabamos rusificasemos
+rusticar rustique rusticare rusticaria rusticabamos rusticasemos
+rutear rutea ruteare rutearia ruteabamos ruteasemos
+rutilar rutilare rutilaria rutilabamos rutilasemos
+saber sepa supe sabia sabra sabria supiere supieremos supiesemos
+sablear sablea sableare sablearia sableabamos sableasemos
+saborear saborea saboreare saborearia saboreabamos saboreasemos
+saborizar saborice saborizare saborizaria saborizabamos saborizasemos
+sabotear sabotea saboteare sabotearia saboteabamos saboteasemos
+sacar saque sacare sacaria sacabamos sacasemos
+sacarificar sacarifica sacarifique sacarificare sacarificaria sacarificabamos sacarificasemos
+sachar sachare sacharia sachabamos sachasemos
+saciar saciare saciaria saciabamos saciasemos
+sacodir sacodi sacodis sacodira sacodiere sacodiria sacodiesemos
+sacralizar sacralice sacralizare sacralizaria sacralizabamos sacralizasemos
+sacramentar sacramente sacramentare sacramentaria sacramentabamos sacramentasemos
+sacrificar sacrifica sacrifique sacrificare sacrificaria sacrificabamos sacrificasemos
+sacudir sacudi sacudis sacudira sacudiere sacudiria sacudiesemos
+saetar saetare saetaria saetabamos saetasemos
+saetear saetea saeteare saetearia saeteabamos saeteasemos
+sahumar sahumare sahumaria sahumabamos sahumasemos
+sajar sajadura sajare sajaria sajabamos sajasemos
+salar saladura salare salaria salabamos salasemos
+salariar salariare salariaria salariabamos salariasemos
+saldar saldare saldaria saldabamos saldasemos
+salinizar salinice salinizare salinizaria salinizabamos salinizasemos
+salir sali salga salis saldra saldria saliere saliesemos
+salivar salivare salivaria salivabamos salivasemos
+sallar sallare sallaria sallabamos sallasemos
+salmodiar salmodiare salmodiaria salmodiabamos salmodiasemos
+salpicar salpicadura salpique salpicare salpicaria salpicabamos salpicasemos
+salpimentar salpimienta salpimentare salpimentaria salpimentabamos salpimentasemos
+salpresar salpresare salpresaria salpresabamos salpresasemos
+salsear salsea salseare salsearia salseabamos salseasemos
+saltar saltare saltaria saltabamos saltasemos
+saltear saltea salteare saltearia salteabamos salteasemos
+saludar saludare saludaria saludabamos saludasemos
+salvaguardar salvaguardare salvaguardaria salvaguardabamos salvaguardasemos
+salvar salvaje salvación salvamiento salvare salvaria salvabamos salvasemos
+sambenitar sambenitare sambenitaria sambenitabamos sambenitasemos
+samplear samplea sampleare samplearia sampleabamos sampleasemos
+sanar sanación sanare sanaria sanabamos sanasemos
+sancionar sancionare sancionaria sancionabamos sancionasemos
+sancochar sancochare sancocharia sancochabamos sancochasemos
+sandunguear sandunguea sandungueare sandunguearia sandungueabamos sandungueasemos
+sanear saneamiento sanea saneare sanearia saneabamos saneasemos
+sangrar sangradura sangramiento sangrare sangraria sangrabamos sangrasemos
+sanitizar sanitice sanitizare sanitizaria sanitizabamos sanitizasemos
+sanjar sanjare sanjaria sanjabamos sanjasemos
+santificar santificación santifique santificare santificaria santificabamos santificasemos
+santiguar santigue santiguare santiguaria santiguabamos santiguasemos
+sapear sapea sapeare sapearia sapeabamos sapeasemos
+saponificar saponificación saponifique saponificare saponificaria saponificabamos saponificasemos
+saquear saquea saqueare saquearia saqueabamos saqueasemos
+sargentear sargentea sargenteare sargentearia sargenteabamos sargenteasemos
+sarmentar sarmienta sarmentare sarmentaria sarmentabamos sarmentasemos
+satanizar satanice satanizare satanizaria satanizabamos satanizasemos
+satinar satinare satinaria satinabamos satinasemos
+satirizar satirice satirizare satirizaria satirizabamos satirizasemos
+satisfacer satisfacción satisfaz satisfaga satisfara satisfare satisfice satisfizo satisfacia satisfaria satisfecha satisficiere satisficieremos satisficiesemos
+saturar saturare saturaria saturabamos saturasemos
+sazonar sazonare sazonaria sazonabamos sazonasemos
+secar seque secare secaria secabamos secasemos
+seccionar seccionare seccionaria seccionabamos seccionasemos
+secretar secretare secretaria secretabamos secretasemos
+secretear secretea secreteare secretearia secreteabamos secreteasemos
+sectorizar sectorice sectorizare sectorizaria sectorizabamos sectorizasemos
+secuenciar secuenciare secuenciaria secuenciabamos secuenciasemos
+secuestrar secuestrare secuestraria secuestrabamos secuestrasemos
+secularizar secularice secularizare secularizaria secularizabamos secularizasemos
+secundar secundare secundaria secundabamos secundasemos
+sedar sedación sedare sedaria sedabamos sedasemos
+sedentarizar sedentarice sedentarizare sedentarizaria sedentarizabamos sedentarizasemos
+sedimentar sedimentare sedimentaria sedimentabamos sedimentasemos
+seducir seducción seduci seduje seducis seduzca seducira sedujera sedujese seduciria sedujeron
+segar siega segare segaria segabamos segasemos
+segmentar segmentare segmentaria segmentabamos segmentasemos
+segregar segregare segregaria segregabamos segregasemos
+seguir seguimiento siga segui seguis siguio seguira seguiria siguiera siguiere siguiesemos
+segundar segundare segundaria segundabamos segundasemos
+segurar segurare seguraria segurabamos segurasemos
+seleccionar seleccionare seleccionaria seleccionabamos seleccionasemos
+selfiar selfiare selfiaria selfiabamos selfiasemos
+sellar sellamiento sellare sellaria sellabamos sellasemos
+semaforizar semaforice semaforizare semaforizaria semaforizabamos semaforizasemos
+semblar semblare semblaria semblabamos semblasemos
+sembrar sembradura siembra sembrare sembraria sembrabamos sembrasemos
+semejar semejare semejaria semejabamos semejasemos
+sementar semienta sementare sementaria sementabamos sementasemos
+senalar senalare senalaria senalabamos senalasemos
+senalizar senalice senalizare senalizaria senalizabamos senalizasemos
+senar senare senaria senabamos senasemos
+senorear senoreaje senorea senoreare senorearia senoreabamos senoreasemos
+sensibilizar sensibilice sensibilizare sensibilizaria sensibilizabamos sensibilizasemos
+sentar sentamiento sienta sentare sentaria sentabamos sentasemos
+sentenciar sentenciare sentenciaria sentenciabamos sentenciasemos
+sentir sentencia sentimiento senti sentis sienta sintas sintio sentira sentiria sintiere sintiesemos
+separar separa separare separaria separabamos separasemos
+septuplicar septuplica septuplique septuplicare septuplicaria septuplicabamos septuplicasemos
+sepultar sepultare sepultaria sepultabamos sepultasemos
+sequestrar sequestrare sequestraria sequestrabamos sequestrasemos
+serenar serenare serenaria serenabamos serenasemos
+serializar serialice serializare serializaria serializabamos serializasemos
+seriar seriación seriare seriaria seriabamos seriasemos
+serigrafiar serigrafiare serigrafiaria serigrafiabamos serigrafiasemos
+sermonear sermonea sermoneare sermonearia sermoneabamos sermoneasemos
+serpear serpea serpeare serpearia serpeabamos serpeasemos
+serpentear serpentea serpenteare serpentearia serpenteabamos serpenteasemos
+serrar sierra serrare serraria serrabamos serrasemos
+serruchar serruchare serrucharia serruchabamos serruchasemos
+servir servi sirva servis sirvio servira serviria sirviere sirviesemos
+sesear sesea seseare sesearia seseabamos seseasemos
+sesgar sesgare sesgaria sesgabamos sesgasemos
+sesionar sesionare sesionaria sesionabamos sesionasemos
+sestear sestea sesteare sestearia sesteabamos sesteasemos
+setear setea seteare setearia seteabamos seteasemos
+sexar sexare sexaria sexabamos sexasemos
+sextuplicar sextuplica sextuplique sextuplicare sextuplicaria sextuplicabamos sextuplicasemos
+sexualizar sexualice sexualizare sexualizaria sexualizabamos sexualizasemos
+shockear shockea shockeare shockearia shockeabamos shockeasemos
+sicoanalizar sicoanalice sicoanalizare sicoanalizaria sicoanalizabamos sicoanalizasemos
+sigilar sigilare sigilaria sigilabamos sigilasemos
+signar signare signaria signabamos signasemos
+significar significación signifique significare significaria significabamos significasemos
+silabar silaba silabare silabaria silababamos silabasemos
+silabear silabea silabeare silabearia silabeabamos silabeasemos
+silbar silbare silbaria silbabamos silbasemos
+silenciar silenciare silenciaria silenciabamos silenciasemos
+siluetear siluetea silueteare siluetearia silueteabamos silueteasemos
+simbolizar simbolice simbolizare simbolizaria simbolizabamos simbolizasemos
+simpatizar simpatice simpatizare simpatizaria simpatizabamos simpatizasemos
+simplificar simplificación simplifique simplificare simplificaria simplificabamos simplificasemos
+simular simulare simularia simulabamos simulasemos
+simultanear simultanea simultaneare simultanearia simultaneabamos simultaneasemos
+sincerar sincerare sinceraria sinceremos sincerabamos sincerasemos
+sincopar sincopare sincoparia sincopabamos sincopasemos
+sincretizar sincretice sincretizare sincretizaria sincretizabamos sincretizasemos
+sincronizar sincronice sincronizare sincronizaria sincronizabamos sincronizasemos
+sindicalizar sindicalice sindicalizare sindicalizaria sindicalizabamos sindicalizasemos
+sindicar sindique sindicare sindicaria sindicabamos sindicasemos
+singar singare singaria singabamos singasemos
+singularizar singularice singularizare singularizaria singularizabamos singularizasemos
+sinonimizar sinonimice sinonimizare sinonimizaria sinonimizabamos sinonimizasemos
+sinterizar sinterice sinterizare sinterizaria sinterizabamos sinterizasemos
+sintetizar sintetice sintetizare sintetizaria sintetizabamos sintetizasemos
+sintonizar sintonice sintonizare sintonizaria sintonizabamos sintonizasemos
+sirgar sirgare sirgaria sirgabamos sirgasemos
+sisar sisare sisaria sisabamos sisasemos
+sisear sisea siseare sisearia siseabamos siseasemos
+sistematizar sistematice sistematizare sistematizaria sistematizabamos sistematizasemos
+sitiar sitiare sitiaria sitiabamos sitiasemos
+situar situación situare situaria situabamos situasemos
+sobajar sobajare sobajaria sobajabamos sobajasemos
+sobar sobare sobaria sobabamos sobasemos
+sobornar sobornare sobornaria sobornabamos sobornasemos
+sobrar sobrare sobraria sobrabamos sobrasemos
+sobreactuar sobreactuare sobreactuaria sobreactuabamos sobreactuasemos
+sobrealimentar sobrealimente sobrealimentare sobrealimentaria sobrealimentabamos sobrealimentasemos
+sobreasar sobrease sobreasare sobreasaria sobreasabamos sobreasasemos
+sobrecalentar sobrecalienta sobrecalentare sobrecalentaria sobrecalentabamos sobrecalentasemos
+sobrecargar sobrecargare sobrecargaria sobrecargabamos sobrecargasemos
+sobrecoger sobrecocción sobrecogi sobrecoja sobrecogera sobrecogeria sobrecogiere sobrecogiesemos
+sobreconsumir sobreconsumi sobreconsumis sobreconsumira sobreconsumiere sobreconsumiria sobreconsumiesemos
+sobrecumplir sobrecumpli sobrecumplis sobrecumplira sobrecumpliere sobrecumpliria sobrecumpliesemos
+sobredemandar sobredemando sobredemandare sobredemandaria sobredemandabamos sobredemandasemos
+sobredeterminar sobredeterminare sobredeterminaria sobredeterminabamos sobredeterminasemos
+sobredimensionar sobredimensionare sobredimensionaria sobredimensionabamos sobredimensionasemos
+sobredorar sobredorare sobredoraria sobredorabamos sobredorasemos
+sobredosificar sobredosificación sobredosifique sobredosificare sobredosificaria sobredosificabamos sobredosificasemos
+sobreentender sobreentendi sobreentienda sobreentiendo sobreentendera sobreentenderia sobreentendiere sobreentendiesemos
+sobreescribir sobreescribi sobreescrita sobreescribis sobreescripta sobreescribira sobreescribiere sobreescribiria sobreescribiesemos
+sobreestimar sobreestimare sobreestimaria sobreestimabamos sobreestimasemos
+sobreestimular sobreestimulare sobreestimularia sobreestimulabamos sobreestimulasemos
+sobreexcitar sobreexcitare sobreexcitaria sobreexcitabamos sobreexcitasemos
+sobreexplotar sobreexplotare sobreexplotaria sobreexplotabamos sobreexplotasemos
+sobreexpresar sobreexpresare sobreexpresaria sobreexpresabamos sobreexpresasemos
+sobregirar sobregirare sobregiraria sobregiremos sobregirabamos sobregirasemos
+sobregrabar sobregraba sobregrabare sobregrabaria sobregrababamos sobregrabasemos
+sobreimprimir sobreimpresión sobreimpresa sobreimprimi sobreimprimis sobreimprimira sobreimprimiere sobreimprimiria sobreimprimiesemos
+sobreinfectar sobreinfectare sobreinfectaria sobreinfectabamos sobreinfectasemos
+sobrellenar sobrellenare sobrellenaria sobrellenabamos sobrellenasemos
+sobrellevar sobrellevare sobrellevaria sobrellevabamos sobrellevasemos
+sobremedicar sobremedica sobremedique sobremedicare sobremedicaria sobremedicabamos sobremedicasemos
+sobrenadar sobrenada sobrenadare sobrenadaria sobrenadabamos sobrenadasemos
+sobrentender sobrentendi sobrentienda sobrentiendo sobrentendera sobrentenderia sobrentendiere sobrentendiesemos
+sobrepasar sobrepase sobrepasare sobrepasaria sobrepasabamos sobrepasasemos
+sobrepoblar sobrepuebla sobrepoblare sobrepoblaria sobrepoblabamos sobrepoblasemos
+sobreponer sobreposición sobrepuse sobreponga sobreponia sobrepondra sobrepuesta sobrepondria sobrepusiere sobrepusieremos sobrepusiesemos
+sobreproteger sobreprotección sobreprotegi sobreproteja sobreprotegera sobreprotegeria sobreprotegiere sobreprotegiesemos
+sobrepujar sobrepujare sobrepujaria sobrepujabamos sobrepujasemos
+sobrerreaccionar sobrerreaccionare sobrerreaccionaria sobrerreaccionabamos sobrerreaccionasemos
+sobrerregular sobrerregulare sobrerregularia sobrerregulabamos sobrerregulasemos
+sobrerrepresentar sobrerrepresentare sobrerrepresentaria sobrerrepresentabamos sobrerrepresentasemos
+sobresalir sobresali sobresalga sobresalis sobresaldra sobresaldria sobresaliere sobresaliesemos
+sobresaltar sobresaltare sobresaltaria sobresaltabamos sobresaltasemos
+sobresaturar sobresaturare sobresaturaria sobresaturabamos sobresaturasemos
+sobrescribir sobrescribi sobrescrita sobrescribis sobrescripta sobrescribira sobrescribiere sobrescribiria sobrescribiesemos
+sobreseer sobresea sobresei sobreseyo sobreseera sobreseeria sobreseyera sobreseyese sobreseyendo sobreseyeron
+sobrestimar sobrestimare sobrestimaria sobrestimabamos sobrestimasemos
+sobrevalorar sobrevalorare sobrevaloraria sobrevalorabamos sobrevalorasemos
+sobrevender sobreventa sobrevendi sobrevendera sobrevenderia sobrevendiere sobrevendiesemos
+sobrevendir sobrevendi sobrevendis sobrevendira sobrevendiere sobrevendiria sobrevendiesemos
+sobrevenir sobreven sobreveni sobrevine sobrevenga sobrevenis sobreviene sobrevendra sobrevingas sobrevendria sobreviniere sobrevinieremos sobreviniesemos
+sobrevirar sobreviraje sobrevirare sobreviraria sobreviremos sobrevirabamos sobrevirasemos
+sobrevivir sobrevivencia sobreviva sobrevivi sobrevivis sobrevivira sobreviviere sobreviviria sobreviviesemos
+sobrevolar sobrevuela sobrevolare sobrevolaria sobrevolabamos sobrevolasemos
+socarrar socarrare socarraria socarrabamos socarrasemos
+socavar socavare socavaria socavabamos socavasemos
+sociabilizar sociabilice sociabilizare sociabilizaria sociabilizabamos sociabilizasemos
+socializar socialice socializare socializaria socializabamos socializasemos
+socorrer socorri socorrera socorreria socorriere socorriesemos
+sodomizar sodomice sodomizare sodomizaria sodomizabamos sodomizasemos
+sofisticar sofisticación sofistique sofisticare sofisticaria sofisticabamos sofisticasemos
+sofocar sofoque sofocare sofocaria sofocabamos sofocasemos
+sofreir sofrei sofria sofreis sofrita sofreira sofriere sofreiria sofriesemos
+sofrenar sofrenare sofrenaria sofrenabamos sofrenasemos
+soguear soguea sogueare soguearia sogueabamos sogueasemos
+sojuzgar sojuzgare sojuzgaria sojuzgabamos sojuzgasemos
+solapar solapare solaparia solapabamos solapasemos
+solar suela solare solaria solabamos solasemos
+solarizar solarice solarizare solarizaria solarizabamos solarizasemos
+solazar solace solazare solazaria solazabamos solazasemos
+soldar soldadura suelda soldare soldaria soldabamos soldasemos
+solear soleamiento solea soleare solearia soleabamos soleasemos
+solemnizar solemnice solemnizare solemnizaria solemnizabamos solemnizasemos
+soler soli suela solera soleria soliere soliesemos
+solevar solevare solevaria solevabamos solevasemos
+solfear solfea solfeare solfearia solfeabamos solfeasemos
+solicitar solicitare solicitaria solicitabamos solicitasemos
+solidar solida solidare solidaria solidabamos solidasemos
+solidarizar solidarice solidarizare solidarizaria solidarizabamos solidarizasemos
+solidificar solidificación solidifique solidificare solidificaria solidificabamos solidificasemos
+soliviantar soliviante soliviantare soliviantaria soliviantabamos soliviantasemos
+sollar sollare sollaria sollabamos sollasemos
+sollozar solloce sollozare sollozaria sollozabamos sollozasemos
+soltar suelta soltare soltaria soltabamos soltasemos
+solubilizar solubilice solubilizare solubilizaria solubilizabamos solubilizasemos
+solucionar solucionare solucionaria solucionabamos solucionasemos
+solventar solventare solventaria solventabamos solventasemos
+solver suelta solución solvencia solvi suelva solvera solveria solviere solviesemos
+somatizar somatice somatizare somatizaria somatizabamos somatizasemos
+sombrar sombrare sombraria sombrabamos sombrasemos
+sombrear sombrea sombreare sombrearia sombreabamos sombreasemos
+someter someti sometera someteria sometiere sometiesemos
+somorgujar somorgujare somorgujaria somorgujabamos somorgujasemos
+sompesar sompesare sompesaria sompesabamos sompesasemos
+sonar suena sonare sonaria sonabamos sonasemos
+sondar sondaje sondare sondaria sondabamos sondasemos
+sondear sondea sondeare sondearia sondeabamos sondeasemos
+sonorizar sonorice sonorizare sonorizaria sonorizabamos sonorizasemos
+sonreir sonrei sonria sonreis sonreira sonriere sonreiria sonriesemos
+sonrojar sonrojare sonrojaria sonrojabamos sonrojasemos
+sonrosar sonrosa sonrosare sonrosaria sonrosabamos sonrosasemos
+sonsacar sonsaque sonsacare sonsacaria sonsacabamos sonsacasemos
+sopar sopare soparia sopabamos sopasemos
+sopesar sopesare sopesaria sopesabamos sopesasemos
+soplar soplare soplaria soplabamos soplasemos
+soportar soportare soportaria soportabamos soportasemos
+sorber sorbi sorbera sorberia sorbiere sorbiesemos
+sornar sornare sornaria sornabamos sornasemos
+sorprender sorprendi sorprendera sorprenderia sorprendiere sorprendiesemos
+sortear sortea sorteare sortearia sorteabamos sorteasemos
+sosegar file sosiega sosegare sosegaria sosegabamos sosegasemos
+soslayar soslayare soslayaria soslayabamos soslayasemos
+sospechar sospechare sospecharia sospechabamos sospechasemos
+sostener sosten sostuve sostenga sostenia sostiene sostendra sostendria sostuviere sostuvieremos sostuviesemos
+sotar sotare sotaria sotabamos sotasemos
+soterrar sotierra soterrare soterraria soterrabamos soterrasemos
+stalkear stalkea stalkeare stalkearia stalkeabamos stalkeasemos
+stanear stanea staneare stanearia staneabamos staneasemos
+suavizar suavice suavizare suavizaria suavizabamos suavizasemos
+subalimentar subalimente subalimentare subalimentaria subalimentabamos subalimentasemos
+subalquilar subalquilare subalquilaria subalquilabamos subalquilasemos
+subalternizar subalternice subalternizare subalternizaria subalternizabamos subalternizasemos
+subarrendar subarrienda subarriendo subarrendare subarrendaria subarrendabamos subarrendasemos
+subastar subaste subastare subastaria subastabamos subastasemos
+subclasificar subclasificación subclasifique subclasificare subclasificaria subclasificabamos subclasificasemos
+subcontratar subcontratare subcontrataria subcontratabamos subcontratasemos
+subdividir subdivisión subdivida subdividi subdividis subdividira subdividiere subdividiria subdividiesemos
+subducir subducción subduci subduje subducis subduzca subducira subdujera subdujese subduciria subdujeron
+subentender subentendi subentienda subentiendo subentendera subentenderia subentendiere subentendiesemos
+subestimar subestimare subestimaria subestimabamos subestimasemos
+subir subi subis subira subiere subiria subiesemos
+sublevar sublevare sublevaria sublevabamos sublevasemos
+sublimar sublimare sublimaria sublimabamos sublimasemos
+subministrar subministrare subministraria subministrabamos subministrasemos
+subordinar subordinare subordinaria subordinabamos subordinasemos
+subrayar subrayare subrayaria subrayabamos subrayasemos
+subrogar subrogare subrogaria subrogabamos subrogasemos
+subsanar subsanare subsanaria subsanabamos subsanasemos
+subscribir subscripción subscribi subscrita subscribis subscripta subscribira subscribiere subscribiria subscribiesemos
+subseguir subsiga subsegui subseguis subsiguio subseguira subseguiria subsiguiera subsiguiere subsiguiesemos
+subsidiar subsidiare subsidiaria subsidiabamos subsidiasemos
+subsistir subsistencia subsiste subsisti subsistis subsistira subsistiere subsistiria subsistiesemos
+substanciar substanciare substanciaria substanciabamos substanciasemos
+substantivar substantiva substantivare substantivaria substantivabamos substantivasemos
+substituir substitui substituis substituira substituiria substituyera substituyese substituyeremos
+substraer substracción substrae substraia substraje substraera substraiga substraeria substrajera substrajese substrajeron substrayendo
+subsumir subsunción subsumición subsumi subsumis subsumira subsumiere subsumiria subsumiesemos
+subtender subtendi subtienda subtiendo subtendera subtenderia subtendiere subtendiesemos
+subtitular subtitulare subtitularia subtitulabamos subtitulasemos
+subvaluar subvaluare subvaluaria subvaluabamos subvaluasemos
+subvencionar subvencionare subvencionaria subvencionabamos subvencionasemos
+subvenir subvención subven subveni subvine subvenga subvenis subviene subvendra subvingas subvendria subviniere subvinieremos subviniesemos
+subvertir subversión subverti subvertis subvierta subvirtas subvirtio subvertira subvertiria subvirtiere subvirtiesemos
+subvirar subviraje subvirare subviraria subviremos subvirabamos subvirasemos
+subyacer subyaz subyaci subyaga subyazca subyazga subyacera subyaceria subyaciere subyaciesemos
+subyugar subyugare subyugaria subyugabamos subyugasemos
+succionar succionare succionaria succionabamos succionasemos
+suceder suceso sucesión sucedi sucedera sucederia sucediere sucediesemos
+sucitar sucitare sucitaria sucitabamos sucitasemos
+sucumbir sucumbi sucumbis sucumbira sucumbiere sucumbiria sucumbiesemos
+sudar sudación sudare sudaria sudabamos sudasemos
+sufijar sufijare sufijaria sufijabamos sufijasemos
+sufragar sufragare sufragaria sufragabamos sufragasemos
+sufrir sufrimiento sufri sufris sufrira sufriere sufriria sufriesemos
+sugerir sugerencia sugeri sugeris sugiera sugiere sugiras sugirio sugerira sugeriria sugiriere sugiriesemos
+sugestionar sugestionare sugestionaria sugestionabamos sugestionasemos
+suicidar suicida suicidare suicidaria suicidabamos suicidasemos
+sujetar sujetare sujetaria sujetabamos sujetasemos
+sujuzgar sujuzgare sujuzgaria sujuzgabamos sujuzgasemos
+sulcar sulque sulcare sulcaria sulcabamos sulcasemos
+sulfatar sulfatare sulfataria sulfatabamos sulfatasemos
+sulfurar sulfurare sulfuraria sulfurabamos sulfurasemos
+sumar sumación sumare sumaria sumabamos sumasemos
+sumariar sumariare sumariaria sumariabamos sumariasemos
+sumergir sumergi sumerja sumergis sumergira sumergiere sumergiria sumergiesemos
+suministrar suministrare suministraria suministrabamos suministrasemos
+sumir sumi sumis sumira sumiere sumiria sumiesemos
+supeditar supeditare supeditaria supeditabamos supeditasemos
+superar superare superaria superemos superabamos superasemos
+superimponer superimpuse superimponga superimponia superimpondra superimpuesta superimpondria superimpusiere superimpusieremos superimpusiesemos
+superpoblar superpuebla superpoblare superpoblaria superpoblabamos superpoblasemos
+superponer superposición superpuse superponga superponia superpondra superpuesta superpondria superpusiere superpusieremos superpusiesemos
+supervalorar supervalorare supervaloraria supervalorabamos supervalorasemos
+supervenir superven superveni supervine supervenga supervenis superviene supervendra supervingas supervendria superviniere supervinieremos superviniesemos
+supervigilar supervigilare supervigilaria supervigilabamos supervigilasemos
+supervisar supervisare supervisaria supervisabamos supervisasemos
+supervivir supervivencia superviva supervivi supervivis supervivira superviviere superviviria superviviesemos
+suplantar suplantare suplantaria suplantabamos suplantasemos
+suplementar suplementare suplementaria suplementabamos suplementasemos
+suplicar suplique suplicare suplicaria suplicabamos suplicasemos
+suplir suplencia supli suplis suplira supliere supliria supliesemos
+suponer suposición supuse suponga suponia supondra supuesta supondria supusiere supusieremos supusiesemos
+suprimir supresión suprimi suprimis suprimira suprimiere suprimiria suprimiesemos
+supurar supurare supuraria supurabamos supurasemos
+suputar suputare suputaria suputabamos suputasemos
+surcar surque surcare surcaria surcabamos surcasemos
+surcir surci surza surcis surcira surciere surciria surciesemos
+surfear surfea surfeare surfearia surfeabamos surfeasemos
+surgir surgencia surgimiento surgi surja surgis surgira surgiere surgiria surgiesemos
+surtir surti surtis surtira surtiere surtiria surtiesemos
+suscitar suscitare suscitaria suscitabamos suscitasemos
+suscribir suscripción suscribi suscrita suscribis suscripta suscribira suscribiere suscribiria suscribiesemos
+suspender suspenso suspensión suspendi suspendera suspenderia suspendiere suspendiesemos
+suspirar suspirare suspiraria suspiremos suspirabamos suspirasemos
+sustanciar sustanciare sustanciaria sustanciabamos sustanciasemos
+sustantivar sustantiva sustantivare sustantivaria sustantivabamos sustantivasemos
+sustentar sustentare sustentaria sustentabamos sustentasemos
+sustituir sustitui sustituis sustituira sustituiria sustituyera sustituyese sustituyeremos
+sustraer sustracción sustrae sustraia sustraje sustraera sustraiga sustraeria sustrajera sustrajese sustrajeron sustrayendo
+susurrar susurrare susurraria susurrabamos susurrasemos
+sutilizar sutilice sutilizare sutilizaria sutilizabamos sutilizasemos
+suturar suturare suturaria suturabamos suturasemos
+tabicar tabique tabicare tabicaria tabicabamos tabicasemos
+tablar tablaje tablare tablaria tablabamos tablasemos
+tabletear tabletea tableteare tabletearia tableteabamos tableteasemos
+tabular tabulare tabularia tabulabamos tabulasemos
+tacar taque tacare tacaria tacabamos tacasemos
+tacer taci tazca tacera taceria taciere taciesemos
+tachar tachadura tachare tacharia tachabamos tachasemos
+tachonar tachonare tachonaria tachonabamos tachonasemos
+tacklear tacklea tackleare tacklearia tackleabamos tackleasemos
+taclear taclea tacleare taclearia tacleabamos tacleasemos
+taconear taconea taconeare taconearia taconeabamos taconeasemos
+tajar tajadura tajare tajaria tajabamos tajasemos
+taladrar taladrare taladraria taladrabamos taladrasemos
+talar talaje talare talaria talabamos talasemos
+tallar tallaje talladura tallare tallaria tallabamos tallasemos
+tambalear tambalea tambaleare tambalearia tambaleabamos tambaleasemos
+tamborear tamborea tamboreare tamborearia tamboreabamos tamboreasemos
+tamborilear tamborilea tamborileare tamborilearia tamborileabamos tamborileasemos
+tamizar tamizaje tamice tamizare tamizaria tamizabamos tamizasemos
+taner tani tanera tanese tanendo taneria taneron
+tanquear tanquea tanqueare tanquearia tanqueabamos tanqueasemos
+tantear tantea tanteare tantearia tanteabamos tanteasemos
+tapar tapadura tapare taparia tapabamos tapasemos
+tapear tapea tapeare tapearia tapeabamos tapeasemos
+tapiar tapiare tapiaria tapiabamos tapiasemos
+tapiscar tapisque tapiscare tapiscaria tapiscabamos tapiscasemos
+tapizar tapice tapizare tapizaria tapizabamos tapizasemos
+taponar taponare taponaria taponabamos taponasemos
+taponear taponea taponeare taponearia taponeabamos taponeasemos
+taquear taquea taqueare taquearia taqueabamos taqueasemos
+taquillar taquillare taquillaria taquillabamos taquillasemos
+taracear taracea taraceare taracearia taraceabamos taraceasemos
+tarar taraje tarare tararia tarabamos tarasemos
+tararear tararea tarareare tararearia tarareabamos tarareasemos
+tardar tardare tardaria tardabamos tardasemos
+tarifar tarifare tarifaria tarifabamos tarifasemos
+tarificar tarificación tarifique tarificare tarificaria tarificabamos tarificasemos
+tarjar tarjare tarjaria tarjabamos tarjasemos
+tartamudear tartamudea tartamudeare tartamudearia tartamudeabamos tartamudeasemos
+tasar tasación tasare tasaria tasabamos tasasemos
+tascar tasque tascare tascaria tascabamos tascasemos
+tatemar tatemare tatemaria tatemabamos tatemasemos
+tatuar tatuaje tatuare tatuaria tatuabamos tatuasemos
+taxiar taxiare taxiaria taxiabamos taxiasemos
+teatralizar teatralice teatralizare teatralizaria teatralizabamos teatralizasemos
+techar techare techaria techabamos techasemos
+teclear teclea tecleare teclearia tecleabamos tecleasemos
+tecnificar tecnificación tecnifique tecnificare tecnificaria tecnificabamos tecnificasemos
+tejar tejare tejaria tejabamos tejasemos
+tejer teji tejera tejeria tejiere tejiesemos
+telefonear telefonea telefoneare telefonearia telefoneabamos telefoneasemos
+telegrafiar telegrafiare telegrafiaria telegrafiabamos telegrafiasemos
+teleportar teleportare teleportaria teleportabamos teleportasemos
+teletrabajar teletrabajare teletrabajaria teletrabajabamos teletrabajasemos
+teletransportar teletransportare teletransportaria teletransportabamos teletransportasemos
+televisar televisare televisaria televisabamos televisasemos
+telonear telonea teloneare telonearia teloneabamos teloneasemos
+temar temare temaria temabamos temasemos
+tematizar tematice tematizare tematizaria tematizabamos tematizasemos
+temblar tiembla temblare temblaria temblabamos temblasemos
+temblequear temblequea temblequeare temblequearia temblequeabamos temblequeasemos
+temer file temi audio temera temeria temiere temiesemos
+temperar temperare temperaria temperemos temperabamos temperasemos
+tempestear tempestea tempesteare tempestearia tempesteabamos tempesteasemos
+templar templamiento tiempla templare templaria templabamos templasemos
+temporizar temporice temporizare temporizaria temporizabamos temporizasemos
+tender tensión tendencia tendi tienda tendera tenderia tendiere tendiesemos
+tener tenencia tenia tendra tendria tuviere tuvieremos tuviesemos
+tenir tenencia teni tina tenis tenira tinera tinese teniria tinendo tineron
+tensar tensare tensaria tensabamos tensasemos
+tensionar tensionare tensionaria tensionabamos tensionasemos
+tentar tentación tienta tentare tentaria tentabamos tentasemos
+teorizar teorice teorizare teorizaria teorizabamos teorizasemos
+tercerizar tercerice tercerizare tercerizaria tercerizabamos tercerizasemos
+terciar terciare terciaria terciabamos terciasemos
+terciarizar terciarice terciarizare terciarizaria terciarizabamos terciarizasemos
+tergiversar tergiverse tergiversare tergiversaria tergiversabamos tergiversasemos
+terminar terminare terminaria terminabamos terminasemos
+ternar ternare ternaria ternabamos ternasemos
+terracear terracea terraceare terracearia terraceabamos terraceasemos
+terraformar terraformare terraformaria terraformabamos terraformasemos
+terraplenar terraplenare terraplenaria terraplenabamos terraplenasemos
+territorializar territorialice territorializare territorializaria territorializabamos territorializasemos
+tertuliar tertuliare tertuliaria tertuliabamos tertuliasemos
+tesar tesare tesaria tesabamos tesasemos
+testar testaje testare testaria testabamos testasemos
+testear testea testeare testearia testeabamos testeasemos
+testificar testificación testifique testificare testificaria testificabamos testificasemos
+testiguar testigue testiguare testiguaria testiguabamos testiguasemos
+testimoniar testimoniare testimoniaria testimoniabamos testimoniasemos
+textear textea texteare textearia texteabamos texteasemos
+texturizar texturice texturizare texturizaria texturizabamos texturizasemos
+tictaquear tictaquea tictaqueare tictaquearia tictaqueabamos tictaqueasemos
+tijeretear tijeretea tijereteare tijeretearia tijereteabamos tijereteasemos
+tildar tildare tildaria tildabamos tildasemos
+timar timare timaria timabamos timasemos
+timbear timbea timbeare timbearia timbeabamos timbeasemos
+timbrar timbrare timbraria timbrabamos timbrasemos
+timonear timonea timoneare timonearia timoneabamos timoneasemos
+tincar tinque tincare tincaria tincabamos tincasemos
+tintar tintare tintaria tintabamos tintasemos
+tintinear tintinea tintineare tintinearia tintineabamos tintineasemos
+tinturar tinturare tinturaria tinturabamos tinturasemos
+tipar tipare tiparia tipabamos tipasemos
+tipear tipea tipeare tipearia tipeabamos tipeasemos
+tipificar tipificación tipifique tipificare tipificaria tipificabamos tipificasemos
+tipologizar tipologice tipologizare tipologizaria tipologizabamos tipologizasemos
+tiranizar tiranice tiranizare tiranizaria tiranizabamos tiranizasemos
+tirar tiraje tirare tiraria tirabamos tirasemos
+tiritar tiritare tiritaria tiritabamos tiritasemos
+tironear tironea tironeare tironearia tironeabamos tironeasemos
+tirotear tirotea tiroteare tirotearia tiroteabamos tiroteasemos
+titilar titilare titilaria titilabamos titilasemos
+titrar titrare titraria titrabamos titrasemos
+titubear titubea titubeare titubearia titubeabamos titubeasemos
+titular titulare titularia titulabamos titulasemos
+titularizar titularice titularizare titularizaria titularizabamos titularizasemos
+tiznar tiznadura tiznare tiznaria tiznabamos tiznasemos
+tocar tocamiento toque tocare tocaria tocabamos tocasemos
+toldar toldare toldaria toldabamos toldasemos
+tolerar tolerare toleraria toleremos tolerabamos tolerasemos
+toller tolli tollera tollese tollendo tolleria tolleron
+tomar tomadura tomare tomaria tomabamos tomasemos
+tongonear tongonea tongoneare tongonearia tongoneabamos tongoneasemos
+tonificar tonificación tonifique tonificare tonificaria tonificabamos tonificasemos
+tonsurar tonsurare tonsuraria tonsurabamos tonsurasemos
+tontear tontea tonteare tontearia tonteabamos tonteasemos
+topar topare toparia topabamos topasemos
+topear topea topeare topearia topeabamos topeasemos
+topetar topetare topetaria topetabamos topetasemos
+toquetear toquetea toqueteare toquetearia toqueteabamos toqueteasemos
+torcer torcimiento torci torzas tuerce tuerza torcera torceria torciere torciesemos
+torear torea toreare torearia toreabamos toreasemos
+tormientar tormientare tormientaria tormientabamos tormientasemos
+tornar tornare tornaria tornabamos tornasemos
+tornear tornea torneare tornearia torneabamos torneasemos
+torpedear torpedea torpedeare torpedearia torpedeabamos torpedeasemos
+torrar torrare torraria torrabamos torrasemos
+torturar torturare torturaria torturabamos torturasemos
+toser tosi tosera toseria tosiere tosiesemos
+tostar tostación tuesta tostare tostaria tostabamos tostasemos
+totalizar totalice totalizare totalizaria totalizabamos totalizasemos
+totemizar totemice totemizare totemizaria totemizabamos totemizasemos
+toxificar toxifica toxifique toxificare toxificaria toxificabamos toxificasemos
+trabajar trabajare trabajaria trabajabamos trabajasemos
+trabar trabare trabaria trababamos trabasemos
+trabucar trabuque trabucare trabucaria trabucabamos trabucasemos
+traccionar traccionare traccionaria traccionabamos traccionasemos
+traducir traducción traduci traduje traducis traduzca traducira tradujera tradujese traduciria tradujeron
+traer tracción traición traia traje traera traiga traeria trajera trajese trajeron trayendo
+traficar trafique traficare traficaria traficabamos traficasemos
+tragar tragare tragaria tragabamos tragasemos
+traicionar traicionare traicionaria traicionabamos traicionasemos
+trajinar trajinare trajinaria trajinabamos trajinasemos
+tramar tramare tramaria tramabamos tramasemos
+tramitar tramitare tramitaria tramitabamos tramitasemos
+trampear trampea trampeare trampearia trampeabamos trampeasemos
+trancar tranque trancare trancaria trancabamos trancasemos
+tranquear tranquea tranqueare tranquearia tranqueabamos tranqueasemos
+tranquilizar tranquilice tranquilizare tranquilizaria tranquilizabamos tranquilizasemos
+transar transare transaria transabamos transasemos
+transbordar transbordare transbordaria transbordabamos transbordasemos
+transcender transcendencia transcendi transcienda transciendo transcendera transcenderia transcendiere transcendiesemos
+transcodificar transcodificación transcodifique transcodificare transcodificaria transcodificabamos transcodificasemos
+transcribir transcripción transcribi transcrita transcribis transcripta transcribira transcribiere transcribiria transcribiesemos
+transcurrir transcurri transcurris transcurrira transcurriere transcurriria transcurriesemos
+transfectar transfectare transfectaria transfectabamos transfectasemos
+transferir transferencia transferi transferis transfiera transfiere transfiras transfirio transferira transferiria transfiriere transfiriesemos
+transfigurar transfigurare transfiguraria transfigurabamos transfigurasemos
+transformar transformare transformaria transformabamos transformasemos
+transfundir transfundi transfundis transfundira transfundiere transfundiria transfundiesemos
+transgredir transgresión transgredi transgredis transgredira transgrediere transgrediria transgrediesemos
+transicionar transicionare transicionaria transicionabamos transicionasemos
+transigir transigi transija transigis transigira transigiere transigiria transigiesemos
+transistorizar transistorice transistorizare transistorizaria transistorizabamos transistorizasemos
+transitar transitare transitaria transitabamos transitasemos
+transladar translada transladare transladaria transladabamos transladasemos
+transliterar transliterare transliteraria transliteremos transliterabamos transliterasemos
+translocar transloque translocare translocaria translocabamos translocasemos
+translucir translucencia transluci translucis transluzca translucira transluciere transluciria transluciesemos
+transmigrar transmigrare transmigraria transmigrabamos transmigrasemos
+transmitir transmisión transmiti transmitis transmitira transmitiere transmitiria transmitiesemos
+transmutar transmutare transmutaria transmutabamos transmutasemos
+transparentar transparentare transparentaria transparentabamos transparentasemos
+transpirar transpirare transpiraria transpiremos transpirabamos transpirasemos
+transplantar transplantare transplantaria transplantabamos transplantasemos
+transponer transposición transpuse transponga transponia transpondra transpuesta transpondria transpusiere transpusieremos transpusiesemos
+transportar transportare transportaria transportabamos transportasemos
+transtornar transtornare transtornaria transtornabamos transtornasemos
+transustanciar transustancia transustanciare transustanciaria transustanciabamos transustanciasemos
+transvasar transvase transvasare transvasaria transvasabamos transvasasemos
+transversalizar transversalice transversalizare transversalizaria transversalizabamos transversalizasemos
+tranzar trance tranzare tranzaria tranzabamos tranzasemos
+trapacear trapacea trapaceare trapacearia trapaceabamos trapaceasemos
+trapalear trapalea trapaleare trapalearia trapaleabamos trapaleasemos
+trapear trapea trapeare trapearia trapeabamos trapeasemos
+trapichear trapichea trapicheare trapichearia trapicheabamos trapicheasemos
+traquetear traquetea traqueteare traquetearia traqueteabamos traqueteasemos
+trasbordar trasbordare trasbordaria trasbordabamos trasbordasemos
+trascender trascendencia trascendi trascienda trasciendo trascendera trascenderia trascendiere trascendiesemos
+trascribir trascripción trascribi trascrita trascribis trascripta trascribira trascribiere trascribiria trascribiesemos
+trascurrir trascurri trascurris trascurrira trascurriere trascurriria trascurriesemos
+trasegar trasiega trasegare trasegaria trasegabamos trasegasemos
+trasferir trasferencia trasferi trasferis trasfiera trasfiere trasfiras trasfirio trasferira trasferiria trasfiriere trasfiriesemos
+trasfigurar trasfigurare trasfiguraria trasfigurabamos trasfigurasemos
+trasformar trasformare trasformaria trasformabamos trasformasemos
+trasgredir trasgresión trasgredi trasgredis trasgredira trasgrediere trasgrediria trasgrediesemos
+trashumar trashumare trashumaria trashumabamos trashumasemos
+trasladar traslada trasladare trasladaria trasladabamos trasladasemos
+traslapar traslapare traslaparia traslapabamos traslapasemos
+trasliterar trasliterare trasliteraria trasliteremos trasliterabamos trasliterasemos
+trasluchar trasluchare traslucharia trasluchabamos trasluchasemos
+traslucir trasluci traslucis trasluzca traslucira trasluciere trasluciria trasluciesemos
+trasmigrar trasmigrare trasmigraria trasmigrabamos trasmigrasemos
+trasmitir trasmisión trasmiti trasmitis trasmitira trasmitiere trasmitiria trasmitiesemos
+trasmontar trasmontare trasmontaria trasmontabamos trasmontasemos
+trasmutar trasmutare trasmutaria trasmutabamos trasmutasemos
+trasnochar trasnochare trasnocharia trasnochabamos trasnochasemos
+trasoir trasoi trasois trasoye trasoiga trasoira trasoiria trasoyera trasoyese trasoyendo trasoyeron
+traspalar traspalare traspalaria traspalabamos traspalasemos
+traspapelar traspapelare traspapelaria traspapelabamos traspapelasemos
+trasparentar trasparentare trasparentaria trasparentabamos trasparentasemos
+traspasar traspase traspasare traspasaria traspasabamos traspasasemos
+traspillar traspillare traspillaria traspillabamos traspillasemos
+traspirar traspirare traspiraria traspiremos traspirabamos traspirasemos
+trasplantar trasplantare trasplantaria trasplantabamos trasplantasemos
+trasponer trasposición traspuse trasponga trasponia traspondra traspuesta traspondria traspusiere traspusieremos traspusiesemos
+trasportar trasportare trasportaria trasportabamos trasportasemos
+trasquilar trasquiladura trasquilare trasquilaria trasquilabamos trasquilasemos
+trastabillar trastabillare trastabillaria trastabillabamos trastabillasemos
+trastabillear trastabillea trastabilleare trastabillearia trastabilleabamos trastabilleasemos
+trastear trastea trasteare trastearia trasteabamos trasteasemos
+trastocar trastoque trastocare trastocaria trastocabamos trastocasemos
+trastornar trastornare trastornaria trastornabamos trastornasemos
+trastrabillar trastrabillare trastrabillaria trastrabillabamos trastrabillasemos
+trastrocar trastroque trastrueca trastrocare trastrueque trastrocaria trastrocabamos trastrocasemos
+trasudar trasudare trasudaria trasudabamos trasudasemos
+trasuntar trasuntare trasuntaria trasuntabamos trasuntasemos
+trasvasar trasvase trasvasare trasvasaria trasvasabamos trasvasasemos
+tratar tratamiento tratare trataria tratabamos tratasemos
+traumar traumare traumaria traumabamos traumasemos
+traumatizar traumatice traumatizare traumatizaria traumatizabamos traumatizasemos
+travestir travesti travista traviste travestis travistio travestira travestiria travistiere travistiesemos
+trazar trace trazare trazaria trazabamos trazasemos
+trebejar trebejare trebejaria trebejabamos trebejasemos
+trechar trechare trecharia trechabamos trechasemos
+trefilar trefilare trefilaria trefilabamos trefilasemos
+tremer tremi tremera tremeria tremiere tremiesemos
+tremolar tremolare tremolaria tremolabamos tremolasemos
+trenar trenare trenaria trenabamos trenasemos
+trenzar trence trenzare trenzaria trenzabamos trenzasemos
+trepanar trepanare trepanaria trepanabamos trepanasemos
+trepar trepare treparia trepabamos trepasemos
+trepidar trepida trepidare trepidaria trepidabamos trepidasemos
+triangular triangulare triangularia triangulabamos triangulasemos
+tribular tribulare tribularia tribulabamos tribulasemos
+tributar tributare tributaria tributabamos tributasemos
+tricotar tricotare tricotaria tricotabamos tricotasemos
+trillar trilladura trillare trillaria trillabamos trillasemos
+trinar trinare trinaria trinabamos trinasemos
+trincar trinque trincare trincaria trincabamos trincasemos
+trinchar trinchare trincharia trinchabamos trinchasemos
+triplicar triplique triplicare triplicaria triplicabamos triplicasemos
+triptongar triptongare triptongaria triptongabamos triptongasemos
+tripular tripulare tripularia tripulabamos tripulasemos
+triscar trisque triscare triscaria triscabamos triscasemos
+trisecar triseque trisecare trisecaria trisecabamos trisecasemos
+tristear tristea tristeare tristearia tristeabamos tristeasemos
+triturar triturare trituraria triturabamos triturasemos
+triunfar triunfare triunfaria triunfabamos triunfasemos
+trivializar trivialice trivializare trivializaria trivializabamos trivializasemos
+trocar troque trueca trocare trueque trocaria trocabamos trocasemos
+trocear trocea troceare trocearia troceabamos troceasemos
+trolear trolea troleare trolearia troleabamos troleasemos
+trompetear trompetea trompeteare trompetearia trompeteabamos trompeteasemos
+trompezar trompece trompiece trompieza trompezare trompezaria trompezabamos trompezasemos
+trompicar trompique trompicare trompicaria trompicabamos trompicasemos
+tronar truena tronare tronaria tronabamos tronasemos
+troncar tronque troncare troncaria troncabamos troncasemos
+tronchar tronchare troncharia tronchabamos tronchasemos
+tropezar tropece tropiece tropieza tropezare tropezaria tropezabamos tropezasemos
+tropicalizar tropicalice tropicalizare tropicalizaria tropicalizabamos tropicalizasemos
+troquelar troquelare troquelaria troquelabamos troquelasemos
+trotar trotare trotaria trotabamos trotasemos
+trovar trovare trovaria trovabamos trovasemos
+trozar troce trozare trozaria trozabamos trozasemos
+trucar trucaje truque trucare trucaria trucabamos trucasemos
+trucidar trucida trucidare trucidaria trucidabamos trucidasemos
+trufar trufare trufaria trufabamos trufasemos
+truncar truncamiento trunque truncare truncaria truncabamos truncasemos
+truquear truquea truqueare truquearia truqueabamos truqueasemos
+tugurizar tugurice tugurizare tugurizaria tugurizabamos tugurizasemos
+tuitear tuitea tuiteare tuitearia tuiteabamos tuiteasemos
+tullir tulli tullis tullera tullese tullira tullendo tulleron tulliria
+tumbar tumbare tumbaria tumbabamos tumbasemos
+tumultuar tumultuare tumultuaria tumultuabamos tumultuasemos
+tunar tunare tunaria tunabamos tunasemos
+tundir tundi tundis tundira tundiere tundiria tundiesemos
+tunear tunea tuneare tunearia tuneabamos tuneasemos
+tunelar tunelare tunelaria tunelabamos tunelasemos
+tupir tupición tupi tupis tupira tupiere tupiria tupiesemos
+turbar turbación turbare turbaria turbabamos turbasemos
+turbinar turbinare turbinaria turbinabamos turbinasemos
+turboalimentar turboalimente turboalimentare turboalimentaria turboalimentabamos turboalimentasemos
+turbocargar turbocargare turbocargaria turbocargabamos turbocargasemos
+turistear turistea turisteare turistearia turisteabamos turisteasemos
+turistificar turistificación turistifique turistificare turistificaria turistificabamos turistificasemos
+turnar turnare turnaria turnabamos turnasemos
+turquear turquea turqueare turquearia turqueabamos turqueasemos
+tusar tusare tusaria tusabamos tusasemos
+tutear tutea tuteare tutearia tuteabamos tuteasemos
+tutelar tutelaje tutelare tutelaria tutelabamos tutelasemos
+twitear twitea twiteare twitearia twiteabamos twiteasemos
+twittear twittea twitteare twittearia twitteabamos twitteasemos
+ubicar ubique ubicare ubicaria ubicabamos ubicasemos
+ulcerar ulcerare ulceraria ulcerabamos ulcerasemos
+ultimar ultimare ultimaria ultimabamos ultimasemos
+ultracentrifugar ultracentrifugare ultracentrifugaria ultracentrifugabamos ultracentrifugasemos
+ultrajar ultrajare ultrajaria ultrajabamos ultrajasemos
+ulular ululare ulularia ululabamos ululasemos
+uncir unce unci unza unzo uncen unces uncis unzan unzas uncida unciera unciese uncimos unciria unciste unzamos unciendo uncieron
+ungir unge ungi unja unjo ungen unges ungis unjan unjas ungida ungiera ungiese ungimos ungiria ungiste unjamos ungiendo ungieron
+unificar unificación unifique unificare unificaria unificabamos unificasemos
+uniformar uniformare uniformaria uniformabamos uniformasemos
+uniformizar uniformice uniformizare uniformizaria uniformizabamos uniformizasemos
+unir une uni unan unas unen unes unis unida unamos uniera uniese unimos uniria uniste uniendo unieron
+universalizar universalice universalizare universalizaria universalizabamos universalizasemos
+untar unta unte unto untan untas unten untes untaba untada untamos untando untaria untaron untaste untemos
+upar upa upe upo upan upas upen upes upaba upada upamos upando uparia uparon upaste upemos
+urbanizar urbanice urbanizare urbanizaria urbanizabamos urbanizasemos
+urdir urda urde urdi urdo urdan urdas urden urdes urdis urdida urdamos urdiera urdiese urdimos urdiria urdiste urdiendo urdieron
+urgir urgencia urge urgi urja urjo urgen urges urgis urjan urjas urgida urgiera urgiese urgimos urgiria urgiste urjamos urgiendo urgieron
+uruguayizar uruguayice uruguayizare uruguayizaria uruguayizabamos uruguayizasemos
+usar usa use uso usan usas usen uses usaba usada usamos usando usaria usaron usaste usemos
+ustedear ustedea ustedeare ustedearia ustedeabamos ustedeasemos
+usufructuar usufructuare usufructuaria usufructuabamos usufructuasemos
+usurpar usurpare usurparia usurpabamos usurpasemos
+utilizar utilice utilizare utilizaria utilizabamos utilizasemos
+vacacionar vacacionare vacacionaria vacacionabamos vacacionasemos
+vacar vacación vacancia vaque vacare vacaria vacabamos vacasemos
+vaciar vaciamiento vaciare vaciaria vaciabamos vaciasemos
+vacilar vacilare vacilaria vacilabamos vacilasemos
+vacunar vacunare vacunaria vacunabamos vacunasemos
+vadear vadea vadeare vadearia vadeabamos vadeasemos
+vagabundear vagabundea vagabundeare vagabundearia vagabundeabamos vagabundeasemos
+vagar vagancia vagare vagaria vagabamos vagasemos
+vaguear vaguea vagueare vaguearia vagueabamos vagueasemos
+valefacer valefaz valefaga valefara valefare valefice valefizo valefacia valefaria valefecha valeficiere valeficieremos valeficiesemos
+valer valencia valimiento vali valga valdra valdria valiere valiesemos
+validar valida validare validaria validabamos validasemos
+vallar vallare vallaria vallabamos vallasemos
+valorar valorare valoraria valorabamos valorasemos
+valorizar valorice valorizare valorizaria valorizabamos valorizasemos
+valsar valsare valsaria valsabamos valsasemos
+valuar valuación valuare valuaria valuabamos valuasemos
+vampirizar vampirice vampirizare vampirizaria vampirizabamos vampirizasemos
+vanagloriar vanagloriare vanagloriaria vanagloriabamos vanagloriasemos
+vandalizar vandalice vandalizare vandalizaria vandalizabamos vandalizasemos
+vapear vapea vapeare vapearia vapeabamos vapeasemos
+vaporear vaporea vaporeare vaporearia vaporeabamos vaporeasemos
+vaporizar vaporice vaporizare vaporizaria vaporizabamos vaporizasemos
+vapulear vapulea vapuleare vapulearia vapuleabamos vapuleasemos
+varar varadura varamiento varare vararia varabamos varasemos
+varear varea vareare varearia vareabamos vareasemos
+variar variación variancia variare variaria variabamos variasemos
+vascularizar vascularice vascularizare vascularizaria vascularizabamos vascularizasemos
+vaticinar vaticinare vaticinaria vaticinabamos vaticinasemos
+vectorizar vectorice vectorizare vectorizaria vectorizabamos vectorizasemos
+vedar vedare vedaria vedabamos vedasemos
+vegetar vegetare vegetaria vegetabamos vegetasemos
+vehicular vehiculare vehicularia vehiculabamos vehiculasemos
+vehiculizar vehiculice vehiculizare vehiculizaria vehiculizabamos vehiculizasemos
+vejar vejación vejare vejaria vejabamos vejasemos
+velar velación veladura velare velaria velabamos velasemos
+velarizar velarice velarizare velarizaria velarizabamos velarizasemos
+velicar velique velicare velicaria velicabamos velicasemos
+venadear venadea venadeare venadearia venadeabamos venadeasemos
+vencer vencimiento venci venza vencera venceria venciere venciesemos
+vendar vendaje vendare vendaria vendabamos vendasemos
+vender venta vendi vendera venderia vendiere vendiesemos
+vendimiar vendimiare vendimiaria vendimiabamos vendimiasemos
+venenciar venenciare venenciaria venenciabamos venenciasemos
+venerar venerare veneraria veneremos venerabamos venerasemos
+vengar vengare vengaria vengabamos vengasemos
+venir venencia file veni vine audio venga venis viene vendra vingas vendria viniere vinieremos viniesemos
+ventar vienta ventare ventaria ventabamos ventasemos
+ventear ventea venteare ventearia venteabamos venteasemos
+ventilar ventilare ventilaria ventilabamos ventilasemos
+ventosear ventosea ventoseare ventosearia ventoseabamos ventoseasemos
+ver vida ve vi vea ven veo ves vio vean veas veia vemos veria viera viese vimos vista veamos viendo vieron
+veranear veranea veraneare veranearia veraneabamos veraneasemos
+verbalizar verbalice verbalizare verbalizaria verbalizabamos verbalizasemos
+verberar verberare verberaria verberemos verberabamos verberasemos
+verdear verdea verdeare verdearia verdeabamos verdeasemos
+verdeguear verdeguea verdegueare verdeguearia verdegueabamos verdegueasemos
+verguear verguea vergueare verguearia vergueabamos vergueasemos
+verificar verificación verifique verificare verificaria verificabamos verificasemos
+versar versación versare versaria versabamos versasemos
+versear versea verseare versearia verseabamos verseasemos
+versificar versificación versifique versificare versificaria versificabamos versificasemos
+versionar versionare versionaria versionabamos versionasemos
+versionear versionea versioneare versionearia versioneabamos versioneasemos
+vertebrar vertebrare vertebraria vertebrabamos vertebrasemos
+verter vertimiento verti vierta vertera verteria vertiere vertiesemos
+verticalizar verticalice verticalizare verticalizaria verticalizabamos verticalizasemos
+vestir vesti vista vestis vistio vestira vestiria vistiere vistiesemos
+vetar vetare vetaria vetabamos vetasemos
+vetear vetea veteare vetearia veteabamos veteasemos
+vezar vece vezare vezaria vezabamos vezasemos
+viabilizar viabilice viabilizare viabilizaria viabilizabamos viabilizasemos
+viajar viajare viajaria viajabamos viajasemos
+viborear viborea viboreare viborearia viboreabamos viboreasemos
+vibrar vibración vibrare vibraria vibrabamos vibrasemos
+vichear vichea vicheare vichearia vicheabamos vicheasemos
+viciar viciare viciaria viciabamos viciasemos
+victimar victimare victimaria victimabamos victimasemos
+victimizar victimice victimizare victimizaria victimizabamos victimizasemos
+victorear victorea victoreare victorearia victoreabamos victoreasemos
+videograbar videograba videograbare videograbaria videogrababamos videograbasemos
+vidriar vidriare vidriaria vidriabamos vidriasemos
+vigilar vigilare vigilaria vigilabamos vigilasemos
+vigorizar vigorice vigorizare vigorizaria vigorizabamos vigorizasemos
+vilipendiar vilipendiare vilipendiaria vilipendiabamos vilipendiasemos
+vincular vinculare vincularia vinculabamos vinculasemos
+vindicar vindique vindicare vindicaria vindicabamos vindicasemos
+vinificar vinificación vinifique vinificare vinificaria vinificabamos vinificasemos
+violar violación violare violaria violabamos violasemos
+violentar violentare violentaria violentabamos violentasemos
+viralizar viralice viralizare viralizaria viralizabamos viralizasemos
+virar viraje virare viraria virabamos virasemos
+virtualizar virtualice virtualizare virtualizaria virtualizabamos virtualizasemos
+visar visaje visare visaria visabamos visasemos
+visibilizar visibilice visibilizare visibilizaria visibilizabamos visibilizasemos
+visionar visionare visionaria visionabamos visionasemos
+visitar visitare visitaria visitabamos visitasemos
+vislumbrar vislumbrare vislumbraria vislumbrabamos vislumbrasemos
+visoriar visoriare visoriaria visoriabamos visoriasemos
+visualizar visualice visualizare visualizaria visualizabamos visualizasemos
+vitalizar vitalice vitalizare vitalizaria vitalizabamos vitalizasemos
+vitorear vitorea vitoreare vitorearia vitoreabamos vitoreasemos
+vitrificar vitrificación vitrifique vitrificare vitrificaria vitrificabamos vitrificasemos
+vituallar vituallare vituallaria vituallabamos vituallasemos
+vituperar vituperare vituperaria vituperemos vituperabamos vituperasemos
+vivaquear vivaquea vivaqueare vivaquearia vivaqueabamos vivaqueasemos
+vivar vivare vivaria vivabamos vivasemos
+vivenciar vivenciare vivenciaria vivenciabamos vivenciasemos
+vivificar vivifica vivifique vivificare vivificaria vivificabamos vivificasemos
+vivir vivencia file vivi audio vivis vivira viviere viviria viviesemos
+vocalizar vocalice vocalizare vocalizaria vocalizabamos vocalizasemos
+vocear vocea voceare vocearia voceabamos voceasemos
+vociferar vociferare vociferaria vociferemos vociferabamos vociferasemos
+volantear volantea volanteare volantearia volanteabamos volanteasemos
+volar voladura file audio vuela volare volaria volabamos volasemos
+volatilizar volatilice volatilizare volatilizaria volatilizabamos volatilizasemos
+volcar volcadura volcamiento volque vuelca volcare vuelque volcaria volcabamos volcasemos
+volear volea voleare volearia voleabamos voleasemos
+voltear voltea volteare voltearia volteabamos volteasemos
+voltejear voltejea voltejeare voltejearia voltejeabamos voltejeasemos
+volver vuelta volvi vuelva volvera volveria volviere volviesemos
+vomitar vomitare vomitaria vomitabamos vomitasemos
+vosear vosea voseare vosearia voseabamos voseasemos
+votar votación votare votaria votabamos votasemos
+voznar voznare voznaria voznabamos voznasemos
+vulcanizar vulcanice vulcanizare vulcanizaria vulcanizabamos vulcanizasemos
+vulgarizar vulgarice vulgarizare vulgarizaria vulgarizabamos vulgarizasemos
+vulnerar vulnerare vulneraria vulneremos vulnerabamos vulnerasemos
+wasapear wasapea wasapeare wasapearia wasapeabamos wasapeasemos
+webear webea webeare webearia webeabamos webeasemos
+whatsappear whatsappea whatsappeare whatsappearia whatsappeabamos whatsappeasemos
+wikificar wikifica wikifique wikificare wikificaria wikificabamos wikificasemos
+xerocopiar xerocopiare xerocopiaria xerocopiabamos xerocopiasemos
+xerografiar xerografiare xerografiaria xerografiabamos xerografiasemos
+yacer yacimiento yaz yaci yaga yazca yazga yacera yaceria yaciere yaciesemos
+yantar yantare yantaria yantabamos yantasemos
+yapar yapare yaparia yapabamos yapasemos
+yerar yerare yeraria yerabamos yerasemos
+yermar yermare yermaria yermabamos yermasemos
+yirar yirare yiraria yirabamos yirasemos
+yodurar yodurare yoduraria yodurabamos yodurasemos
+yugular yugulare yugularia yugulabamos yugulasemos
+yuxtaponer yuxtaposición yuxtapuse yuxtaponga yuxtaponia yuxtapondra yuxtapuesta yuxtapondria yuxtapusiere yuxtapusieremos yuxtapusiesemos
+zabordar zabordare zabordaria zabordabamos zabordasemos
+zabullir zabulli zabullis zabullera zabullese zabullira zabullendo zabulleron zabulliria
+zafar zafare zafaria zafabamos zafasemos
+zaherir zaheri zaheris zahiera zahiere zahiras zahirio zaherira zaheriria zahiriere zahiriesemos
+zamarrear zamarrea zamarreare zamarrearia zamarreabamos zamarreasemos
+zambullir zambulli zambullis zambullera zambullese zambullira zambullendo zambulleron zambulliria
+zampar zampare zamparia zampabamos zampasemos
+zancadillear zancadillea zancadilleare zancadillearia zancadilleabamos zancadilleasemos
+zancajear zancajea zancajeare zancajearia zancajeabamos zancajeasemos
+zanganear zanganea zanganeare zanganearia zanganeabamos zanganeasemos
+zanjar zanjare zanjaria zanjabamos zanjasemos
+zanquear zanquea zanqueare zanquearia zanqueabamos zanqueasemos
+zapar zapare zaparia zapabamos zapasemos
+zapatear zapatea zapateare zapatearia zapateabamos zapateasemos
+zapear zapea zapeare zapearia zapeabamos zapeasemos
+zarabutear zarabutea zarabuteare zarabutearia zarabuteabamos zarabuteasemos
+zaragutear zaragutea zaraguteare zaragutearia zaraguteabamos zaraguteasemos
+zarandear zarandea zarandeare zarandearia zarandeabamos zarandeasemos
+zarpar zarpare zarparia zarpabamos zarpasemos
+zascandilear zascandilea zascandileare zascandilearia zascandileabamos zascandileasemos
+zigzaguear zigzaguea zigzagueare zigzaguearia zigzagueabamos zigzagueasemos
+zombificar zombifica zombifique zombificare zombificaria zombificabamos zombificasemos
+zonificar zonificación zonifique zonificare zonificaria zonificabamos zonificasemos
+zorrear zorrea zorreare zorrearia zorreabamos zorreasemos
+zozobrar zozobrare zozobraria zozobrabamos zozobrasemos
+zumbar zumbare zumbaria zumbabamos zumbasemos
+zurcir zurci zurza zurcis zurcira zurciere zurciria zurciesemos
+zurear zurea zureare zurearia zureabamos zureasemos
+zurrar zurrare zurraria zurrabamos zurrasemos
+zurriar zurriare zurriaria zurriabamos zurriasemos
+zurrir zurri zurris zurrira zurriere zurriria zurriesemos
+zuzar zuce zuzare zuzaria zuzabamos zuzasemos$words$, '\n') AS words;
