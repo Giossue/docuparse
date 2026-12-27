@@ -70,6 +70,8 @@ Con documentos de Ecuador: cuatro normas legales y datos del INEC. Agente: Claud
 
 El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 12 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.
 
+Con palabras internas que ningún modelo puede adivinar, el agente respondió 0 de 8 preguntas antes de que alguien se las explicara y 8 de 8 después. Se escribieron para probar la memoria, así que no miden cuánto ganaría un negocio real.
+
 Cuenta como acierto citar una sección correcta. En las de Excel también debe coincidir la cifra: en cuatro, el agente usó datos más recientes que nuestra clave. El detalle, con los fallos, está en [`odd/tasks/`](odd/tasks), y se puede repetir con `evals/`.
 
 ## Límites conocidos
