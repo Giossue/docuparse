@@ -50,17 +50,18 @@ Todas son de solo lectura y respetan un límite de tokens.
 ## Cómo funciona
 
 - **Los documentos se dividen por su estructura:** artículos de una ley, cláusulas de un contrato, títulos de un manual u hojas de cálculo. Se hace con reglas, sin modelos de IA.
-- **La búsqueda es BM25 dentro de Postgres**, con [`pg_textsearch`](https://github.com/timescale/pg_textsearch), adaptada al español: busca también las otras formas de cada palabra y sus sinónimos, con diccionarios abiertos.
+- **La búsqueda es BM25 dentro de Postgres**, con [`pg_textsearch`](https://github.com/timescale/pg_textsearch), adaptada al español: si recibe una sola frase, busca también las otras formas de cada palabra y sus sinónimos, con diccionarios abiertos.
 - **El significado lo pone el agente:** prueba varias formas de decir lo mismo y reformula con lo que encuentra.
 
 ## Resultados
 
-Con documentos oficiales de Ecuador: una ley y datos del INEC. Agente: Claude Sonnet 5.6, una sola pasada.
+Con documentos de Ecuador: cuatro normas legales y datos del INEC. Agente: Claude Sonnet 5.6, una sola pasada.
 
 | Preguntas | DocuParse: BM25 + agente | Vectores de OpenAI, sin agente |
 |---|---|---|
 | Publicadas por consultoras ecuatorianas (17) | 17 | 17 |
 | Escritas por nosotros (20) | 19 | 19 |
+| Difíciles, sobre cuatro leyes parecidas (20) | 20 | 18 de 18 con respuesta |
 | Sobre una hoja de Excel (11) | 6 según la clave; 10 tras revisarlas a mano | 10 |
 
 El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 12 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.

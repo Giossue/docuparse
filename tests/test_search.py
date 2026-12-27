@@ -184,6 +184,12 @@ def test_the_same_word_beats_its_family_and_its_family_beats_synonyms(small_clie
     assert [path for _, path in find(connection, "vender")] == ["S1", "S2"]
 
 
+def test_several_queries_are_searched_as_written(small_client):
+    connection = small_client("Al adquirir un bien se entrega la factura.", "Horario de atención.")
+    assert find(connection, "comprar") == find(connection, "comprar", "comprar") == [("ley", "S0")]
+    assert find(connection, "comprar", "horario") == [("ley", "S1")]
+
+
 def test_related_words_are_only_those_of_the_client(small_client):
     connection = small_client("Plazo para la devolución.")
     assert connection.execute("SELECT * FROM docuparse.related_words('devolver')").fetchone() == ("devolución", None)

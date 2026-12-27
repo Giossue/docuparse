@@ -27,6 +27,7 @@ Con datos de ejemplo:
 .venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
+.venv/bin/python -m evals.replay                       # repite las búsquedas que escribió el agente, sin gastar cuota
 .venv/bin/python -m evals.public                       # mide con 1.441 preguntas públicas; requiere pyarrow
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
 ```
@@ -70,6 +71,6 @@ Seguimos [Organic Driven Development](https://github.com/Gentleman-Programming/g
 
 - Specs y documentación en español. Código e identificadores en inglés.
 - No cambies preguntas ni documentos de `evals/` para que una variante puntúe mejor.
-- Mide antes de afirmar una mejora: indica datos, métrica y resultado.
+- Mide antes de afirmar una mejora: indica datos, métrica y resultado. Un cambio en la búsqueda se mide siempre con `evals.replay`: el producto es BM25 + agente.
 - No subas al repositorio documentos reales de clientes ni credenciales.
 - No presentes como cerrada una decisión marcada `propuesta`.

@@ -74,6 +74,9 @@ def test_comparison_ranks_the_expected_sections(clients, monkeypatch):
 
         return list(map(one, texts))
 
+    # Rows that other tests rolled back still count in the statistics of the BM25 index.
+    with connect_admin(TEST_DATABASE, autocommit=True) as admin:
+        admin.execute("REINDEX INDEX docuparse.section_bm25")
     results = vectors.compare(embed)["fictional"]
     assert set(results) == {"BM25", "vectors", "both"} and len(results["BM25"]) == 56
     assert sum(rank == 1 for rank in results["vectors"].values()) >= 50
