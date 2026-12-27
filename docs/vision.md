@@ -47,4 +47,3 @@ Se miden aciertos, tokens y latencia. Si D no alcanza a E, se reconsideran los v
 
 - ¿Con qué documentos reales se validará? Se empieza con una tienda y una academia ficticias.
 - ¿Qué sistema, arquitectura y versión de Postgres tiene el servidor propio?
-- ¿Cuál será el nombre definitivo? "DocuParse" se parece a Docparser, un producto del mismo rubro.
