@@ -1,7 +1,7 @@
 # Familias de palabras y sinónimos
 
-- **Estado:** medida, en revisión
-- **Rama:** `familias-de-palabras`
+- **Estado:** corregida tras medir con el agente; queda T7
+- **Rama:** `familias-de-palabras` y `agente-prueba-dificil`
 
 ## Specs
 
@@ -10,6 +10,7 @@
 - **S3.** Solo se añaden palabras que ese cliente usa. Los diccionarios son iguales para todos y no contienen nada de los documentos.
 - **S4.** Ni al guardar ni al buscar se usa un modelo de IA. Los datos añadidos permiten uso comercial.
 - **S5.** Cada mejora se mide también con preguntas públicas que no escribimos nosotros. Se anota lo que no funcionó.
+- **S6.** La búsqueda que escribe un agente no empeora. Es la que importa: el producto es BM25 + agente.
 
 ## Tasks
 
@@ -17,7 +18,9 @@
 - [x] **T2** Probar variantes fuera del producto · S5
 - [x] **T3** Familias, sinónimos y palabras vacías en la búsqueda · S1, S2, S3, S4
 - [x] **T4** Evaluación pública repetible, `evals/public.py` · S5
-- [ ] **T5** Repetir las preguntas con el agente. Requiere autorización, porque gasta cuota
+- [x] **T5** Medir con el agente las 20 preguntas difíciles · S6 · ver `prueba-dificil.md`
+- [x] **T6** Ampliar solo cuando llega una única frase, y `evals/replay.py` · S6
+- [ ] **T7** Las filas borradas siguen contando en las estadísticas de BM25. Medir cuánto afecta al reemplazar documentos
 
 ## Log
 
@@ -57,3 +60,15 @@
 - **L10** De paso, la búsqueda se aceleró: Postgres tardaba 300 ms en compilar cada consulta (JIT). Sin eso, la mediana en las cuatro leyes baja de 563 a 73 ms. Buscar familias y sinónimos cuesta unos 3 ms.
 - **L11** Los sinónimos hacen que más búsquedas devuelvan algo, aunque no haya respuesta. El agente ya debe comprobar lo que lee.
 - **L12** Datos: familias de [MorphyNet](https://github.com/kbatsuren/MorphyNet) (CC BY-SA 3.0) y sinónimos del WordNet español, [MCR 3.0](http://adimen.si.ehu.es/web/MCR/) (CC BY 3.0). Ambas permiten uso comercial citando la fuente; los archivos lo indican.
+- **L13** Error de método: L4 se eligió enviando la pregunta tal cual, algo que ningún agente hace. Al repetir las búsquedas que escribió el agente, lo fusionado en el PR #10 las empeoraba. Sección correcta en primer lugar / entre los 5 primeros / MRR, 83 búsquedas:
+
+  | Versión | Búsquedas del agente | Pregunta tal cual (125) |
+  |---|---|---|
+  | Antes del PR #10 | 56 / 77 / 0,78 | 74 / 90 / 0,66 |
+  | PR #10 | 52 / 70 / 0,73 | 79 / 96 / 0,70 |
+  | Ahora | 58 / 74 / 0,78 | 79 / 96 / 0,70 |
+
+- **L14** Causa: el agente ya envía sinónimos y términos legales, y los nuestros se sumaban como ruido. Envía varias frases en 139 de 142 búsquedas. Ahora las familias y los sinónimos solo se añaden si llega una sola frase.
+- **L15** Consecuencia: para el agente, los diccionarios aportan muy poco. Lo que sí le queda del PR #10 es la velocidad y `b` = 0,4, que da más primeros lugares y menos entre los 5 primeros; la diferencia es de 2 o 3 preguntas y no permite afirmar una mejora.
+- **L16** En la fila "antes", las palabras vacías y JIT ya estaban corregidos. Ninguno de los dos cambia el orden en las búsquedas del agente.
+- **L17** Una prueba daba 43 en vez de 41 según las que corrieran antes: `pg_textsearch` sigue contando las filas deshechas, incluso tras `VACUUM`. La prueba reconstruye el índice. En el producto podría pasar al reemplazar documentos (T7).
