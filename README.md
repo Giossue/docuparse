@@ -27,6 +27,8 @@ En Claude Code basta con guardarla en la carpeta donde lo uses. Contiene una con
 docuparse connect mi-empresa > .mcp.json
 ```
 
+La primera vez, Claude Code te pedirá que apruebes el servidor.
+
 Después, pregúntale con normalidad: *"¿con cuántos días de aviso puedo terminar el contrato?"*.
 
 ## Qué archivos lee
@@ -83,13 +85,14 @@ Si lo conectas con `--learn`, tiene además `remember`: guarda las palabras prop
 
 ## Resultados
 
-Con documentos de Ecuador: cuatro normas legales y datos del INEC. Agente: Claude Sonnet 5.6, una sola pasada.
+Con documentos públicos: leyes de Ecuador, datos del INEC y del Ministerio de Agricultura, una guía médica, modelos de contrato y material docente. Agente: Claude Sonnet 5.6, una sola pasada.
 
 | Preguntas | DocuParse: BM25 + agente | Vectores de OpenAI, sin agente |
 |---|---|---|
 | Publicadas por consultoras ecuatorianas (17) | 17 | 17 |
 | Escritas por nosotros (20) | 19 | 19 |
 | Difíciles, sobre cuatro leyes parecidas (20) | 20 | 18 de 18 con respuesta |
+| Sobre 10 documentos reales de cuatro negocios (24) | 23 según la clave; 24 tras revisarlas a mano | No medido |
 | Sobre una hoja de Excel (11) | 6 según la clave; 10 tras revisarlas a mano | 10 |
 
 El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 12 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.

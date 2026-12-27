@@ -1,6 +1,6 @@
 # MVP
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Ramas:** una por tarea
 
 Cualquier persona con Linux puede instalarlo, añadir los documentos de su negocio y preguntarle a un agente, sin ayuda y sin sorpresas.
@@ -27,7 +27,7 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 - [x] **T5** Documentos reales de cuatro sectores, y arreglar lo que fallen los lectores · S6
 - [x] **T6** Instalación limpia de principio a fin · S7
 - [x] **T7** Documentación final · S8
-- [ ] **T8** Medir con el agente. Requiere autorización, con el número de ejecuciones · S6
+- [x] **T8** Medir con el agente, 24 ejecuciones, y probarlo en Claude Code · S6, S7
 
 ## Log
 
@@ -46,3 +46,6 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 - **L8** Instalación limpia desde GitHub, solo con el README: otro entorno, otra configuración y otro contenedor. De cero a consultar por MCP, 18 s, con la imagen base de Postgres ya descargada. Se añadió una carpeta con seis formatos y un archivo ilegible, se buscó, se filtró un CSV, se enseñó una palabra, se apagó y encendió sin perder nada, y se borró el cliente.
 - **L9** Sin copia de seguridad propia: el README lo dice. Los documentos se pueden volver a añadir; solo se perderían las palabras aprendidas.
 - **L10** `pip install --upgrade` desde GitHub no actualiza si el número de versión no cambia. Comprobado; el README usa `--force-reinstall`, que sí lo hace.
+- **L11** 2026-12-27, el usuario autoriza las 24 ejecuciones ("Hazlo"). Claude Sonnet 5.6, una pasada: **23 de 24** según la clave y 24 tras revisarlas a mano. En R21 la respuesta es correcta, pero cita otra sección que también lo dice ("Esa crítica no tiene nota"). Acertó las tres cuentas de precios y dijo que no había respuesta en las cuatro que no la tienen, incluido el precio en blanco del modelo de contrato. Media: 7 s y 16.600 tokens de entrada. Resultados en `evals/results/2026-12-27-agent-real.jsonl`.
+- **L12** Prueba en Claude Code normal, sin instrucciones especiales, en una carpeta con el `.mcp.json` que da `connect` y sin tocar la configuración del usuario: 4 preguntas más. Explicó qué documentos había, comparó el precio de dos tablas distintas, aprendió "el Quichi" cuando se le dijo que es el Quicentro Shopping y, en otra sesión, lo entendió.
+- **L13** Límites: pocas preguntas, escritas por nosotros con los documentos delante, y colecciones de 2 a 4 documentos por negocio.
