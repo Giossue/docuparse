@@ -27,3 +27,4 @@ Estados: `propuesta` (pendiente de confirmar), `aceptada`, `reemplazada`.
 | 21 | Una sola orden, `docuparse`, que gestiona la base en Podman o Docker | aceptada | Instalar Postgres con sus extensiones a mano es la mayor barrera para probar el proyecto |
 | 22 | Familias de palabras y sinónimos de diccionarios abiertos | aceptada | Solo si llega una única frase: ahí sube de 13 a 15 las difíciles entre los 5 primeros. Con las varias frases que escribe un agente, empeoraba. Esos dos archivos conservan su licencia: CC BY-SA 3.0 y CC BY 3.0 |
 | 23 | Lo aprendido se muestra como pista y nunca cambia el orden | aceptada | Mezclar ayudas en el orden empeoró las búsquedas del agente. Una pista se puede comprobar y borrar |
+| 24 | El nombre es DocuParse | aceptada | Lo decide el usuario el 2026-12-27, sabiendo que se parece a Docparser, un producto del mismo rubro |

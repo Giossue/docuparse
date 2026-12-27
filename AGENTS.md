@@ -1,4 +1,4 @@
-# DocuParse (nombre provisional)
+# DocuParse
 
 Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF, Word, Excel, PowerPoint, texto) se guardan como un árbol navegable y el agente los consulta con herramientas cerradas.
 
