@@ -1,0 +1,150 @@
+"""Extract sections from locally saved HTML without loading any resources."""
+
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+from docuparse.parsers.common import Content, UnreadableDocument, check_size
+from docuparse.parsers.structure import Heading, Line, build_sections, legal_headings, split_parts
+from docuparse.parsers.text import decode
+
+HEADINGS = {f"h{level}": level for level in range(1, 7)}
+BLOCKS = frozenset("address article aside blockquote caption dd div dl dt figcaption figure footer header li main ol "
+                   "p pre section table ul".split())
+VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+SKIP = frozenset("head title script style template noscript nav menu".split())
+CELLS = {"td", "th"}
+CHARSET = re.compile(r"""\bcharset\s*=\s*["']?([^\s;"']+)""", re.I)
+HIDDEN_STYLE = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)", re.I)
+
+
+class _Metadata(HTMLParser):
+    charset: str | None = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta" or self.charset:
+            return
+        meta = dict(attrs)
+        self.charset = (meta.get("charset") or "").strip() or None
+        if not self.charset and (meta.get("http-equiv") or "").lower() == "content-type":
+            if match := CHARSET.search(meta.get("content") or ""):
+                self.charset = match[1]
+
+
+class _Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.lines: list[Line] = []
+        self.headings: dict[int, Heading] = {}
+        self.hidden: list[str] = []
+        self.fragments: list[str] = []
+        self.cells: list[str] | None = None
+        self.in_cell = False
+        self.heading = 0
+
+    def _text(self) -> str:
+        text = " ".join("".join(self.fragments).split())
+        self.fragments.clear()
+        return text
+
+    def _line(self):
+        if text := self._text():
+            if self.heading:
+                self.headings[len(self.lines)] = Heading(self.heading, text)
+            self.lines.append(Line(0, text))
+        self.heading = 0
+
+    def _boundary(self):
+        if self.cells is None:
+            self._line()
+        else:
+            self.fragments.append(" ")
+
+    def _end_cell(self):
+        if self.cells is not None and self.in_cell:
+            self.cells.append(self._text())
+            self.in_cell = False
+
+    def _end_row(self):
+        self._end_cell()
+        if self.cells is not None and any(self.cells):
+            self.lines.append(Line(0, " | ".join(self.cells)))
+        if self.cells is not None:
+            self.fragments.clear()
+        self.cells = None
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        hide = (tag in SKIP or "hidden" in attr or (attr.get("aria-hidden") or "").lower() == "true"
+                or (attr.get("role") or "").lower() == "navigation" or HIDDEN_STYLE.search(attr.get("style") or ""))
+        if self.hidden or hide:
+            if tag not in VOID:
+                self.hidden.append(tag)
+            return
+        if tag == "tr":
+            self._end_row()
+            self._line()
+            self.cells = []
+        elif tag in CELLS and self.cells is not None:
+            self._end_cell()
+            self.fragments.clear()
+            self.in_cell = True
+        elif tag in HEADINGS and self.cells is None:
+            self._line()
+            self.heading = HEADINGS[tag]
+        elif tag in BLOCKS or tag in {"br", "hr"}:
+            self._boundary()
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            for index in range(len(self.hidden) - 1, -1, -1):
+                if self.hidden[index] == tag:
+                    del self.hidden[index:]
+                    break
+            return
+        if tag in CELLS:
+            self._end_cell()
+        elif tag in {"tr", "table"}:
+            self._end_row()
+        elif tag in BLOCKS or tag in HEADINGS:
+            self._boundary()
+
+    def handle_data(self, data):
+        if not self.hidden and (self.cells is None or self.in_cell):
+            self.fragments.append(data)
+
+    def finish(self):
+        self.close()
+        self._end_row()
+        self._line()
+
+
+def _decode_html(raw: bytes, name: str) -> tuple[str, list[str]]:
+    if raw.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff", b"PK\x03\x04")):
+        return decode(raw, name)
+    metadata = _Metadata()
+    metadata.feed(raw[:1024].decode("latin-1"))
+    if not metadata.charset:
+        return decode(raw, name)
+    try:
+        text = raw.decode(metadata.charset)
+    except (LookupError, UnicodeDecodeError) as error:
+        raise UnreadableDocument(f"{name} could not be decoded as {metadata.charset}") from error
+    if "\0" in text:
+        raise UnreadableDocument(f"{name} is not a text file")
+    return text, []
+
+
+def read_html(file: Path, name: str = "") -> Content:
+    name = name or file.name
+    check_size(file, name)
+    text, warnings = _decode_html(file.read_bytes(), name)
+    page = _Page()
+    page.feed(text)
+    page.finish()
+    if not page.lines:
+        raise UnreadableDocument(f"{name} is empty")
+    headings = page.headings or legal_headings(page.lines)
+    if headings:
+        return Content(build_sections(page.lines, headings, "\n".join), warnings)
+    return Content(split_parts([line.text for line in page.lines]), warnings)

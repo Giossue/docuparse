@@ -18,6 +18,8 @@ READERS = {
     ".pptm": ("slides", "read_slides"),
     ".md": ("text", "read_text"),
     ".txt": ("text", "read_text"),
+    ".html": ("html", "read_html"),
+    ".htm": ("html", "read_html"),
 }
 MAX_MEMORY = 3_000_000_000
 MAX_CPU_SECONDS = 110
