@@ -4,7 +4,7 @@ Búsqueda de documentos para agentes de IA sobre PostgreSQL, **sin APIs de embed
 
 Añades tus PDF, Word, Excel, PowerPoint, CSV y textos, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
 
-> **Estado: experimental.** Funciona y tiene pruebas, pero se ha medido con pocos documentos. No lo uses todavía como única fuente para decisiones legales, médicas o económicas.
+> **Estado: primera versión usable (MVP).** Está probado con documentos reales de salud, derecho, comercio y docencia, pero con pocos de cada uno. No lo uses como única fuente para decisiones legales, médicas o económicas.
 
 ## Empezar
 
@@ -15,11 +15,28 @@ python3 -m venv ~/docuparse && . ~/docuparse/bin/activate
 pip install git+https://github.com/Giossue/docuparse
 
 docuparse start
-docuparse add --client mi-empresa contrato.docx precios.xlsx reglamento.pdf
+docuparse add --client mi-empresa mis-documentos/
 docuparse connect mi-empresa
 ```
 
-`start` prepara la base de datos; la primera vez tarda unos minutos. `connect` muestra la configuración que debes pegar en tu agente. Después, pregúntale con normalidad: *"¿con cuántos días de aviso puedo terminar el contrato?"*.
+`start` prepara la base de datos; la primera vez tarda unos minutos. `add` acepta archivos o carpetas, y dice qué no pudo leer. `connect` muestra la configuración que debes pegar en tu agente.
+
+En Claude Code basta con guardarla en la carpeta donde lo uses. Contiene una contraseña: no la subas a un repositorio.
+
+```sh
+docuparse connect mi-empresa > .mcp.json
+```
+
+Después, pregúntale con normalidad: *"¿con cuántos días de aviso puedo terminar el contrato?"*.
+
+## Qué archivos lee
+
+| Archivo | Cómo lo guarda |
+|---|---|
+| PDF con texto, Word (`.docx`) | Por artículos, cláusulas o títulos, con la página si es PDF |
+| PowerPoint (`.pptx`) | Una sección por diapositiva, con tablas y notas del orador |
+| Excel (`.xlsx`) y CSV | Como tablas: el agente puede filtrar, sumar y promediar |
+| Texto y Markdown | Por títulos o artículos |
 
 ## Comandos
 
@@ -35,7 +52,14 @@ docuparse connect mi-empresa
 
 Un *cliente* es un espacio aislado: una empresa, un departamento o un proyecto. Un agente solo ve los documentos del suyo.
 
-Las contraseñas se crean solas en `~/.config/docuparse/env`. **Guarda una copia:** sin ese archivo no podrás abrir tus datos.
+Las contraseñas se crean solas en `~/.config/docuparse/env`. **Guarda una copia:** sin ese archivo no podrás abrir tus datos. Conserva también tus documentos originales, porque DocuParse no hace copias de seguridad.
+
+Para actualizar:
+
+```sh
+pip install --force-reinstall git+https://github.com/Giossue/docuparse
+docuparse start
+```
 
 ## Qué puede hacer el agente
 
