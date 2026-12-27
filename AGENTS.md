@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. En curso: `odd/tasks/lectura-de-documentos.md`.
+**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. `remember` guarda palabras propias del cliente si se conecta con `--learn`. En curso: `odd/tasks/memoria-de-busquedas.md`.
 
 ## Comandos
 
@@ -28,11 +28,12 @@ Con datos de ejemplo:
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
 .venv/bin/python -m evals.replay                       # repite las búsquedas que escribió el agente, sin gastar cuota
+.venv/bin/python -m evals.memory CARPETA --dry-run     # comprueba la memoria sin agente; sin --dry-run gasta cuota
 .venv/bin/python -m evals.public                       # mide con 1.441 preguntas públicas; requiere pyarrow
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
 ```
 
-Sin `--report-only`, `evals.agent` lanza Claude Code con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
+Sin `--report-only`, `evals.agent` lanza Claude Code (y `evals.memory` sin `--dry-run`) con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
 
 Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecución. La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
 
@@ -40,7 +41,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 
 - `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
 - `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
-- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La orden `docuparse` está en `cli.py`. La lógica de búsqueda vive en SQL, en `docuparse/migrations/`: no edites una migración ya publicada, añade otra. La imagen de Postgres está en `docuparse/deploy/`.
+- `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py`, `tables.py` y `memory.py`) y servidor MCP (`server.py`). La orden `docuparse` está en `cli.py`. La lógica de búsqueda vive en SQL, en `docuparse/migrations/`: no edites una migración ya publicada, añade otra. La imagen de Postgres está en `docuparse/deploy/`.
 - `scripts/build_words.py`: crea las migraciones con familias de palabras y sinónimos. No las edites a mano.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 

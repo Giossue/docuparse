@@ -41,7 +41,7 @@ SCHEMA = {
 }
 
 
-def ask(question: Question, client: int, model: str, server_module: str) -> dict:
+def ask(question: Question, client: int, model: str, server_module: str, learn: bool = False) -> dict:
     server = {
         "command": sys.executable,
         "args": ["-m", server_module],
@@ -49,6 +49,7 @@ def ask(question: Question, client: int, model: str, server_module: str) -> dict
             "DOCUPARSE_CLIENT_ID": str(client),
             "DOCUPARSE_CLIENT_PASSWORD": client_password(client),
             "PYTHONPATH": str(PACKAGE.parent),
+            "DOCUPARSE_LEARN": "on" if learn else "off",
         },
     }
     command = [
@@ -57,7 +58,7 @@ def ask(question: Question, client: int, model: str, server_module: str) -> dict
         "--system-prompt", PROMPT,
         "--restricted", "--strict-mcp-config", "--tools", "", "--disable-slash-commands",
         "--mcp-config", json.dumps({"mcpServers": {"docuparse": server}}),
-        "--allowedTools", *(f"mcp__docuparse__{tool}" for tool in TOOLS),
+        "--allowedTools", *(f"mcp__docuparse__{tool}" for tool in [*TOOLS, *(["remember"] if learn else [])]),
         "--json-schema", json.dumps(SCHEMA),
         "--output-format", "stream-json", "--verbose",
         "--no-session-persistence", "--max-budget-usd", "0.50",
