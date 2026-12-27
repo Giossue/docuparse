@@ -50,7 +50,7 @@ Todas son de solo lectura y respetan un límite de tokens.
 ## Cómo funciona
 
 - **Los documentos se dividen por su estructura:** artículos de una ley, cláusulas de un contrato, títulos de un manual u hojas de cálculo. Se hace con reglas, sin modelos de IA.
-- **La búsqueda es BM25 dentro de Postgres**, con [`pg_textsearch`](https://github.com/timescale/pg_textsearch), adaptada al español.
+- **La búsqueda es BM25 dentro de Postgres**, con [`pg_textsearch`](https://github.com/timescale/pg_textsearch), adaptada al español: busca también las otras formas de cada palabra y sus sinónimos, con diccionarios abiertos.
 - **El significado lo pone el agente:** prueba varias formas de decir lo mismo y reformula con lo que encuentra.
 
 ## Resultados
@@ -63,7 +63,7 @@ Con documentos oficiales de Ecuador: una ley y datos del INEC. Agente: Claude So
 | Escritas por nosotros (20) | 19 | 19 |
 | Sobre una hoja de Excel (11) | 6 según la clave; 10 tras revisarlas a mano | 10 |
 
-El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 10 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.
+El agente es parte del sistema, no un añadido: sin él, BM25 encuentra 12 de las 17 publicadas. Lo que cierra la diferencia es que prueba varias formas de preguntar. A los vectores (`text-embedding-3-large`) solo se les pidió dejar la sección correcta entre las 5 primeras; al agente, además, responder. No hemos medido vectores con agente ni colecciones grandes.
 
 Cuenta como acierto citar una sección correcta. En las de Excel también debe coincidir la cifra: en cuatro, el agente usó datos más recientes que nuestra clave. El detalle, con los fallos, está en [`odd/tasks/`](odd/tasks), y se puede repetir con `evals/`.
 
@@ -87,4 +87,7 @@ Las instrucciones para trabajar en el código están en [`AGENTS.md`](AGENTS.md)
 
 ## Licencia
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE), salvo dos archivos con datos de diccionarios, en `docuparse/migrations/`:
+
+- `016_word_families.sql`, de [MorphyNet](https://github.com/kbatsuren/MorphyNet): CC BY-SA 3.0.
+- `017_synonyms.sql`, del WordNet español ([MCR 3.0](http://adimen.si.ehu.es/web/MCR/)): CC BY 3.0.

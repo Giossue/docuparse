@@ -1,6 +1,6 @@
 import pytest
 
-from docuparse.clients import client_role
+from docuparse.clients import client_role, provision
 from docuparse.ingest import SectionInput, put_document
 from tests.conftest import TEST_DATABASE
 
@@ -38,7 +38,7 @@ def test_administracion_is_found_with_or_without_accent_and_in_plural(db, client
     sections = [SectionInput("Trámites", "Las administraciones públicas responden en un mes.")]
     put_document(db, clients["casa-nogal"], "general", "tramites", "Guía", sections)
     db.execute(f"SET LOCAL ROLE {client_role(clients['casa-nogal'], TEST_DATABASE)}")
-    assert find(db, query) == [("tramites", "Trámites")]
+    assert find(db, query)[0] == ("tramites", "Trámites")
 
 
 @pytest.mark.parametrize(
@@ -148,3 +148,51 @@ def test_bm25_index_is_usable_through_row_security(agent):
         " LIMIT 5"
     ).fetchall()
     assert any("Index Scan using section_c" in line for (line,) in plan)
+
+
+@pytest.fixture
+def small_client(db):
+    """Search a client that only has the given sections."""
+
+    def load(*bodies: str):
+        client = db.execute("SELECT docuparse.create_client('pequeño')").fetchone()[0]
+        provision(db, client)
+        put_document(db, client, "general", "ley", "Ley", [SectionInput(f"S{n}", body) for n, body in enumerate(bodies)])
+        db.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+        db.execute(f"SET LOCAL ROLE {client_role(client, TEST_DATABASE)}")
+        return db
+
+    return load
+
+
+@pytest.mark.parametrize(
+    "asked, written",
+    [
+        ("quiero devolverlos", "Plazo para la devolución del producto."),
+        ("si me despiden", "El despido se comunica por escrito."),
+        ("¿me tienen que notificar?", "La notificación se hace por correo."),
+        ("cuándo se protegen", "Normas de protección."),
+        ("quiero comprar", "Al adquirir un bien se entrega la factura."),
+    ],
+)
+def test_forms_nouns_and_synonyms_of_a_word_find_its_section(small_client, asked, written):
+    assert find(small_client("Horario de atención.", written), asked)[:1] == [("ley", "S1")]
+
+
+def test_the_same_word_beats_its_family_and_its_family_beats_synonyms(small_client):
+    connection = small_client("El cliente puede adquirir.", "El cliente puede vender.", "El cliente puede ver la venta.")
+    assert [path for _, path in find(connection, "vender")] == ["S1", "S2"]
+
+
+def test_related_words_are_only_those_of_the_client(small_client):
+    connection = small_client("Plazo para la devolución.")
+    assert connection.execute("SELECT * FROM docuparse.related_words('devolver')").fetchone() == ("devolución", None)
+    assert connection.execute("SELECT * FROM docuparse.related_words('LIC-0600 123')").fetchone() == (None, None)
+
+
+def test_stop_words_do_not_count_without_their_accent(db, small_client):
+    stop_words = "¿Cuánto más? Sí, también están los míos; habría, tendrían"
+    assert db.execute("SELECT docuparse.stems(%s)", (stop_words,)).fetchone() == ([],)
+    assert db.execute("SELECT docuparse.stems('tenia SI-20')").fetchone()[0] == ["-20", "si", "teni"]
+    connection = small_client("Si es más, sí.", "Multa por retraso.")
+    assert find(connection, "¿Cuánto más es la multa si están?") == [("ley", "S1")]

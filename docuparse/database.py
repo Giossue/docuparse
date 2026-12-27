@@ -35,6 +35,7 @@ def connect_client(client: int, password: str, database: str = DATABASE) -> psyc
         "default_transaction_read_only": "on",
         "default_transaction_isolation": r"repeatable\ read",  # One answer never mixes two versions
         "statement_timeout": "10s",
+        "jit": "off",  # Compiling took 300 ms of a 360 ms search
     }
     flags = " ".join(f"-c {name}={value}" for name, value in options.items())
     return _connect(client_role(client, database), password, database, options=flags)

@@ -77,7 +77,7 @@ def test_comparison_ranks_the_expected_sections(clients, monkeypatch):
     results = vectors.compare(embed)["fictional"]
     assert set(results) == {"BM25", "vectors", "both"} and len(results["BM25"]) == 56
     assert sum(rank == 1 for rank in results["vectors"].values()) >= 50
-    assert sum(bool(rank and rank <= 5) for rank in results["BM25"].values()) == 39
+    assert sum(bool(rank and rank <= 5) for rank in results["BM25"].values()) == 41
 
 
 def test_private_documents_never_leave(clients, db, monkeypatch):

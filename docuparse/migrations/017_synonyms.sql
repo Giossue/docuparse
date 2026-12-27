@@ -1,0 +1,22120 @@
+-- Words that share a meaning, one meaning per line. Written by scripts/build_words.py from the Spanish
+-- WordNet of the Multilingual Central Repository 3.0 (http://adimen.si.ehu.es/web/MCR/), by Aitor
+-- Gonzalez-Agirre, Egoitz Laparra and German Rigau, as published by the Open Multilingual Wordnet.
+-- Unlike the rest of the project, this file is under CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+INSERT INTO docuparse.word_group (kind, stems)
+SELECT 'synonym', tsvector_to_array(to_tsvector('pg_catalog.spanish', words))
+FROM regexp_split_to_table($words$apto capaz competente
+ente entidad
+aspirar respirar
+dorsal abaxial
+adaxial ventral
+cosa objeto
+ahogarse asfixiar sofocarse estrangular
+apenas escasamente dificilmente
+eructar regoldar
+basicamente esencialmente fundamentalmente
+naciente emergente incipiente
+unidad conjunto
+moribundo agonizante
+espirar exhalar
+ser organismo
+ultimo postrero
+amablemente bondadosamente
+ser criatura organismo
+retener contener
+emanar emitir exhalar
+solo apenas meramente unicamente simplemente
+inhalar inspirar
+claramente simplemente sencillamente
+puro pleno total absoluto completo perfecto
+jadear resollar
+reflexivamente automaticamente
+incondicional incuestionable
+relativo comparativo
+alegremente pulcramente ultimamente animadamente elegantemente energicamente gallardamente desenfadadamente inteligentemente
+cerca aproximadamente
+esnifar olfatear
+parte parcialmente
+guinar parpadear pestanear
+ser alma alguno humano mortal alguien persona individuo
+repelente resistente
+cabalmente totalmente enteramente completamente
+aletear pestanear
+solo exclusive unicamente exclusivamente
+totalmente absolutamente
+mudar cambiar pelechar
+pelarse descamar
+austero ascetico espartano
+mal imperfectamente
+hacer obrar actuar portar comportar comprtarse
+plenamente completamente
+voraz sanguinario
+solo apenas
+cerdo cochino marrano
+mal pobremente pateticamente lastimeramente lastimosamente miserablemente desdichadamente lamentablemente desgraciadamente desafortunadamente
+encomiar ensalzar
+nocional conceptual
+bien totalmente
+simular comportarse
+bien confortablemente
+real tangible
+ventajosamente provechosamente
+colmado copiosa bastante abundante cuantioso
+mal desaventajadamente
+agitar menear sacudir temblar zarandear
+temblar tiritar estremecer
+jugosamente sustancialmente substancialmente considerablemente significativamente
+dormir reposar descansar
+copioso bastante generoso abundante
+dormir dormitar
+copioso extenso abundante
+copioso profuso abundoso nombroso exuberante
+cabecear dormitar adormecer adormilarse adormitarse
+res fauna animal bestia criatura
+bien satisfactoriamente
+sobrante excedente
+pletorico sobreabundante superabundante
+ricamente facilmente comodamente prosperamente confortablemente
+hibernar invernar
+gravemente severamente
+mal grandemente
+malvadamente traviesamente maliciosamente
+asentir cabecear
+mal malvadamente
+mata flora planta plantae vegetación
+dormirse adormecerse
+abusado maltratado
+golpeado maltratado
+acostarse encamarse
+aun peor todavia
+echarse tenderse tumbarse acostarse encamarse estirarse retirarse
+aparecer levantarse despertarse
+intachable irreprochable
+despertar resucitar despabilarse desadormecerse
+inaceptable inadmisible inconveniente
+objetable censurable rechazable inaceptable
+bastante completamente
+sustancia substancia
+util comodo adiente practico
+remoto alejado distante
+velar trasnochar
+siempre perennemente continuamente perpetuamente constantemente incesantemente perdurablemente
+inaccesible inasequible inalcanzable
+siempre constantemente invariablemente
+hipnotizar mesmerizar
+jamas nunca
+amable atento servicial acomodaticio
+materia sustancia
+anestesiar anestetizar
+atento solicito servicial complaciente
+comida alimento sustento nutriente nutrimento
+nutriente nutrimento
+justo exacto preciso
+reanimar reavivar despertar resucitar
+fiel fidedigno
+excitar suscitar energizar estimular vigorizar incentivar
+saber noesis cognición conocimiento
+inexacto impreciso
+desmayar amortecerse
+motivo necesidad
+desmayarse desfallecer desvanecerse
+revivir reanimar despertar resucitar
+infiel infidel
+rasgo atributo caracteristica
+reanimar reavivar revivificar
+soler habituado
+deshabituado inacostumbrado desacostumbrado
+nuevo novato
+liberar relajar
+sensación sentimiento
+mitigar relajar
+anfotero anfiprotico
+lugar ubicación
+admitido reconocido
+estirar distender desentumecer
+aceptado reconocido
+aceptado admitido confesado
+aun todavia anteriormente
+dado supuesto
+estimular tonificar vigorizar revigorizar
+putativo supuesto
+ignorado desconocido
+desvalorado desvalorizado
+claramente ligeramente livianamente
+codiciosa acaparador adquisitivo
+mas ademas adicionalmente
+evento suceso
+mofarse burlarse
+aullar vociferar
+avaro avida mezquina avarienta codicioso avariciosa
+acto acción
+predador depredador
+rapaz voraz
+grupo colectivo agrupación
+vinculo relación
+activo dinamico
+fabulosamente estupendamente increiblemente fantasticamente
+atletico acrobatico gimnastico
+agil ligero rapido dinamico energico
+levemente suavemente
+medida cuantia cantidad
+pronto actualmente
+aplaudir palmotear
+lento inerte parado inactivo perezoso letargico aletargado
+bondad amabilidad
+alegremente deportivamente
+logro proeza consecución realización
+jubilado retirado
+bastante moderadamente
+asearse lavarse limpiar
+ajetreado bullicioso
+levemente ligeramente
+largamente extensamente
+gesta logro hazana proeza exploit consecución
+fregar frotar restregar
+jabonar enjabonar
+rotundamente tajantamente decididamente resueltamente vigorosamente indudablemente definitivamente
+lento apagado apocado
+haber credito
+rapar afeitar barbear rasurar
+acto hecho acción
+banar lavar
+peinar desenredar desenmaranar
+inactivo quiescente
+claro naturalmente
+alisar lustrar
+atusar cardar marcar peinar aderezar arreglar
+interacción interactuación
+claro obviamente patentemente aparentemente evidentemente manifiestamente
+pasivo inactivo
+aparentemente ostensiblemente
+docil sumiso
+intercambio reciprocación
+cuidarse almohazar acicalarse arreglarse sobrehilar
+nuevamente novedosamente
+accidentalmente inesperadamente
+extinto inactivo extinguido
+concretamente especificamente
+adquisición consecución
+felizmente dichosamente afortunadamente
+tristemente lamentablemente desgraciadamente
+ida marcha salida partida
+lamentablemente desgraciadamente desafortunadamente
+ataviar embellecer
+valor coraje hazana osadia proeza bravura intrepidez
+hallazgo descubrimiento
+ataviarse arreglarse
+vestir acicalarse arreglarse
+real existente verdadero
+jit golpe
+emperejilarse emperifollarse
+ataviar arreglarse
+ejecución implementación
+posible potencial
+igualación nivelación ecualizador homogeneización
+agudo severo
+exhumación desenterramiento
+progresivo degenerativo
+asear cuidar arreglar cepillar almohazar
+rebajar reducir adelgazar enflaquecer
+reprise recuperación
+ganar engordar engrosar engruesar
+ademas adicionalmente
+sumamente extremamente
+proeza acrobacia
+excesivamente indebidamente desmesuradamente irrazonablemente extraordinariamente desproporcionadamente
+hazana proeza
+desempeno rendimiento
+alcoholico alcoholizado
+demasiado excesivamente
+drogadicto enganchado dogrodependiente
+ademas tambien asimismo
+llevar vestir
+adictivo enviciador
+vestir ataviar
+finalmente eventualmente
+logro llegada obtención consecución cumplimiento
+hoy ahora actualmente presentemente
+arribo venida llegada
+acumulable cumulativo
+hoy actualmente
+ahora enseguida directamente inmediatamente
+venida advenimiento
+extra adicional
+suplementario complementario
+ahora actualmente
+creciente progresivo incremental
+acceso entrada
+adicional suplementario complementario
+desnudar despojar desvestir
+registro inscripción enrolamiento matriculación
+agudamente filosamente afiladamente chillonamente estridentemente
+subtractivo sustractivo substractivo
+aparición presentación
+felizmente alegremente dichosamente jubilosamente
+tristemente desgraciados
+llevar vestir ponerse
+aparición emergencia
+rectamente francamente directamente sinceramente cuadradamente sencillamente
+apto capaz igual idoneo acertado adecuada indicado apropiado conveniente
+retorno reaparición
+vuelta regreso
+apto capaz idoneo acertado adecuado indicado apropiado conveniente
+inigual desigual inadecuado
+derecho directo
+carente deficiente
+anclaje atraque amarradura
+diversamente variadamente multiplemente multifaceticamente
+incapaz inadecuado incompetente
+fecundar inseminar fertilizar
+amargamente asperamente causticamente sarcasticamente
+adios despedida
+prenar emprenar fecundar embarazar impregnar fertilizar
+velozmente rapidamente
+tenaz coherente
+gomoso pastoso viscoso pegadizo pegajoso glutinoso mucilaginoso
+polinizar fertilizar
+viscoso pegajoso
+embreado resinoso alquitranado
+cruzar acoplarse aparearse
+generar concebir producir engendrar
+retiro retraimiento
+procrear proliferar reproducir multiplicar
+retira decampar
+elusión abandono deserción
+esencial sustancial sustantivo
+adornado decorado
+migración emigración expatriación
+criar multiplicar
+feamente atrozmente malvadamente temiblemente horrendamente horriblemente temerosamente terriblemente alarmantemente espantosamente horrorosamente aterradoramente portentosamente
+sumamente enormemente grandemente
+alia aliya
+frezar desovar engendrar
+nacer parir tener alumbrar entregar
+cabalmente minuciosamente exhaustivamente
+retirada retroceso
+bien profundamente minuciosamente exhaustivamente
+marcha salida partida
+desembarco desembarque
+correcto exactamente
+embarco embarque
+salida partida
+fuga escapada
+fuga huida escape
+esperar aguardar
+taraceado incrustado
+perder malparir
+fuga huida evasión gaolbreak prisonbreak
+cubrir incubar empollar aclocarse
+lam fuga huida escape polvorosa
+exodo hegira
+castrar esterilizar
+hegira hejira
+natural sencillo
+previamente anteriormente antecedentemente
+capar castrar emascular
+luego despues posteriormente consecuentemente
+habil diestro
+envio despacho expedición
+bruscamente subitamente abruptamente repentinamente precipitadamente
+capar castrar mutilar emascular esterilizar
+limpio preciso
+subitamente repentinamente
+realización cumplimiento
+trefinar trepanar
+climax orgasmo
+expresamente deliberadamente intencionalmente intencionadamente
+habil manoso diestro
+accidentalmente involuntariamente
+logro consecución realización
+marca record
+torpe tosco desgarbado
+enconar irritar
+torpe manazas
+hit exito
+calmar aliviar tranquilizar
+paliar salvar aliviar mitigar suavizar apaciguar
+megahit taquillazo taquillera
+favorable ventajoso provechoso
+exito golpe exitazo triunfo
+danar lesionar
+bueno beneficioso
+diana acierto
+doler sufrir padecer lesionar
+preferente preferencial discriminatorio
+tener padecer
+perjudicial desfavorable desventajoso desaventajado
+sufrir padecer
+intrepido arriesgado aventurero
+gemir gimotear sollozar lloriquear
+audaz osado atrevido intrepido temerario
+llorar lagrimar sollozar
+olvido omisión descuido
+error fracaso
+corajoso valeroso valiente temerario
+aconsejable conveniente recomendable
+llorar gimotear resollar sollozar lloriquear
+derrota fracaso perdida quebranto
+sudar transpirar
+frustración impedimento desbaratamiento
+exudar rezumar desprender
+giro cambio vuelco
+imprudente desacertado desaconsejado
+bajon caida recaida recidiva reventon reincidencia
+aerobio aerobico
+recaida reincidencia
+brecha incumplimiento
+manar chorrear
+anaerobio anaerobico
+secretar segregar
+salivar lagrimear
+chorrear sofocarse
+herir lastimar lesionar
+suavemente blandamente
+pisar pisotear
+aleatoriamente arbitrariamente indiscriminadamente
+afectado influenciado
+error fallo falta yerro equivocación
+torturar atormentar
+tirar forzar
+alrededor aproximadamente
+mear orinar evacuar
+macula mancha
+impasible imperterrito imperturbable
+gabarro desacierto trabacuenta
+eliminar excretar
+mas casi cerca virtualmente practicamente aproximadamente
+afectado artificial artificios
+echar arrojar evacuar
+forzado afectado artificial
+distorsión tergiversación
+tiesa forzado
+apenas cortamente escasamente desnudamente
+error lapsus desahogo resbalon
+mayormente maestramente primariamente principalmente predominantemente
+cagar jinar defecar
+hace atras
+error lapsus olvido
+omisión descuido
+delante palante adelante
+flub boner caida cante error pifia cagada gazapo blooper bunuelo chapuza plancha embrollo estropeo patinazo chapucear disparate gazapaton patochada chapuceria equivocación
+sangrar desangrarse
+agotar cansar llevar fatigar
+lio cacao follon chapuza chapuceria
+agotar irritar extenuar
+objetor disconforme discrepante
+chorrada tonteria estupidez gilipollez
+agotar rendir vencer extenuar
+cansar fatigar aburrirse hastiarse
+pifia solecismo
+plancha coladura
+vomito arrojar devolver
+desliz traspie tropezon tropiezo trompicon
+brillantemente inteligentemente
+lanzar arrojar expeler eyectar vomitar expulsar
+varado encallado
+vomitar amordazar
+asfixiar estrangular
+ahogar sofocar asfixiar estrangular
+carinosamente afectuosamente
+helarse congelar
+pasmado aterrado espantado consternada horrorizado aterrorizado
+trata cuidar ocuparse preocuparse
+compra adquisición
+recompra redención
+comercio compraventa
+activamente energicamente
+asustado espantado
+tratar atender
+despavorido petrificado aterrorizado
+dispensar administrar
+transvasar transfundir
+diario cotidianamente
+curar sanar reavivar
+curiosamente inquisitivamente
+ayuda auxilio
+falazmente enganosamente
+alla aculla
+laxar aliviar mitigar relajarse aligerarse reconfortar
+aliviar remediar
+belico pugnaz combativo
+tumultuosamente turbulentamente tempestuosamente
+toma asunción
+emplastar escayolar
+legado herencia patrimonio
+procural procurance adquisición aprovisionamiento
+operar intervenir
+bullicioso escandaloso
+rapaz predador depredador
+curiosamente extranamente especialmente particularmente excepcionalmente
+medicar medicinar
+extra super
+elaboradamente exuberantemente intrincadamente
+lugar parte
+dopar drogar
+embargo incautación
+agitado inquieto
+sedar anestesiar narcotizar
+emotivo exaltado emocional apasionado emocionado
+guasonamente ironicamente humoristicamente
+arrogación confiscación
+rapido velozmente rapidamente
+turbado afligido angustiado perturbado consternado
+perturbado desequilibrado
+sangrar flebotomitzar
+febril agitado ajetreado frenetico
+embargo confiscación inmovilización
+inyectar introducir
+apretado fuertemente rapidamente
+requisa impresión requisición
+sicodelico psicodelico
+vacunar inocular inmunizar
+laxamente permisivamente
+calmado relajado tranquilo
+llanamente planamente rotundamente tajantemente categoricamente incondicionalmente
+eternamente perpetuamente
+coger contraer
+definitivamente permanentemente
+nausear enfermar
+temporalmente temporariamente
+envenenar intoxicar emponzonar
+decomiso incautación confiscación
+removido revuelto
+manchar infectar contagiar inficionar impurificar
+arresto detención
+conquista sometimiento
+grato agradable
+altamente elevadamente eminentemente
+devolución restitución recuperación restauración
+molesto malevolo fastidioso desagradable
+altamente sumamente elevadamente extremamente
+pesado enojoso molesto cargante enfadoso irritante vejatorio fastidioso
+clorar clorinar
+infectar contagiar contaminar encomendar
+llagar gangrenar
+recibo cobertura recepción
+irritante estresante
+espabilar estimular galvanizar electrolizar
+lisiar mutilar
+abandono dejación
+girar rotar torcerse dislocarse descoyuntarse
+fuertemente poderosamente
+duramente arduamente penosamente pesadamente fatigosamente rigurosamente agotadoramente laboriosamente
+tullir incapacitar
+alerta atento vigilante
+fuerte firmemente
+invalidar incapacitar discapacitar
+avispado espabilado
+espabilado despabilado
+degenerar deteriorar
+remate subasta
+insomne desvelado
+desatento desprevenido
+recuperar convalecer convalescer
+cripticamente inconclusamente
+alienable alieniable enajenable transferible
+entrega rescate salvación liberación salvamento preservación
+asignable negociable transferible
+languidecer desvanecerse
+pudrirse corromperse descomponerse
+redención salvación
+inviolable infrangible inquebrantable
+crecer adquirir cultivar elaborar producir desarrollar
+proselitismo evangelización
+expiación propiciación
+nacer brotar retonar germinar rebrotar
+muerto difunto fallecido
+reforma enmienda recuperación
+rescate salvamento
+exanime inanime
+crecer aumentar
+supurar infectar enconarse ulcerarse
+mortal sepulcral cadaverico
+actuación desempeno ejecución realización cumplimiento
+francamente directamente
+regenerar revitalizar
+inerte exanime inanime
+reanimar reavivar
+rebotar arrancar reiniciar reinicializar
+resucitar levantarse
+curar sanar recuperarse
+acremente mordazmente
+entrenar trabajar ejercitar
+magia truco ilusión trampantojo prestidigitación
+apagado extinto extinguido
+tarde tardiamente
+girar rodar
+versión interpretación
+estirar distender tonificar fortalecer desentumecer
+nidicola altricial
+abnegado generoso altruista desinteresado
+egoista egocentrico
+saliva escupir esputar
+falazmente falsamente fingidamente ficticiamente
+automación mecanización robotización maquinización automatización
+bien finamente delicadamente exquisitamente
+lastimar perjudicar
+finamente buenamente
+obscuro enigmatico
+babear salivar babosear
+rosarse sonrojar arrebolar enrojecer abochornar sonrosarse ruborizarse
+polisemico polisemantico
+palidecer empalidecer
+etc etcetera
+decolorar descolorar
+empuje fuerza impulso
+curtir tostar broncear
+impetu impulso impulsión
+quemarse incendiar broncearse
+agresivo insistente emprendedor
+osado atrevido decidido resuelto
+expeler expulsar
+facilmente calmadamente relajadamente tolerantemente
+exhalar vomitar
+pronto facilmente rapidamente puntualmente
+pronto rapidamente
+arteramente furtivamente sigilosamente subrepticiamente
+ancho amplio
+pobre escaso exiguo raquitico deficiente
+justamente imparcialmente
+parco escaso reducido insuficiente
+chamullar chapurrar chacharear
+comunmente usualmente diariamente normalmente generalmente mundanamente popularmente habitualmente corrientemente cotidianamente ordinariamente rutinariamente predeciblemente
+arrollar atropellar
+aumentar engordar
+marginal insignificante
+mezquino miserable insignificante
+recien ultimamente recientemente
+beaner beanball
+volublemente erraticamente impredeciblemente imprevisiblemente
+romper fracturar
+gradualmente paulatinamente
+estigmatico anastigmatico
+aca aqui
+alla alli
+variar alterar cambiar transformar
+mansamente humildemente
+aglutinante polisintetico
+mudamente tacitamente silenciosamente
+necesariamente inevitablemente
+recien nuevamente
+clic aprieto pulsado
+codazo empujon
+flexivo flexional inflexional
+prensa presión
+empujon empellon
+brava airada enojado enfadada
+porrazo trompazo
+agravado provocado
+acaramelar caramelizar
+furioso furibundo enfurecido
+dolorosamente desagradablemente
+acontecer convertir transformar
+colerico iracundo irascible
+tiron acarreo arrastre transporte
+convertir transformar
+cabreado enfadado mosqueado
+fisicamente materialmente
+remolque remolcador
+tiron sacudida
+preferentemente preferiblemente
+airado enojado furioso rabioso colerico irritado frenetico
+hacer contar novelar ficcionalizar
+eyección expulsión proyección
+mordaz amargado rencoroso resentido
+junto mutuamente
+rencoroso vengativo
+juntos conjuntamente colectivamente mancomunadamente
+recibir descifrar decodificar
+sensible sensitivo
+eructo regueldo
+luego entonces
+guino parpadeo pestaneo
+quedar restar seguir reposar perdurar descansar mantenerse permanecer
+vivo animado viviente
+seguir continuar
+vivo vivaz animado
+emesis vomito vomitera regurgitación
+otrora antiguamente anteriormente
+vital energico
+diferenciar distinguirse
+pese aunque
+diferenciarse especializarse
+muerto exanime inanime
+animado avivado
+exitosamente satisfactoriamente
+salto brinco
+gris apagado sombrio inanimado
+volver convertir
+coherentemente constantemente compatiblemente consecuentemente consistentemente sistematicamente
+anonimo incognito innominada desconocido
+tener experimentar
+binomio binomial binominal
+seudonimo pseudonimo
+saltar alternar
+previo antecedente
+reemplazar transponer intercambiar
+previo anterior precedente
+inconstitucionalmente anticonstitucionalmente
+ruedo pedaleo
+ulterior posterior subsecuente subsiguiente
+tiro balazo disparo
+resultante consecuente concomitante consiguiente
+mudar variar alterar cambiar transformar
+disparo pistoletazo
+futuro ulterior posterior
+etnicamente culturalmente
+disparo tiroteo
+optimar optimizar
+sumergido subacuatico
+terreno terrestre
+toque golpecito palmadita
+golpeo apaleamiento
+revocar revolucionar
+tornar volverse
+choque castana colisión
+mudar variar alterar cambiar retocar modificar transformar
+inicial preliminar introductorio
+preliminar preparatorio
+previo anterior
+siguiente subsiguiente
+consiguiente subsiguiente
+proximo siguiente
+anormalmente atipicamente
+nuevo inaudito
+posparto postnatal
+magicamente encantadoramente
+posguerra postguerra
+trasero posterior
+jonron cuadrangular
+terna triple
+cate golpe lenazo porrazo tortazo trastazo castanazo
+cerebralmente intelectualmente
+apetitosa apetecible
+tortazo mamporro
+cale torta bicoca cachete tortazo azotaina bofetada manotada manotazo
+sabroso agradable apetitoso
+carnalizar sensualizar
+tratable abordable accesible
+ko nocaut
+acogedor accesible
+intratable inabordable inaccesible
+torta sopapo bofeton galleta bofetada
+latigo tralla vergajo latigazo zurriagazo
+punch gancho paliza punete tortazo bofetada pinchazo punetazo
+mitificar mitologizar
+digno propio
+apto capaz idoneo decente acertado adecuado correcto indicado apropiado autentico conveniente
+quite contragolpe contraataque
+inoportuno inapropiado inconveniente
+colleja cogotazo
+impropio inadecuado
+engomar encauchar
+patada puntapie
+debido adeudado
+redimible amortizable
+pagable abonable pagadero
+moroso atrasado
+tocar afectar conmover impactar repercutir
+asimismo igualmente similarmente
+oportuno pertinente
+beso buss
+secundariamente segundariamente
+apto apropiado pertinente
+invertir revertir trastocar
+besazo besuqueo
+inoportuno inapropiado
+cogida agarron agarrada asimiento
+propiamente apropiadamente convenientemente
+intercepción interceptación
+inadecuadamente inapropiadamente
+enlace engrane trabazon
+manejo manipulación
+columnar columnario
+auditoria inspección
+autopsia necropsia postmortem
+aterrazar terraplenar
+brutamente egregiamente flagrantemente manifiestamente
+arenoso arenaceo
+forjar formar conformar configurar constituir
+argiloso arcilloso
+chequeo revisión reconocimiento
+armado equipado
+cotejo comparación confrontación
+revisión seguimiento
+armas desarmado
+blindada acorazado
+mirada vistazo
+retinoscopia oftalmoscopia
+blindado acorazado
+trenzar enroscar
+cosquillas cosquilleo
+seguro ciertamente
+erizado espinoso punzante
+enroscar contornar redondear
+union enlace conexion confianza
+asombrosamente sorprendentemente
+acabar redondear
+girar rotar convertirse transformarse
+acercamiento aproximación
+confluencia convergencia
+union fusión
+confluencia concurrencia
+anexion adjunción agregación
+fijación sujeción
+artero astuto taimado
+destensión relajación aflojamiento
+sagaz artero astuto ladino picaro bellaco taimado socarron
+realmente facticamente factualmente efectivamente objetivamente verdaderamente
+mono rico precioso
+maquinador conspirador
+amarre atadura anudadura anudamiento
+espabilar desemborrachar desintoxicarse
+desenganche desligamiento desprendimiento
+calmarse serenarse desemborrachar
+calmar serenar sosegar aquietar
+realmente verdaderamente
+tornar devenir iniciar ponerse volverse constituir
+adaptar ajustar regular conformar
+diserto elocuente expresivo altilocuente grandilocuente
+lamer lametada
+seguir guiarse ajustarse
+captación detección espionaje localización
+reajustar readaptarse
+hallazgo determinación
+mermar menguar disminuir reducirse consumirse desmoronarse
+designación identificación
+diagnosis diagnostico
+amainar disminuir
+caer disminuir
+volar evaporarse desaparecer desvanecerse
+subir elevar aumentar acrecentar incrementar
+prognosis prospecto pronostico prognostico
+cautamente atentamente prudentemente cuidadosamente conscientemente intencionadamente
+solución resolución
+abochornado avergonzada
+validación verificación
+deshonrado desacreditado
+acreditación autenticación certificación
+humillado abochornado avergonzado mortificado
+presuntamente supuestamente
+aumentar incrementar
+fundamento documentación
+legalmente ilegalmente licitamente ilicitamente ilegitimamente
+anchar ampliar agrandar aumentar ensanchar
+abochornado avergonzado
+descarado desvergonzado
+subir ascender
+descarado impudente insolente
+refutal confutación falsificación
+elevarse remontar
+posición localizar ubicación
+subir escalar ascender
+osado fresco evidente impudico descarado verguenza sinverguenza desvergonzado
+ecolocación ecolocalización
+aumentar acrecentar
+descarado desenfadado
+inducción iniciación desencadenamiento
+chulo creido fanfarron
+oralmente verbalmente
+energico enfatico
+subir crecer elevar aumentar incrementar
+fomento incitación instigación provocación
+coacción coerción
+humilde modesto
+ampliar agrandar aumentar engrandecer ensancharse
+intrusión usurpación
+ganar aumentar adelantar anticipar
+exactamente precisamente
+alzar elevar aumentar
+acumular amontonar congregar conglomerar
+sugestion hipnotismo mesmerismo
+contraer incurrir amontonar
+aculturar extranjerizar
+halagos lisonjas gitaneria zalameria carantonas
+perversión pervertimiento
+anejo anexo adosado apegado agregado
+conquista seducción
+suelto separado independiente
+intimamente cercanamente
+relativamente comparativamente
+sumamente supremamente dominantemente prevalentemente primordialmente predominantemente preponderantemente
+trocar cambiar canjear permutar convertir reemplazar transformar intercambiar
+elección selección
+despegado desenganchado
+adosable sujetable embargable
+conmutar convertir transformar
+separable desmontable
+sorteo loteria
+cauto cauteloso
+decisión resolución determinación
+atento vigilante
+remplazar sustituir reemplazar substituir
+timido receloso suspicaz reservado desconfiado
+incauto imprudente desprevenido despreocupado
+remozar renovar reformar restaurar
+incauto desprevenido
+asignación designación nombramiento
+absorto embelesado concentrado
+recauchutar reencauchar
+renovar restaurar
+reanimar refrescar
+prudente solicito protector
+seriamente sinceramente
+ido ausente abstraido distraido encantado despistado
+sonador fantasioso
+fusionar consolidar
+aburrido sonoliento
+descuidado despistado olvidadizo
+movida movimiento
+seductor cautivador embrujador encantador fascinante arrebatador
+atrayente carismatica
+mono rico lindo
+atractivo encantador
+atractivo atrayente
+vanamente inutilmente
+reformar corregirse enmendarse
+cautivador fascinante hechizador hipnotizador
+parking aparcamiento estacionamiento
+regenerar restituir
+mudanza traslado
+atractivo impresionante
+feo feucho
+alterar modificar
+atractivo atrayente magnetico
+calificar modificar cualificar
+ardid truco artimana artilugio estratagema
+imputable atribuible
+engano astucia zancadilla
+amago finta
+amago simulacro
+rellenar completar
+atributivo prenominal
+ardid treta truco regate astucia artimana artificio martingala estratagema
+modo forma medio camino manera
+privar desproveer empobrecer
+encinta gravida prenada gestante embarazada
+escape evasión
+copar sacar tomar llevar quitar apartar remover retirar eliminar extirpar suprimir
+encinta prenada gestante embarazada
+herramienta instrumento
+oible audible
+inciertamente inseguramente inestablemente titubeantemente
+paso medida decisión
+alocadamente salvajemente
+supersonico ultrasonico
+bobamente estupidamente
+unicamente singularmente exclusivamente inequivocamente
+sonico transonico
+mutuamente inversamente reciprocamente
+creativamente originariamente
+propicio auspiciosa prometedor
+prometedor esperanzador
+pesadamente copiosamente intemperadamente
+afortunado prometedor esperanzador
+perennemente repetidamente reiteradamente recurrentemente
+repetidamente incansablemente
+fuertemente energicamente
+propicio prospero alentador favorable prometedor
+lavar limpiar
+pelar sacar limpiar descascarillar
+roer picotear
+agorero ominoso
+aclarar retirar despejar clarificar solucionar
+radicalmente revolucionariamente
+sagradamente religiosamente espiritualmente
+religiosamente escrupulosamente
+acreditado autorizado reconocido
+ampliamente generosamente
+puramente estrictamente
+canonizado beatificado glorificado
+sacar retirar
+deshuesar despepitar
+desgonzar desgoznar desquiciar
+torpemente estrepitosamente desagradablemente
+descascarar descascarillar
+inconstitucional anticonstitucional
+adopción aceptación
+limpiar purificar
+desvainar descascarillar
+referendo plebiscito
+sacar despejar
+consulta referendo referendum
+limpiar ordenar recoger retirar arreglar despejar desobstruir descongestionar
+voto votación
+sumar anadir juntar agregar adicionar
+hilarantemente estruendosamente
+alto elegante
+magnificamente maravillosamente
+desempate escorrentia
+perfectamente impecablemente inmaculadamente
+fijamente gravemente seriamente serenamente sobriamente establemente solemnemente estaticamente
+incluir englobar integrar contemplar
+mezclar mixturar
+visible accesible disponible
+yodar yodurar
+capaz habilmente acertadamente competentemente
+airear oxigenar
+agotado inaccesible inasequible
+ansiosamente desasosegadamente
+formalmente oficialmente
+meter poner incluir insertar introducir
+ricamente soberbiamente suntuosamente ostentosamente
+adormecido adormilado sonoliento somnoliento
+entubar cateterizar
+sueno cansado adormecido adormilado sonoliento somnoliento
+sonoliento somnoliento
+declaradamente reconocidamente
+alimentar introducir
+exageradamente hiperbolicamente
+cuenta carrera
+colar deslizar
+fieramente orgullosamente
+enlazar concadenar concatenar
+encordar engarzar
+activar accionar
+duramente rudamente brutamente burdamente crudamente toscamente asperamente gruesamente groseramente rusticamente
+sensato juicioso mesurado
+inactivar desactivar
+ignorante desprevenido inconsciente
+compasivamente simpaticamente comprensivamente
+ajeno ciego ignorante inconsciente
+embotar amortecer amortiguar
+reducción simplificación
+animar espabilar estimular
+animar avivar reanimar vigorizar vivificar
+ahorro reducción restricción
+animar inspirar
+terrible asombroso espantoso horroroso
+atroz horrendo horrible espantoso horroroso horripilante
+unir combinar componer fusionar
+comodamente confortablemente
+sumar totalizar
+fatal temido temible horrendo horrible pavoroso terrible tremendo alarmante espantosa horrorosa calamitoso sobrecogedor
+dramaticamente llamativamente sorprendentemente
+minuciosamente meticulosamente
+reajuste readaptación
+agorero funesto ominoso siniestro amenazador
+groseramente descortesmente inexpresivamente irreverentemente
+espeluznante horripilante escalofriante
+pelar denudar desnudar despejar despojar descubrir desvestir
+terrible alarmante espantoso terrorifico estremecedor escalofriante
+espeluznante escalofriante
+claramente clarificar unanimente
+temible formidable
+idealmente idoneamente
+erradamente erroneamente equivocadamente
+horrido macabro horrible espantoso horroroso repugnante truculento espeluznante horripilante
+cambio conmutación
+quemar abrasar incendiar
+fijamente atentamente
+aterrador terrorifico espeluznante estremecedor
+sustitución substitución
+enormemente tremendamente
+libremente grandemente liberalmente prodigamente dadivosamente generosamente abundantemente incansablemente
+quemar escaldar
+reconfortante tranquilizador
+facilmente casualmente descansadamente desenvueltamente
+consolador reconfortante
+inquietante preocupante intranquilizador
+destripar desentranar
+juntamente conjuntamente
+remplazo reemplazo
+avanzado adelantado
+ascenso promoción
+rebeldemente desafiantemente
+descenso degradación
+tercamente obstinadamente
+destacado principal
+calificar restringir
+rector orientador
+rehacer remodelar reconstruir
+corregir rectificar
+audazmente osadamente fuertemente atrevidamente valientemente intrepidamente
+cambio alteración modificación
+reformar remediar modificar recuperar rectificar
+ansiosamente impacientemente
+borrar editar censurar
+paso pasaje transición
+cruelmente brutalmente barbaramente salvajemente viciosamente corruptamente
+ferozmente fieramente salvajemente
+sabiamente avivadamente sensatamente
+trasferencia transferencia
+tontamente estupidamente imprudentemente
+cacuminal retroflejo
+fatuamente estupidamente
+oposición resistencia
+domar amansar doblegar
+domar entrenar controlar domesticar
+moderar castigar corregir temperar atemperar
+suavemente tiernamente aristocraticamente
+imperativamente inapelablemente perentoriamente autocraticamente irrefutablemente
+abusar pervertir
+desden desaire
+quebrar fracturar
+sorteo evitación
+decaer agravar declinar empeorar
+escape escapatoria
+bajar declinar empeorar agravarse deteriorar
+abandono renuncia
+atrevido descarado
+justamente exactamente precisamente correctamente cuidadosamente
+fresco caradura descarado irreflexivo
+precisamente escrupulosamente
+ganar mejorar adelantar progresar
+justamente merecidamente
+fresco descarado impudente insolente impertinente irrespetuosa
+justamente correctamente justificadamente
+abnegación renunciamiento
+ostentoso presuntuoso pretencioso
+vigorizarse revigorizarse
+mejorar arreglar corregir ameliorar enriquecer perfeccionar
+boicot boicoteo
+exilio destierro proscripción
+exclusión expulsión
+ayudar mejorar
+economicamente financieramente
+condicionar acondicionar
+separadamente singularmente individualmente
+abaratar degradar
+exilio deportación expatriación
+corregir enmendar
+agravar empeorar exacerbar exasperar recrudecer
+llamativamente prominentemente
+deteriorar degenerarse
+derrocamiento desalojamiento desposeimiento
+decaer arruinarse deteriorar corromperse estropearse desmoronarse
+deposición destronamiento
+confusamente desconcertantemente
+herboso herbaceo
+podrir pudrir corromper descomponer desintegrarse
+ardientemente apasionadamente
+conclusión terminación finalización
+calvo pelon pelado desvellado
+habitualmente consuetudinariamente
+final cierre conclusión
+imberbe lampino
+desecar deshidratar
+conclusión culminación finalización
+despectivamente humillantemente
+liso glabro
+agudamente filosamente afiladamente precisamente
+conservar preservar
+peluda piloso hirsuto velludo
+firmemente rigidamente decididamente constantemente inquebrantablemente
+cano canoso
+periodicamente esporadicamente
+asombrosamente increiblemente sorprendentemente extraordinariamente
+entrega rendición
+adobar marinar escabechar
+velloso pubescente
+despido renuncia abdicación
+poder enlatar envasar
+dispensa exención inmunidad
+crespo erizado
+bastante copiosamente profusamente abundantemente
+curiosamente interesantemente
+mojar humedecer
+peludo velludo
+ruptura disolución separación
+desmedidamente inmoderadamente desmesuradamente
+separación splitsville
+hidratar humedecer humidificar
+sanamente sensatamente prudentemente razonablemente
+subversión desestabilización
+disolución suspensión
+cese despido despedida liberación destitución
+banar lavar mojar empapar remojar absorber
+pringar embarrar
+destrucción devastación
+barbado barbudo
+anegar inundar
+debacle desastre
+desfavorablemente desafortunadamente
+bello guapo lindo bonita hermosa precioso cautivador encantador
+ruina destrozo desgracia arrasamiento arruinamiento
+lavar mojar hidratar humectar humedecer
+tristemente afligidamente contritamente
+derribo demolición derrumbamiento
+aniquilación obliteración
+humedecer remojarse
+bello hermoso
+quemar abrasar resecar agostarse chamuscar marchitar
+inevitablemente inexorablemente
+lindo hermoso
+secar enjugar
+loablemente admirablemente encomiablemente
+guapo apuesto atractivo
+muerte matanza asesinato homicidio
+engrasar lubricar lubrificar
+fastuoso flamante glorioso magnifico esplendido maravilloso esplendoroso resplandeciente
+enjugar secarse
+divino guapisimo magnifico esplendido
+hermoso precioso encantador maravilloso
+amablemente cordialmente
+abrir desbloquear
+asesinato homicidio
+afablemente amablemente cortesmente cordialmente apaciblemente
+ambiguamente equivocamente
+reforzar consolidar fortalecer robustecer
+encantador arrebatador
+escenico panoramico
+reforzar consolidar fortalecer
+feo repugnante desagradable
+atentado asesinato magnicidio
+alegremente pulcramente animadamente energicamente gallardamente desenfadadamente
+sangre masacre
+anchamente libremente ampliamente generalmente
+grotesco horrendo monstruoso
+mariticide parricidio
+parricidio patricidio
+odioso chocante horrendo horrible
+alegrar fortalecer fortificar
+enriquecer fortalecer fortificar sustanciar substanciar
+detras endeudado retrasados
+suicidio autodestrucción
+feo antiestetico
+atras detras
+barrigon barrigudo
+afianzar reforzar
+atrasado retrasado
+legalmente ciertamente licitamente legitimamente verdaderamente
+harakiri harikari haraquiri
+flaquear debilitar
+eliminación liquidación
+faena matar matanza sacrificar sacrificio
+carnaje masacre matanza mortandad carniceria
+masacre matanza carniceria
+funesto siniestro
+maligno malvado malefico malevolo
+apagarse desvanecerse
+maligno malicioso
+atenuar ablandar flaquear debilitar reblandecer
+maligno malevolo venenoso rencoroso
+infinitamente ilimitadamente
+malevolo malintencionado
+ahogo asfixia sofocación
+grandemente valientemente
+lisiar tullir mutilar invalidar inutilizar incapacitar
+malvado malicioso malintencionado
+cortar diluir aclarar desleir reducir
+venenoso pernicioso malintencionado
+cautamente cautelosamente
+atenuar suavizar debilitar enrarecer
+candido ingenuo
+airadamente furiosamente rabiosamente colericamente
+jubilosamente triunfalmente orgullosamente
+oblación sacrificio
+animar avivar azuzar
+arromar embotar despuntar
+campeon ganador
+regar irrigar
+ineptamente irresponsablemente
+primero principal
+ricamente gustosamente sabrosamente agradablemente apetitosamente deliciosamente placenteramente encantadoramente gratificantemente
+regar salpicar
+redondamente rotundamente
+destilar purificar
+amorosamente carinosamente afectuosamente
+fin cierre apagado clausura conclusión
+calladamente pacificamente tranquilamente silenciosamente
+realzar intensificar
+realzar aumentar destacar
+minimo ultimo
+disipación desvanecimiento
+mejor realzado incrementado
+aborto mortinato mortinatalidad
+trucar retocar
+crecer aumentar cultivar
+mejorado enmendado
+enteramente solidamente integramente unanimemente
+crecer cultivar
+atentamente cortesmente
+anulación abrogación derogación revocación
+peor empeorado
+lobregamente lugubremente
+anulación cancelación
+vagamente oscuramente imprecisamente
+atenuar menguar disminuir
+terapeutico rehabilitador
+pelar mondar rebajar
+limitar restringir estrangular
+desactivación neutralización
+regir gobernar refrenar controlar reglamentar
+inversión reversión
+ampliar prolongar
+regresión retroceso
+limitar circunscribir
+inicio apertura comienzo incoación principio
+duramente tenazmente severamente austeramente pertinazmente rigurosamente obstinadamente inflexiblemente persistentemente
+acalambrar dificultar estrangular obstaculizar
+ascenso accesión
+limitar restringir
+anonimo inidentificado
+formación fundación constitución establecimiento
+gentilmente macizamente
+sabiamente conscientemente deliberadamente intencionalmente intencionadamente
+inadvertidamente inconscientemente involuntariamente
+desoxidar desoxigenar
+debut entrada primicia lanzamiento inauguración introducción presentación
+habilmente simplistamente
+cruelmente insensiblemente desconsideradamente
+inexcusablemente injustificadamente
+trilatero triangular
+arranque inauguración
+triangular tripartito
+reducir disminuir
+inicio creación fundación institución instauración introducción
+ampliar agrandar aumentar engrandecer
+binaural biauricular
+mermar encoger contraer achicarse
+estereo estereofonico
+darse alargarse estirarse ensancharse
+mermar encoger contraer
+mono monofonico
+autoridad grandemente senaladamente magistralmente magnificamente autorizadamente autoritariamente autoritativamente
+bipeda bipedal
+mermar encoger mustiar marchitar consumirse debilitarse languidecer
+reinicio reanudación
+bellamente lindamente hermosamente atractivamente fantasticamente maravillosamente
+mele scrum
+secarse momificar
+duramente acidamente agriamente hoscamente cenudamente oscuramente severamente tristemente austeramente sombriamente rigurosamente tenebrosamente temperamentalmente
+sindicación sindicalización
+casualmente indiferentemente despreocupadamente
+unir mezclar fusionar unificar cohesionar
+blanco caucasico
+investidura inauguración
+caucaseo caucasico caucasiano
+acortar encoger reducir resumir abreviar contraer condensar compendiar simplificar
+cocina cocción
+claro palido pastel
+oficiosamente extraoficialmente
+comprimir condensar
+comprimir condensar compendiar
+moreno bronceado
+ceder amainar amansar mitigar
+aflojar amainar mitigar reducir disminuir
+ferozmente fieramente
+moreno atezado
+ferozmente fieramente violentamente vehementemente
+inconscientemente subconscientemente
+manchado defectuoso
+diestramente ingeniosamente
+carinosamente vigorosamente abundantemente
+doblar duplicar multiplicar
+danado manchado
+marcado estropeado
+asar asado brasear
+dramaticamente llamativamente
+impoluto inmaculado inoxidable
+cruento sangriento sanguinolento
+atipicamente inusitadamente desacostumbradamente
+ensangrentado sanguinolento
+madurar envejecer
+asesino homicida carnicero sanguinario
+peculiarmente particularmente
+salazon saladura
+avanzar anticipar progresar
+extranamente especialmente peculiarmente particularmente
+mejora enmienda
+violento sanguineo sangriento sanguinario
+retroceder recalcitrar retrogradar
+avance adelanto progreso
+aviejar envejecer
+audaz osado atrevido intrepido
+auge avance fomento evolución promoción
+madurar colorear
+audaz bravo atrevida impavida valeroso valiente intrepida imperterrita imperturbable
+crecer hacerse madurar cultivar
+exitante temerario
+intrepido temeraria
+lavado limpieza
+ofrecer elaborar proponer
+educir derivar provenir
+derivar provenir
+legalmente licitamente legitimamente
+elaborar desarrollarse
+fregado fregadura
+timida modesto vergonzoso
+barrido barredura
+purga purgación expurgación
+timido temeroso
+purga depuración expurgación
+timido apocado
+crecer desarrollar
+purgación purificación
+depuración purificación
+reforzar fortificar robustecer intensificar
+catarsis abreacción
+obviamente ardientemente evidentemente conspicuamente descaradamente flagrantemente ostensiblemente
+catarsis purgación
+elaborar desarrollar
+pasterización pasteurización
+suelto desatado
+ablandarse dulcificar endulzarse
+sazonar suavizar envejecer ablandarse
+rapar afeitar rasurado
+ablandar suavizar dulcificar enternecer reblandecer
+enredado enmaranado
+bimensualmente bimestralmente
+incrustar encostrarse
+ablución lavatorio
+ablandar suavizar temperar dulcificar enternecer reblandecer
+colada lavado
+inflar hinchar
+aclarar enjuague
+saltar sobresalir
+inflarse dilatarse hincharse agrandarse expandirse inflamarse
+desenredado desenmaranado
+peine peinadura
+ampliar expandir
+ducha regadera
+abultar hinchar
+bano banyada
+literalmente textualmente
+gotear rezumar
+gratis gratuitamente
+corrección rectificación
+danar romper estropear
+recompensa compensación
+mover disturbar
+vulgar coloquial
+arrasar anonadar devastar destrozar
+lesionar perjudicar
+proporcional proporcionadamente
+atender reparar arreglar componer restaurar restituir recomponer
+burgues materialista
+mejora mejoria
+copar llenar
+apuntar rematar rejuntar
+repasar revisar modernizar reacondicionar
+parchear remendar
+adorno ornamentación
+brioso arrojado corajudo valeroso valiente
+estropear desmejorar
+abombar abultar pandear sobresalir
+heroico desesperado
+energico vigoroso
+subir inflar hinchar inflarse
+despeje clarificación
+ampliar expandir ensanchar amplificar
+valeroso valiente
+desinflar deshinchar
+vil cobarde pusilanime
+alcalizar alcalinizar
+indigno despreciable
+adorablemente carinosamente preciosamente entranablemente encantadoramente
+cobarde gallina miedoso temeroso
+reformar remodelar
+hostilmente antagonicamente
+reforma renovación modernización
+primero anteriormente precedentemente
+vil miserable
+debil timido medroso pusilanime
+mejora realce mejoria
+altaneramente soberbiamente arrogantemente
+aireo ventilación
+reparo arreglo enmienda remiendo solución compostura instalación
+ciertamente seguramente
+avidamente codiciosamente
+menguar agotarse disminuir desaparecer
+amorosamente carinosamente
+superar reponerse reanimarse recuperarse
+reglaje revisión
+recaer empeorar agravarse
+mejorar remitir disminuir
+agobiante sofocador asfixiante
+renovación restauración
+gentrificación aburguesamiento
+atontar aturdir
+brutal bestial
+genuinamente sinceramente autenticamente
+bloquear congelar
+soltar liberar divulgar desbloquear descongelar
+hacendado terrateniente
+reensamblaje refabricación
+claro luminoso
+reedificación reconstrucción
+convocar emplazar mobilizar movilizar
+agriar amargar
+inflamado enrojecido
+curar sanar mejorar arreglar
+rondar variar oscilar fluctuar
+coaching entrenamiento entrenarmiento
+actuación concierto
+candente incandescente
+fluorescente incandescente
+candente fluorescente incandescente
+animalización brutalización
+livido palido
+concienciar sensibilizar
+persistentemente perseverantemente
+corrupción perversión
+furiosamente implacablemente persistentemente
+agudamente sagazmente astutamente filosamente afiladamente inteligentemente
+desensibilizar insensibilizar
+avezar habituar endurecer acostumbrar
+oscuro obscuro
+enloquecido freneticamente
+soler habituar acostumbrar
+degradación humillación
+enloquecido freneticamente enloquecidamente
+corroer oxidarse aherrumbrarse
+oxidar corroer desgastar herrumbrar aherrumbrar
+ennegrecimiento obscurecimiento
+crudamente asperamente candidamente ingenuamente inocentemente chapuceramente inexpertamente rudimentariamente
+raer corroer desgastar erosionarse
+oblicuamente sesgadamente
+corroer desgastar erosionar
+erosionar desgastarse
+tenue apagado
+tinta tintura
+asear limpiar arreglar
+ecologismo ambientalismo
+desordenar embarullar
+sombrio tenebroso
+avidamente codiciosamente avariciosamente
+soilure ensuciamiento
+ombrio umbrio sombrio umbroso sombroso sombreado ensombrecido
+polución contaminación
+antedatar retrotaer
+perniciosamente destructivamente
+remojo remojon
+cruelmente brutalmente barbaramente salvajemente viciosamente
+desajustar desordenar desarreglar descomponer
+reordenar reorganizar
+claro luminoso brillante
+reluciente relumbrante deslumbrante resplandeciente
+luminoso resplandeciente
+enlejiar blanquear
+brillante reluciente centelleante
+traslado movimiento desplazamiento
+ricamente libremente ampliamente grandemente copiosamente extensamente liberalmente generosamente abundantemente
+alegremente frescamente ventosamente
+jalbegar blanquear enjalbegar emblanquecer
+radiante refulgente
+tiznar ennegrecer entiznarse
+cegador deslumbrante
+acercamiento aproximación planteamiento
+tercamente pendencieramente
+impulsivamente antojadizamente caprichosamente
+lustroso brillante refulgente reluciente
+extranamente siniestramente antojadizamente caprichosamente
+ondeo rodeo vuelta
+acremente acidamente agriamente acerbamente amargamente mordazmente causticamente virulentamente
+opalino iridiscente
+avance progreso evolución progresión adelantamiento
+cuidadosamente precavidamente
+empuje empujon
+carrera trayectoria
+platear blanquear
+liso terso sedosa lustroso satinado brillante
+continuamente incesantemente interminablemente
+tenir tinturar
+viaje locomoción
+incesantemente interminablemente
+argenteo plateado argentino
+andar paseo caminar andadura
+ambulación desplazamiento
+paseo barzon garbeo vuelta caminata ambladura deambular
+feamente brutamente hoscamente rusticamente
+circularmente rotativamente
+sonambulismo noctambulismo somnambulismo
+parcial discriminador
+amargado resentido
+tenir encarnar
+paso tranco zancada
+racista intolerante
+tenir colorar manchar
+quite esquivada
+tolerante antiracista
+banar mojar
+tenir manchar
+informalmente coloquialmente
+liberal tolerante
+tenir matizar
+andares andadura
+liberal catolico
+laxista librepensador
+doma adiestramiento
+terco tozudo cabezota pertinaz testarudo
+completamente integralmente exhaustivamente comprensiblemente
+lope galope
+cerrado mezquino
+paseo caminata excursión senderismo
+roto danado estropeado
+fraternamente fraternalmente
+caminata excursión
+entero intacto
+bandazo titubeo bamboleo tambaleo tropiezo
+grisear encanecer
+vanamente egoistamente vanidosamente
+violado quebrado incumplido
+shimmy bamboleo
+agrisar engrisecer
+cumplido mantenido
+acedarse amarillar amarillecer
+brevemente concisamente
+pavoneo contoneo
+estocada embestida arremetida
+escalar intensificar
+sucintamente resumidamente
+entero solido continuo
+emitir despedir
+fraterno fraternal
+penalmente viciosamente criminalmente delictivamente deplorablemente
+aclarar alumbrar encender iluminar
+biovular dicigotico
+enfocar destacar
+identico monoovular univitelino monocigotico
+paseo vuelta
+mutilar desgarrar destrozar desfigurar
+atajar acortar diminuir recortar
+ocupado atareado ajetreado
+adornar decorar hermosear embellecer
+ocupado empleado
+agriamente puntillosamente transversalmente quisquillosamente
+paseo caminata excursión
+abrirse florecer
+astutamente diestramente dificilmente delicadamente ingeniosamente mentirosamente dificultosamente
+adornar ataviar atildar acicalar arreglar componer engalanar emperejilar emperifollar
+parado desocupado desempleado
+confusamente ilogicamente inconexamente desordenadamente
+sprint esprint
+inherentemente incidentalmente consecuentemente concomitantemente consiguientemente
+vago gandul holgazan perezoso indolente
+flojo locho haragan perezoso indolente innecesario
+inconsecuentemente intrascendentemente
+gateado arrastramiento
+moderar templar
+aderezar preparar endurecer fortalecer
+vuelta circulo circuito
+parado desempleado
+casualmente frescamente indiferentemente despreocupadamente
+afinar calibrar
+viaje desplazamiento
+altamente increiblemente improbablemente maravillosamente
+afinar reglar acordar templar
+creiblemente probablemente verosimilmente
+ajustar colocar corregir
+pompa romeria comitiva comparsa procesión
+hondamente arcanamente cripticamente profundamente enigmaticamente insondablemente misteriosamente inescrutablemente desconcertantemente incomprensiblemente
+merodeo andanzas vagabundeo
+desabotonado desabrochado
+bajamente secamente bruscamente
+adaptar adecuar
+lentamente inutilmente aburridamente perezosamente
+comunal colectivo
+manejo conducción
+colectivista colectivizado
+decididamente decisivamente resueltamente
+modular regular
+aspero rugoso austero
+adaptar ajustar acomodar
+ronco aspero bronco afonico
+densamente gruesamente apelmazadamente
+acaso quiza talvez posiblemente
+inglesan anglicanizar
+ripeo desgarrador
+adecuar ajustar acomodar
+adecuar capacitar cualificar
+rico sonoro
+desajustar indisponer incapacitar inhabilitar descalificar
+estimable computable
+contable numerable enumerable
+infinto infinito incontable innombrable innumerable incalculable multitudinario
+domar amansar domenar dominar someter contener
+inestimable inmensurable inconmensurable
+aclimatarse naturalizar
+sereno calmado tranquilo
+templar endurecer
+calmo quieto sereno placido apacible sosegado tranquilo
+endurecer fortalecer
+ampliar ensanchar extenderse
+tremendamente aplastantemente devastadoramente
+penalmente viciosamente criminalmente culpablemente delictivamente deplorablemente
+alargar ampliar extender ensanchar
+borrascoso tormentoso tempestuoso
+salto paracaidismo
+ampliar ensanchar
+furioso colerico violento furibundo enfurecido tormentoso embravecido tempestuoso
+parapente paravelismo
+estrechar angostarse
+audazmente osadamente atrevidamente
+ondoso rizado ondeante ondulado encrespado
+ventoso racheado
+borrascoso turbulento
+aterrizaje indecorosamente
+picada rizado agitado
+hondamente profundamente
+implotar implosionar
+amaraje amerizaje
+detonar estallar explotar reventar explosionar
+indefenso vulnerable
+detonar explotar
+viaje jornada travesia
+estallar explotar
+detonar explotar explosionar
+fase etapa
+estallar encenderse
+locamente libremente delirantemente desmedidamente freneticamente emocionadamente
+falazmente falsamente enganosamente
+desoladamente desconsoladamente
+atento prudente cuidadosa
+rajarse estallar explotar reventar desdoblar
+safari campana expedición
+esmerado minucioso meticuloso concienzudo escrupuloso
+salida digresión excursión
+caminata travesia
+crecer medrar florecer prosperar
+detenido detallado elaborado pormenorizado
+gira tour periplo circuito
+tour circuito recorrido
+atenuar empanar difuminar desdibujar enturbiarse
+borrar obliterar
+aplicado dedicado diligente estudioso
+dominantemente magistralmente imperativamente inapelablemente perentoriamente autocraticamente autoritariamente dictatorialmente irrefutablemente
+profundo minucioso meticuloso
+oscurecer ennegrecerse
+didacticamente pedagogicamente
+descuidado negligente irresponsable
+romeria peregrinaje peregrinación
+ida salida paseata excursión incursión expedición
+sombrear obscurecer
+somero superficial
+atenuar ensombrecer
+malamente suciamente asquerosamente desagradablemente
+oscurecer ennegrecer obscurecer
+torpe manazas chapuzas chapucero descuidado
+ruta camino trayecto
+crucero travesia
+avivar clarear abrillantar enlustrecer
+crucero navegación
+nublar empanar velarse difuminar desdibujar
+catastrofico desastrosamente
+herbar escardar desbrozar desherbar
+opacar atenuar ofuscar oscurecer
+atenuar ofuscar oscurecer
+indignamente deshonrosamente vergonzosamente ignominiosamente
+nublar ofuscar ensombrecer
+ennegrecer obscurecer
+orza orzar gratil
+ignorar ofuscar esconder enturbiar erradicar oscurecer enmascarar obscurecer
+centrar enfocar
+enganosamente mentirosamente deshonestamente deshonrosamente
+devaluar depreciar desvalorar desvalorizar
+devaluar depreciar
+falsamente diestramente ingeniosamente
+imparcialmente desinteresadamente
+revaluar revalorizar
+transporte transferencia
+carpelar pistilado
+aumentar revaluar revalorizar
+asordar ensordecer insonorizar
+trasbordo transbordo
+atrozmente tristemente malvadamente dolorosamente horriblemente terriblemente indeciblemente abominablemente
+acortar abreviar
+alargar alongar prolongar
+acortar encoger abreviar
+enlace conexion correspondencia
+tallado esculpido
+entrega reparto distribución
+atajar acortar truncar desgastar
+inciso grabado
+dilatarse ensanchar
+alargar prolongar
+alargar prolongar extenderse
+basal radical
+estirar extender distender ensanchar
+combativamente argumentativamente controvertidamente
+porteo transporte
+rabon descolado rabicorto
+asar cocer asarse hornear enhornar
+angustiosamente inquietantemente preocupantemente perturbadoramente
+caza persecución seguimiento perseguimiento
+dorar tostar gratinar torrarse garapinar
+acecho rececho
+embutir rellenar
+inserción introducción intercalación interposición
+caulinares caulescente
+acolchar reforzar
+banar rociar
+cercamiento envolvimiento
+empaque embalaje empaquetado
+escaldar sancochar
+serenamente sobriamente sombriamente
+asar cocer guisar cocinar
+activador accionador
+causal causante
+mudamente densamente lentamente tenuemente tontamente espesamente obtusamente
+propicio favorable contribuidor contributivo contribuyente
+debidamente perpetuamente obedientemente
+guisar estofar
+trasfusión transfusión
+alza subida ascenso ascensión
+girar bullir hervir borbotear
+motor motriz
+asar asarse rostir rustir tostar
+trepa subida ascenso escalada
+cauto prudente cauteloso cuidadoso precavido
+cauto ladino cauteloso
+alpinismo montanismo
+incauto imprudente
+bajada descenso
+ineficazmente improductivamente
+impetuoso impulsivo irreflexivo
+simplemente sencillamente elementalmente
+rapel abseil rappel
+embeber empapar
+anulado cancelado
+vaiven balanceo oscilación vacilación
+fluidamente simplemente elocuentemente articuladamente
+sacar extraer prepararse
+regreso retorno
+multicelular pluricelular
+cocer bullir hervir
+reentrada reingreso
+sumamente eminentemente
+slide desliz
+derrape patinazo resbalon
+flujo corriente
+snowboard tablanieve snowboarding
+ambientalmente medioambientalmente
+placidamente regularmente ecuanimemente
+riada inundación desbordamiento
+chorro efusión
+aceleración acceleración
+central centrado
+medial mediano
+majar moler picar aplastar machacar dilacerar
+trasplante transplante
+majar picar
+moler cribar acribar
+pulverizar polvorizarse
+agitación desasosiego
+tapar dividir separar
+receptivo sensorial centripeto
+atrozmente abusivamente inauditamente aberrantemente desaforadamente indignantemente apabullantemente escandalosamente exorbitantemente inconcebiblemente
+destrozar estrellar reventarse
+disturbio perturbación
+partirse romperse
+motor centrifugo
+gesto ademan gesticulación
+golpe codazo empuje empujon hurgonada
+integrador consolidador
+rajar partir romper quebrar fracturar quebrantar
+desmedidamente exageradamente desproporcionadamente
+profusamente exuberantemente escandalosamente
+romper desfondar
+infielmente perfidamente traidoramente traicioneramente
+voltear invertir inversión
+partir trocear
+irrefutable indiscutible indisputable
+romper quebrar lanzarse
+falsamente incorrectamente
+incierto indefinido
+romper rajarse comprobar fracturarse resquebrajar
+agrietar resquebrajar
+cabeceo nutación
+indefinido provisional
+famosamente celebremente ilustremente notablemente relevantemente reconocidamente
+cierto seguro
+hender fisurar
+rabiosamente fanaticamente entusiastamente
+partir estallar chasquear
+tira sacudida lanzamiento
+agrietar cuartear resquebrajar
+dudoso indeciso inseguro
+agrietar resquebrajarse
+rudamente groseramente incivilmente
+dudoso indeciso inseguro vacilante
+disolver proscribir
+aplastar machacar triturar pulverizar
+altivo atrevido engreido arrogante petulante presuntuoso
+felizmente adecuadamente oportunamente
+pasar ocurrir suceder recrudecerse desarrollarse
+confiadamente tranquilizado
+fieramente ardientemente fervientemente apasionadamente
+producirse presentarse
+inversión transposición
+pasar acaecer ocurrir suceder acontecer sobrevenir
+timido inseguro difidente vergonzoso
+seguro forzoso ineludible inevitable inexorable
+barajar barajadura
+condenado destinado predestinado predeterminado
+postración prosternación
+pasar funcionar
+ir proceder
+azaroso arriesgado
+venir llegar derivar suceder provenir resultar
+fluidamente simplemente fluentemente afluentemente elocuentemente
+caer asentarse descender
+certificado documentado
+giro vuelta remolino
+saberse filtrarse divulgarse
+repetir recalcar reiterar reproducirse
+ineludible inevitable inexorable
+evitable prevenible
+salir resultar
+cierre cerradura cerramiento
+pasar acaecer ocurrir suceder acontecer realizarse materializar
+pose postura
+pasar ocurrir suceder acontecer
+ajustable regulable
+acaecer acontecer
+voluble inconstante imprevisible
+coincidir concurrir
+giro vuelta
+frugalmente economicamente
+cambiante inestable
+partir empezar iniciar comenzar estrenar originar principiar
+temblor vibración
+friamente glacialmente
+salir irrumpir
+fogosamente valientemente
+inmutable inalterable
+invariable inalterable
+fijo congelado
+jibingly burlonamente
+mudable variable conmutable transformable
+alegremente dichosamente euforicamente jubilosamente
+alterable conmutable
+convertible trasmutable transmutable transformable
+mover avivar acelerar impulsar movilizarse
+parpadeo pestaneo vacilación
+partir empezar iniciar arrancar comenzar estrenar originar principiar
+temblor estremecimiento
+inmudable inconmutable
+abarcadura abarcamiento
+acelerar arrancar
+meneo contoneo retorcimiento
+incurable incorregible
+final ultimo
+retomar reanudar proseguir reiniciar
+hermosamente gloriosamente brillantemente grandiosamente magnificamente esplendidamente inesperadamente
+retomar reanudar reiniciar
+desvio digresión desviación
+perdurar persistir subsistir mantenerse perseverar
+ajustado regulado
+gravemente seriamente severamente peligrosamente
+merma reducción disminución debilitamiento
+acabar caducar pasarse extinguirse
+acabar terminar
+fuertemente macabramente espantosamente horrorosamente siniestramente repugnantemente espeluznantemente horripilantemente
+apagarse extinguirse
+acabar terminar finalizar
+cambiado modificado
+acabar concluir terminar finalizar rescindir
+corregido enmendado
+casualmente fortuitamente desprolijamente
+eterno infinito perpetuo inacabable intemporal perdurable sempiterno imperecedero interminable
+reducción disminución
+armonicamente armoniosamente harmoniosamente
+recorte reducción disminución
+abortar interrumpir
+devaluación desvaloración desvalorización
+brusquedad toscamente asperamente bruscamente belicosamente
+enmendado reformado
+malamente odiosamente
+cortar cancelar terminar
+vagamente borrosamente brumosamente confusamente imprecisamente
+estancar restanar
+atenuación mitigación extenuación
+canjeado intercambiado
+morir palmar perecer fallecer
+alivio atenuación mitigación aplacamiento
+cruelmente desalmadamente
+igual inalterado
+alivio sosiego desahogo descanso relajación tranquilidad liberalización
+entonces consiguientemente
+inmutable invariable
+igualar nivelar uniformar
+tipico caracteristico
+bombear torcerse
+estrujon estrujamiento
+diagnostico sintomatico
+repizco pellizco
+nacer brotar pulular germinar
+tipico distintivo
+medrar rebrotar
+tupición compactación
+brotar retonar florecer
+libre suelta
+molienda trituración pulverización
+ir croar dinar finar morir pasar salir acudir palmar vencer caducar expirar fenecer perecer asfixiar espichar fallecer sucumbir estrangular
+expulsión extrusión
+abreviación abreviatura acortamiento
+abreviación abreviatura
+corte recorte
+benevolo caritativo
+ahogarse asfixiar reprimir sofocarse atragantarse
+rapadura tijerada rapamiento
+benefactor filantropo
+esquila esquileo trasquiladura
+resta sustracción substracción
+identicamente indistinguiblemente
+puro casto virgen virginal immaculado
+taparse nublarse encapotarse
+lascivo impudico
+lascivo libertino lujurioso promiscuo licencioso
+parar romper abandonar suspender interrumpir discontinuar
+alegre jovial animado divertido
+decaimiento marchitamiento
+dilución atenuación
+feliz risueno contento sonriente
+ilicitamente ilegitimamente
+risueno sonriente
+dejar abandonar
+aumento incremento crecimiento multiplicación acrecentamiento
+congelar suspender
+alegre animado
+atascarse encallarse
+adición anadidura
+alegre jovial soleado asoleado agradable
+romper interrumpir
+alegre animado garboso gallardo
+alza subida aumento
+aplazar posponer
+moralmente virtuosamente
+devaluación depreciación desvalorización
+pasterizar pasteurizar
+negro oscuro triste macabro deprimente desalentador desconsolado
+fluoración fluorización
+umbrio solemne sombrio
+notablemente evidentemente sensiblemente perceptiblemente
+expansión ampliación agrandamiento
+granoso granular
+anortico triclinico
+sabiamente frescamente sensatamente descaradamente impudentemente insolentemente inteligentemente irreverentemente
+colorado cromatico
+impetuosamente impulsivamente
+subida escalada agravación intensificación
+evaporar vaporizar
+inflación hinchamiento
+aumento ampliación
+hiperbole exageración
+unir unirse juntarse unificar adherirse asociarse cohesionar fusionarse
+difusión extensión propagación
+cuajar coagular
+diaspora dispersión diseminación disgregación
+fumigación aerofumigación
+derrame desbandada dispersión
+ambar ambarino
+calcinarse carbonizar
+adecuadamente suficientemente satisfactoriamente
+amatista ametista
+enfriar refrescar
+oro aureo dorado
+enfriar congelar refrescar refrigerar
+azul celeste
+estiron estiramiento
+caldear calentar
+rosado sonrosado
+bruno pardo marron pardusco
+recalentar sobrecalentar
+acopio deposito almacenado almacenaje reposición
+caldear calentar acalorarse
+vagamente flojamente perezosamente indolentemente innecesariamente
+marron castano
+rozar irritar
+anexion asignación
+ascenso engrandecimiento
+foguear incendiar cauterizar
+refuerzo fortalecimiento enfortalecimiento
+cocer hervir
+agravamiento exacerbación
+bullir hervir
+ingenuamente inocentemente
+helar congelar
+verde verdoso
+fundir derretir deshacer descongelar
+quiebra ruptura fractura quebrantamiento
+rotura ruptura
+deshelar descongelar
+destrozo estropicio rompimiento
+lila liliaceo
+rotura fractura quebrantadura
+arder quemarse incendiar consumirse
+firmemente seguramente
+rafaga estallo erupción explosión
+denotación detonación
+abrasar chamuscar
+arder quemar incendiar incinerar
+quema quemazon combustion
+ciertamente genuinamente sinceramente legitimamente autenticamente verdaderamente
+encendido inflamación
+ocre tostado
+socarrar chamuscar
+arder quemar incendiar
+cineración incineración
+oliva olivaceo aceitunado
+cremación incineración
+naranja anaranjado
+combinación composición
+fuertemente jugosamente solidamente sustancialmente substancialmente
+requemar chamuscar carbonizar achicharrar
+injerto incrustación
+rosa arosado rosaceo rosadizo sonrosado
+babel gallinero
+mezcla aderezo amasijo trasiego
+cambiar relevar transferir intercambiar
+morado purpura violado violeta purpureo violaceo amoratado
+commutar trasponer transponer
+transponer transportar
+rojo grana carmin cereza rojizo carmesi colorado encarnado escarlata rubescente
+cambiar convertir trasmutar transmutar transformar
+union unificación
+reunion reunificación
+cambiar convertir trasmutar transmudar transmutar trasformar transformar
+embrujar hechizar
+traducir transformar
+división separación desconexion
+pausa parentesis interrupción
+transformar transfigurar metamorfosearse
+jocosamente humoristicamente
+mandarina anaranjado
+pardo leonado
+retiro secesión
+comicamente divertidamente
+ruptura escisión desacuerdo
+languidamente indolentemente
+disyunción desconexion
+ocre amarilla amarillento
+división partición
+evangelizar cristianizar
+neutro acromatico
+bisección bisectriz
+invertir trastocar
+tajo corte cortadura
+comicamente risiblemente ridiculamente
+regresar revertir
+cenizo cinereo
+tarja muesca ranura hendidura escotadura
+customizar personalizar
+navajada navajazo cuchillada
+individuar personalizar individualizar
+atomización fragmentacio fragmentación
+asolar gastar arrasar desolar destruir devastar desgastar destrozar
+claramente facilmente ligeramente sueltamente livianamente maliciosamente promiscuamente insensiblemente
+cuantización cuantificación
+gris grisoso agrisado grisaceo
+macerar demacrar
+agotar atenuar consumir debilitar empobrecer
+atenuar enervar debilitar
+sofocar reprimir
+perlado perlino nacarado
+rasgon desgarron
+claramente facilmente ligeramente livianamente
+raja abertura hendidura rasgadura
+debilmente flaccidamente
+remoción eliminación
+nublar enturbiar
+niveo blanconieve
+apaticamente languidamente desganadamente indiferentemente
+afilar aguzar amolar
+afilar aguzar amolar agudizar
+noblemente elevadamente eminentemente ascendentemente majestuosamente
+blancuzco blanquecino blanquinoso
+afilar aguzar amolar agudizar intensificar
+escisión abscisión
+extracción abstracción
+afilar aguzar
+afilar ahusar agudizar
+albo albar blanco
+trilla trilladura
+ablación excisión exeresis extirpación
+tristemente lugubremente
+bajar engravecer
+aclimatar ambientar
+vivo intenso
+lascivamente lujuriosamente libidinosamente
+altamente pomposamente grandilocuentemente
+noblemente elevadamente galantemente orgullosamente majestuosamente
+fundir mezclar combinar conjugar fusionar
+rojo rufo rubeo rubro encarnado rubicundo sonrojado ruborizado
+vaciado evacuación
+mezclar confundirse
+desague drenaje
+anadir incorporar
+bicolor bicromo dicromatico
+aclarado enjuague
+pobremente escasamente frugalmente sobriamente economicamente deficientemente
+mezclar combinar
+alear aliar
+fundirse licuarse
+censura castración expurgación
+censura supresión
+derruirse desmoronar derrumbarse desmigajarse
+disgregar desintegrar
+vilmente bajamente malamente suciamente miserablemente desdichadamente desgraciadamente
+partija división partición subdivisión segmentación fragmentación
+pensativamente reflexivamente meditativamente melancolicamente
+monocromo monocromatico
+abigarrado multicolor
+pudrirse deteriorarse descomponerse desintegrarse
+revisión modificación
+memorablemente inolvidablemente
+trasfiguración transfiguración
+imantar magnetizar
+ominosamente siniestramente amenazantemente amenazadoramente
+falsamente perversamente mentirosamente
+verazmente ciertamente sinceramente verdaderamente
+policromo policromatico
+forestación repoblación reforestación
+servilmente humildemente
+refinar complicar
+tricolor tricromatico
+vivo vistoso
+minuciosamente coyunturalmente circunstancialmente
+vivo brillante
+temple mitigación suavización atemperación
+mal dano destrozo perjuicio
+rico subido intenso
+duramente acidamente agriamente hoscamente cenudamente oscuramente severamente tristemente austeramente rigurosamente cambiantemente tenebrosamente temperamentalmente
+duramente acidamente agriamente hoscamente cenudamente morosamente oscuramente severamente tristemente austeramente rigurosamente tenebrosamente temperamentalmente
+reconstituir reestructurar
+coordinar organizar
+contorsión deformación
+mundanamente prosaicamente
+destenido descolorido
+criminalmente amenazadoramente
+unir trabar endentar engranar entrelazar
+flexion inflexion encorvadura encorvamiento
+concentrar centralizar
+etiolado decolorado
+elongación alargamiento
+corazonada encorvadura encorvamiento
+aprestar disponer preparar acondicionar
+plegado plegadura doblamiento
+hoyo mella muesca
+bonito agradable estupendo esplendido
+chillon vistoso llamativo
+interesante polifacetico
+armar montar
+soso anodino incoloro
+equipar aparejar enjarciar
+formar preparar
+juntos empatados
+claro palido
+habito practica costumbre
+cisalpino ultramontano
+tramontano transmontano
+transalpino ultramontano
+modernizar desarrollar
+nutritivamente nutricionalmente
+praxis practica
+civilizar modernizar desenvolupar
+privatizar desnacionalizar
+objetivamente subjetivamente
+servilmente sumisamente obsequiosamente
+barbara barbaro salvaje incivilizado
+canibalismo antropofagia
+notablemente inoportunamente
+ahijar adoptar
+uso habito usanza costumbre
+arduamente penosamente pesadamente onerosamente agotadoramente
+clasico helenico grecorromano
+poblar afincar asentar dirimir trasladarse
+colonizar establecerse
+habito rutina habitud costumbre
+moderno contemporaneo
+grandemente lujosamente suntuosamente magnificamente
+habito costumbre
+poblar afincar asentar colonizar
+secreto confidencial
+afincarse enraizarse establecerse
+raramente extranamente siniestramente excentricamente estrafalariamente
+via vida senda camino trayectoria
+repoblarse reasentarse
+hadiz sunna sunnah
+cicateramente esmeradamente laboriosamente minuciosamente concienzudamente escrupulosamente quisquillosamente
+calmarse estabilizar tranquilizarse
+igualar nivelar
+empatar igualar compensar
+atiesar agarrotar endurecer
+abrazo apreton achuchon
+aseado limpio pulcro ordenado
+impecable inmaculado
+atufo enojo enfado agrazon molesto carlanca fastidio vejación
+atiesar agarrotarse
+endurecer constrenir restringir
+explotación victimización
+pedantemente academicamente
+puro pristino virginal
+aflojar relajarse
+sucio inmundo
+soltar aflojar desatar relajar desapretar
+agudamente gravemente filosamente afiladamente incisivamente entusiastamente
+acoso hostigamiento
+perceptivamente perceptualmente
+abuso insultos maltrato
+tensar ajustar estirar
+atar tensar ajustar apretar estirar
+tensar afirmar atiesar estirar
+tensar tesarse atesarse atirantarse
+sucio mugriento
+detransitivizar intransitivizar destransitivizar
+opresión subjugación
+aflojar remitir
+dominantemente determinantemente
+aflojar soltarse
+sucio guarro inmundo asqueroso repugnante
+pasar marchar esfumarse desaparecer desvanecerse
+beneficamente benevolamente filantropicamente
+sordido miserable
+secarse marchitarse
+asomar aflorar parecer aparecer comparecer
+gradualmente deslavazadamente desordenadamente
+lodoso turbio barroso fangoso
+manifiesta manifestarse
+placidamente ecuanimemente
+salir surgir aparecer
+malamente tristemente lamentablemente
+garrucha strapado
+atrocidad inhumanidad
+verde obsceno escabroso
+barbarie salvajada barbaridad brutalidad ensanamiento
+profano blasfemo
+pateticamente lastimeramente lastimosamente lamentablemente
+ultraje atrocidad
+fastidio suplicio tormento
+verde grosero lascivo obsceno vicioso luxurioso libidinoso
+simplemente tristemente quejumbrosamente
+aparecer comparecer
+malhablado deslenguado
+salaz lascivo obsceno indecente
+burla vacile
+salir aflorar aparecer estrenarse
+resurgir reaparecer
+macartismo macarthismo
+salir surgir emerger aparecer
+toxicamente viciosamente venenosamente
+osadamente tenazmente valientemente
+radiactivo radioactivo
+diversión recreación esparcimiento entretenimiento
+disiparse esfumarse desaparecer desvancerse
+torpemente pesadamente groseramente laboriosamente
+chasquido explosión
+largarse esfumarse desaparecer escabullirse
+broma burla chiste vacilada
+sucio impuro
+edición festejo festividad celebración
+baile danza
+dablemente factiblemente
+tercamente porfiadamente practicamente testarudamente pragmaticamente
+diversión entretención entretenimiento
+bajar cortar rebajar reducir recortar
+broma escapada travesura
+lucido limpido perspicuo comprensible
+agudamente bruscamente filosamente abruptamente afiladamente repentinamente estrepitosamente precipitadamente
+escapismo evasionismo
+predeciblemente previsiblemente
+claro inconfundible
+alegria holgorio jolgorio diversión divertimento
+juego apuesta
+confuso impreciso
+sagazmente profeticamente
+rebajar reducir tasajear
+podar diluir dispersar
+reducir adelgazar enflaquecer
+ambiguo confuso desconcertante
+adelgazar enflaquecer
+vago ambiguo impreciso indefinido
+broma jocosidad
+espesarse densificarse
+espesar coagular engrosar condensar engruesar densificar
+bellamente lindamente bonitamente hermosamente ingeniosamente
+claro transparente
+seriamente remilgadamente
+hobby afición interes pasatiempo distracción entretenimiento
+cuajar espesar coagular condensar densificarse
+claro lucido diafano limpido cristalino transparente
+rudamente crudamente groseramente primitivamente rudimentariamente
+mermar declinar disminuir
+originalmente originariamente
+caer hundirse descender
+duramente elusivamente esquivamente problematicamente desconcertantemente
+hialino vidrioso
+aumentar intensificar
+enormemente desproporcionadamente
+diafano limpido radiante
+translucida semitransparente
+caer bajar descender
+hobby afición pasatiempo
+caerse tambalearse
+subir escalar
+promiscuamente desconsideradamente indiscriminadamente
+gimnasia gimnastica
+helado esmerilado
+acrobacia volteretas
+amplificar magnificar
+milagrosamente providencialmente
+arco puente backbend
+morir fallar romper pararse perecer averiarse estropearse
+blanco lechoso
+ceder sucumbir
+desplegar desenrollar
+confuso aturdido confundido
+enrollar envolver
+arrollar enrollar
+confuso atontado despistado
+pino vertical
+ramificarse diversificar
+grogui atontado aturdido
+raramente chuscamente curiosamente extranamente inusualmente chistosamente graciosamente insolitamente desacostumbradamente
+impecablemente incuestionablemente
+compasivo indulgente misericordioso
+severo despiadado
+activar acelerar agilizar aligerar apresurar
+romanticamente quijotescamente
+suave apacible templado
+jugosamente traviesamente
+ralentizar desacelerar
+inclemente tormentoso tempestuoso
+desigualmente andrajosamente descuidadamente
+sagaz astuta perspicaz
+ingenioso espabilado
+cabriola somerset voltereta
+tonto idiota cretino imbecil estupido
+bobo tonto estupido ridiculo
+frenar aminorar ralentizar desacelerar
+pensativamente reflexivamente melancolicamente
+briosamente frescamente energicamente refrescantemente
+contener refrenar
+corto lento tonto torpe obtuso pasmado estupido
+frenar aflojar aminorar retardar
+frenar atrasar demorar retardar desacelerar
+atascar embotar obstruir
+lerdo idiota estupido
+aflojar moderar remitir soltarse
+mermar menguar reducir decrecer disminuir
+rebajar disminuir menospreciar
+evaporar gasificar vaporizar
+lejano remoto allunyat distante
+coagular congelar cuajarse
+chapuzon zambullida
+largamente tenazmente
+lejano remoto distante
+buceo clavado inmersión
+pasarse cuajarse
+lejano remoto alejado distante
+panzada panzazo plancha planchazo
+completamente indudablemente
+licuar liquidar
+cercano proximo
+bellacamente bellacamented deshonestamente
+fundir derretir deshacerse
+buceo bucear submarinismo
+ampiamente ampliamente espaciosamente magnificamente
+adyacente colindante
+surf surfing
+vecino cercana proximo
+desastrosamente catastroficamente
+cruelmente sadicamente despiadamente inhumanamente implacablemente
+boxeo pugilismo punetazos
+sardonicamente sarcasticamente
+remoto extenso
+impactantemente vergonzosamente escandalosamente impresionantemente
+diluir disolver fundirse desleirse derretirse deshacerse
+mordazmente injuriosamente incansablemente
+lucha combate
+diluir deshacer disolver
+bobsled bobsleigh
+anexo contiguo adyacente inmediato colindante yuxtapuesto
+lucha agarre
+cortar disolver
+ambiental circundante
+seductoramente tentadoramente encantadoramente
+validar convalidar
+proximo venidero inmediato inminente
+anular viciar invalidar
+vaciar desalojar descargar desocupar
+drenar desaguar desembocar
+skate monopatin monopatinaje skateboarding
+contigua inmediato
+drenar purgar
+evacuar desocupar
+envolvente circundante
+sensualmente bochornosamente
+lejano remota alejado distante
+separadamente independientemente
+intimo cercano
+drenar vaciar desaguar desembocar
+lidia toreo tauromaquia
+ladinamente tortuosamente
+caza caceria monteria
+cercano querido
+estremecidamente estremecedoramente
+vestido cubierto
+banar cubrir
+vestido ataviado
+completar complementar
+buenamente habilmente expertamente consejeramente
+imbuir remojar
+turno entrada
+servilmente sumisamente
+desnudo descubierto
+amargar agriarse asperear elaborar agrazarse fermentar avinagrarse
+descuidadamente desprolijamente
+achuchar apresurar
+expuesto destapado desabrigado
+apurar acelerar apresurarse
+atrasar demorar
+altaneramente sarcasticamente
+luego arrogantemente
+desnudo desvestido
+claro nitido despejado
+demorar detener diferir retrasar
+solamente aisladamente solitariamente
+callar calmar acallar silenciar
+sordido escualido sordidamente
+brumoso nebuloso neblinoso
+bolos boliche bowling
+nublado cubierto
+dominar inhibir contener reprimir conquistar
+gris pesado plomizo taciturno
+bowls boliche
+bocci bochas
+escasamente desnudamente
+costero acostado
+achatar allanar aplanar nivelar
+suciamente asquerosamente
+ajustar alinear arreglar
+enderezar reajustar realinear
+confuso inconexo desordenado
+luxar dislocar
+legalmente estatutariamente reglamentariamente
+alinear coordinar
+integrar incorporar
+liso intacto
+agregado aglomerado
+total conjunto
+tejo chita quoits herradura
+directamente immediatamente
+normalizar estandarizar estandardizar
+distribuidor distributivo
+destinable distribuible
+abajo debajo
+difusor difusivo dispersor dispersivo divulgativo
+futbol balompie
+orientar reorientar
+rigidamente severamente ajustadamente apretadamente estrictamente rigurosamente restrictivamente
+agostarse marchitarse
+decaer desfallecer
+publicado promulgado
+anular invalidar neutralizar
+diezmar anihilar eliminar aniquilar erradicar
+rugbi rugby
+apuradamente sumariamente
+decimar diezmar
+anular destruir
+beisbol baseball
+eliminar extinguir deshacerse desembarazarse
+remover obliterar
+ricamente dulcemente gustosamente sabrosamente abemoladamente angelicalmente
+combinador combinatorio
+combinable combinatorio
+discretamente diplomaticamente
+afilar afinar perfeccionar
+inflamable combustible
+docilmente mansamente
+pulir arreglar completar redondear
+pulir afinar refinar pulimentar perfeccionar
+ignifugo incombustible
+ignifugo refractario incombustible
+detonador explosiva
+detonador explosivo
+encendido iluminado
+destilar sublimar purificar
+ardiendo ardiente encendido
+purgar depurar limpiar purificar
+purificar santificar
+amplio comodo practico espacioso
+rabiosamente enojadosamente impetuosamente iracundosamente
+amplio grande espacioso
+deformar distorsionar
+corrida impulso
+comodo confortable
+encogerse contraerse
+prejuiciar condicionar
+acogedor hogareno
+diluido delgadamente
+viciar macular manchar arruinar desflorar estropear deteriorar
+espeso gruesamente apelmazadamente
+futbol pambol balompie
+regate gambeta dribling
+apagar aplastar extinguir
+molesto doloroso
+desdichado desgraciado
+matar carnear masacrar exterminar
+comodo desahogado
+borrar liquidar
+handbol handball balonmano
+tenazmente delicadamente irritablemente
+preternaturalmente trascendentalmente transcendentalmente
+fugazmente efimeramente pasajeramente transitoriamente
+voley voleibol balonvolea volleyball
+mecanizar motorizar
+inquietante preocupante
+sistemar sistematizar
+basket baloncesto basketball basquetbol
+resumir asimilar
+proporcionado correspondiente
+armonizar concordar congeniar
+armonizar congeniar reconciliar compatibilizar
+relativo proporcional
+acordar acomodar conciliar reconciliar
+armonizar proporcionar
+dobles doubles
+acabar concluir terminar completar finalizar
+evidentemente descaradamente desvergonzadamente
+coronar completar finalizar redondear
+raramente desmesuradamente excepcionalmente infrecuentemente extraordinariamente
+rematar terminar
+escondite escondidas
+reciamente fuertemente solidamente robustamente inflexiblemente intransigentemente
+rayuela infernaculo
+taba cantillos matatenas
+completar redondear
+coronar rematar
+desaforadamente incontroladamente descontroladamente
+potro pidola
+ejecutar realizar implementar
+ballas canica
+popular demotico
+arteramente ladinamente solapadamente disimuladamente
+comun estandar corriente
+raro inusual singular
+diluir adulterar
+indebidamente desproporcionadamente
+especial particular excepcional
+raro involuntario
+orear airear divulgar ventilar
+comun usual normal habitual
+usual habitual acostumbrada
+alabar exaltar
+cronica habitual inveterado empedernido
+medir mensurar cuantificar
+usual habitual
+bacara bacarra
+inusual insolito excepcional extraordinario
+blackjack veintiuna
+distinto diferente
+titrar valorar
+ensuciar contaminar
+macular manchar emporcar ensuciar contaminar polucionar
+ensuciar adulterar contaminar polucionar
+vicariamente indirectamente
+grupal comunal comunitario
+unico individual
+degradar envilecer
+devaluar desvalorizar
+vorazmente codiciosamente sanguinariamente
+devaluar depreciar desvalorizar
+bezique pinocle penuchle
+gravemente pesadamente
+poker poquer
+paciencia solitario
+largamente ampliamente extensamente
+aislar separar segregar
+recluirse retirarse
+obstinadamente deliberadamente voluntariamente
+cotilla chismoso
+chismoso hablador charlatan hablantin hablanchin parlanchin
+anglohablante angloparlante
+inquietantemente preocupantemente perturbadoramente
+abierto sociable comunicativo extrovertido
+ascender aumentar fomentar promover anticipar
+saturar impregnar
+banar calar empapar
+impecablemente irreprochablemente
+justamente lindamente vistosamente atractivamente
+franco abierto directo
+urbanizar industrializar
+corruptamente corrompidamente
+defectuosamente imperfectamente
+sordidamente desaseadamente desalinadamente
+tiro carambola
+floridamente exuberantemente extravagantemente
+callado reservado
+molestamente persistentemente
+impasible inexpresivo
+callado silencioso
+inaguralmente inauguralmente
+especialmente particularmente excepcionalmente
+abonar fertilizar
+chaquete backgammon
+mansamente suavemente
+denso apretado
+excitar estimular
+arenoso friable
+sumamente agudamente buenamente genialmente grandemente ordenadamente ingeniosamente entusiastamente
+velicar pellizcar
+fecundar fertilizar
+inigualable incomparable
+keno bingo
+aclarar dilucidar clarificar
+inigualable inmejorable insuperable incomparable
+pachisi parchesi parchisi
+fatigar fragilizar
+electrizar electrificar
+solos unico inigualado incomparable
+mediocremente insignificantemente
+bondadoso comprensivo
+apuesta partida
+exacta perfecta
+petrificar lapidificar
+marcar senalar
+loto loteria
+antagonico conflictivo
+hoscamente cenudamente pesadamente amenazantemente amenazadoramente
+porra apuesta
+irritantemente provocativamente
+craps dados
+miscible mezclable combinable
+recto derecho
+inmezclable incombinable
+juerga festejo jolgorio regocijo festividad
+apropiado competente
+jarana chacota hijinks bullicio
+juerga embullo alborozo algazara holgorio jolgorio
+coincidiendo paralelamente simultaneamente coincidentemente concomitantemente
+eficaz eficiente
+curda turca tranca castana melopea parranda borrachera cuchipanda francachela
+marcar abanderar
+orgia bacanal borrasca libertinaje
+visceralmente intuitivamente
+curtir oscurecer
+vano inepto inutil incapaz ineficaz
+ineficaz ineficiente infructuoso
+retozo travesura
+incapacitar imposibilitar
+brinco cabriola
+flirt camelo pololo devaneo flirteo ligoteo chicoleo coqueteo escarceo galanteo remoquete requiebro coqueteria
+combativo discutidor
+bufonadas tonterias
+capacitar habilitar posibilitar
+dotar equipar
+mitigar tamponar neutralizar
+bufonada charlotada arlequinada
+acomodar mimetizar minimizar
+pelea payasadas
+inmunologia inmunologicamente
+burla guasa
+destacar resaltar
+irreparablemente irremediablemente
+pega tiro brega zumba chasco chueca tartago trastada jugarreta
+protestativo protestatario
+sufrido resignado
+compresible comprimible
+burla novatada
+entero integro
+humorada payasada inocentada
+alisar tratar procesar
+broma cumplido
+pleno total entero completo
+seducción distracción
+sinergicamente interactivamente
+entero intacto integro
+posteriormente subterraneamente
+entero integro completo
+azufrar sulfatar
+divisorio divisional
+cuansa kwanzaa
+laxar aflojar aliviar mitigar aligerar facilitar
+implicado involucrado
+mistificar desconcertar
+gala fiesta
+explicar esclarecer desmitificar
+dedicado entregado
+espumar espumajear
+devoto dedicado
+hervir borbotear
+azucarar confitar endulzar suavizar edulcorar
+molestar interrumpir
+muestra exhibición espectaculo
+perturbar interrumpir
+cabare cabaret
+entreacto interludio intermezzo
+puro absoluto evidente redomado
+gala alarde muestra ostentación
+exhibición exposición
+destorbar enturbiar
+logrado cumplido consumado realizado completado
+verdear verdecer enverdecer reverdecer
+entrega demostración presentación demonstración
+repudio desprestigio desacreditación
+obtener recibir adquirir encontrar
+total absoluto completo perfecto
+rodeo jaripeo
+cuidadoso minucioso
+total absoluto incondicional
+deporte atletismo
+descabal inacabado incompleto
+roto incompleto
+asumir adoptar adquirir
+vago impreciso incompleto
+global extenso completo
+amplio global general completo
+cerrar clausurar
+global mundial ecumenico universal
+compost descomponer
+amplio extenso
+claque zapateado
+baile ballet
+salir dictar surgir emerger aparecer
+parcial incompleto
+serena sosegado
+sereno calmado sosegado tranquilo
+tranquilo imperturbable
+sereno tranquilo equilibrado
+fresco flaccido tranquilo imperturbable
+imperterrito imperturbable
+incomodo avergonzado
+desalar desalinizar
+quitar llevarse
+intimidado desconcertado
+agitado perturbado
+externar objetificar exteriorizar
+afligido consternado
+entendible inteligible comprensible
+penetrable profundizable
+acribar acribillar
+tarantela tarantella
+incomprensible inconmensurable
+oscuro enigmatico
+oscuro ininteligible incomprensible
+fox foxtrot
+tesar atesar tensar
+aflojar flaquear destensar remolonear
+minue minuet
+mezclar revolver
+convexa abombado abultado
+biconvexo lenticular
+racimado arracimado
+denso espeso compacto condensado concentrado
+poblar afincar asentarse
+incoar llevar iniciar conducir originar
+romper penetrar atravesar traspasar
+repartido distribuido
+abrir iniciar desarrollar
+abrirse estrenar iniciarse desarrollarse
+ampliar extender ensanchar
+disperso esparcido extendido
+partido dividido repartido compartido segmentado fraccionado fragmentado
+esparcido extendido
+castrar mutilar debilitar emascular
+disperso desperdigado
+separado espaciado
+ralo claro escasa disperso
+deslavar debilitar desgastar deslavazar
+segregar suspender
+concentrico homocentrico
+crecer cultivar elaborar desarrollarse
+afectado inquieto involucrado
+enlodar embarrar enlodazar enturbiar
+obseso obsesionado
+inquieto solicito preocupado
+indiferente despreocupado
+hastiado indiferente
+elaborar desarrollar evolucionar
+brotar emanar
+imparcial desapasionado desinteresado
+canto canción
+abollar golpear
+concisa preciso sucinto laconico
+aforistico epigramatico
+conciso sucinto
+conciso sucinta sumario
+seca corto conciso directo sucinto laconica
+esfumarse desvanecerse
+volver regresar retornar reincorporar
+salir brotar
+vivo conciso laconico sentencioso
+juego actuación dramatización interpretación representación
+mutilar asesinar
+prolijo fastidioso
+actuación interpretación representación
+aclarar despejar clarificar
+prolijo verboso
+burla parodia imitación
+redundante pleonastico tautologico
+alzar animar elevar levantar
+mimica pantomima
+cambiar abandonar transferir
+decisivo conclusivo concluyente
+decisivo definitivo
+actuación interpretación
+inacabado incompleto inconcluso
+indefinido indeterminado
+pasapasa escamoteo prestidigitación
+trastorno perturbación
+eternizar immortalizar inmortalizar
+agradable dispuesto
+alteración dislocación
+concorde conforme homologo consonante coincidente concurrente convergente
+consensual consensuado
+sorpresa surprisal
+bulla jaleo follon gresca trisca revuelo tumulto alboroto algazara batahola zaragata bochinche escandalo tracamundana
+furor arrebato escandalo
+caos estrago alboroto disturbio vandalismo
+refriega escaramuza
+alterar perturbar trastornar interrumpir desorganizar
+follon voceria alboroto barbulla batahola griterio zambeque zaragata agitación algarabia gregueria trastorno zalagarda excitación
+divisivo faccioso sedicioso
+tumulto arranque arrebato estallido explosión
+encogido contraido
+dilatado expandido
+subir aumentar
+bulla jaleo ruido trajin ajetreo revuelo trafago alboroto bullicio agitación movimiento tejemaneje torbellino
+trasladar transferir transbordar transportar
+prisa impetu tropel urgencia apresuración precipitación
+eventual incierto aleatorio contingente
+dependiente restringido
+eventual temporal tentativo provisional transitorio
+forzado impuesto
+conductor conductiva
+avanzar anticipar
+limitado reducido confinado
+agitar sacudir
+repleto atestado rebosante abarrotado
+apinado amontonado
+lleno repleto
+fallar acabarse agotarse
+acogedor amistoso sociable
+identico superponible
+apropiado armonioso
+disparate incongruo incongruente
+incongruo discrepante incoherente incongruente inconsecuente
+inapropiado incompatible
+ironic ironico
+jaleo juerga revuelo alboroto bullicio animación
+golpe tirada
+vecino lindero contiguo adyacente inmediato limitrofe colindante
+contiguo colindante
+ligado enlazado vinculado
+directo derechazo
+desconexo desprendido
+aislado apartado
+saque servir servicio
+separado desligado desconectado
+desechar desguazar
+indomito indomable
+invencible insuperable
+dejar alejar quitar
+quitar eliminar
+dorso espalda
+dedicado entregado consagrado
+difundir propagar
+violado profanado
+chilena tijereta
+reformista progresista
+sacar despejar expectorar
+destajo trabajo
+operación procedimiento
+servicio prestación
+conflictivo contradictorio
+desigual irregular
+lustrado pulimento
+obvio evidente
+gran grande destacado importante prominente
+doblegar subordinar
+atroz craso grave tremendo flagrante abominable escandaloso
+glorificar transfigurar espiritualizar
+saliente conspicuo destacado prominente espectacular sorprendente
+discreto invisible disimulado desapercibido
+discernible distinguible
+empleo empresa trabajo ocupación profesión
+reblandecer flexibilizar
+vocación profesión
+especialidad especialización
+fiel leal firme incondicional inquebrantable
+empleo trabajo ocupación
+falso desleal
+mudable volatil voluble veleidoso inconstante
+cargo deber tarea trabajo
+ozonar ozonizar
+reconstructor rehabilitador
+designación nombramiento
+demoledor destructor devastador destructivo
+cargo lugar puesto oficina posición
+demoledor devastador fulminante aniquilador
+devastador catastrofico
+erosivo caustico corrosivo
+danino negativo demolidor devastador destructivo
+captar aferrar entender aprehender comprender
+asolador demoledor destructor devastador destructivo
+degradante desmoralizador
+derrochador despilfarrador
+contento satisfecho
+coger entender comprender
+ufano suficiente autosatisfecho
+complacido satisfecho
+ufano creido engreido vanidoso petulante
+obispado episcopado
+entender comprender
+capelo cardenalato
+rebelde desafecto
+disgustado contrariado descontento insatisfecho
+entender figurarse comprender representarse
+discutible contestable cuestionable
+tocar entender comprender
+discutible disputable
+indiscutible incontestable
+digerir meditar asimilar
+ver entender comprender
+demostrable incontrovertible
+irrebatible irrefutable
+comite curaduria
+irrebatible incontestable
+insistente repetitivo
+perenne repetido recurrente
+saber admitir reconocer
+incesante persistente
+colegir deducir inferir entender comprender
+irregular intermitente
+entender traducir comprender interpretar
+entender empatizar
+irregular impredecible
+aislado disperso diseminado
+saber conocer
+continuo incesante permanente ininterrumpido
+saber conocer entender comprender
+maestria maestrazgo
+continuo perpetuo constante incesante
+ignorar desconocer
+continuo constante
+seguido consecutivo
+continuo sostenido ininterrumpido
+saber sentir experimentar
+gustar probar degustar
+dominar controlar
+adquirir aprender instruirse
+olvidar desaprender
+oir ver enterar aprender averiguar descubrir
+poseido obsesionado
+aprender enterarse
+pescar atrapar
+aprender estudiar examinar
+atraer ocupar absorber
+incontenible irreprimible incontrolable
+agotar consumir
+desenfrenado descontrolado
+aislarse empaparse absorberse abstraerse sumergirse embelesarse enfrascarse zambullirse concentrarse ensimismarse
+incontrolado descontrolado
+polemico controversial controvertida
+abrazar adoptar
+defendible discutible
+digerir empapar absorber asimilar
+discutido disputado cuestionado
+entrenarse prepararse
+indiscutible incontestable incuestionable
+aceptado indiscutible
+capacitar reentrenar
+convenido estipulado
+educar formar entrenar preparar adiestrar amaestrar capacitar industriar
+discutidor argumentativo
+litigante litigioso polemista discutidor contencioso
+aprender memorizar
+habil practico manejable
+idoneo favorable
+adoctrinar indoctrinar
+molesto incomodo inadecuado inconveniente
+fastidioso inoportuno problematico inconveniente
+empollar estudiar
+habitual acostumbrado consuetudinario
+ejercitar practicar
+estirado remilgado
+oficio profesión
+entrenar machacar reiterar
+inbuir inculcar instilar
+estudiar examinar
+disidente inconformista
+cursar estudiar
+evocar acordar recordar rememorar
+carca carroza
+raro extrano excentrico estrafalario estrambotico extravagante
+masoneria albanileria
+mente acordarse
+atrevido original estrafalario extravagante
+pensar recordar
+ceramica alfareria
+atomica nuclear
+clasico tradicional convencional
+rememorar conmemorar
+grabar commemorar conmemorar inmortalizar
+juntado confluente
+enfocado focalizado
+dejar olvidar
+arboriforme dendriforme arborescente
+abandonar renunciar
+dejar olvidar abandonar
+espeso tupido
+dejar desertar abandonar desamparar desasistir
+cifra codificación esteganografia
+creible plausible
+cocido cocinado
+omitir excluir descontar exceptuar
+cifrado ciframiento codificación encriptación
+negligir descuidar desatender
+saltar circunvalar
+atender fijarse
+hervido estofado escalfado
+ignorar negligir descuidar desatender
+descifrado decodificación descodificación desencriptación
+desairar desestimar
+carpinteria ebanisteria
+pirotecnia pirotecnica
+errar fallir resbalar equivocar confundirse
+colarse equivocarse
+errar confundir
+sastreria confección
+contaduria contabilidad contabilización
+datar fechar
+teneduria contaduria
+confundir equivocar malentender malinterpretar
+enredar mezclar confundir embarullar desconcertar
+mezclar confundir enturbiar desdibujar entenebrecer
+faena labor trabajo
+aclarar explicar dilucidar clarificar esclarecer cristalizar
+viciado corrompido envilecido
+venal sobornable corruptible
+yugo hueso ajetreo trafago donkeywork
+inmoral perverso depravado pervertido
+afan desvelo esfuerzo dedicación
+tirar aturdir confundir desorientar
+sucio sordido
+careo lucha acareamiento confrontación
+irritar asombrar molestar confundir incomodar sorprender desconcertar
+ver entender construir interpretar
+intacto incorrompido
+interactivo sinergetico
+antagonico incompatible
+problema dificultad
+antiflogistico antiinflamatoria
+importante considerable
+lio tsuris embrollo
+sensible apreciable considerable
+leer tomar asumir entender
+grande importante considerable
+ejercicio entrenamiento
+substancial significante
+leer leerse
+real sustancial
+hueco irreal anodina insustancial insubstancial
+aerobic aerobicos
+elegir nombrar
+culturismo musculación fisicoculturismo
+leer descifrar
+leer leerse declamar
+fisico tocable tangible sustancial
+leer interpretar
+leer examinar explorar recuperar
+intangible insustancial
+leer hojear
+editar corregir
+revisar corregir
+creer pensar meditar discurrir reflexionar
+flexion plancha abdominal
+barbilla dominada
+corporeo material
+rumiar cavilar meditar ponderar especular considerar reflexionar
+encarnado corporativo personificado
+incorporeo inmaterial
+espiritual inmaterial
+justo acertado correcto
+creer opinar pensar suponer imaginar
+exacta clavado precisa perfecto
+asumir suponer adquirir presumir
+falso equivocado incorrecto
+erroneo inexacto defectuoso
+empirismo curanderismo
+falso equivocado
+dedicación diligencia
+acertado correcto
+suponer imaginar teorizar especular conjeturar hipotetizar
+erroneo equivocado
+indagación investigación
+desandar construir rememorar reconstruir
+inferir razonar concluir
+conteo cuenta computo numeración enumeración
+solver deducir resolver solucionar
+corregible enmendable
+mejorable perfeccionable
+redimible reformable
+comprender resolverse
+indomable incontrolable
+examen control analisis escrutinio inspección examinación investigación
+atinar inferir suponer adivinar conjeturar
+contestar responder
+examen prueba
+provincial provinciano
+deducir derivar inferir provenir descontar desgravar
+basar fundar implantar instaurar instituir sustentar establecer fundamentar
+deducir calcular computar averiguar codificar
+insular cuadrado pueblerino
+diminuto minusculo
+estrenido constipada
+estrenido constipado
+tratar manejar
+atento delicado considerado
+amable atento considerado
+inconsiderado desconsiderado
+desatento descuidado despreocupado
+cortes cordial
+galante caballero
+factorizar contabilizar
+seco brusca cortante
+sumar agregar adicionar
+canallesco desvergonzado
+quitar restar deducir extraer sustraer descontar desgravar substraer
+cortes educado
+descortes maleducado
+rudo descortes malcriado maleducado
+dividir fraccionar
+civico cortes educado correcto cumplido
+extrapolar interpolar
+grosero incivil descortes maleducado
+rectoscopia proctoscopia
+analizar psicoanalizar
+keratoscopy queratoscopia
+creativo ingenioso inventivo imaginativo
+analizar descomponer
+exploración visualización
+analizar estudiar examinar explorar inspeccionar
+creible verosimil
+probable plausible verosimil
+asombroso sorprendente
+increible fantastico improbable inverosimil
+dosar medir mesurar
+grunon reparon capcioso criticon refunfunon
+alcalimetria alcalometria
+buscar indagar explorar inquirir averiguar investigar
+buscar rebuscar conseguir investigar
+espectrografia espectrometria espectroscopia
+diferenciar discriminar
+sagaz entendido
+deslindar discernir distinguir diferenciar
+grave critico alarmante
+grave serio severo terrible tremendo peligroso
+grave desesperado
+individuar individualizar
+marcar destacar distinguir diferenciar
+nombrar denominar describir descubrir distinguir identificar
+vigilancia seguimiento
+cotejar comparar
+censo padron nosecount empadronamiento
+comparar equiparar
+ordenar separar clasificar
+cura ayuda cuidado atención
+crucial importante
+ap aps
+clave critico decisivo alarmante fundamental
+impresión clasificar encasillar estereotipo esteriotipar
+basico central crucial esencial elemental primordial fundamental
+definido materializado
+aislar delimitar
+mezclar amontonar
+cubico tridimensional
+puntuar calificar
+tasar graduar ordenar valorar clasificar
+cura terapia tratamiento
+lineal unidimensional
+lineal linear
+plano bidimensional
+llano plano
+superar aventajar
+achatado allanado aplanado
+tasar valorar apreciar valorizar
+cura terapia terapeutica tratamiento
+cuadridimensional cuatridimensional
+contrastar contraponer
+picado rebanado triturado
+repasar revisar comprobar
+perforado agujereado
+revisar comprobar
+ver asegurar comprobar controlar
+galvanismo electroterapia
+insolación helioterapia
+autenticar autentificar
+comprobar verificar
+probar mostrar revelar comprobar demostrar implantar instaurar instituir presentar establecer evidenciar
+inquisitivo interrogativo
+fisgon curioso husmeador entremetido entrometido
+hundir desmentir
+poner nombrar construir instituir establecer
+probar demostrar
+comprobar confirmar constatar ratificar reafirmar revalidar corroborar sustanciar
+adenoidectomia adenoamigdalectomia
+actual vigente
+adrenalectomia suprarenalectomy
+ablación amputación
+real actual
+rebatir refutar contradecir
+falsar falsificar
+sufrir apechar digerir tolerar aguantar soportar consentir sobrellevar
+cauterio cauterización
+aceptar acceptar tragarse
+permitir consentir
+viejo antiguo obsoleto anticuado desfasado
+animarse sobrellevar
+maldito maldecido
+legrado raspado curetaje
+puto maldito
+juzgar opinar pensar evaluar
+bendito bendecido
+venturoso afortunado
+equivocarse malinterpretar
+cirugia operación intervención
+sobrestimar sobreestimar
+unico encargo personalizado
+echar tasar estimar calcular
+aprobar homologar
+ritidectomia ritidoplastia
+rechazar desaprobar
+coger optar tomar triar elegir escoger decantar seleccionar
+colar cribar
+alterno oscilante
+elegir escoger
+citar sacar extraer extractar
+isociclico homociclico
+histerotomia histerostomia
+cribar tamizar
+asignar designar destinar diferenciar especificar
+dedicarse consagrarse
+destacar detallar
+programar planificar
+perenne perennifolio
+optar triar elegir escoger decantar preferir seleccionar
+danado derruido malparado maltrecho estropeado deteriorado
+torcido abollado
+alterar enfocar inclinar prejuiciar
+debilitado disminuido
+indemne intacto
+datable fechable
+medir tasar aforar valuar estimar evaluar valorar apreciar valorizar
+evaluar valorar
+homologar normalizar
+tipificar regularizar estandarizar estandardizar
+tasar reevaluar
+creer confiar considerar
+basto vulgar ordinario
+lobotomia leucotomia
+decisivo determinante
+descreer desacreditar desprestigiar
+decisivo influyente determinante
+fatal fatidico ineludible inevitable irrevocable irremediable
+evitar eliminar rechazar descartar
+indeciso irresoluto
+decidido resuelto
+inseguro ambivalente
+orquiectomia orquidectomia
+desacreditar desautorizar
+anunciado proclamado
+intuir recelar desconfiar
+fiar contar fiarse confiar
+repensar replantearse
+suponer conjeturar
+fijo serio formal sobrio estable estatico sedentario
+creer opinar pensar considerar
+delicado indecoroso
+deducible deductible
+estimar considerar
+ver estimar considerar
+abisal abismal insondable
+rectoplastia proctoplastia
+abisal abismal
+preferir auspiciar favorecer
+capadura castración emasculación
+reificar cosificar
+idealizar glamorizar romantizar
+deificar endiosar
+deificar idolatrar glorificar
+mirar juzgar estimar reputar observar considerar
+estimar reputar valorar apreciar respetar
+justicia judicatura
+justicia judicatura administración
+subestimar infravalorar menospreciar
+postrado subyugado
+ensayar aquilatar
+triunfante victoriosa
+tasar valorar apreciar
+sobreestimar sobrevalorar
+rebelde desafiante provocativo
+subestimar subvalorar infravalorar minusvalorar
+resistivo provocador resistente insubordinado
+enema clister lavativa
+revisar reexaminar
+bullicioso escandaloso estrepitoso
+proteston desmandado truculento turbulento recalcitrante
+sumiso obediente
+repasar revisar valorar
+tratable accesible agradable complaciente
+auditar escrutar examinar controlar registrar escudrinar inspeccionar
+vago indefinido
+decidir concluir resolver determinar
+indefinible indelimitable
+taracotomia toracotomia
+valvotomia valvulotomia
+decidir dirimir resolver adjudicar solventar solucionar
+defibrilación desfibrilación
+basico simple
+ajustar resolver
+primario primitivo
+decidir resolver proponerse
+flexional flexionado
+concluir resolver determinar
+fisioterapia rehabilitación
+fijo seguro preciso definido definitivo
+forjar influir moldear formarse determinar influenciar regularizarse
+claro obvio notable patente evidente indudable innegable inequivoco indiscutible incontestable incuestionable
+renovar reformar remodelar reorganizar
+cronometrar temporalizar
+vago nebuloso
+abatido apenado decaido desanimado desalentado
+aojar gafar
+preordenar predestinar
+alicaida cabizbajo desinflado
+cogitar meditar reflexionar
+bajo decaido deprimida desanimado desalentado
+apurarse asurarse inquietarse
+triste melancolico
+sicoanalisis psicoanalisis
+solo solitario
+meditar estudiar contemplar
+euforico regocijado
+planear planificar
+jubiloso triunfal exultante apoteosica triunfador triunfante victorioso
+feliz alegre contento
+irradiación radioterapia
+aspirar esperar
+proponer proyectar
+delicado refinado exquisito
+tec electrochoque
+componer integrar perfilar
+tramar conspirar
+conspirar confabularse
+fuerte fornido robusto resistente
+intrigar confabularse
+quiromasaje quiropractica
+urdir maquinar
+pensar planear intentar comportar pretender proponerse significar
+fragil friable quebradizo desmenuzable
+aspirar proponer
+desear querer necesitar
+fragil delicado quebradizo
+designar destinar
+irrompible inquebrantable
+dirigir articular coordinar encaminar organizar orquestar
+acupresión digitopuntura
+severo estricta riguroso
+termalismo hidroterapia
+estricto exigente
+calmado relajado
+fricción rozamiento frotamiento
+contar prever augurar estimar calcular presagiar pronosticar
+bano capa mano cobertura aplicación revestimiento
+esencial imperativo primordial fundamental
+contar considerar
+apostar calcular depender
+urgente apremiante insistente perentorio inaplazable
+fumigación desinsectación
+unir ligar asociar conectar vincular comunicar entroncar relacionar
+imperioso perentorio autoritario
+urgente desesperado
+urgente acuciante
+orante implorante suplicante
+separar disociar desconectar
+cogida recogida recolección
+debatir discutir deliberar
+acabar concluir terminar
+creer sentir encontrar considerar
+clavar reducir especificar
+precisar concretar
+decretar gobernar legislar dictaminar
+anular revocar invalidar
+vasotomia vasectomia
+republicano representativo
+engrase lubricación
+incidir insistir
+enlosado pavimento
+contestar responder reaccionar
+tiranico despotico autocratico autoritario dictatorial
+chapaleo chapoteo salpicado
+revoque enyesado guarnecido embadurnamiento
+acoger recibir saludar
+solado baldosado embaldosado
+impulsivo caprichoso
+deber obligación
+faena labor tarea mandado trabajo cometido quehacer
+prever esperar anticipar
+opcional discrecional
+contar esperar aguardar anticipar
+efusivo expresivo
+efusivo emocional
+rol cargo papel parte oficio función ministerio
+prever prevenir anticipar
+decir informar comunicar
+reservado reticente
+negable contradecible
+averiguar descubrir esclarecer establecer
+refutable cuestionable
+lugar sitio puesto posición
+averiguar descubrir encontrar
+innegable indiscutible
+indiscutible indisputable incontestable
+indudable innegable indubitable irrefutable incontestable incuestionable incontrovertible
+rol papel
+fijar clavar centrar enfocar concentrar
+pitcher lanzador
+catcher receptor
+prever incluir
+fiable cumplidor fidedigno
+apartar destinar reservar
+probado comprobado
+pasmar admirar asombrar sorprender
+erratico temperamental
+asombrar sorprender
+coger pescar pillar atrapar sorprender
+pasmar estupefactar
+achacar asignar imputar atribuir destinar adjudicar adscribir
+parasito parasitario
+erotizar sensualizar
+abonar atribuir acreditar
+acreditar reconocer
+marcar impresionar
+autonomo separado
+advertir entender reconocer comprender
+recabar conmutativo
+derivar obtener suscitar
+trabajo proyecto ejercicio
+sondear penetrar profundizar
+deber tarea deberes
+individual individualizado
+ponderar preguntar interrogar
+proyectar exteriorizar
+principal independiente
+demarcar delimitar
+partisano partidista
+hacer derivar formular establecer
+misión encargo encomienda
+bipartido bipartito
+ecuanime imparcial
+recado mandado embajada
+neutro neutral
+dar dedicar prestar
+resignarse reconciliar
+normativo prescriptivo
+deseable conveniente
+resolver solucionar
+deseado codiciado
+invasión intrusión violación
+alinear arreglar ingresar
+plantar inculcar implantar
+aniquilado exterminado
+borrado eliminado obliterado
+arruinado empobrecido
+poner ordenar arreglar organizar
+demolido desmantelado
+pillado saqueado
+acabado perdido
+falta delito fechoria
+malicia diablura briboneria truhaneria bellaqueria
+pollo cristo
+rufianeria rufianismo
+indecoro libertad familiaridad impertinencia
+arruinado destruido siniestrado
+anomalia anormalidad irregularidad
+indecencia impropiedad
+retenido mantenido
+pedofilia paidofilia
+voyerismo voyeurismo
+pecadillo indiscreción
+averiguable comprobable descubrible
+dejadez desidia incuria descuido desamparo negligencia despreocupación
+impredecible imprevisible
+fijo determinado
+comunicar transmitir
+racemoso indeterminado
+pereza escaqueo vagancia escamoteo ganduleria haraganeria poltroneria
+informar comunicar transmitir
+derroche disipación despilfarro dilapidación
+vestigial rudimentario
+difundir divulgar trasmitir transmitir
+suntuosidad prodigalidad extravagancia
+uniforme indiferenciado
+iniquidad injusticia
+dura dificil
+trasgresión transgresión
+pedir ordenar encargar
+iniquidad inmoralidad
+exigente ambicioso
+duro dificil delicado dificultoso
+violación irreverencia transgresión
+desear dirigir controlar
+espinoso problematico desconcertante
+designar destinar predecir
+blasfemia sacrilegio profanación
+decir mandar imponer indicar ordenar declarar encargar sentenciar
+delicado cosquilloso
+dictar mandar ordenar recetar prescribir
+porno erotismo sicalipsis pornografia
+duro escabroso
+picar cargar punzar pinchar
+alterne prostitución
+cargar imponer infligir inflingir
+soltura disolución libertinaje
+serio molesto
+conflictivo controvertido
+copeo chateo
+mandar ordenar
+bribonada truhaneria deshonestidad
+casual informal
+perfidia traición
+simple elemental
+charlataneria charlatanismo
+plagio pirateria
+cargar encargar
+abrumar agobiar
+falsedad desfiguración falsificación
+trama trampa montaje configuración
+digno solemne decoroso
+torsión distorsión deformación torcimiento
+mandar ordenar comandar requerir
+evasión ambiguedad tergiversación
+formal solemne elegante
+mandar comandar
+embuste mentira prevaricación
+imponente magistral distinguido
+engano fraude fingimiento disimulación
+pedir requerir solicitar
+degradante humillante mortificante
+pedir rogar solicitar
+tonto patetico ridiculo
+arte ardid treta engano argucia arteria astucia sofisma farfolla fulleria picaresca estratagema embaucamiento
+doblez duplicidad
+pedir rogar
+bulo filfa camelo engano fraude trampa patrana enganifa pastrana mistificación
+dicotiledon dicotiledoneo
+scam estafa cozenage
+tenaz asiduo constante persistente perseverante
+timo engano estafa fraude trampa
+requerir requisar
+afanoso aplicado dinamico energico diligente laborioso inagotable incansable trabajador industrioso infatigable
+engano ilusión
+pedir exigir demandar reclamar
+fachada simulación fingimiento
+negligente delincuente
+ordenar conjurar
+fantasia simulación imaginación
+pedir esperar requerir anticipar
+desatento indiferente
+imitación impostura
+exigir postular sostener
+acuoso aguado
+oscurantismo obscurantismo
+farol petate
+saturado insaturado
+renegar repudiar abandonar renunciar
+saturado concentrado
+abnegar renegar renunciar
+soberbia superbia
+afirmar sostener
+envidia invidia
+avidez codicia avaricia avaritia rapacidad concupiscencia
+acedia pereza
+pedir suplicar
+ira furia colera
+gula sobrealimentación
+rezar rogar implorar suplicar
+rogar implorar suplicar
+rogar adjurar conjurar implorar requerir suplicar
+orar rezar rogar
+conciliador propiciador
+mediar arbitrar interceder intermediar
+seguido ininterrumpido
+bizco desconfiado
+sinuosa tortuosa indirecto
+bioterrorisme bioterrorismo
+acordar decidir resolver determinar
+sinuoso laberintico
+cerrar terminar
+pactar acceder aceptar acordar convenir
+firme franco directo sincero
+avenir decidir conciliar reconciliar
+calmar aplacar apaciguar propiciar
+urgir instar empujar exhortar presionar
+animar incitar
+claro franco directo
+crimen delito infracción
+convencer persuadir
+asalto atentado
+arrastrar convencer enganchar persuadir
+crimen delito felonia
+camelar convencer engatusar
+fake falsificación contrahacimiento
+sinuoso tortuoso
+disuadir distanciar desaconsejar
+falta delito ofensa violación infracción contravención
+hacer causar inducir producir provocar estimular ocasionar incentivar
+animar alentar incentivar
+sagaz perspicaz
+perspicaz perceptivo clarividente
+instar incitar inspirar instigar
+previsor presciente
+arguir razonar argumentar
+obtuso turbulento
+apuntar indicar senalar demostrar argumentar
+mostrar obsequiar presentar representar
+imprudente indiscreto
+comisión consumación perpetración
+altercar reconvenir
+bocon chismoso charlatan parlanchin
+estupro violación
+renir debatir discutir deliberar polemizar argumentar
+selecto entendido
+arguir entestarse
+asalto ataque atentado
+altercar discutir pelearse
+sirla asalto atraco
+liarla enzarzar
+masivo arrollador
+renir pelear altercar alborotar
+diacritico discernidor
+matonismo brutalidad gangsterismo
+altercar disputar pelearse discutirse
+captura apresamiento prendimiento
+sagaz perspicaz discernidor
+rapto secuestro
+renir romper
+exclusivo selectivo
+coima cohecho soborno
+tentar incitar influir influenciar
+desechable descartable
+desfalco peculado apropiación malversación
+retornable reintegrable
+embrujar encantar hechizar
+llevar embrujar encantar fascinar hechizar embriagar hipnotizar magnetizar
+disponible utilizable
+insistir importunar
+parar cortar romper suspender interrumpir
+dejar guardar reservar abandonar
+timo bunco bunko camelo estafa fraude engatusamiento
+claro marcado definido distinto iconfundible inconfundible
+apoyar descansar
+claro preciso
+pufo timo arana engano estafa fraude aletazo petardo enganifa mangancia tocomocho trapaceria embaimiento supercheria embaucamiento
+cortar unirse meterse interrumpir entrometerse incorporarse
+nitido definido
+divagar desviarse
+trile trilero
+robo hurto alzado latrocinio sustracción substracción desvalijamiento
+seguir continuar proseguir
+confuso impreciso indistinto
+enturbiado oscurecido ensombrecido
+borrosa confuso
+abordar venderse enganchar ofrecerse
+robo atraco
+asalto atraco
+brumoso nubloso neblinoso
+pedir rogar suplicar solicitar
+vago debil tenue borroso sombrio
+tentar incitar
+centrado enfocado
+atraer enganchar
+robo timo estafa mangueo chorizada mangancia
+variado diversificado
+pirateria filibusterismo
+tentar engatusar
+solido monolitico
+rapina rateria
+solido unanime monolitico
+pedir inquirir consultar preguntar solicitar informarse investigar
+chantaje extorsión
+consultar preguntar
+husmear fisgonear
+separable disociable
+preguntar interrogar
+robo allanamiento escalamiento
+partible separable
+espiar fisgonear
+prueba tentativa experimento
+indagar preguntar interrogar investigar
+deber conato intento esfuerzo tentativa
+pase conato prueba vuelta tentativa disposición
+razzia incursión irrupción
+despotico autoritario dictatorial
+aportación contribución participación
+mandon perentorio autocratico
+cuestionar interrogar
+cruel severo
+opresivo tiranico
+sondar indagar examinar explorar inspeccionar
+afan nisus pugna esmero esfuerzo
+puja lucha pugna batalla esfuerzo
+indagar analizar examinar explorar investigar
+pelea refriega
+llamar telefono denominar
+servil rastrero
+dominado calzonazos
+llamar telefonear
+servil esclavo
+test ensayo prueba
+citar invitar convocar emplazar
+dominante ascendiente prestigioso
+dirigente gobernante
+primordial preeminente predominante preponderante
+supremo soberano
+convocar reunirse
+adjunto ayudante
+formar reunir
+atraer tentar incitar cautivar provocar
+provocar estimular incentivar
+test examen prueba
+recordar refrescar
+prueba audición
+espectacular sobrecogedor impresionante
+pedir reservar
+tarea empresa proyecto
+negar vetar impedir prohibir rechazar desaprobar proscribir
+andanza aventura escapada
+llamativo ostentoso
+teatral efectista
+ordenar entredecir
+tarea empresa esfuerzo tentativa
+desdenar rechazar menospreciar desesperanzar
+ebrio bebido borracho
+rehusar declinar
+acceder aceptar consentir
+bacanal orgiastico desenfrenado
+pedo ciego curda mamado piripi trompa ajumado curdela borracho achispado
+causa empeno misión campana cruzada cometido movimiento
+ebrio bebedor borracha achispado embriagado
+repugnar despreciar
+abjurar renunciar retractar
+drogado narcotizado
+recular retirar suprimir
+flipado colocado alucinado
+anular derogar revocar cancelar invertir invalidar rescindir retractar contradecir
+renegar incumplir desdecirse
+romo sordo embotado desafilado
+cancelar invalidar
+romo desafilado
+borrar tachar
+agudo afilado
+desoir excluir ignorar descartar destituir
+absolver rechazar
+cortante incisivo
+reirse burlarse cachondearse
+riesgo amanaza peligro
+dejar aprobar permitir consentir sancionar
+tolerar aguantar permitir soportar consentir
+agudo intenso
+aprobar facultar autorizar
+cortante punzante penetrante
+asentir obedecer concordar
+agitado ajetreado
+animado ajetreado
+ceder conceder sucumbir claudicar consentir doblegarse
+monotono rutinario
+disentir discrepar
+vivo animado
+diferir disentir discrepar
+normativa regulación
+chocar enfrentarse
+vital energico vigoroso
+desregulación desreglamentación
+pactar acordar aprobar asentir convenir coincidir concordar
+jovial despreocupado
+vivaz alegre
+vivaz brillante
+indexación indización
+ceder otorgar conceder conferir sucumbir adjudicar
+apoyar respaldar suscribir subscribir
+aprobar homologar sancionar
+soso apagado
+visar refrendada
+lerdo torpe
+igual monotono rutinario
+tedioso aburrido monotono
+objetar exceptuar
+limitación restricción
+cuestionar interrogado
+impulsor impulsivo
+posesión tenencia propiedad
+eludir evadir evitar rehuir esquivar
+escapar perderse
+holding retención
+escapar escaparsse
+avido ansioso ilusionado impaciente
+atajar evitar esquivar saltarse
+ansioso deseoso
+almacenaje almacenamiento
+eludir evitar sortear
+gandulear haraganear
+estiba arrumazon
+reacio renuente
+huir eludir evitar rehuir esquivar
+afrontar enfrentar confrontar
+agarre agarron
+temprano prematuro
+estimar discutir deliberar considerar contemplar
+primitivo originario primordial
+dirigir moderar
+rebatir refutar
+gobierno dirección
+anterior prematuro
+rebatir refutar contrarrestar
+replicar responder
+repetir replicar contestar responder reaccionar
+nautica pilotaje navegación
+tarde tardio atrasado
+negar denegar desmentir
+negar denegar
+admitir reconocer
+guarda guardia protección
+nuevo moderno temprano contemporaneo
+tosco primitivo rudimentario
+guarda tutela cuidado custodia responsabilidad
+admitir confesar profesar reconocer manifestarse
+admitir confesar reconocer
+autoconservación autopreservación
+negar abjurar rehusar rechazar
+jurar avalar atestiguar garantizar testificar autentificar
+tardio inmaduro
+declarar manifestar
+confirmar demostrar ratificar certificar evidenciar manifestar
+certificar escriturar autentificar instrumentar
+confirmar ratificar certificar
+juzgar estimar revelar declarar adjudicar
+inquieto aprensivo intranquilo
+miedoso inquieto temeroso aprensivo
+canonizar beatificar
+precaución prevención salvaguarda
+inseguro precario
+infringir contradecir contravenir
+censurar amonestar reprender incriminar
+defensa defender
+masacrar crucificar
+vacunación inoculación
+renir reprobar amonestar
+renir castigar corregir criticar increpar reprender rectificar
+renir retar reganar censurar criticar discutir increpar rechazar reprimir reprobar amonestar reprender reprochar vociferar reconvenir
+autodefensa autoprotección
+hesperido occidental
+abroncar increpar
+judo yudo
+asiatico oriental
+jujitsu jujutsu jiujitsu
+juzgar censurar reprochar reconvenir recriminar
+ninjitsu ninjutsu
+culpar juzgar criticar
+taichi taichichuan
+cierre encierro
+abogar apoyar predicar propugnar sermonear
+escolta acompanamiento
+predicar sermonear profetizar
+picnico endomorfo
+fornido mesomorfo musculoso
+disertar moralizar
+educar ensenar aprender instruir adiestrar aleccionar
+esmero tutela cuidado atención custodia
+toxico venenoso
+culto educado
+culto docto sabio erudito letrado ilustrado instruido
+sellado impermeabilización
+hablar perorar dialogar conferenciar
+inculto iletrado ignorante
+avisar informar instruir
+ignorante analfabeto
+avisar advertir anunciar informar comunicar
+electrocardiograma electrocardiografia
+vigente efectivo
+avisar advertir
+operativo operacional
+echar avisar
+eupnea eupnoea
+hiperpnea hiperventilación
+entrenar preparar
+despistar desinformar
+extinto inactivo
+eficaz efectivo
+resoplo resuello
+novelar fantasear
+mordaz energico incisivo
+espiración exhalación expiración
+contundente impresionante
+soplo bocanada
+mentir prevaricar tergiversar
+vano inepto inutil incapaz ineficaz infructuoso
+alterar falsear confundir tergiversar distorsionar
+esteror ronquido
+simbolizar representar
+silbido resuello sibilancia
+duro arduo penoso pesado agotador fatigoso laborioso
+desfigurar desvirtuar falsificar contradecir tergiversar
+aspiración inhalación inspiración
+bocanada boqueada resuello
+cansado agotador cansador extenuante
+pesado fatigoso
+calada chupada arrastre atracción
+toke calada
+fingir afectar simular aparentar pretender
+consumo ingesta ingestion
+nutrición alimentación
+enganar confundir
+liar parlotear
+gas aire pedo cuesco ventosidad flatulencia
+eficaz eficiente competente
+ampliar exagerar magnificar
+metodico sistematico
+trago latigazo pelotazo trinquis lingotazo tragantada
+ablandar suavizar
+veloz presto pronto rapida expedita
+ineficiente incompetente
+prodigo derrochador dispendioso despilfarrador
+comida almuerzo
+delatar denunciar
+cargar tronar fulminar
+demoledor apabullante
+paladeo degustación
+acusar delatar denunciar traicionar
+enfatico exclamativo exclamatorio
+firme acerrimo
+fisico forzado
+necrofagia necrophagia
+omofagia omophagia
+brusco brutal impetuoso
+acusar denunciar
+debil flojo endeble
+acusar culpar incriminar
+sorbo trago chupito sorbito
+ductil elastico flexible
+acusar cargar
+sexo relación
+plastico moldeable
+gomoso elastico
+urgir instar acuciar apremiar
+elastico flexible
+abusar denigrar injuriar
+coito coitus copula relación concubito
+denigrar despreciar menospreciar
+culo kiki clavo joder polvo cardar chinga follar polvete achuchon casquete fornicar mantecao punetero revolcon caliqueno
+elegido electivo
+goce gozo placer disfrute
+difamar denigrar calumniar reputación
+nombrado designado
+monta union acoplamiento apareamiento emparejamiento
+opcional optativo
+ultrajar desacreditar desprestigiar
+electivo optativo
+denostar ultrajar vituperar vilipendiar
+difamar calumniar
+ofender afrentar agraviar injuriar insultar ultrajar
+forzoso requerido imperativo obligatorio
+adulterio fornicación
+picarse ofenderse
+burlar ridiculizar menospreciar
+sodomia pedicación
+mofarse burlarse escarnecer
+chic elegante
+procreación reproducción
+cruce mestizaje
+imitar parodiar
+generación propagación multiplicación
+fino elegante
+befar mofarse abuchear rechiflar
+cruce cruza mestizaje hibridación
+burlar befarse mofarse molestar chotearse chancearse chungearse pitorrearse cachondearse recochinearse
+elegante refinado
+incitar instigar levantar provocar
+torpe desmanado
+incitar levantar provocar
+pinchar provocar fastidiar aguijonear
+burla ridiculizar
+contracepción anticoncepción
+apto capaz idoneo acertado adecuado deseable indicado apropiado conveniente
+satirizar ridiculizar caricaturizar
+ridiculizar menospreciar
+inelegible ineligible
+inadecuado inapropiado
+bromear burlarse bufonearse
+emotivo emocional
+foreplay exitación estimulación
+bromear satirizar
+soba sobeo caricia besuqueo toqueteo
+tontear payasear
+emotivo afectivo
+llorica remilgado sensiblero lloraduelos sentimentaloide
+timar embair enganar enredar falsear embaucar confundir defraudar embabucar engatusar encandilar
+cargado electrizante
+cunilinguo cunnilingus cunnilinctus
+felación fellatio
+burlar torear bromear
+pete mamada chupada frances
+repasar revisar criticar examinar
+paja onanismo masturbación
+revisar arbitrar criticar
+deprecar suplicar despreciar vilipendiar menospreciar
+paja manola masturbación
+censurar condenar
+emotivo conmovedor
+loar alabar elogiar ensalzar enaltecer
+safismo lesbianismo
+cantar cacarear
+frio estolido flematico impasible inalterable imperturbable
+zoofilia bestialidad
+flematico impasible
+exultar complacerse
+siesta cabezada pestanada suenecito cabezadilla
+animar aclamar
+siesta descanso siestecita siestecilla
+animar jalear activar alegrar incitar motivar exhortar vitorear estimular
+reacción respuesta
+animar alegrar
+animar alegrar divertir
+falsable verificable
+existencial experiencial
+divertir entretener
+experimental observacional
+piloto experimental
+aclamar aplaudir
+loar alabar elogiar exaltar enaltecer glorificar magnificar
+supuesto conjetural hipotetico supositivo adivinatorio
+aclamar vitorear ovacionar
+hipotetico especulativo
+aclamar aplaudir vitorear ovacionar
+atacar agredir
+autonomo freelance independiente
+azotar ampollar fustigar
+denigrar minimizar
+parado cesante
+execrar abominar anatematizar
+parado inempleado desempleado
+jurar renegar imprecar maldecir blasfemar
+cautivado encantado
+embrujado hechizado
+fascinado embelesado hipnotizado
+maldecir maldición
+insultar maldecir
+alentador esperanzador
+consagrar halloween santificar
+exhortativo exhortatorio
+desalentador descorazonador
+bendecir persignarse
+recusar cuestionar interrogar
+descorazonador desmoralizador
+responder justificar
+frustrante decepcionante
+acusar incriminar
+tremor temblor vibración estremecimiento
+impugnar contestar
+retar desafiar
+lloro llanto lagrima llorera
+gimoteo lloriqueo
+gemido lamento
+calculo computo
+desafiar disputar impugnar cuestionar
+rebatir impugnar
+avisar alertar advertir prevenir notificar
+avisar prevenir amonestar
+advertir amonestar reprender
+integral integración
+producto multiplicación
+autofecundado autopolinizado
+acechar amenazar
+menos resta sustracción
+agorar prever augurar predecir presagiar vaticinar anunciarse prefigurar pronosticar
+suma adición
+potenciación exponenciación
+alarmar alertar
+alertar despertar
+advertir asesorar aconsejar notificar
+avisar notificar
+energico energetico
+avisar advertir anunciar informar noticiar apercibir notificar participar
+juicio evaluación valoración
+informar familiarizar
+vivaz energico vigoroso
+taxación evaluación
+energico inagotable incansable infatigable
+ahondar familiarizarse
+abogar instar exhortar aconsejar preconizar recomendar
+sugerir advertir proponer
+vigoroso vehemente
+letargico aletargado
+avanzar exponer proponer propugnar
+facilitar proporcionar retroalimentar
+apatico languido
+apatico indiferente
+acordar debatir conferir consultar confabular conferenciar
+sensación percepción
+buscar consultar
+vendible comerciable
+estudiar investigar
+ojeada vistazo
+soplar apuntar recordar
+preliminar introductorio
+decir afirmar exponer declarar proponer presentar
+ojeada miradita
+acceder deferir someterse
+someter proponer presentar
+mirada observación
+inquiridor inquisidor
+someter presentar
+aojo aoajadura
+revista revisión inspección
+nominar designar entablar proponer
+turismo excursionismo
+acecho atisbo atisbadura vigilancia observación
+proponer declararse
+agudo perspicaz
+aumentado incrementado
+adular halagar lisonjear
+observación avistamiento
+vigilia supervisión
+elogiar exaltar ensalzar
+rebajarse humillarse
+inflado exagerado hiperbolico
+agrandado exagerado
+felicitar congratular
+reducido disminuido
+atenuado debilitado
+exaltar enaltecer entusiasmarse
+pequeno empequenecido
+cata degustación
+barato rebajado
+elogiar recomendar
+aspiración inhalación
+bravear alardear farolear jactarse ostentar presumir ufanarse dragonear gloriarse fachendear gallardear fanfarronear vanagloriarse
+didactica educación ensenanza pedagogia instrucción
+reducible reductible
+jactarse deleitarse regodearse complacerse
+irreducible irreductible
+acicalar felicitar pavonearse congratular
+culto ilustrado
+asegurar prometer
+clase curso asignatura
+barbaro ignorante
+jurar prometer
+tenaz dinamico energico diligente trabajador emprendedor
+emprendedor empresarial
+entusiasta entusiasmado
+atar sujetar
+avido celoso ardiente ferviente fervoroso apasionado entusiasta
+pignorar comprometer
+desposar prometerse comprometerse
+jurar votar
+docencia educación ensenanza pedagogia instrucción
+dedicar consagrar comprometer
+avido ansioso impaciente
+celoso codicioso envidiosa
+contratar contractar
+tutela tuición tuteria tutoria
+clase lección
+avalar acometer emprender garantizar comprometerse
+pagar avalar subvencionar
+avalar atestiguar garantizar testimoniar
+avalar asegurar garantizar
+cubrir asegurar
+taller jornadas seminario
+hipnopedia hypnopedia
+anisomero asimetrico
+clase conferencia
+excusarse justificarse
+excusar condonar perdonar dispensar
+excusar explicar
+cancelar compensado
+eximir excusar liberar dispensar
+ensenanza formación preparación entrenamiento
+simetrico proporcionado
+excusarse disculparse
+practica ejercicio entrenamiento
+excusar perdonar disculpar justificar racionalizar
+apoyar defender respaldar
+ambigua equivoco
+reciclado reciclaje
+mantener sostener
+ambiguo enganoso
+vago evasivo enganoso
+univoco inequivoco
+asegurar garantizar justificar
+indeleble imborrable
+persignarse santiguarse
+modelado modelaje modelización
+obscuro abstruso recondito
+dramatización escenificación
+arcana obscuro secreto misterioso
+oculto secreto criptico sibilino encriptado enigmatico misterioso cabalistico
+mistico misterioso
+aclamar anunciar
+acoger recibir
+basico principal primordial fundamental
+informar presentar introducir
+organico constitutivo
+ecografia ultrasonido
+comenzar preceder anteceder introducer
+sustancial substancial
+eximir liberar absolver justificar
+decir desear
+desear aspirar
+radiologia radioscopia
+perdonar disculpar
+dispensable prescindible
+indispensable imprescindible
+vital critico esencial elemental primordial fundamental indispensable
+absolver perdonar
+absolver exculpar exonerar descargar
+vil bajo abyecto miserable despreciable
+purgar exonerar
+indultar perdonar amnistiar
+excusar indultar perdonar disculpar
+halagador lisonjero
+paliar atenuar mitigar remediar
+elogioso panegirico
+mielograma mielografia
+reprobatorio desaprobatorio
+castigar censurar condenar sentenciar
+desdenoso despectivo peyorativo derogatorio despreciativo
+lamentar quejarse protestar
+despectivo peyorativo
+altanero desdenoso despectivo
+halagador halagueno lisonjero
+acosar hostigar
+cine rodaje filmación cinematografia
+gimotear sollozar lamentarse lloriquear
+evitar disuadir prevenir desanimar desalentar
+zalamero congraciador
+inocuo inofensivo eufemistico
+ofensivo disfemistica
+feliz contento euforico
+hila hilatura hilanderia
+grunir murmurar
+tejedura tejeduria
+triste apenado afligido consternado
+igual regular uniforme constante
+grunir refunfunar
+zurear arrullar
+casting modelado moldeado fundición
+liso raso llano plano nivelado
+grabación transcripción
+gritar quejar vocear aferrar atrapar chillar graznar renegar disputar gimotear lamentarse
+edificación construcción
+quejarse protestar despotricar
+desigual irregular desnivelado desuniforme
+sentir deplorar lamentar quejarse
+sentir lamentar
+rizado ondulado
+montaje ensamblaje fabricación construcción
+gritar exclamar
+desarme desmontaje desarticulación desmantelamiento
+desigual recortado
+gritar vocear
+desigual disparejo
+aullar gritar vociferar
+clamar gritar llamar vocear chillar pregonar vociferar
+perenne perennifolia
+caduco caedizo deciduo caducifolio
+sobreproducción superproducción
+gritar chillar
+aullar chillar
+intercalar interponer
+cria crianza
+exacto matematico
+estricto rigoroso riguroso
+rugir bramar roncar vociferar
+labor cultivo laboreo labranza
+murmurar susurrar cuchichear
+labor cultivo
+libre desatado
+cultivo labranza granjeria agricultura explotación
+grunir zumbar
+cambiable convertible intercambiable
+fingir adivinar aparentar aventurar especular conjeturar
+cambiable amortizable
+adivinar anticipar
+cria cultivo
+conmutable substituible
+prever augurar predecir anticipar presagiar vaticinar pronosticar
+monocultivo monocultura
+jardineria horticultura
+decidir descubrir encontrar determinar
+nervioso asustadizo
+excitado entusiasmado
+agitado nervioso
+ansioso excitado emocionado
+ver mirar decidir aprender averiguar determinar establecer
+incitado conmovido
+excitante emocionante
+intuir suponer figurarse sospechar
+jardineria paisajismo
+apuntar indicar demostrar
+jadeante asombroso fascinador emocionante impresionante
+electrico excitante emocionante electrizante
+apasionante emocionante
+glamoroso glamuroso
+mineria excavación extracción
+senalar senalizar distinguir
+vulgar aburrido ordinario
+marcar registrar
+trepa perforación
+declarar sentenciar
+soso aburrido
+absolvedor perdonador
+dar tocar
+vindicador justificante
+probar apuntar ensenar indicar mostrar revelar senalar designar demostrar presentar
+confección elaboración fabricación preparación
+acusador acusatorio
+senalar distinguir
+conminatorio denunciatorio
+producción elaboración fabricación manufactura
+maravillarse sorprenderse
+elaborar formular desarrollar
+rayado estriado
+preveer calcular determinar
+restante sobrante
+hechura confección
+profetar profetizar
+sugerir insinuar
+desprovista desprovisto
+diseno modelo
+expresar comunicar trasmitir transmitir
+zonación zonificación
+vivo viviente sobreviviente
+extinto extinguido
+esperado anticipado
+escritura composición
+esperado anticipado prospectivo
+connotar implicar
+evocar sugerir
+imprevisto inesperado
+novelación novelización
+oportuno provechoso
+denotar comportar significar
+aprovechado oportunista
+consumible sustituible sacrificable
+reificación cosificación
+comestible consumible
+caro costoso
+mitigar moderar
+exponer revelar declarar desvelar divulgar descubrir manifestar
+barata asequible economica
+tirado regalado
+barato asequible economico
+salir surgir
+inutil infeliz insignificante
+revelar demostrar descubrir desenmascarar
+filtrarse trascender
+origami papiroflexia
+perito experto veterano
+salvar desahogarse
+cantar vender
+inexperto principiante
+filtrar divulgar
+novato inexperto
+cantar delatar cotillear mascullar
+grabado impresión
+talla escultura
+moldura modelado
+vencido caducado
+nulo invalido irrelevante
+explicar interpretar
+grabado aguafuerte
+explicable interpretable
+inexplicable incomprensible
+criptico misterioso desconocido inescrutable ininteligible incomprensible
+explicar justificar
+aclarar elucidar explicar dilucidar clarificar esclarecer
+expresar proferir articular comunicar manifestar verbalizar
+expreso explicit manifiesto
+formulación conceptualización
+declarado manifiesto
+ataque aproximación planteamiento
+esforzado intensisimo
+inocuo implicita inofensivo
+mayar maullar
+inherente subyacente
+decir hablar dialogar proferir conversar pronunciar veerbalizar
+tacito asumido entendido implicito sobreentendido
+labra talla
+usado empleado utilizado
+inexplotado subdesarrollado
+punción centesis
+paracentesis abdominocentesis
+hablar charlar
+describible descriptible
+amnio amniocentesis
+decible declarable descriptible
+mostrar revelar expresar presentar evidenciar manifestar
+inefable indecible indefinible inenarrable inexpresable indescriptible
+exuda rezumar
+fetoscopia foetoscopy
+deducir inferir
+narrar recitar
+busca cacheo busqueda
+decir contar
+recitar ensartar
+listar enumerar
+erectil cavernoso
+fijar precisar concertar determinar especificar
+uso empleo utilización
+ampliable expansivo
+llamar nombrar precisar especificar
+abuso desaprovechamiento
+contar enumerar
+externo exterior
+reciclado reciclaje reutilización
+interno interior
+foliar paginar compaginar
+sumar agregar
+ingenieria tecnologia
+anotar puntuar
+sobrexplotación sobreexplotación sobreutilización
+comercialización mercantilización
+contar narrar relatar entroncar emparentar relacionar
+contar narrar relatar explicar recontar
+lucha acción batalla combate conflicto
+decir evidenciar
+airear divulgar
+maniobra operación
+decir querer comportar significar
+ampliar exponer expandir explicar dilatarse extenderse
+justo recto honrado
+detallar pormenorizar
+armagedon armageddon
+adornar decorar hinchar embellecer
+antimonopolio antimonopolista
+calificar caracterizar
+repetir resonar recalcar reiterar repercutir
+sucio antideportivo
+imitar repetir
+iterar repetir recalcar reiterar
+injusto desigual
+lucha pugna batalla conflicto
+fiel leal firme constante
+rina roce refriega trifulca encuentro zalagarda escaramuza enfrentamiento
+incidente contratiempo
+recurrir regresar
+infiel desleal
+punico perfido traidor traicionero
+glosar comentar
+rebelion revuelta alzamiento insurgencia sublevación insurrección solevamiento levantamiento
+hablar dialogar
+infiel desleal traidor traicionero
+golpe rebelion revuelta insurrección
+sedicioso insurgente subversivo
+replicar descararse insolentarse
+hablar charlar dialogar conversar
+traidor renegado traicionero
+motin sedición amotinamiento
+combate contienda
+humano falible
+monologar soliloquiar
+departir platicar conversar discursar
+iniciar plantear
+relatar senalar informar reportar denunciar describir
+seguro certero infalible
+relatar informar denunciar notificar
+fuerza violencia
+personarse presentarse
+anunciar declarar manifestar
+conocido familiarizado
+saqueo pillaje
+facturar registrar
+bandidaje bandolerismo
+picar fichar marcar
+rapina saqueo violación
+extrano desconocido
+robo saqueo pillaje
+relatar informar
+despojo expolio
+cubrir informar
+raro curioso extrano inusual insolito inusitado
+estrago devastación
+predación depredación
+sacar dictar editar publicar
+grotesco fantastico incongruente
+raro curioso extrano inusual original peculiar singular
+difundir divulgar esparcir propagar repartir diseminar dispensar dispersar distribuir
+extrano misterioso espeluznante
+curioso pintoresco
+circular difundirse propagarse
+vulgarizar popularizar
+comun corriente ordinario
+llamar nombrar bautizar designar denominar
+salida escapada
+juzgar declarar designar pronunciar
+pulcro elegante gallardo
+fallar dictaminar
+capacitar habilitar cualificar
+guay tope total
+descalificar descualificar
+asalto ataque arremetida
+avancat moderno innovador progresista
+emitir radiar divulgar transmitir retransmitir
+guerra conflagración
+curioso singular
+demode pasado anticuado desfasado
+anunciar presagiar vislumbrar
+anunciar notificar proclamar
+carga acometida
+gritar pregonar
+jurasico prehistorico
+elegante estiloso
+gritar proclamar vociferar
+anunciar proclamar
+incursión penetración
+anunciar publicitar
+avance avanzada
+remarcar subrayar
+veloz rapido
+anunciar fomentar impulsar promover potenciar propulsar publicitar promocionar
+correria incursión
+golpe ataque
+exclamar proclamar
+proclamar trompetear
+raudo ligero rapido
+enunciar articular vocalizar
+decir hablar declarar articular pronunciar sentenciar
+presto pronto inmediato
+decir declarar sentenciar
+ataque ofensiva
+redondear labializar
+lp elepe
+balbucir tartamudear
+flojo languido perezoso
+rapido animado
+cecear balbucear
+largo extenso
+acentuar recalcar remarcar
+puntilloso escrupuloso quisquilloso
+delicado exigente melindroso
+descubierta exploración reconocimiento
+cominero punetero pejiguero meticuloso puntilloso quisquilloso
+recco reconocimiento
+escultismo exploración
+exigente detallista concienzudo perfeccionista
+alzar elevar levantar
+panzudo ventrudo barrigudo
+gordito regordete
+balbucir farfullar
+relleno rollizo rechoncho regordete
+retratar bosquejar describir
+obeso corpulento
+constituir representar
+gordito rechoncho regordete gordinflon
+gordo obeso pesado
+andanada descarga
+flaco magro delgado esbelto
+salva andanada descarga estallido fusileria
+seco enjuto chupado huesudo consumido demacrada enclenque escualido macilenta raquitico cadaverico delgaducho descarnado esqueletico
+delinear perfilar
+hablar dirigirse
+enjuto chupado huesudo demacrado enclenque escualido raquitico cadaverico delgaducho descarnado esqueletico
+flojo arrugado debilitado
+fino delgado esbelto delicado estilizado
+aclarar explicar iluminar ilustrar
+fibroso nervudo
+colgar exponer anunciar
+gordo graso obeso grasosa grasienta
+graso adipose adiposo
+cita fechado datación
+gordo oleoso grasoso sebaceo aceitoso grasiento oleaginoso
+escribir redactar
+desnatado descremado
+letal mortal mortifero
+cifrar codificar encriptar
+descifrar decodificar descodificar
+rafaga canoneo drumfire
+transcribir transliterar
+latinizar romanizar
+aprobativo aprobatorio aprovatorio
+corregir enmendar rectificar
+parcial favorable indulgente partidario
+firmar subscribir
+admonitorio reprobatorio
+medida medición
+firmar signar
+adverso opuesto perjudicial
+desaprobativo desaprobatorio
+ingrato discriminatorio
+refrendar contrafirmar
+emplumado plumifero
+aprobar endosar
+grabar registrar
+calibraje calibración normalización
+sintonia afinación sintonización
+anular borrar tachar eliminar suprimir
+entrar consignar registrar introducir
+acertado oportuno apropiado
+inadecuado inoportuno desgraciado
+inepto impropio inapropiado
+exponer explicar
+censar archivar registrar
+densimetria densitometria
+fertil fecundo
+esteril infertil infecundo
+gravimetria hidrometria
+esteril infertil
+rodar filmar
+acabado finalizado
+completo concluido terminado
+gradación graduación
+inacabada incompleta
+acabado terminado finalizado
+geodesia topografia agrimensura planimetria
+garabatear garrapatear
+esbozar perfilar bosquejar esquematizar
+finito limitado
+test prueba
+limitado delimitado
+escribirse comunicarse corresponder
+infinito ilimitado
+resumir retomar condensar reiniciar
+inmemorial sempiterno
+extractar abstractar
+ilimitado inagotable
+rotular etiquetar
+randomización aleatorización
+racionalización sistematización
+primer inicial primero
+decir contar afirmar declarar manifestar sentenciar
+primer primero inaugural iniciador
+digamos declarar
+revelar declarar manifestar
+final ultimo terminal
+sucesión secuencia
+disposición distribución
+jurar afirmar atestar asegurar aseverar verificar certificar corroborar garantizar testimoniar
+lista relación
+arquetipica prototipico
+confirmar constatar reafirmar corroborar
+validar constatar corroborar
+clasificación categorización
+primer primero principal
+jurar atestar deponer atestiguar testificar
+indexación indización indiciación
+objetar senalar protestar
+puntuar acentuar recalcar remarcar resaltar subrayar enfatizar
+acopio montaje colección acumulación recolección
+apuntar incidir acentuar enfatizar
+compilación recopilación
+atestar prestar declarar testificar testimoniar
+medio intermedio
+responder atestiguar garantizar
+probar mostrar prestar revelar declarar demostrar presentar evidenciar testificar testimoniar
+cosecha recogida recolección
+aducir abducir
+decir alegar afirmar declarar sentenciar
+afirmar aseverar mantener sostener conservar
+fisil fisionable
+triage triaje
+capaz habil
+defender mantener conservar
+exigir demandar reclamar
+pedir exigir reclamar
+danado afligido
+reclamar reivindicar
+apraxico apractico
+alargamiento perpetuación prolongación
+cojo rengo lisiado
+expedir remitir descargar desobligar
+disponer precisar concretar estipular condicionar especificar
+giboso cifotica jorobado
+minusvalido discapacitado
+reiteración reduplicación
+zambo estevado patizambo
+decir contar asegurar
+fofo flacida
+citar notar apuntar comentar destacar observar remarcar mencionar
+anotar apuntar asentar registrar
+apto capaz idoneo acertado adecuado indicado apropiada conveniente correspondiente
+anotar apuntar
+admirable honorable respetable
+ilustrar ejemplificar
+inepto inadecuado inconveniente
+concluir resolver
+ahinco tenacidad constancia perseveración
+inadecuado inaceptable
+fijar arreglar preparar
+reforzar fortalecer
+especificar particularizar
+flexible articulable
+inferir extrapolar generalizar
+cesación suspensión interrupción descontinuación
+exheredación desheredación
+citar mencionar
+citar aludir mencionar
+tieso yerto rigida
+proceso procedimiento
+citar aludir mentar nombrar referir advertir mencionar
+tocar aludir
+firme inexorable inflexible intransigente
+apelar invocar
+acerrimo empedernido
+sacar plantear
+agarrotamiento entumecimiento fortalecimiento
+burocracia formulismo
+colar incluir meterse insertar
+arraigado inmutable inalterable
+inflexible resistente intransigente
+remitir reenviar
+flexible conciliador acomodaticio
+blando lucrativo complaciente
+tocar aludir advertir referirse
+anadir agregar
+lustro quinquenio
+rito ritual
+bautizar cristianar
+nombrar intitular
+llamar nombrar bautizar denominar
+apoteosis exaltación deificación divinización
+rigido inflexible
+titular facultar autorizar
+vela vigilia
+handplant invertido
+chino crespo rizada
+designar denominar
+crespa rizada arizado
+echar enviar mandar expedir remitir
+nudismo naturismo
+oficio servicio
+tratar abordar dirigir
+natal nativo materno
+discutir disertar
+extrano foraneo forastero extranjero
+exotica extrano foraneo forastero extranjero
+intimidar atemorizar
+pactar comprometer
+establecido naturalizado
+quedar acordar avenirse convenir concordar
+exponer arriesgar comprometer
+nativo natural oriundo aborigen endemico indigena autoctono originario
+nacional domestico
+garlar charlar cotillear parlotear disparatar
+boda enlace himeneo nupcias casamiento matrimonio
+nativo aborigen indigena
+boda esponsales
+exterior extranjero
+charlar parlotear
+bautizo bautismo
+externo exterior internacional
+flirtear coquetear
+interno interior nacional
+bautizo cristianar
+chat garlar parlar charlar visitar chismear platicar cotillear parlotear confabularse
+casero domestico
+confesión reconciliación
+firmar indicar senalar
+casero hogareno
+canonización beatificación
+persistente obsesionante
+consagración sacralización
+perdonador misericordioso
+callar silenciar
+amable tolerante indulgente
+oblata oblación
+vengativo vindicativo
+citar llamar
+charlar chismear cotillear chismorrear
+solemne ceremonial
+ceremoniero ceremonioso convencional
+gritar ulular
+viacrucis estaciones
+nominal titular
+prescrito definitivo
+idolatria idololatria
+cantar silbar
+serio formal
+latria adoración
+musitar murmurar
+devoción idolatria veneración
+musitar barbotar mascujar murmurar mascullar
+casual desenfadado despreocupado
+egotismo egolatria presunción
+barbotar farfullar atropellarse embarullarse
+difamar injuriar calumniar
+gemir grunir quejar protestar
+grunir rezongar refunfunar
+familiar coloquial conversacional
+rugir bramar
+comun vulgar ordinario vernaculo
+vocear berrear vociferar
+rugir tronar
+argot jerga
+gemir rugir ulular lamentarse
+gritar berrear chillar
+resurgencia vigorización resurgimiento revitalización
+rugir aullar gritar berrear chillar vociferar
+suertudo afortunado
+ganir aullar ladrar
+reanimación resucitación resurrección
+balar gimotear
+feliz contento
+rugir bramar berrear vociferar
+disimulo ocultación
+gritar chillar graznar chirriar
+milagroso providencial
+chillar chirriar rechinar
+suertero fortunado afortunado
+tapadera camuflaje
+desgraciado desafortunada
+cobertura envoltura
+cantar entonar salmodiar
+negro funesto ruinoso lastimoso calamitoso desastrosa desgraciada catastrofico
+pobre misero triste cuitado infeliz lastimoso desdichado desgraciado infortunado desventurado desafortunado
+trinar gorjear
+sigilo cautela disimulo
+lugar posición situación ubicación colocación emplazamiento
+recitar declamar
+funesto nefasto desgraciado desafortunado
+oprimido perseguido
+charlar delirar parlotear
+deplorable lamentable
+oloroso fragante aromatico perfumado
+piar trinar gorjear grillar
+oloroso odorifero perfumado
+cantar chirriar
+fetido hediondo maloliente
+estancia permanencia interrupción
+fetido apestoso hediondo maloliente pestilente nauseabundo
+sisear chistar
+mohoso rancio
+residencia alojamiento
+mefitico miasmico
+alquiler tenencia ocupación inquilinato arrendamiento
+habitación poblamiento asentamiento
+gritar grunir chillar
+contubernio convivencia cohabitación
+acre agrio rancio
+concubinato abarraganamiento
+oloroso odorifero
+vivac camping acampada campamento
+visita estadia estancia
+explotar distender
+tararear canturrear
+alto escala parada
+cacarear cloquear
+manar graznar
+bloquear interferir interceptar
+abasto oferta provisión abastecimiento aprovisionamiento
+hello riego irrigación
+crujir chirriar crepitar rechinar chasquear
+gluglu gluglutear
+notar apuntar indicar senalar comentar observar remarcar mencionar
+amamantar lactancia
+ironizar cuchufletear
+inmiscuirse entrometerse
+compuesto conjugado
+ignorar desairar despreciar
+cuidado sanidad
+gargarear gargarizar
+emisor emisión
+dar prestar
+dar donar prestar
+expresar transmitir
+indicar expresar
+exacción concusión extorsión
+pignorar hipotecar
+dictar emitir entregar pronunciar
+perdida agotamiento
+autonomo soberano independiente
+enviar mandar expedir remitir llevarse despachar
+pausa receso recreo respiro descanso
+liberado emancipado
+titubeo dilación hesitación vacilación
+intervalo intermedio intermisión interrupción
+pedir invitar convidar convocar requerir
+espera aguardada
+relax reposo relajamiento
+machacar negociar
+croar graznar refunfunar
+emitir cancelar expender extender redactar
+quietud inactividad
+acosado atrapado acorralado
+sacar lanzar
+cautivo recluso confinado prisionero
+balbucear charlotear charlatanear
+atraco demora retraso
+afrontar enfrentar obsequiar presentar confrontar
+habitual frecuente
+dominante prevalente predominant predominante
+dilación prorroga aplazamiento diferimiento postergación
+asiduo regular habitual
+desidia procastinación procrastinación
+intervención interpolación interposición
+bronca abucheo
+pasado rancio viciado revenido
+vigilia abstinencia
+ascesis ascetica
+castidad celibato
+autocontrol autodisciplina
+duro seco
+sobriedad temperancia
+abstención abstinencia
+flojo marchito
+mohoso enmohecido
+pasado podrido corrompido putrefacto descompuesto
+cohibición inhibición
+condenar reprobar
+lenidad indulgencia benevolencia
+perdon clemencia misericordia
+conservado preservado
+glace caramelizado
+deleite diversión
+luto lamentación
+medirse competer contender rivalizar
+paso seco
+cumplimiento satisfacción
+satisfacción gratificación
+jugar tocar
+encurtido escabechado
+mimo indulgencia
+curado salada
+abuso exceso
+fresco simple
+orgia bacanal
+obstaculo obstrucción interferencia obstaculización
+salado salobre
+salino salifero
+salado salino
+amigable amistoso
+cerco sitio asedio
+afable amable cordial bonachon simpatico
+amable bondadoso
+parada detención
+go hacer jugar mover destruir
+desanimo desaliento
+frio distante
+frio seco
+sacar servir
+echar sacar
+inutilizable incomprensible
+helado congelado
+encarar afrentar afrontar enfrentar confrontar
+afrontar desafiar enfrentarse
+hielo glacial
+profilaxia profilaxis
+jugar enfrentar
+represión supresión
+fertil fructifero productivo
+abundante rebosante exuberante
+rico fertil productivo
+alianza confederación
+generador procreador reproductor reproductivo
+fraternización confraternización
+fertil prolifero prolifico
+yermo esteril infructuoso improductivo infructifero
+entrar intervenir participar
+fallido abortivo ineficaz fracasado frustrado malogrado infructuoso
+dejar desistir rendirse abandonar retirarse
+dispersión distribución
+lleno completo
+demoler derribar destruir destrozar
+reparto erogación prorrateo asignación parcelación distribución
+inundada desbordado
+trizar destrizar
+atestado abarrotado
+marcar disparar
+colmado saturado
+reajuste remodelación
+graduación dosificación racionamiento administración
+parte trozo porción
+reparto partición repartición distribución
+recargado sobrecargado
+estorbar dificultar perjudicar
+regalo obsequio presente
+correr presentarse
+armar armarse
+desarmar desmilitarizar
+ss seguro
+vacio vacante desocupado
+aplacar desarmar
+vacio vacante distraido
+situar apostar colocar
+apostar guarnecer
+filantropia filantropismo
+temporal irregular
+donación donativo
+chapuza temporal
+lidiar luchar pelear pugnar batallar combatir forcejear
+comercio comercialismo mercantilismo mercantilización
+util funcional
+cosmetico decorativo ornamental
+jalar arrastrar
+luchar oponer pelear defender derrotar enfrentarse
+funcional operativo
+trade gremio comercio
+oponerse defenderse
+luchar batallar combatir
+mal averiado estropeado
+librecambio librecambismo
+amanado equipado aparejado
+prestamo prestación
+desequipado desaparejado
+armado blindado acorazado
+empresa negocio
+juzgar criticar
+fungir servir oficiar
+clientela personalizado
+amoblado equipado amueblado
+servir militar
+alistar enrolar
+repuntar mobilizar movilizar
+alistar enrolar reclutar
+nominal nominativo
+ganar vencer triunfar
+llevar aprobarse
+triunfar imponerse prevalecer
+ganar vencer aplastar derrotar triunfar bombardear
+editorial publicación
+generica universal
+colaboración contribución
+extenso extendido generalizado
+azotar vencer arrasar derrotar destruir despepitar
+abatir derribar
+grabado fotograbado
+detallado pormenorizado circunstancial
+embalado embalaje paqueteria
+romper derribar destruir
+especial limitado
+vencer derrotar
+propio especial peculiar particular
+demoler derrotar desbaratar
+banquete catering
+agricultura agroindustria
+embarque transporte
+exceder superar aventajar sobrepasar sobrepujar
+navegación aeronavegación
+carreteo camionaje
+carga flete
+local comarcal
+trato negociación transacción
+mejorar superar perfeccionar
+traspaso trasferencia transferencia
+aplastar humillar
+vencer superar derrotar recuperarse
+cesión traspaso
+vencer dominar superar derrotar
+librea entrega
+deposito afianzamiento
+ganar vencer superar derrotar triunfar aventajar
+swap canje cambio permuta retorno trueque descambio cambalache intercambio tracamundana
+burlar enganar
+trato acuerdo negocio comercio transacción
+vencer abrumar dominar
+aplastar arrollar
+ganar avanzar anticipar internarse adelantarse
+alquiler arriendo arrendamiento
+garboso prodigo rumboso dadivoso generoso magnanime magnifico esplendido desprendido
+anotar marcar
+prodigo dadivoso generoso munifico incansable desprendido munificente
+matute contrabando
+marketing mercadotecnia
+altruista desinteresado
+rata avaro racano rancio ronoso tacano agarrado cicatero mezquino avaricioso
+venta marketing mercadotecnia merchandising comercialización
+rata racano rancio ronoso tacano agarrado mezquino avaricioso
+escaso ronoso tinoso
+perder abandonar retirarse replegarse retroceder
+ruin mezquino miserable
+trafico trapicheo
+ronoso miserable
+vencer conquistar
+grande magnanimo
+engano estafa
+real genuino legitimo autentico verdadero
+rendir desistir entregar abandonar
+genuino original autentico
+certificado autentificado
+televenta telemarketing
+abdicar abjurar
+falso imitado contrahecho falsificado
+sucumbir someterse
+aguantar resistir soportar
+falso fingido ficticio
+venta reventa trafico
+falso forjado falsificado
+viscometria viscosimetria
+reventa retroventa
+falso adulterado falsificado trapicheado
+clavar completar
+ceder rendirse
+espureo espurio
+saldo rebajas liquidación
+fingido imitado simulado
+ostensivo manifiesto
+bazar feria
+someterse supeditar
+atacar agreder arremeter
+atacar agredir asaltar
+dotado talentoso privilegiado
+glaseado brillante
+vidrioso vitrificado
+atacar violar agredir asaltar
+pago abono
+lanzarse abalanzarse
+divino genial sublime excelente excepcional extraordinario
+immobilizar inmovilizar
+reembolso reintegro devolución
+cargar embestir arremeter
+entrega prestación
+oscuro desconocido
+ladear inclinar
+renir querellar enemistarse
+portar alcanzar
+gran guay super brutal chachi enorme genial barbaro bestial fenomenal
+pegar tajar
+aceptable satisfactorio
+gobierno administración gobernabilidad
+modoso educado correcto
+despenalización descriminalización
+atroz horrendo horrible terrible tremendo espantoso horroroso abominable horripilante
+ocupar invadir
+vinicultura viticultura vitivinicultura
+penoso triste desolador lamentoso deplorable
+cerrar bloquear
+aprobación promulgación
+cortar bloquear
+coerción ejecución aplicación compulsión imposición
+parapetar protegerse
+ejecución realización cumplimiento implementación
+cercar sitiar asediar
+horrible horroroso
+podrido apestoso asqueroso
+evitar defender
+inepte incompetente
+amparar defender guarecer proteger preservar resguardar
+travieso revoltoso
+control dominio
+buen majo
+aculturación endoculturación
+vigilar proteger
+grave penoso severo
+guardar proteger custodiar resguardar salvaguardar
+cultura distinción refinamiento
+educación formación
+detener proteger
+defender custodiar
+deber compromiso obligación responsabilidad
+escudar proteger
+santo angelico angelical
+murar cercar rodear circundar
+beato meapilas virtuosillo
+redentor salvador
+mal malvado malefico malevolo perjudicial
+repeler repulsar
+atroz nefando monstruoso
+parar contener
+bombear bombardear
+negro oscuro obscuro corrupto perverso siniestro
+amor esmero
+infernal satanico demoniaco diabolico
+respeto obediencia
+vil bajo ruin desdenable despreciable
+gerente gestion gerencia dirección management administración
+destruir aniquilar desintegrar
+diabolico mefistofelico
+echar despedir disparar descargar
+grato afable amable agradable complaciente
+disparar descargar
+calmo placido apacible
+tirar disparar
+trato manejo tratamiento
+bilioso dispeptico atrabiliario
+iracundo irascible irritable
+vigilancia supervisión superintendencia
+hosco arisco grunon esquivo predispuesta
+colerico iracundo enojadizo irascible irritable quisquilloso
+gestion gerencia regulación disposición administración
+hosco aspero grunon irritable refunfunon malhumorada cascarrabias
+dirección organización
+quejica irritable malhumorado
+irritable malhumorado
+pegar acertar derribar disparar
+agrio hosco adusto austero lugubre sombrio retraido desabrido saturnino taciturno malhumorado
+reconversión remodelación reorganización reestructuración
+mohino resentido
+emboscar esconderse
+jugar apostar
+reganon criticon
+autorización capacitación apoderamiento empoderamiento
+hosco arisco hurano
+invertir arriesgar aventurar
+permiso licencia
+doblar apostar
+pasar contenerse refrenarse
+fluido ligero
+gracil esbelto
+agil ligero liviano
+encargo mandato comisión
+desmanado desgarbado
+faenar pescar
+delegación diputación
+torpe patoso desmanado desgarbado insignificante
+forzado tirante afectado
+acceso autorización
+fino elegante refinado distinguido
+hosco arisco aspero hurano
+gradual paulatino
+brusco subito abrupto repentina
+brusco abrupto precipitado
+redisposición reorganización
+apresto preparación
+programación planificación
+suave gradual
+calentamiento precalentamiento
+guia control conducción
+empinado escarpado
+golpe putsh alzamiento pronunciamiento
+brusco subito abrupto repentino
+arresto detención confinamiento
+agradecido reconocido apreciativo
+reclusión encarcelamiento
+ingrato desagradecido
+parar desviar obstruir
+haploide monoploide
+feliz alegre contento satisfecho
+regimentación reglamentación
+abogar defender acaudillar
+dorado prospero
+estipulación determinación especificación
+triste infeliz
+entrar abordar encarar
+misero desdichado desgraciado
+apuntar dirigir
+aplacamiento apaciguamiento
+acallamiento pacificación
+educar apuntar aspirar dirigir entrenar capacitar
+aplacamiento conciliación propiciación
+erecto tumido
+mundialización internacionalización
+firme macizo solido consistente
+socialización estatalización nacionalización
+rocoso granitico pedregoso
+privatización desnacionalización
+lenoso lignificado
+duro severo terminante
+vengar retaliar desquitarse
+favoritismo discriminación
+acolchado encojinado
+cobrarse desquitarse
+lenitivo emoliente emulgente ablandante demulcente
+coger pagar pillar desquitarse
+fofa mullido esponjoso
+echar retirar
+flojo blando flacido flaccido
+ableismo capacitismo
+lanar lanoso lanudo lanuginoso
+blando musgoso pastoso
+nepotismo yernocracia
+fofo esponjoso
+bombear agujerear
+calculador interesado
+apostar jugarse
+calloso endurecido
+machismo falocracia chauvinismo antifeminismo
+suave blando
+jugar tocar apostar
+movilización militarización
+duro fuerte
+comer tomar ingerir consumir
+armamento equipamiento
+aspirante fricativo sibilante
+palatal palatalizado
+comer agotar mermar ingerir reducir consumir disminuir
+mili revista conscripción reclutamiento
+duro cruel despiadado inclemente
+agotar debilitar
+terco obstinado empedernido
+gastar ingerir consumir derrochar malgastar
+sensible compasivo blandengue
+usar acabar agotar esgrimir utilizar
+normalización regularización estandarización
+usar aplicar emplear esgrimir utilizar aprovechar
+inocuo inofensivo
+inocua inocente innocente
+danino danoso nocivo perjudicial
+pena castigo penalización
+tute tunda paliza somanta vapuleo
+mal malvado perjudicial
+reprimenda amonestación
+nocivo venenoso deletereo mortifero pernicioso perjudicial
+difamador calumnioso denigrador difamatorio denigratorio desacreditador desprestigiador
+ruinoso cataclismico catastrofico
+repasar examinar
+danino danoso nocivo pernicioso perjudicial prejudicial
+sutil insidioso pernicioso
+reusar reciclar reutilizar
+picaro travieso malintencionado
+autocastigo autoflagelación
+exploit explotar aprovechar
+azote zurra azotaina
+hiriente punzante traumatico
+azotamiento flagelación
+armonioso harmonioso
+armonico harmonico consonante harmonizado
+sacar extraer
+desacorde inarmonico inharmonico
+discorde disonante inarmonico
+horca colgamiento
+ordenar explotar exprimir
+usar utilizar
+quema electrocución
+helmintico parasiticida antihelmintico
+penitencia autodegradación automortificación
+catartico purgativo psicoterapeutico
+forzar extralimitarse sobreesforzarse
+sanador curativo medicinal remediador terapeutico
+aplicar ejercer
+agotar gastar
+cambio intercambio
+comer jamar consumir
+bueno saludable beneficioso
+medicinal medicamentoso
+dilema compromiso disyuntiva compensación
+sumisión claudicación
+preventivo profilactico
+regenerador recuperativo reconstituyente
+conflicto distensión
+insano insalubre
+morboso patogeno morbifico infeccioso
+contienda rivalidad competencia competición
+concurso contienda
+hartar glotonear
+operatorio quirurgica
+devorar zamparse
+oposición confrontación
+beber tomar
+apiretico febrifugo antipiretico
+sano salubre rubicundo saludable
+disputa vulneración contravención
+radiante sonrosado
+brega lucha pelea acción batalla combate
+lamer sober
+robusto vigoroso
+beber tomar soplar emborracharse
+bien sano bueno
+fuerte vigoroso
+darle tomar trincar
+sanguino rubicunda
+rina bronca movida camorra peleona pelotera zaragata bronquina zapatiesta
+rina pelea gresca disputa agarrada refriega altercado escaramuza
+agresivo agresión
+tocar tomar consumir
+insano enfermizo
+golpe impacto golpetazo
+artritica reumatico
+tragar devorar engullir zamparse
+tajo navajazo punalada cuchillada cuchillazo
+picar picotear mordisquear
+tumido inflado hinchado distendido tumescente
+picar pastar
+rojo inflamado sanguinolento
+golpazo porrazo
+machaqueo martilleo
+cariat cariado podrido
+beber brindar saludar prometer
+colicoso flatulento
+zurra golpazo trastazo
+golpeo aporreo golpeteo maltrato trompeadura apaleamiento
+regalar agasajar
+enfermo morbido morboso patologico
+liza reyerta algarada altercado contienda disturbio
+rina sarracina
+edematoso hidropico
+alargado agrandado aumentado
+alojar entablar
+objeción protesta disensión
+alojarse embarcar hospedar
+debil malsano delicado enfermizo macilento
+regurgitar regurguitar
+entregar propinar alimentar dispensar sustentar
+etereo celeste celestial
+rebeldia insubordinación
+desobediencia incumplimiento
+comer consumir alimentar
+nutrir alimentar sustentar
+divino providencial
+mundano terrenal terrestre
+terroso terrestre
+caso causa proceso
+mundano temporal
+digerible digestible
+alimentar regalarse
+sucumbir complacer consentir satisfacer
+caso causa acción juicio pleito demanda litigio proceso querella
+dotar surtir aportar proveer cateraje abastecer facilitar ministrar suministrar aprovisionar proporcionar
+indigesto indigerible
+rico fuerte
+copar satisfacer
+reconvención contrademanda
+colmar servir satisfacer
+quedar guardar mantener sostener conservar
+tramite diligencia procedimiento
+comer almorzar
+recio macizo solido
+quiebra bancarrota
+ligero liviano
+lactar amamantar
+pleito litigio litigación
+fino ligero diafano vaporoso traslucido translucido trasparente transparente
+ablactar destetar
+fallo sentencia
+ansiar desear anhelar ambicionar
+querer precisar requerir necesitar
+pesado gravoso oneroso exigente
+precisar requerir necesitar
+pena condena punición sentencia
+penoso triste doloroso lamentable inquietante perturbador preocupante
+eludir evitar
+denegación desestimación
+embriagarse emborracharse
+embriagar emborrachar
+atontar aturdir etilizar
+arbitrio arbitraje
+gozar deleitar disfrutar divertirse encantarse
+fallo decisión dictamen sentencia
+fatua fatwa fetua
+fuerte grande violento
+hartar atiborrar
+mojar remojar
+agil ligero
+gozar disfrutar
+regatear escatimar permitirse
+grave torpe pesado
+devorar atracarse
+desatento descuidado despistado irreflexivo
+saciar hartarse
+absolución exculpación
+calmar aplacar apaciguar
+desalojo desahucio
+atento consciente
+desahucio deshaucio
+atracarse atiborrarse
+cebar sainar engordar
+catar gustar probar degustar paladear
+legalización despenalización
+util servicial provechoso
+disipar disparar prodigar derrochar dilapidar malgastar
+juicio proceso
+atento servicial complaciente
+dejar desistir inhibirse abstenerse
+tragar devorar engullir zamparse atracarse
+devorar ingerir consumir
+chupar sorber absorber
+causa juicio proceso
+diverso heterogeneo
+tragar aspirar
+mixto diverso surtido variado miscelaneo
+picarse chutarse pincharse
+prender encenderse
+uniforme consistente
+inhalar resoplar
+drogarse colocarse
+mascar masticar
+divorcio separación
+ronzar ronchar curruscar
+retiro reclusión apartamiento
+tragar chascar deglutir ingurgitar
+gay marica homosexual
+beber libar tragar engullir
+homosexual homoerotico
+safico lesbico lesbiana
+beberse meterse acabarse servirse terminarse
+integración desegregación
+apurar engullir
+nutrir sostener alimentar sustentar
+cooperación colaboración
+proveer arreglar conseguir
+conformidad cumplimiento
+hartarse embutirse atiborrarse
+apagar calmar saciar aliviar aplacar remojar suavizar apaciguar
+nutrir alimentar
+etiqueta formalismo
+agotar quemar consumir incendiar
+traición colaboración
+alto largo elevado eminente
+tocar lindar palpar colindar contactar
+acercamiento reconciliación
+entrega compromiso
+abrupto empinado escarpado
+tocar palpar contactar
+tocar manosear desordenar
+bajo inferior
+ayuda auxilio socorro asistencia
+rechoncho achaparrado
+avanzado complejo sofisticado
+ayuda auxilio socorro
+notar palpar sentir
+palpar sentir
+tocar manejar
+animo valor coraje fuerza aliento
+manosear toquetear
+graduado posgraduado
+solaz consuelo consolación
+alto elevado superior
+simplismo sobresimplificación supersimplificación
+final ultimo extremo
+guiar pasar recorrer encaminar
+apoyo ayuda
+asir coger aferrar agarrar apresar prender apoderar capturar embargar incautar confiscar sobrecoger
+pillar prender
+tomar prender apoderar capturar embargar incautar confiscar
+patrocinio patrocinazgo
+usurpar arrebatar
+apoyo defensa abogacia
+asir coger tomar agarrar
+agudo estridente penetrante
+coger sacar
+doblar guardar recoger
+egida auspicio protección
+padrinazgo patrocinio
+coger clavar pillar apresar atrapar detener prender arrestar capturar aprehender
+bajo grave
+atrapar capturar
+consuelo tranquilidad
+asir aferrar agarrar
+sustento mantenimiento sostenimiento
+asirse aferrar
+asir agarrar apretar estrechar
+tener tomar agarrar sujetar aguantar ostentar sostener sustentar
+apoyar soportar sostener
+ecoico onomatopeico
+anulación revocación destitución
+abalizar reflotar
+aprecio admiración reconocimiento
+adoración adulación
+apuntalar respaldar sustentar
+apoyar apuntalar
+idealización glorificación
+reforzar sostener
+desprecio menosprecio
+afianzar estabilizar
+denigración deprecación
+calumnia comadreo difamación
+adherir aferrar pegarse
+conducta actuación comportamiento
+conducta comportamiento
+irritación provocación agravamiento
+asir agarrar sujetar
+honesto sincero honorable
+bullying vejación matonismo intimidación hostigamiento
+soltar separar desabrochar
+torcer retorcer
+befa mofa burla pulla vareta vejamen bigardia chufleta dicterio rehilete vituperio alfilerazo improperio
+insincero deshonesto deshonroso
+censura condena reprobación
+marcado herradero estigmatización
+rizar ondular encrespar
+rizar arrugar ondular retorcer encrespar
+falso enganoso fraudulento
+asir aferrar agarrar atrapar
+ofensa injuria atentado descortesia
+enganoso ilusorio
+empunar manejar esgrimir gestionar manipular
+asir menear
+operar controlar
+indecorum indelicadeza
+descaro insolencia procacidad atrevimiento
+vil canallesco
+ofensa afrenta agravio insulto
+feo desaire desprecio menosprecio
+falso embustero mentiroso
+corte desden desaire
+mendaz farsante embustero mentiroso
+honrado honorable honorifico
+augusto venerado
+consagrado sacramental
+venia perdon
+oprobioso bochornoso vergonzoso ignominioso
+penetrar adentrarse profundizar
+carino caricia ternura
+cortesia civilidad educación urbanidad
+degradante envilecedor
+cobarde gallina miedoso temeroso acoquinado
+sena gesto ademan
+optimista esperanzado
+detalle atención miramento consideración
+respeto deferencia
+permear difundirse extenderse
+cortesia homenaje
+pesimista resignado descorazonado desilusionado desmoralizado desesperanzado
+negro sombrio desolador
+ocupar empapar
+reunion asamblea
+picar hincar golpear pinchar apunalar aguijonear atropellar
+abatido decaido deprimido desanimado desalentado
+pinchar apunalar
+vano inepto inutil incapaz perdido ineficaz indefenso
+convocación convocatoria
+reunion encuentro
+codear aguijonear
+apunalar acuchillar
+reunion congregación
+congreso convención
+mutilar magullar destrozar maltratar
+raso plano
+untar cubrir aplicar manchar embarrar embadurnar
+presencia asistencia
+aparición comparecencia
+derecho erguido vertical
+absentismo ausentismo
+rabona campana cimarra absentismo ausentismo
+enterrar sepultar soterrar
+dequite revancha contraataque
+oblicuo sesgado diagonal inclinado
+alfombrar enmoquetar
+desquite revancha venganza represalia
+amasar trabajar
+castigo desquite revancha venganza represalia vindicación
+erecto vertical
+dar pegar chocar golpear colisionar
+feudo pelea enemistad
+spang saltar golpear rebotar
+integración consolidación
+palmear palmotear
+recto tieso rigido derecho erguido enderezado
+errar fallar
+tendido tumbado yacente acostado reclinado recostado recumbente
+fusión amalgamación
+tumbar golpear aporrear
+compromiso implicación participación
+curvo torcido
+chocar golpear
+tumbar derribar
+topar chocar colisionar
+raer aranar rascar raspar rastrillar
+manante potable corriente
+pinchar aguijonear
+anulación invalidación
+picar aguijar aguijonear
+parado estancado
+exculpación exoneración
+lanzar arrojar
+acogedor hospitalario
+inhospito inhospitalario
+arido yermo esteril desierto desolado desertico
+desierto desolado desertico
+tirar retirar
+frio hostil inhospito indiferente
+barrido arrastrado
+sentada encierro
+cordial acogedor
+fregar limpiar
+mal hostil malvado perjudicial
+salida desenredo desembrollo esclarecimiento
+dragar rastrear arrastrar
+agresivo belicoso beligerante
+higienizar desinfectar esterilizar
+exterminio liquidación
+opuesto contrario antagonico antitetico contradictorio
+pulir brunir lustrar acicalar cepillar abrillantar
+pulir brunir pulimentar abrillantar
+arromar deslucir deslustrar
+hostil antipatica
+arromar embotar deslucir desafilar despuntar
+amigable amistosa
+celada emboscada zalagarda
+tibio calido caliente caluroso
+emancipación desvinculación
+fugarse escaparse
+tonteria disparate estupidez insensatez imbecilidad
+entrada ingreso admisión
+atusar afeitar rasurar recortar
+prorroga renovación
+calentado emocionado entusiasmado
+perdon indulto amnistia
+derribo escombro demolición
+recalentado sobrecalentado
+frotar acariciar restregar friccionar
+vandalismo gamberrismo
+abrasador sofocante
+recesión retirada retroceso
+enmienda enmendadura
+duro mordaz
+golpe asesinato homicidio
+infanticida infanticidio
+termal termico
+thuggee estranguladores
+transmutación transustanciación transubstanciación
+tropico tropical sofocante bochornoso
+rozar escoriar
+fregar estregar restregar
+fregar desgastar
+untar embadurnar
+tiznar empanar manchar embarrar ensuciar oscurecer embadurnar
+polar artica gelido glacial
+untar manchar embadurnar
+manchar ensuciar mancillar
+enlodar embarrar enfangar enlodazar
+alisar suavizar
+emisión emanación
+gelido helado enfriado
+frigorifico refrigerante
+tarareo canturreo
+raer gastar corroerse desgastar erosionarse
+criba apaleo cernido cernidura acribadura aventamiento
+gastar desgastar erosionar
+tajar rebanar
+estival veraniego
+cantico cantilena
+hibernal invernal
+cortar trinchar
+brumal hiemal hibernal invernal
+cortar grabar tallar cincelar esculpir
+liderato liderazgo
+cortar labrar tallar trinchar
+picar rajar tajar cortar trocear despedazar
+cortar despejar
+cortar hachear recortar
+población poblamiento
+picar tajar cortar
+frio gelido helado frigido glacial invernal congelado
+talar derribar
+maderar tronzar
+caducidad revocación
+mellar muescar
+humanoide antropomorfa
+debil fragil falible imperfecto
+picar astillar resquebrajar
+murmullo murmurio
+cortar hachar tallar
+inhumano deshumano
+hachar tallar
+pecado infierno
+emoción excitación
+espumar desnatar
+herculeo titanico
+subhumano sobrehumano
+dragar espolvorear
+humano humanitario
+humano solidario humanistico humanitario
+pelar mondar
+atroz cruel feroz brutal barbaro salvaje
+bestia brutal bestial
+alistamiento reclutamiento
+pelar descortezar
+frio inhumano desalmado despiadado
+acentuación encarecimiento
+comica chistoso graciosa divertido humoristica
+agudo burlon chusco jocoso salado chistoso gracioso ingenioso ocurrente
+bufon payaso
+alegre comico risible chistoso gracioso ridiculo divertido
+untar pintar
+bromista gracioso divertido
+pulir arreglar
+absurdo grotesco ridiculo irrisorio
+hilarante regocijador
+comico jocoso chistoso humoristico
+adoquinar pavimentar
+divertido divertidisimo
+mejora refacción
+revoltoso bullicioso
+embrear asfaltar alquitranar
+barnizar charolar
+chapear barnizar
+encalar blanquear
+lavar enjuagar
+rapido superficial
+lacar laquear
+apurado acelerado
+pausado mesurado acompasado
+placido apacible sosegado tranquilo
+embrear alquitranar
+distintivo clasificable
+reconocible clasificable
+elusivo intangible
+sellar timbrar
+inmanente subjetivo
+canas cannas
+timbrar franquear
+danado deteriorado
+circumcidar circuncidar
+anosmico anosmatico
+desollar despellejar
+escarizar escarificar
+chatanooga chattanooga
+entero intacto inalterado
+soltar aflojar
+crucial esencial
+gran grande
+mellar entallar
+basico central esencial elemental primordial fundamental
+principal primordial
+biselar estriar chaflanar
+resultante consiguiente
+surcar arrugar estriar
+doblar plegar
+gran eminente distinguido
+arrugar chafarse
+destacado excepcional
+doblarse encogerse
+apreciable mensurable
+encoger contraer
+mellar abollar
+girar rotar curvar doblar torcer
+curvar doblar flexionar
+futil nimio baladi pequeno trivial insustancial insignificante intrascendente
+sacar arrancar
+futil insignificante
+sacar vaciar
+hocicar escarbar desarraigar desenraizar
+admirable asombroso increible sorprendente impresionante
+ahuecar excavar
+cavar minar
+sensacional impresionante
+noble regio senorial imponente majestuoso
+embalar empaquetar
+fulguroso deslumbrante
+asombroso dramatico espectacular impresionante
+zafar desligar desanudar
+soltar desatar desamarrar
+esplendido majestuoso
+macanudo brillante magnifico esplendido
+atar ligar amarrar empatar
+detectable perceptible
+evidente observable
+trabar impedir engrilletar
+inadvertido desapercibido
+indistinguible insignificante
+mejorado perfeccionado
+pegar poner colgar asignar
+adherirse sujetarse engancharse
+pegar adherirse enganchar sujetarse
+unir juntar reunir acoplar empalmar ensamblar
+portable portatil
+innato instintivo
+decantado inclinado
+anastomizar anastomosarse
+ravena ravenna
+casar acoplar emparejar relacionar
+reacio adverso opuesto contrario antipatico contradictorio
+reacio renuente reticente
+nuevo entrante
+sempach sempatch
+futuro sucesivo siguiente
+recomponer reensamblar
+unir juntar reunir acoplar
+unir adjuntar
+ilativo inferencial
+lujoso sensual epicureo lujurioso sibaritico voluptuoso
+separar despegar desacoplar desvincular
+epicureo hedonico hedonistico
+romper quebrar
+excesivo inmoderado intemperado
+apartar desatar desunir separar desfijar desligar despegar
+atar anudar
+duro severo austero
+liar fajar empanar
+puritano conservador tradicional
+correctivo disciplinal disciplinario
+cunetear refrenar reprimir
+monacal frailuno monastico
+atascar obstruir
+severo estricto riguroso espartano
+sujetar aguantar contener
+contagioso infeccioso
+cercar rodear circundar
+contagiosa comunicable trasmisible
+atar amarrar sujetar
+corruptivo contaminante
+soltar desatar
+fajar vendar precintar
+divulgativo informativo
+asesor consultivo
+revelador indicativo
+amarrar atracar atraque fondear
+anclar amarrar atracar
+amarrar atracar
+nostico gnostico
+asegurar atrancar listonar entablillar
+versado familiar
+allanar igualar nivelar uniformar
+listo astuto avispado espabilado inteligente
+aranar rallar rascar raspar
+culto leido instruido
+reponer devolver
+ignorante involuntario irreconocible
+aranar rascar raspar rasgunar
+aranarse desollar despellejar
+cavar excavar
+ingenuo inocente
+franco abierto candido
+falsa artero astuto manoso insincera artificiosa
+torcido deformado desfigurado
+cavar ahondar excavar
+habitado inhabitado deshabitado
+zanjar atrincherar
+yermo desierto inhabitado deshabitado
+apartado solitario
+despoblado deshabitado
+excavar encontrar desenterrar
+heredable hereditable
+ancestral hereditario patrimonial transmisible
+excavar arrancar
+hurgar hocicar
+familiar genetico heredado inherente hereditario transmisible transimisible
+palpar tantear
+buscar explorar procurar registrar
+innato congenita
+bicho alimana sabandija
+bicho varment
+cazar buscar rastrear
+encerrado reprimido
+ahogado sofocado
+acemila cabalgadura
+buscar dedicarse perseguir
+buscar registrar
+lujado luxado dislocado
+molesto hiriente lacerante
+ileso indemne
+peinar registrar
+entero intacto integro completo
+podar segar cortar
+ileso salvo indemne incolume
+cortar guadanar
+segar espigar cosechar
+absuelto exculpado exonerado
+segar cortar
+absuelto exculpado
+podar recortar
+impecable inculpable intachable irreprochable
+cortar esquilar trasquilar
+desmochar pellizcar
+culpable censurable criticable reprensible reprochable incriminable recriminable
+cria vastago
+grabar inscribir
+procesable denunciable
+lobato lobezno
+perrito cachorro
+cortar acuchillar
+punible castigable
+matar carnear masacrar sacrificar
+soso aburrido mediocre
+padre semental
+informativo instructivo
+madre progenitora
+lapidar apedrear
+elucidativo clarificativo
+ano cloaca
+matar abatir acabar asesinar
+ilustrativo demostrativo
+animalculo animalculum
+asta cuerna cornamenta
+edificante indecoroso desesclarecedor
+copete mechon
+estupido desinformativo
+matar destruir
+mixto interracial
+liquidar neutralizar
+cruce hibrida
+remoto aislado
+erradicar exterminar
+liarse amarrar enganchar
+cazar capturar
+coordinado interconectado
+anadir agregar adjuntar
+anadir anexar adjuntar anexionar complementar
+anexar anexionar
+arbovirus arborvirus
+coser bordar confeccionar
+zurcir remendar
+combinatoria combinacional
+embastar hilvanar
+compositiva composicional
+unificador consolidador
+pegar encolar
+pegar adherir
+cubrir recubrir
+pensativo meditabundo
+bueno serio
+filisteo antiintelectual
+viroide virusoid virusoide
+listo avispado despierto inteligente
+sesudo brillante
+vivo listo sagaz despierto desvelado espavilado despavilado
+retrovirus retroviridae
+mordaz caustico
+menso tonto estupida ininteligente
+bobo memo corto tonto idiota estupido
+paramixovirus paramyxoviridae
+confuso indistinto
+picornavirus picornaviridae
+empanar empanizar
+calculado deliberado premeditado
+deliberado intencional premeditado intencionado
+rinovirus rhinovirus
+alicatar azulejar embaldosar
+involuntario inintencionado
+casual fortuita accidental imprevisto inintencionado inadvertidamente
+casual fortuito
+inconsciente involuntario
+exponer destapar descubrir
+intencional intencionado
+desnudar desvestir
+papovavirus papovaviridae
+agravante exasperante
+unir fijar reparar sujetar asegurar concertar
+aliviado lenitivo paliativo
+parvo parvovirus
+anodino analgesico analgetico
+engazar engarzar
+curioso inquisitivo
+aburrido hastiado indiferente
+montar engastar instalar
+atar fijar amarrar
+fascinador apasionante deslumbrante
+desatar desprender desabrochar
+divertido entretenido
+ameno divertido entretenido
+bajar desdoblar
+soso pesado insipido
+tapar cerrar clausurar
+gris latoso pesado tedioso aburrido cargante monotono agobiante
+insipido insustancial
+abrir estrenar
+narcotico soporifero
+pesado ponderado
+abrir abrirse
+cerrar concluir terminar clausurar
+halofilo halophil
+candar cerrar
+halobacter halobacteria halobacterium
+incluido empotrado inherente intrinseco
+abrir desatrancar desbloquear
+desatrancar descerrajar
+exogeno ectopico accidental adventicio
+ajeno extrinseco
+bacilo bacillus
+externo extranjero
+ajeno extrano
+introvertido introspectivo
+alterar deformar desfigurar tergiversar distorsionar
+coco coccus estafilococos
+extravertido extrovertido
+exprimir retorcer
+abierto sociable extrovertido
+intruso invasor
+descollar desatornillar
+curioso oficioso inoportuno entremetido entrometido
+saliente protuberante sobresaliente
+lacrar sellar precintar
+voladizo sobresaliente
+molesto importuno inoportuno
+saliente prominente
+sellar precintar
+calafatear enmasillar
+atar unir ligar juntar acoplar asociar empatar conectar vincular comunicar entroncar
+eubacteria eubacterium
+eruptivo plutonica
+poner comunicar
+desconectar desenchufar
+cardar peinar
+bacilaceas bacillaceae
+energizante vigorizador
+atar liar pegar unirse adherir encolar ligarse vincular asociarse incorporarse
+fresco tonico refrecante vigorizante vitalizante
+clostridia clostridium
+tonico estimulador vigorizador
+regenerador fortalecedor reconstituyente
+clavar enclavar
+tentador atractivo atrayente incitador
+cyanobacteria cianobacterias
+seductor tentador
+salsear enmascarar
+descordar desencordar
+enfilar encordar engarzar enhebrar ensartar
+llano aplanado
+pasar ensartar
+bueno feliz alegre contento
+enlodar embarrar
+enyesar recubrir emplastar
+enyesar escayolar
+triste afligido disgustado apesadumbrado
+pensativo meditabundo melancolico
+espirilaceas spirillaceae
+alegre gozoso dichoso jubiloso regocijado
+encantado entusiasmado
+afligido pesaroso
+vibrio vibrion
+angustiado atormentado
+apenado afligido pesaroso entristecido apesadumbrado
+echar tirar embadurnar
+acongojado angustiado
+dolido lloroso afligido lacrimoso lacrimogeno
+solar imprimar preparar
+cruel desgarrador
+coger atrapar
+cenir apretarse
+triste lugubre
+funebre dolorido lastimero quejumbroso
+descolgar desabrochar desenganchar
+afligido angustiado desconsolado
+pegar cementar
+extatico extasiado arrebatado entusiasta
+jubiloso regocijado
+alegre vivido festivo divertido
+feliz alegre jovial animado risueno divertido
+abotonar abrochar
+desabotonar desabrochar
+triste desdichado
+funebre sepulcral
+erguir levantar enderezar
+jugoso zumoso
+salmonela salmonella
+gastar raerse roerse deshilarse deshilacharse
+desmoronarse descomponerse
+romper estropearse
+castigador retributivo
+legitimo verdadero
+injusto parcial arbitrario
+punible delictivo procesable justiciable
+ricketsias rickettsiales
+digno merecido
+apto capaz idoneo acertado adecuado apropiado conveniente
+indigno inmerecido
+amable afectuoso bondadoso simpatico
+regar rociar atomizar
+clamidia chlamydia
+duchar rociar asperger asperjar
+micoplasmatales mycoplasmatales
+velar empanar
+tierno bondadoso compasivo
+irrigar inyectar jeringar
+cruel despiadado
+micoplasma mycoplasma
+mordaz severo cortante incisivo punzante
+mojar salpicar
+danoso perjudicial
+incompasivo indiferente
+chapalear chapotear
+conocible cognoscible
+derramar salpicar chapotear
+rociar salpicar espolvorear
+inescrutable incognoscible
+inconocible inpenetrable trascendente
+actinomicetales actinomycetales
+sabido conocido
+famosa celebre ilustre conocido reconocido renombrado
+mojar rociar humedecer lloviznar
+rociar esparcir salpicar dispersar
+ignoto incognito desconocido
+echar descargar
+micobacteria mycobacterium
+desconocido inexplorado
+derramar esparcir dispersar desparramar
+myxobacter mixobacteria myxobacterium
+extender desplegar dispensar distribuir
+micrococo micrococcus
+estafilococo staphylococcus
+llorado lamentado
+lactobacilo lactobacillus
+juntar reunir ordenar recoger colectar congregar ensamblar recopilar recolectar
+estreptococo streptococcus
+hurgar rebuscar
+unir avenir juntar reunir conseguir concentrar
+coronado laureado
+coger pelar escoger arrancar repuntar desplumar
+galactico astronomica
+ancho vasto amplio espacioso
+pelar desplumar
+abultado aparatosa voluminoso
+meter recopilar coleccionar
+germen microbio
+grande espacioso
+colosal gigantesco prodigioso
+endozoan entozoan endoparasito entoparasite
+vasto enorme colosal inmenso tremenda descomunal gigantesco
+epizoan ectozoan ectoparasito
+host hospedador
+enrolar obtener reclutar conseguir
+reunir cotejar
+enorme gigante grandioso descomunal elefantino gigantesco mastodontico
+reunir aglomerar amontonar apelotonar
+epico heroico
+gavillar agavillar impresionar
+mirmecofilo myrmecophile
+gigante gigantesco
+vasto grande
+plegar plisar fruncir
+vasto enorme inmenso grandote oceanico
+arrugar despeinar perturbar trastornar
+apretar comprimir
+grueso pesado
+enorme colosal gigante
+extralargo extragrande
+extenso extensisimo
+grande macroscopico
+masivo colosal descomunal monolitico monumental extraordinario
+pujar subyugar
+compactar comprimir
+protozoo protozoarios
+colar meter insertar
+tapiar enladrillar
+sarcodine sarcodinian
+parra emparrar
+pulsar prensar
+enorme descomunal
+rhizopoda rizopodos
+aplanar extender
+menudo pequeno
+rhizopod rizopodo
+mullir ahuecar
+agitar inflar mullir ahuecar
+diminuto minusculo microscopico imperceptible insignificante
+secar quitar enjugar limpiar formatear
+chico enano pequeno chiquito diminuto minusculo pequenito liliputiense insignificante
+ameba amiba
+chico chiquitin pequenito
+foram foraminiferos
+fregar enjugar trapear
+microscopico infinitesimal
+barrer escoba
+arcelidos arcellidae
+moler rallar
+canijo endeble enclenque
+menor inferior
+legal licito legitimo
+cumplidor observador
+ilegal ilegitimo
+paramecio paramecium
+platear argentar
+abrazar adherirse
+ilegal injusto improcedente
+cascar zurrar
+alga algas
+pegar apalear golpear derrotar
+alga algas macroalga
+azotar zurrar flagelar fustigar
+azotar escoria flagelar
+estanco hermetico
+batanar abatanar enfurtir
+acimo azimo
+dar batir pegar tustar golpear
+diatomeas bacilariofitos diatomophyceae bacillariophyceae
+diatomea diatomeas
+ratificado sancionado
+tribonemaceae tribonemaceas
+conferva tribonema
+chafar aplastar
+ilegal ilicito
+feofitos phaeophyta
+desfalcado malversado
+varec quelpo laminariales
+ilicito ilegitimo
+penal punible
+botar rebotar
+fucus fucoideo
+pegar chutar
+claro leible legible
+ilegible indescifrable
+ilegible indescifrable ininteligible
+sargazo sargassum
+euglenofitos euglenophyta
+euglenoficeas euglenophyceae
+criado adoptivo
+euglena euglenal
+euglenid euglenoidea euglenophyte
+cloroficeos cloroficeus
+adulterino extramatrimoniales
+clorofitas chlorophyte
+vil infame
+ilegal injusto
+llevar driblar alcanzar
+volvocaceae volvocaceas
+similar parecido semejante
+zygnemales zygnematales
+pasmar aturdir
+similar semejante
+pegar golpear
+desigual distinta diferente disimilar
+igual similar parecida semejante
+clorococales chlorococcales
+igual mismo equivalente
+azotar flagelar fustigar
+desigual diferente
+carales charales
+caraceas characeae
+moler batear
+remoto exterior
+desmidiaceae desmidiaceas
+creible posible probable verosimil
+desmid desmideas
+rodoficeas rhodophyceae
+inseguro improbable
+pegar cascar
+llamar golpetear
+librar golpear aporrear martillear
+golpear aporrear
+zurrar correar
+menor modesto pequeno reducido
+eucariota eukaryota eucarionte
+procariota procaryota procarionte
+apunear abofetear apunetear
+zurrar desgranar
+trillar desgranar
+lineal directo
+clavar martillar
+cascar apalear aporrear
+apalear golpear maltratar zarandear zangolotear
+peridineas peridiniidae
+batir golpear
+batir revolver
+listado alistado
+barajar mezclar revolver
+explicito denotativo
+agitar excitar remover molestar
+agitar sulfurar enturbiar
+charco enredar embrollar encharcar embarullar
+altercar discutir
+zurrar nalguear
+conectar enchufar
+criptofito cryptophyta
+letrado alfabeto alfabetizado
+insertar introducir
+inculto analfabeto
+entubar canalizar
+tapar taponar
+eimeria coccidium
+aporrear fustigar
+plasmodidos plasmodiidae
+atizar remover
+seno abrazar estrujar
+abrazar arrimarse acomodarse acurrucarse estrecharse
+fallido defectuoso
+babesidos babesiidae
+mimar acariciar
+acariciarse besuquearse
+coger jalar joder saber tirar cachar culear follar pichar vergar chingar conocer copular garchar encantar acostarse cepillarse
+actinomyxidia actinomixidios
+seudopodo pseudopodo
+calcar copular
+plasmodio plasmodium
+desflorar desgraciar
+anotar marcar comerse seducir
+aparear copular emparejarse
+cruzar hibridizar
+logica logical consecuente
+criar cubrir
+cascar pajear masturbar
+absurdo irrazonable incongruente
+besar picotear
+rozar cosquillar
+lamer lamber languetear
+extendido desmadejado
+traer llevar
+coger traer llevar portar acercar
+extendido prolongado
+conducir encauzar canalizar transferir transmitir transportar
+sesquipedal polisilabico
+truncado abreviado
+cursar enviar mandar expedir remitir despachar transmitir
+librar entregar despachar
+lobo locha colmilleja
+citar procesar notificar
+causar producir provocar
+cazar coger agarrar atrapar capturar
+durable longevo duradero perdurable
+retomar recapturar recaptutar
+pillar arrebatar chasquear
+infinito interminable
+detener intervenir interceptar
+cortar detener
+picar punzar punchar
+horadar perforar agujerear
+clavar hincar
+picar pinchar estoquear
+picar estoquear
+atarugar enclavijar
+perforar taladrar
+breve corto
+carpa carpita piscardo ciprinido pececillo
+cansar horadar aguantar barrenar perforar taladrar agujerear
+fugaz efimero momentaneo
+colar encauzar canalizar
+empalar estacar impalar enclavar atravesar traspasar
+clavar prender
+lanzar lancear arponear
+cornear colmillo
+picar morder pinchar
+roer mordiscar
+oblicuo transverso transversal
+mordiscar dentellear
+flojo holgado
+agitar ondear blandir ondular esgrimir balancear prosperar
+ancho suelto holgado
+pulsar apretar prensar presionar
+sabalo cinolebia
+pulsar empujar
+estrujar exprimir
+cenido ajustado
+tirar estirar arrastrar
+apretado constrenido
+perdido extraviado
+cargar llevar portar efectuar transportar
+mollie chimbolo
+perdido faltante desaparecido
+desperdiciado desaprovechado
+hallado encontrado
+maldito reprobo condenado
+perdido deshecho arruinado destruido destrozado
+acarrear carretear
+cargar llevar acarrear transportar
+remolcar arrastrar
+tirar arrastrar
+atronador estrepitoso estruendoso ensordecedor
+seguir arrastrar
+acarrear arrastrar carretear
+gasterosteidae gasterosteidos
+tirar acarrear arrastrar carretear transportar
+espinoso gasterosteidae
+sordo apagado
+izar subir elevar levantar enarbolar
+apagado callado
+singnatidos syngnathidae
+debil flojo
+izar levantar
+murmurante susurrante
+cortar tijeretear
+estentoreo retumbante
+planidero quejumbroso
+sonoro redondo rotundo
+sonoro rotundo
+piano suave
+colar escolar filtrar tamizar
+alto forte fuerte
+amable adorable simpatico
+blastoderma blastodermis
+adorable simpatico encantador
+feto engendro
+candido angelico inocente serafico angelical querubico
+colar cerner separar tamizar
+teras monstruo
+mimoso carinoso
+odioso repugnante despreciable
+huevo ovulo
+odiosa execrable abominable detestable aborrecible
+recernir retamizar
+oviscapto ovipositor
+combinar fundirse
+freza hueva
+combinar conjugar fusionar
+blastula blastosfera blastosphere
+antipatico inigualable
+amado adorado querido estimado
+mezclar fusionar mixturar unificar amalgamar cohesionar
+adorado venerado
+amada querida
+favorito protegido
+mezclar combinar fusionar mestallar entremezclar homogeneizar
+querido apreciado entranable
+mezclar combinar mixturar
+favorito preferido predilecto
+enredar enmaranar
+archenteron arquenteron
+capa estrato
+atrapar enredar engranar enmaranar
+enderezar desenredar desembrollar desenmadejar desenmaranar
+odiado detestado despreciado
+exoderm ectoblast ectoderma ectodermis
+soltar aflojar desatar
+colocar arreglar disponer
+amoroso carinoso afectuoso
+mesoderma mesodermis
+chordamesoderm chordomesoderm cordomesodermis
+adorable carinoso afectuoso
+endoblast endoderma entoblast endodermis hipoblasto
+dulce amable calido tierno candido carinoso afectuoso simpatico
+amativo amoroso erotico amatorio
+unido apegado
+concordar concatenar
+loco chiflado enamorada desquiciado desequilibrado
+bondadoso compasivo
+cordado chordata
+notocorda notocordio
+vestir adornar decorar
+arisco descarinado
+desarreglar descomponer
+lindar bordear colindar
+frio despreocupado
+cefalocordado cephalochordate
+cercar rodear envolver circundar
+amphioxidae branchiostomidae
+capital mayuscula
+tunicata tunicados urochorda urochordata urocordados
+expulsar desahuciar
+urocordado urochordate
+echar expeler
+desdichado desafortunado
+sobreponer superponer
+salpa salpidae
+llamar invitar
+acoger invitar recibir convidar solicitar
+acoger absorver asimilar
+coger pescar raptar abducir secuestrar
+craniate vertebrado
+incautar piratear requisar expropiar
+quitar expropiar
+pequeno insignificante
+liar alborotar desordenar
+enredar desgrenar enmaranar
+manejable gestionable
+soltar liberar renunciar
+ostracoderm ostracodermi
+insumiso indomable incorregible ingobernable
+soltar desatar liberar
+cephalaspid osteostracan
+destar desatar destraillar desencadenar
+viril varonil
+liberar desprender
+sofocar asfixiar reprimir estrangular
+marica afeminado mariquita emasculado
+ocluir bloquear estorbar obstruir entorpecer obstaculizar
+mujeril afeminado
+macho masculino
+hyperoartia petromizoniformes petromyzoniformes
+embalsar represar
+petromizontidos petromyzontidae
+cubrir proteger
+hembra femenino feminino
+bloquear obstruir
+myxinoidea myxinoidei hyperotreta mixiniformes
+mixino myxini
+atorar atascar asfixiar atrancar obstruir empantanar congestionar
+mixino myxine
+epiceno bisexual androgino
+desatascar desbloquear
+tapar atascar bloquear obstruir arrastrar
+seudohermafrodita pseudohermafrodita
+pilotado tripulado
+condrictios chondrichthyes
+cazar coger pescar atrapar entrampar
+colgar suspender
+selaceos selachii elasmobranchii
+junto unido
+colgar pender
+colgar flotar
+selaceo selacio
+tiburon selachimorpha
+empacar encajonar empaquetar
+cargar empacar
+velar ocultar
+viril varonil masculino
+empacar compactar comprimir empaquetar
+viril hombruno masculino
+femenil femenino feminino
+agrupar envolver empaquetar
+empacar envolver empaquetar
+encajar revestir encajonar
+combinado coordinado
+gemelo copiado duplicado
+enfardar enrollar empaquetar
+estirar enderezar desenrollar
+carcharias odontaspis
+inadecuado inapropiado incompatible
+crucial relevante
+evacuar desaguar descargar desembarcar
+nubil casadero
+dejar descargar
+cargar montar
+inicial incoativo incipiente
+larval larvado
+prepubescente preadolescente
+uncir enyugar acoyundar
+cazon galeo
+ligar unirse enyugar enyuntar
+infantil inmaduro
+pueril juvenil adolescente
+golpearse lastimarse machucarse magullarse
+majar moler aplastar machacar magullar triturar
+botar tirar arrojar
+curado madura
+meter cargar guardar
+aparcar estacionar
+dulce maduro
+scualus squalus
+poner situar colocar
+crudo verde inmaduro inmaturo
+dejar poner posar situar ubicar colocar depositar posicionar
+oportuno tempestivo
+minimo minimalista
+torpedinidae torpedinidos
+despreciable insignificante
+jugoso sustancioso
+significante significativo
+resuelto determinado
+vano vacio
+mesurado moderado mensurable
+miliobatidos myliobatidae
+pesimo abismal
+inmenso ilimitado
+manta mantarraya
+aponer adjuntar
+melodico melodioso
+sembrar inseminar
+esparcir diseminar dispersar desparramar desperdigar
+dulce melifluo agradable melodioso
+aspero disonante discordante
+entonelar embarrilar
+apoyar reposar descansar
+ave aves pajaro
+apilar hacinar acumular amontonar
+apilar hacinar amontonar
+apilar hacinar amontonar distribuir
+acumular amontonar
+pajarito polluelo
+licuado liquido derretido deshielado
+fusible fundible
+clemente compasivo misericordiosa
+lanzar arrojar proyectar
+chocar arrojar estrellar colisionar
+echar tirar
+cruel inhumano desalmado despiadado
+feroz salvaje
+tirar lanzar arrojar
+suave ligero
+suave tenue ligero
+prender conectar encender
+gran fuerte grande terrible
+apagar desconectar
+desatar retirar
+exquisito entusiasta
+mayor extremo descollante
+impeler impulsar propulsar
+feroz violenta vehemente
+intensivo concentrado
+tirar lanzar arrojar aventar
+echar lanzar
+furioso rabioso
+severo extremo profundo
+mudar tirar vaciar arrojar quitarse despojarse
+fuerte pronunciado
+denso espeso
+armar plantar
+activo participante
+botar inaugurar
+afectado inquieto interesado preocupado
+salir gotear chorrear derramar
+forzar dirigir
+alcorzar escarchar
+luchador combatiente
+enlazar entrelazar entretejer
+enrollarse enroscarse
+marcial belicoso guerrero
+tejer entrelazar entretejer
+casuario casuarius
+reducido aminorado disminuido
+trenzar galonear
+apterigiformes apterygiformes
+apterigidos apterygidae
+kiwi apteryx
+puto jodido maldito
+reiformes rheiformes
+desembrollar desenmaranar
+reidos rheidae
+urdir anudar enredar enrevesar
+inmoderado destemplado intemperado
+develar desenredar desintrincar
+fragil quebradizo
+girar arrollar enrollar envolver
+movil celular
+dinornitiformes dinornithiformes
+rodear circular
+dinornitidos dinornithidae
+moa dinornithidae
+ovillar aovillar
+mecanizado motorizado
+movible transferible transportable
+desenredar desovillar
+paseriformes passeriformes
+enrollar enroscar
+desenrollar desenroscar
+apinar apretar embutir empacar abarrotar apretujar
+agil energico
+trasplantable transplantable
+oscines passeres paseriformes
+fluvial maritimo
+inmoble inmovil inmovible
+fijo inmovil inamovible estacionario
+tieso rigido inflexible
+operar marchar trabajar funcionar
+amovible separable
+melifagidos meliphagidae
+prunelidos prunellidae
+acentor prunellidae
+alaudidae alaudidos
+sacar desalojar desplazar
+tirar desmontar
+aluminoso aluminifero
+pegar calzar adherir encajar depositar enganchar
+arrellanado empoltronarse
+aurifero aurigero
+chirivia lavandera aguzanieves
+anthus bisbita titlark
+embutir plantar empotrar implantar
+fringilidos fringillidae
+replantar trasplantar transplantar
+pinzon fringillidae
+hundir enterrar sepultar soterrar
+poner avellanar
+injertar trasplantar
+arraigar entarugar incrustar
+cambiante metamorfico
+abollar repujar
+estampar imprimir
+medio mediano intermedio
+prudente cauteloso precavido
+lavar sacar quitar limpiar
+modesto pequeno
+desmedido inmoderado desmesurado
+manchar emporcar ensuciar enmugrecer
+exagerado descomunal desmesurado desorbitado exorbitante extraordinario
+radical extremista maximalista
+manchar mancillar deslustrar
+manchar ensombrecer
+modesto moderado
+papafigo hortelano
+afear mancillar pervertir
+timido recatado reservado
+decente honrado
+decente visible
+rociar salpicar
+dacninae coerebidae
+importante autoritario
+pardal gorrion
+altivo arrogante presuntuoso
+llenar recoger abastecer
+verter derramar desparramar
+verter derramar
+toqui pipilo
+verter derramar salpicar desparramar
+monoclamideo haploclamideo
+tapizar entapizar
+ploceidae ploceidos
+tejedor weaverbird
+cubrir vestir
+repantigarse repanchigarse
+posarse reposar descansar emperchar encaramar
+amadavat avadavat
+sentar posarse asentarse
+poner tumbar acostar colocar
+mamo drepanis
+poner incubar
+menuridae menuridos
+agachar acurrucarse acuclillarse
+multilingue plurilingue
+reposar descansar
+scrubbird atrichornithidae
+alzar tolerar aguantar levantar
+univalente monovalente
+polivalente multivalente
+tiranos tyranni
+poner aguantar levantar
+yacer radicar
+desabrochar deshebillar
+vicioso disoluto degradado depravado libertino degenerado
+tachar tarjar eliminar suprimir
+afear manchar deformar desfigurar perjudicar
+infame denigrante deshonroso ultrajante vergonzoso escandaloso
+disecar diseccionar
+anatomizar diseccionar
+cotinga hablador cotingidae
+adultero extramarital extracurricular extramatrimonial
+trisecar trisectar
+grabar esculpir
+cortar perforar seccionar
+hormiguero thamnophilidae
+asi tal semejante
+gran grande incalculable
+chico escaso pequeno
+pita pitta
+muscicapidae muscicapidos
+sajar cortar
+leno rola mostrenco
+rajar hender partir rasgar surcar desdoblar
+dividir separar
+tordo turdido
+partir dividir separar escindir
+imperecedero inmarcesible
+inmortal imperecedero
+actuado ejercitado
+conducido impulsado
+rajar hender
+morder mordisquear
+serrar aserrar
+movido motivado
+impasible inalterado insensible indiferente imperterrito
+esquilar tonsurar trasquilar
+picar desmenuzar
+podar cortar romper separar
+cortar romper separar terminar
+chocar colisionar
+grato reconfortante
+inspirador emocionante
+collalba oenanthe
+movedor movedizo
+chocar estrellarse
+sialia azulejo
+separar terminar quebrarse estrellarse
+venidero inmediato inminente
+chocar colidir estrellar colisionar
+chocar zanjar
+desgajar seccionar segmentar
+silabear silabificar
+movil movible
+partir dividir particionar
+regulo reyezuelo
+inmovil inmovible
+romper arrasar arruinar deshacer destruir destrozar
+quedo parado quieto inmovil estatico inactivo
+fijo rigido
+radicado congelado
+parado inmovil
+saquear despojar
+explotar reventar explosionar
+segado cortado
+arruinar destruir destrozar estropear desbaratar desintegrar
+timalidos timaliidae
+quebrar destrozar
+sacar extraer extirpar erradicar desarraigar
+poner colocar plantar
+global mundial universal
+arbolar arborizar
+reprimir amortiguar
+ahogar apagar sofocar asfixiar extinguir
+multinacional transnacional
+sofocar asfixiar
+instalar establecer
+hornero reinita
+mundano terrenal
+fijar oponer situar apostar colocar
+ahogar estrangular
+paradiseidos paradisaeidae
+decapitar descabezar
+irreal artificial
+colocado ordenado arreglado
+empalar estacar impalar
+despiezar desmembrar descuartizar
+falso postizo
+sucedaneo sustituto
+falso imitado artificial falsificado
+rajar rasgar
+partir rasgar escindir quebrarse
+sintetico manufacturado
+trocear desmenuzar
+turpial soldadito
+asir aferrar
+zanate clarinero mariamulata
+empacar apisonar
+digitar presionar
+chamon molothrus garrapatero
+apisonar aporrear
+fantastico misterioso extravagante sobrenatural
+oriolidae oriolidos
+situar ubicar depositar
+pacer pastar pasturar apacentar
+pacer pastar apacentar
+sturnidae esturnidos
+milagroso maravilloso
+estornino sturnidae
+paliar suavizar amortiguar
+preternatural trascendental
+banar mojar rociar empapar remojar sumergir zambullir
+trasmundano transmundano
+sumir hundirse sumergir
+mina myna minah
+corvidae corvidos
+mojarse empaparse pringarse remojarse
+cargar repartir
+cuervo corneja
+elevar levantar
+beldar bieldar
+daw grajilla
+abrir difundir estrenar extender propagar desdoblar desplegar
+jota urraca grajilla arrendajo
+esencial indispensable imprescindible
+fajar envolver
+necesario requerido
+extra excesivo sobrante excedente superfluo redundante
+enfundar envainar
+desenfundar desenvainar
+forrar revestir
+inutil gratuito innecesario
+envolver amortajar
+picaza urraca
+sumir enterrar sepultar soterrar
+rayar pintar trazar dibujar delinear
+bruto craso
+total global
+neurotico psiconeurotico
+edificar construir
+stepera currawong
+grabar cincelar
+biselar abiselar
+trogloditidos troglodytidae
+ratona chochin cucarachero troglodytidae
+empujar impeler empellar
+monomaniaco monomaniatico
+obsesivo compulsivo
+desenredar desembrollar desenmaranar
+sicosomatico psicosomatico
+trucar manipular
+heleodytes campylorhynchus
+jugar juguetear
+bonito agradable simpatico
+bordear enmarcar
+cercar rodear encerrar
+horrible repugnante
+odioso repugnante
+cercar vallar enrejar encercar
+rodear acordonar
+marcar rotular etiquetar
+noble elevado sublime
+vil innoble
+vil ruin infame innoble miserable desdenable despreciable
+sitidos sittidae
+sita trepador
+augusto senoril senorial
+hojear agitarse encrespar
+real regio purpura imperial majestuoso
+paridae paridos
+fijar poner
+paro titmouse carbonero herrerillo
+real regio
+tirar sacudir tironear
+jalar pelar sacar arrancar desplumar pelliscar
+comun vulgar plebeyo ordinario
+comun normal corriente
+mecer balancear columpiar
+majar moler chafar aplastar estrujar machacar chapotear
+hirundinidae hirundinidos
+pisar hollar
+plegarse aplastarse
+andarina andolina andorina golondrina
+moler triturar
+avion vencejo
+anomala anormal desviada perverso aberrante excepcional
+anomala anormal desviada
+atipico inusual insolito irregular
+tirar lanzar
+tangara thraupidae
+raro monstruoso
+lanidos laniidae
+verdugo alcaudon desollador
+carburar carbonatar
+amortajar encasquetar
+nordico norteno septentrional
+llevar portar
+nivelar balancear equilibrar
+sureno meridional
+vireo verderon
+empedrar engravar
+sudeste suroriental
+sudoeste suroeste
+lancear alancear
+norte septentrional
+lazar lacear
+rapaz raptor
+elevar impulsar
+sur meridional
+accipitridae accipitridos
+halcon falconiforme
+calar empapar
+norteno septentrional
+tercel tiercel tercelet gerifalte
+amurallar fortificar
+apoyar reclinar recostar
+gavilan esparavan
+azor gavilan
+poner montar engastar
+braco chato
+halcon busardo gavilan
+descubierto identificado
+olvidado descuidado
+pastar rascar rasgunar
+sacar quitar limpiar desnudar desmontar desmantelar
+tirar tironear
+oculto invisible inadvertido desapercibido
+observado determinado
+falcon halcon
+nocivo toxico
+letal mortal funesto perniciosa
+halcon mochete primilla cernicalo
+halcon gavilan cernicalo
+conforme aquiescente condescendiente
+sumiso conforme
+obediente respetuoso considerado
+terco insumiso ineducable incorregible ingobernable
+obstinado refractario
+terco tozudo cabezota obstinado testarudo
+recusante separatista
+erne pigargo
+clinico impasible distanciado
+neutro impersonal
+comprobable verificable
+subjetivo subjectivo
+crear criar hacer causar formar producir provocar realizar construir confeccionar
+supuesto pretendido
+quebrantahuesos quebrahantahuesos
+obvia evidente
+sagitaridos sagittariidae
+claro obvia patente evidente sencillo manifiesto inconfundible
+secretario serpentario
+implantar instituir establecer
+catartidos cathartidae
+atajar abreviar
+crear hacer formar confeccionar
+probable demostrable
+aura jote busardo zopilote
+condor vultur
+arrasar arruinar destruir destrozar
+strigiformes estrigiformes
+buho cabure carabo autillo chuncho lechuza mochuelo tecolote tucuquere strigiformes
+barrer borrar
+crear hacer formar producir confeccionar
+libre despejado
+autillo corneja
+hacer producir
+desocupado deshabitado
+libre desocupado
+ofensivo desagradable
+asquerosa repulsivo detestable repugnante aborrecible intolerable
+curuca lechuza
+asquerosa repulsivo repugnante desagradable despreciable
+compilar integrar recopilar compendiar
+confitar confección
+atroz terrible horroroso monstruoso
+amanar apanar
+odiosa molesto detestable fastidioso aborrecible desagradable
+piojoso verminoso
+generar producir engendrar
+anfibio amphibia
+elaborar expandir
+generar producir
+incoar empezar iniciar comenzar estrenar originar
+caudata urodella urodelos
+injurioso insultante ultrajante difamatorio irrespetuoso
+caudate urodelo
+salamandridae salamandridos
+dar generar producir
+urodelo salamandra
+atacante asaltante
+dar arrojar
+traer provocar
+intruso merodeador
+traer agitar evocar llamar exponer invitar invocar remover conjurar recaudar revolver despertar
+sacar educir lograr
+ambistomidos ambystomatidae
+defensivo justificador
+idear tramar formular inventar falsificar
+formal oficial
+idear concebir
+oficioso extraoficial
+crear idear inventar
+apurado sumario
+sonar urdir tramar encubar elaborar confeccionar
+fabricar inventar
+confirmado inveterado empedernido
+dicamptodon dicamptodontid
+tramar maquinar falsificar
+consolidado establecido
+recontar ficcionalizar
+ver imaginar figurarse visualizar representarse
+arraigado implantado
+prever visualizar
+pensar prever concebir imaginar
+aprendido condicionada
+creer pensar imaginar figurarse
+sonar fantasear
+sonar ensonar
+descubrir encontrar
+viejo antiguo
+anfiumidos amphiumidae
+sirenidae sirenidos
+antiguo secular inmemorial
+arcaica anticuado antediluviano
+anura batrachia salientia
+urdir narrar hilvanar
+rana sapo anura batracio escuerzo salientian
+crear hacer formar producir
+cumplir ejecutar realizar completar
+incoar iniciar innovar originar
+innovador estimulante refrescante
+trabar entablar
+nuevo parvenida
+innovar introducir
+innovador revolucionario
+causar efectuar producir ocasionar
+viejo anciano
+activar accionar provocar desencadenar
+inducir provocar
+mayor anciano
+provocar estimular
+envejecido senescente
+advertir realizar actualizar sustanciar
+liopelma leiopelma
+emerito retirado
+hacer causar producir provocar ocasionar
+bufonidae bufonidos
+cano gris canoso
+cuarenton cincuenton
+hacer inducir
+causar evocar inspirar provocar ocasionar
+fundar plantar integrar encontrar implantar instaurar instituir constituir establecer
+fijar concertar
+dar establecer
+discoglosidos discoglossidae
+arreglar realizar organizar escenificar
+juvenil muchachil
+pueril aninado
+nina juvenil
+pelobatidae pelobatidos
+generar procrear engendrar
+lanzar montar presentar
+reponer reestrenar
+tierno vulnerable
+poner entregar presentar
+hilidos hylidae
+incitar motivar instigar propulsar
+impeler impulsar
+on conexo conectado
+empezar iniciar comenzar
+on conectado encendido
+intentar emprender
+idear preparar articular coordinar organizar
+apagado desconectado
+dar producir
+entornado entreabierto
+elaborar fabricar
+edificar fabricar construir manufacturar
+pipidae pipidos
+hacer componer preparar confeccionar
+forjar falsear falsificar contrahacer
+crear hacer formar edificar producir articular construir confeccionar
+caecilidae caeciliidae
+crearse construir
+prieto apretado comprimido
+labirintodontes labyrinthodonta
+demoler derruir derribar derrumbar pulverizar
+acotado adjunto cercado incluido encerrado
+armar juntar montar congregar construir ensamblar concentrar
+mezclar confundir desconcertar
+enclavado incrustado
+desarmar desmontar desmantelar desarticular
+forjar formar
+atar ligar corbata
+reforjar remodelar remoldear
+forjar formar fraguar modelar moldear plasmar constituir falsificar
+reptil reptilia
+alzar erigir edificar levantar construir
+buen ideal idoneo
+oportuno apropiado
+arrasar igualar desmantelar desarticular
+importuno inoportuno
+extirpar erradicar exterminar desarraigar
+chelonia quelonios testudines testudinata
+prensar expulsar imprimir
+peta tortuga galapago testudines
+quelonios chelonidae cheloniidae
+refundir remoldear
+optimista optimistico
+chelonia quelonios
+hornear enhornar
+hacer destilar elaborar
+crear formar guisar cocinar preparar confeccionar
+desanimado desalentado descorazonado desmoralizado
+dermoquelidos dermochelyidae
+demochelys dermochelys
+guisar cocinar preparar
+apanar improvisar
+alocado desordenado indisciplinado
+coser confeccionar
+alterar cambiar arreglar modificar transformar
+continuo sucesivo secuencial
+procesar trabajar transformar
+caotico desordenado desorganizado
+constelar estrellar
+tortuga morrocoy
+tejer soldarse tricotar
+tejer entretejer
+justo mediano regular mediocre corriente ordinario
+tuatara sphenodon
+anudar enlazar entrelazar
+hilar tejer entretejer
+diaria cotidiana
+lagarto lagartija lacertilia
+pasable regular indiferente
+enlazar tranzar trenzar acordonar
+geco salamanquesa
+forjar martillar
+sacar expulsar
+ornar alinar adornar decorar embellecer ornamentar
+extremo excepcional extraordinario
+iguania iguanidae iguanidos
+brutal genial barbaro fabuloso tremendo clamoroso estupendo fenomenal magnifico fantastico formidable maravilloso sensacional extraordinario
+raro escaso
+remodelar emperifollar
+alhajar enjoyar
+adornar acompanar guarnecer
+adornar ataviar arreglar reformar guarnecer ornamentar
+decorar engalanar embellecer
+embutir incrustar
+pulir brunir lustrar
+anfisbenidos amphisbaenidae
+amphisbaena amphisbaenia
+esbozar bosquejar esquematizar
+scincidae escincidos
+iluminar ilustrar
+miniar rubricar
+perdido atolondrado desorientado
+scincid scincidae
+adornar blasonar
+figurar constituir representar
+captar capturar
+recoger recapturar recaptutar
+pintar mostrar retratar
+novel nuevo fresco novedoso
+agamidae agamidos
+estilizar convencionalizar
+moderno novedoso ultramoderno
+retratar representar
+banal manida sabida sobada gastado trivial trillada
+encomendar recomendar
+sobado gastado trillado
+anguidae anguidos
+viejo pasado anticuado
+canonico conforme
+establecido convencional
+heretico disidente heterodoxo
+lacertidae lacertidos
+borrajear garabatear garrapatear
+camaleon chamaeleonidae
+copiar recrear
+varanidae varanidos
+varan varano
+arcosauro archosauria
+cocodrilos crocodilia crocodylia
+adornar colorar
+crocodilus crocodylus
+modelar moldear
+cocodrilo crocodylidae
+acunar troquelar
+aligatores alligatoridae
+blanco nevado
+componer escribir integrar redactar
+gator caiman aligator alligator
+pelado desnudo descubierto
+caiman yacare
+banado cubierto
+gavialidae gavialidos
+pasado parrafear
+escribir redactar deletrear
+hojoso frondoso
+pisanosaur pisanosaurus
+adaptar reescribir
+staurikosaur staurikosaurus
+adaptar dramatizar escenificar
+tireoforo thyreophora
+stegosaurus estegosaurio
+poetizar versificar
+pachycephalosaur pachycephalosaurus
+correar vociferar
+triceratopo triceratops
+abierto publico evidente explicito descubierto
+acotar anotar apostillar
+citar nombrar referirse
+visible ostensible
+ornitopoda ornithopoda
+disimulado encubierto
+adaptar arreglar
+oculto secreto escondido encubierto clandestina
+intrigante maquinador
+disfrazado encubierto enmascarado
+trachodon trachodont
+iguanodon iguanodonte
+pagado remunerado
+asalariado remunerativo
+bailar danzar
+pagado asalariado remunerado recompensado
+apatosaurio apatosaurus brontosaurio
+barosaur barosaurus
+diplodoco diplodocus
+libre gratis gratuita
+dirigir encaminar
+penoso doloroso
+montar presentar escenificar representar
+atroz terrible espantosa angustiosa desgarrador insoportable
+situarse localizarse
+cortante penetrante
+hacer ejecutar practicar interpretar
+ceratosauro ceratosaurus
+dolorido sensible
+tiranosauro tiranosaurio tyrannosaurus
+inacabado incompleto
+actuar ejecutar practicar interpretar
+allosaur allosaurus
+herrerasaur herrerasaurus herrerasauridae
+delinear perfilado representado
+megalosaurios megalosauridae
+grafico esquematico
+gustoso regular sabroso
+incomible desagradable
+jugar tocar representar
+repugnante inapetitoso desagradable
+palpable tangible
+jugar poner tocar
+velociraptor velocirraptor
+obvio perceptible
+debutar estrenarse
+impalpable inpalpable intangible
+estrenar inaugurar
+computarizar computerizar informatizar
+jugar tocar interpretar representar
+oblicuo sesgado diagonal inclinado soslayado transversal
+jugar tocar actuar interpretar representar
+normal perpendicular
+ortogonal rectangular
+salir entrar
+recto perpendicular
+perdonable disculpable
+venial excusable
+menor venial
+inexcusable imperdonable
+actuar fingir dissimular
+pelycosauria pelicosaurios
+fingir adoptar hacerse simular aparentar
+pelicosaurio pelycosauria
+indefendible insostenible injustificable
+matern paterno maternal parental paternal
+injusto parcial
+pterosauro pterosauria
+parcial sesgado coloreado tendencioso
+ensayar practicar
+pterodactilos pterodactylidae
+neutral imparcial
+retratar personificar
+imparcial indiferente
+parodiar satirizar
+ictiosaurio ichthyosauria
+jugar tocar ejecutar interpretar
+ictiosaurios ichthyosauridae
+negociable transitable
+impasable impracticable infranqueable intransitable
+plesiosauria plesiosauros
+navegable innavegable
+ferviente apasionada
+plesiosaurus plesiosauroidea
+caliente excitado
+ardiente acalorado ferviente apasionado
+ofidios ophidia serpentes
+ofidio sierpe culebra serpentes serpiente
+salvaje desatado violento ferviente
+bicha culebra colubrido colubridae
+pasado ultimo
+antigua arcaico vetusto
+medieval caballeresco
+piar entonar
+actual presente
+ejecutar interpretar
+dar hacer entregar propinar dispensar
+pituophis pithuophis
+futuro nonato venidero
+paterno paternal
+doblar repetir duplicar recalcar reiterar
+materno maternal
+cuadriplicar cuadruplicar
+reimprimir republicar
+diligente perseverante
+imprimir fotocopiar
+paciente tolerante comprensivo
+ansioso deseoso impaciente
+inquieto intranquilo
+captar lograr capturar
+crear germinar desarrollar evolucionar desenvolupar
+empacado envasado empaquetado
+enlosado asfaltado pavimentado
+crecer cultivar producir
+leal patriotico
+tiflopidos typhlopidae
+jingoista chovinista patriotero chauvinista
+arar labrar cultivar
+desleal antipatriotico
+pacifico tranquilo
+boidae boidos
+arar labrar surcar
+inquieto turbulento
+militante beligerante
+sachar azadonar
+belico violento
+copiar imitar remedar aparentar
+polemico tormentoso tempestuoso
+afligido dolorido penitente disgustado arrepentido
+contrito arrepentida
+mimar remedar
+contumaz impenitente
+perspicaz perceptivo
+fino agudo mordaz afilado incisivo punzante penetrante
+editar escribir publicar redactar
+agudo sagaz perspicaz
+elapidae elapidos
+editar imprimir publicar
+callophis calliophis
+debil tenue
+inadvertible imperceptible
+insensible indetectable imperceptible indiscernible
+dendraspis dendroaspis
+mamba dendroaspis
+legrar rascar raspar
+completo consumado
+perfecto impecable intachable
+orlar flecar
+perfecto impecable
+taipan oxyuranus
+hidrofidos hydrophidae
+viperidae viperidos
+vibora viperido
+defectuoso imperfecto
+crear parir producir
+vibra vibora serpiente
+crear causar producir provocar ocasionar
+caduco efimero perecedero
+idear disenar
+crotalidae crotalidos
+putrescible deteriorable
+crear hacer formar generar producir
+agkistrodon ancistrodon
+fijo estable permanente
+hacer cortar recortar
+eterno duradera perpetuo imperecedero
+crotalo cascabel
+eterna eternal perenne perpetua inacabable interminable
+tabular graficar
+crear formar confeccionar
+temporal impermanente
+interino suplente
+breve fugaz efimero pasajero transitorio
+improvisado provisional
+duradero persistente
+cadaver carcasa corpacho
+causar evocar excitar incitar provocar suscitar despertar estimular
+buscar invitar
+reavivar reencender
+inapelable inexorable irrevocable
+calentar encender inflamar
+tabu prohibido
+innombrable inmencionable
+agitar excitar conmover emocionar estimular incentivar
+licito aceptable admisible
+avivar acalorar alimentar
+admisible permisible
+excitar prender calentar encender suscitar despertar emocionar
+agitar excitar revolver emocionar
+laxo permisivo
+picar pinchar
+permisivo facultativo
+distraer molestar inquietar perturbar trastornar intranquilizar
+obstructor entorpecedor
+disuasivo disuasorio desalentador
+desquiciar desequilibrar
+desbaratador frustratorio
+callar calmar serenar aquietar tranquilizar
+aplacar serenar sosegar integrar componerse
+calmar aliviar aplacar sosegar suavizar apaciguar pacificar
+prohibitivo prohibitorio
+apurar molestar disgustar inquietar preocupar
+perplejo desconcertado
+confusa perpleja extranada estupefacta sorprendida desconcertada
+corroer consumir
+pasmado desconcertado
+molestar preocupar
+apurarse molestar preocupar inquietarse
+personal individual particular
+rabiar indignarse
+artropodo arthropoda
+afectar conmover repercutir impresionar
+personalizado individualizado
+opiliones phalangida
+persuasivo convincente
+opilon segador agostero chichina falangio chinchina pinacates
+influir predisponer
+cautivar fascinar
+escorpiones scorpionida
+barrer abrumar
+contundente convincente irrefutable
+alacran escorpion scorpiones
+abrumar afligir alterar molestar incomodar perturbar descomponer
+chelonethida pseudoscorpiones pseudoescorpiones
+pseudoescorpion pseudoscorpionida
+tocar palpar provocar despertar
+disuasivo disuasorio
+ejemplar admonitorio aleccionador
+uropygi pedipalpi pedipalpos
+conmover enternecer
+sentir experimentar
+denso espeso tupido
+araneae araneida
+arana araneae
+revivir recapturar reconquistar
+argiope argiopidae
+excitar emocionar entusiasmar
+abrigar albergar mantener
+ofenderse resentirse
+amargar acibarar
+insensible impermeable
+roer amargar crispar supurar carcomer
+concomerse reconcomerse
+odiar abominar detestar aborrecer
+execrar abominar detestar aborrecer
+desdenar despreciar menospreciar
+amar querer
+insonoro insonorizado
+valorar apreciar
+garrapata ixodoidea
+venerar santificar
+ixodidae ixodidos
+detestar desagradar
+psicoactivo psicotropico
+gustar agradar disfrutar
+adorar venerar idolatrar heroificar reverenciar
+venerar reverenciar
+animal carnal sensual
+fisico corporal corporeo somatico
+adorar venerar idolatrar
+asustar espantar amedrentar atemorizar
+argasidae argasidos
+atemorizar aterrorizar
+vaca amenazar acobardar
+acaridae acaridos
+asustar espantar
+trombididos trombidiidae
+mental noetico racional intelectual
+trombiculidae trombiculidos
+aterrar espantar aterrorizar
+psiquico psicologico
+intimidar amedrentar
+pio piadoso
+dominar tiranizar
+sacro sagrado
+falso gazmono tartufo mojigato hipocrita santurron
+alarmar horripilar horrorizar
+miriapodo miriopodo
+chocar choquear conmocionar
+rondar espantar fantasma merodear obsesionar
+inquietar preocupar
+pio devoto piadoso
+turbar enervar molestar desquiciar trastornar desconcertar
+ateo laico pagano irreligioso
+ateo descreido incredulo
+tardigrada tardigrade
+etnico pagano
+ciempies chilopoda escolopendra
+placable aplacable
+severo implacable inexorable
+asustar espantar acobardar intimidar
+enojar cabrear enfadar
+milpies cardador milliped diplopoda miriapodo miriopodo congorocho
+alterar irritar exasperar fastidiar mortificar
+pycnogonida picnogonidos
+indignar sulfurar enfurecer exasperar encolerizar
+pycnogonid picnogonido
+enfadar enojarse enfurecerse encolerizarse
+limulidae limulidos
+sulfurar enfurecer enloquecer
+vejar agobiar enfadar irritar molestar provocar fastidiar incomodar mortificar
+moteado manchado
+moteado jaspeado
+euripterido eurypterida
+floral florido
+enojar irritar
+perturbar descomponer
+herir picar ofender insultar
+acosar causar plagar asediar aperrear atosigar hostigar molestar provocar fastidiar perseguir
+turbar molestar confundir perturbar desconcertar
+aturdir aturullar aturrullar
+rayado veteado
+aturdir confundir conturbar consternar desorientar desconcertar
+irritar molestar incomodar
+irritar molestar disturbar
+pollo gallina
+apartar desviar distraer
+simple escueto sencillo
+liarse aturullarse aturrullarse
+pollo pollito polluelo
+confundir avergonzar
+abochornar avergonzar
+sobrio austero
+doler afligir angustiar atormentar
+clueca llueca
+onedora ponedora
+danar herir ofender insultar lastimar lesionar
+mero puro simple
+meleagrididae meleagrididos
+pavo pisco guanajo
+elaborado producido sofisticado
+florido ampuloso ostentoso recargado altisonante rimbombante grandilocuente
+tetraonidae tetraonidos
+barroco churrigueresco
+ensanar enfurecer
+complicado intrincado
+gallina grayhen greyhen
+picar emocionar
+sentir deplorar lamentar arrepentir
+urogallo capercailzie
+llorar lamentarse
+planeado programado
+apenarse afligirse acongojarse entristecerse
+apurarse afligirse acongojarse apesadumbrar entristecerse
+apenar afligir
+casual fortuito ocasional accidental
+devanarse atormentar
+defraudar decepcionar
+cracidae cracidos
+fallar abandonar traicionar
+hoco muitu pavon mamaco cracinae
+apocar degradar humillar despreciar mortificar
+improbable inverosimil
+grato agradable simpatico placentero
+degradar deshonrar envilecer
+megapodidos megapodiidae
+bella hermoso precioso maravilloso
+abatir rebajar reducir
+grato agradable placentero gratificante
+megapode megapodiidae
+humanar humanizar
+grosero ofensivo antipatico insultante desapacible desagradable
+apocar humillar
+dominar contener
+acre acido amargo aspero mordaz caustico abrasador virulento vitriolico
+deplorar lamentar quejarse
+fasianidos phasianidae
+torturar atormentar martirizar
+infernal endiablado
+duro adusto severo austero
+frustrar torturar atormentar martirizar
+atroz terrible espantoso
+embarazoso avergonzante
+joder acosar burlar jorobar hostigar molestar atormentar importunar
+fuerte deslumbrante
+controlar manipular
+penoso triste dolorido incomodo lamentable
+ingrato desagradable desagradecido
+triste doloroso
+agradado contento satisfecho
+monal monaul
+anorar extranar
+doler ansiar anhelar consumirse
+disgustado contrariado descontento
+estimar valorar apreciar agradecer
+picado molesto cabreado irritado mosqueado sulfurado fastidiado transtornado
+animarse espabilar
+exasperado desesperado
+captar capturar cautivar deleitar enamorar encantar fascinar conquistar
+haito harto asqueado hastiado
+dolido ofendido
+agradable placentero satisfactorio
+perdicidae perdicinae
+cizanar enemistar antagonizar
+tentar incitar invitar provocar
+seductor atractivo encantador
+apelar atraer
+deleitoso delicioso encantador
+asquear repugnar
+repeler rechazar repulsar
+disgustoso desagradable
+turbador inquietante perturbador preocupante
+chocar pasmar aturdir sorprender
+guinea pintada
+enojoso molesto engorroso irritante fastidioso exasperante
+abrumar agobiar apabullar desbordar
+hoatzin hoactzin stinkbird
+ignorar anochecer oscurecer
+anonadar asombrar consternar sorprender
+agudo afilado acicular puntiagudo
+perdiz tinamu tinamidae
+chocar ofender impactar indignar insultar deshonrar consternar horrorizar escandalizar
+desesperar desesperanzarse
+dodo dronte
+aspirar esperar esperanzar
+romo chato
+columbidae columbidos
+alborozar embriagar intoxicar regocijar
+paloma pichon
+pulido lustroso
+inflar hincharse
+brunido luminoso lustroso brillante reluciente
+emocionar divertirse regocijarse
+animar avivar exaltar inspirar revigorizar
+apenar entristecer
+tortola turtledove
+sensato politico prudente
+alegrar regocijar
+sagaz astuto perspicaz
+abatir deprimir espantar desanimar desalentar desmoralizar
+alentar solazar consolar confortar reconfortar
+laxar calmar salvar aliviar disipar aquietar apaciguar tranquilizar
+pteroclidos pteroclididae
+gustar agradar halagar deleitar encantar complacer disfrutar
+excitar cosquillear
+gustar complacer gratificar satisfacer
+decepcionar descontentar
+loro papagayo psittaciformes
+ofender disgustar desagradar
+raptar arrobar cautivar deleitar enajenar encantar fascinar arrebatar disfrutar embelesar embelezar transportar
+psitacidos psittacidae
+util positivo
+desencantar desilusionar
+positivo optimista afirmativo
+animar alegrar alentar recrear envalentonar
+animar alentar impulsar vigorizar incentivar
+ara guacamaya
+contrario antagonico
+cacatua kakatoe
+helar enfriar desalentar
+cacatua cacatuidae
+disuadir desanimar desalentar descorazonar
+abatir desanimar desalentar descorazonar
+refrenar intimidar
+ninfa cacatua carolina
+agitar vacilar inquietarse
+periquito inseparable
+vacilar titubear
+gozar gustar saborear disfrutar
+agravar irritar deseperar exacerbar exasperar encolerizar
+aferrar atrapar cautivar encantar fascinar hechizar inmovilizar
+perico paraquet paroquet parroket periquito
+aficionar interesar
+galvanizar sobresaltar
+factible alcanzable realizable
+perico periquito
+cansar aburrir fatigar hastiar aguantar
+compadecer simpatizar
+asequible obtenible alcanzable realizable
+simpatizar compadecerse
+viable factible alcanzable realizable practicable
+importar interesar preocuparse
+cuco cuclillo
+ignorar despreocuparse
+alegrarse deleitarse
+alienar enajenar
+inviable irrealizable impracticable
+imposible inaccesible inalcanzable
+ansiar desear querer anhelar aspirar
+gustar aspirar
+incapaz ineficaz impotente
+desear querer
+turaco touraco turacou musophagidae
+coraciformes coraciiformes
+omnipotente todopoderoso
+coracidos coraciidae
+coactivo coercitivo
+decantar preferir
+aspirar confiar esperar
+fuerte potente
+alcedinidae alcedinidos
+alción alcedines
+reinante dirigente dominante gobernante
+debil flojo impotente
+admirar respetar
+doler ansiar desear anhelar consumirse
+dacelo cucaburra
+meropidae meropidos
+gozar adorar encantar disfrutar
+calao hornbill
+upupidae upupidos
+gran grande destacado importante influyente
+potente poderoso contundente
+reputado prestigioso
+momot motmot
+mover trasladar
+oncejo vencejo apodidae
+arado labrado
+trochilidae troquilidos
+colibri picaflor trochilidae
+caprimulgidae caprimulgidos
+caprimulgid chotacabras
+ir mover acudir viajar desplazarse
+bullbat chotacabras
+disparatado descabellado
+idealista romantico quijotesca
+exacto preciso definido
+fino sutil
+picidae picidos
+minucioso meticuloso puntilloso
+carpintero picamaderos
+inexacto impreciso inconcreto
+tomar pillar saltar aspirar esperar subirse
+tonto simple simplon
+predecible previsible
+jynx torcecuello
+volar correr
+episodico ocasional
+coger tomar
+jacamar galbulidae
+irreflexivo precipitado impremeditado
+listo preparado
+tucan ramphastidae
+trogonidae trogonidos
+visitar registrar inspeccionar
+insultante improvisado indiferente extemporaneo
+impensado improvisado
+recetada prescrita
+pato anade
+anadon patito
+ubicua omnipresente
+volar atravesar
+cerceta zarceta
+fastuoso ostentoso pretencioso rimbombante
+apartar retirar
+ir acudir partir
+venir llegar derivar provenir resultar acercarse
+pomposo ampuloso hinchado campanudo altisonante grandilocuo grandilocuente
+arrogante presumido
+mover desplazar trasladar
+porron bluebill
+humilde modesto sencillo
+directo original
+especial particular
+auxiliar adicional suplementario complementaria
+extraer exprimir
+sawbill serreta
+sorber succionar
+chupar aspirar absorver
+suplente sustituto
+depurar trasegar
+mudar trasladar
+oca ansar ganso
+basal fundamental
+ansaron ansarino
+oca ganso
+basico elemental
+subyacente fundamental rudimentario
+evacuar desalojar desocupar
+ansar graylag
+migrar emigrar
+incidental circunstancial
+brant brent barnacla
+quedar alojarse hospedarse permanecer
+partir empezar iniciar arrancar comenzar encender estrenar originar
+snob esnob
+aislado apartado recogido retirado solitario
+parar detener
+interno privado secreto confidencial
+parar estancar
+parar detener estancar
+mamifero mammalia
+abierto publico
+calarse averiarse
+parar detenerse
+inclusive inclusivo
+partir empezar iniciar comenzar estrenar originar
+marginado desfavorecido
+arrojarse sacudirse
+necesitado desfavorecido
+sacudir conmocionar
+productor productivo
+arable labrantio lavorable cultivable
+fertil fecundo prolifero prolifico
+girar rodar voltear enrollar revolver
+girar rodar rotar
+girar atravesar
+generativo productivo
+pisar aplastar
+rodar voltear revolcarse
+tejer oscilar vacilar fluctuar
+torcer trenzar retorcer serpentear zigzaguear
+unico irrepetible
+enroscarse serpentear
+temblar tambalearse
+amateur recreativo
+barrer extenderse
+patinar deslizar resbalar
+amateur aficionado
+amateur inexperto
+rentable lucrativo ventajoso provechoso
+valido valedero
+patinar derrapar patinazo
+menear contonearse
+ganancioso sustancioso
+prototerios prototheria
+remunerado retribuido
+temblar tiritar
+monotremas monotremata
+rentable lucrativo productivo beneficioso
+monotrema monotremata
+infructuoso desaventajado
+apretar empujar
+taquiglosidos tachyglossidae
+muerto desocupado
+escaso dificil
+hondo profunda
+ornitorrinquidos ornithorhynchidae
+sacar apartar
+subir levantar
+aparente evidente ostensible
+marsupiales marsupialia
+marsupial marsupialia
+charlatan superficial
+didelfos didelphidae
+mecer agitar oscilar sacudir tambalear balancearse
+prognato hipognato
+peramelidae peramelidos
+moderno avanzado innovador progresista
+bilbi bilby
+actualizado modernizado
+macropodidae macropodidos
+rondar fluctuar
+inclinarse columpiarse contonearse
+ualabi walabi wallaby
+vibrar oscilar
+ondear vibrar aletear oscilar temblar vacilar parpadear revolotear estremecerse
+decente decoroso
+latir pulsar palpitar
+bueno correcto
+ondear palpitar
+latir golpear aporrear
+gazmono mojigato puritano pudibundo remilgado
+impropio inapropiado
+golpetear martillear
+agitar ondear
+indecente indecoroso
+falangeridos phalangeridae
+tambalear bambolearse
+phalanger phalangeriformes
+errar girar vagar rondar caminar deambular vagabundear
+anunciado presagiado
+delfico oracular
+coala koala
+sibilino adivinatorio
+serpentear zigzaguear arremolinar
+wombat vombatido vombatidae
+aciago fatidico
+dasiuridos dasyuridae
+profetico predictivo
+resituar desplazar
+brincar cachear retozar divertir juguetear preguntar
+futuro previsto probable prospectivo
+bascular inclinar oblicuar
+seguro protegido
+cambiar escorar ladearse inclinarse bambolearse
+batir agitar remover
+abanicar ventilar
+gatear rampar reptar deslizarse arrastrarse
+blindado protegido
+euterios eutheria placentarios
+deslizar resbalar
+euterios mamifero placentario
+protector proteccionista
+planear deslizar
+profilactico anticonceptivo
+becerro ternero
+novillo cachorro
+culebrear serpentear
+buco gamo macho
+deslizar escabullirse
+gama corza
+temblar trepidar estremecerse
+latir vibrar temblar tiritar palpitar estremecer
+talpidae talpidos
+batir agitar sacudir temblar
+ufano altivo altanero soberbio arrogante orgulloso prepotente
+vanidoso fachendoso perdonavidas
+chulo creido presuntuoso
+zarandear convulsionar
+golpetear repiquetear
+valenton fanfarron jactancioso
+agitar reducir sacudir trillar vapulear acuchillar convelerse
+altivo soberbio arrogante desdenoso imperioso orgulloso despectivo
+soricidae soricidos
+agitar sacudir zarandear convulsionar
+fatuo egoista engreido vanidoso presumido presuntuoso pretencioso
+botar saltar rebotar sacudir
+bajo humillado
+volcar zozobrar
+docil manso modesto
+erinaceidae erinaceidos
+agitar moverse
+probado testeado
+tenrec tendrac
+remover revolver
+ahorrador cuidadoso
+espoleta clavicula horquilla
+piel pellejo
+prodigo gastador improvido derrochador despilfarrador
+pluma plumaje
+flojel plumon
+irritante provocador
+sedicioso instigador incendiario
+aspa vexilo
+marear menear sacudir contonear zangolotear
+cauto prudente cauteloso circunspecto
+colear menear rabear contonear
+sensato juicioso prudente
+pelo pelaje
+lanzar impeler impulsar propulsar
+insensato imprudente
+lanzarse precipitarse
+incauto imprevisor
+crin melena
+insensato imprudente indiscreto inoportuno
+cirro cirrus
+titubear tropezar trastabillar
+tardio retrasado
+queta chaeta
+girar agitar ondear ondular
+grupa caballo
+corretear escabullirse
+armadura caparazon
+concha cuticula caparazon carapacho
+alejarse apartarse
+nadar flotar
+cruzado hibrido
+cruzado mestizo
+pecten venera
+ir andar pasear caminar
+fragmocono phragmacone phragmocone
+manchado mancillado
+axenico incontaminado
+claro limpio nitido
+esponja parazoan porifera poriforo
+puro refinado
+pasear caminar
+girar rotar virar voltear
+refinado sublimado purificado
+limpio impoluto inmaculado
+celentereos celenterados
+cnidaria coelenterata
+volcar invertir revolver
+cnidario celentereo
+girar doblar
+saltar brincar sobresaltar
+respingar espantarse
+inconexo imprevisto incoherente
+vagar patearse recorrerse
+calificado cualificado
+entrenado amaestrado
+hidra hydra
+cruzar atravesar
+sifonoforos siphonophora
+limpio adiestrado domesticado
+andar caminar
+limitado restringido
+limitado modificado
+total ilimitado irrestricto incondicional
+rotundo categorico terminante incondicional
+aranar garrar trepar
+total rotundo absoluto inapelable indiscutible incuestionable
+actinaria actiniaria
+codear empujar
+actinia actiniarian
+alcyonaria alcionarios
+atravesar transitar
+duodecimo duodecimal
+gorgonacea gorgonaceas gorgoniacea
+gorgonias gorgonacea
+llamado presunto supuesto
+pavonearse contonearse
+dudoso discutible problematico
+dudoso cuestionable
+cojear renguear renquear
+raro dudoso extrano sospechoso
+pasear deambular
+rondar merodear
+anadear chapotear bambolearse contonearse tambalearse
+calmo suave quieto silente pacifico tranquilo silencioso
+marchar trancar
+ruidoso escandaloso
+voceador vocinglero escandaloso vociferador
+andar caminar recorrer
+estrepitoso traqueteante
+estertoreo estertoroso
+luchar trepar arrastrarse despellejar encaramarse chisporrotear
+subir montar trepar escalar ascender
+calmante relajante tranquilizador
+verme gusano
+coso corca carcoma
+agitado revuelto alborotado tumultuoso turbulento perturbante
+fortuito aleatorio
+pasear desfilar
+platihelmintos platyhelminthes
+exhibir marchar desfilar
+vacilar titubear tambalearse
+platelminto platyhelminthes
+planaria planariidae
+errar desviarse descarriarse desencaminarse
+lucido coherente
+racional inteligente
+racional razonable
+cerebral intelectual
+tenia cestodo
+cenir orzar apuntar barloventear
+tenia solitaria
+capear barloventear
+nemertea nemertina
+nemertean nemertine
+esprintar apresurarse
+pogonoforos pogonophora
+pogonoforo pogonophoran
+activado excitado
+nematoda aschelminthes
+inerte neutral indiferente
+manejar conducir impulsar
+guiar manejar conducir impulsar
+ascaride ascaridia
+oxyuridae oxiuridaceos
+cruzar navegar pasearse
+raudo presto rapido
+guiar apuntar dirigir indicar liderar canalizar encaminar maniobrar
+turbatrix anguillula
+ancylostomatidae anquilostomatidos
+verde inmaduro
+real existente
+guiar navegar pilotar conducir
+filaridos filariidae
+mismo mismisimo
+dracunculidae dracunculoideos
+real factual efectivo
+dirigir analizar encauzar canalizar
+objetivo documental
+anelidos annelida
+anelido annelida
+oligochaeta oligoquetos
+dirigirse conducirse
+gusano lombriz
+rodar pedalear
+ficticio inventado
+mitica fabuloso mitologico
+poliquetos polychaeta
+cocear patear
+poliqueto polychaeta
+nocional imaginado imaginario
+lobworm lugworm
+hirudinea hirudinean sanguijuela
+onirico surrealista
+fantasma ilusorio
+mollusca moluscos
+practico pragmatico
+vivido grafico
+volar pilotar
+scaphopod escafopodo
+gastropoda gasteropoda
+quimerico fantastico
+falso enganoso ilusorio
+haliotidae haliotidos
+abulon haliotis
+surrealista superrealista fantasmagorico
+ormer tuberculata
+sensato razonable
+flotar revolotear
+subir erigir levantar
+sensato acertado razonable inteligente
+flotar levitar revolotear
+indefendible insostenible
+indebido injustificado
+limacidae limacidos
+mutuo reciproco
+babosa limaco limaza
+bogar remar
+buccinidae buccinidos
+fino cortes gentil educado refinado cultivado civilizado
+fino cursi delicado
+litorinidos littorinidae
+suave apuesto gallardo
+patelidos patellidae
+patricio aristocratico
+rudo basto tosco
+fisurelidos fissurellidae
+fisurela fissurella
+inculto iletrado sencillo
+rudo soez basto bruto tosco zafio brutal bestial grosero
+rudo soez basto bruto tosco vulgar ordinario
+craso grosero
+nudibranchia nudibranquio
+enviar mandar expedir embarcar despachar transportar
+rudo basto tosco zafio grosero descortes maleducado
+tethyidae aplysiidae
+tethys aplysia
+fletar transportar
+echar enviar mandar expedir despachar transmitir
+curado vulcanizado
+referir remitir
+redirigir redireccionar
+aplacoforo aplacophoran solenogaster
+enviar remitir despachar
+bivalvia lamelibranquios
+bivalvo lamelibranquio
+ir montar
+converso renacido
+veneridae veneridos
+terco tozudo obstinado
+registrado certificado
+titulado autorizado
+apearse bajarse liviano agacharse desmontar descabalgar
+solenidae solenidos
+oficial prescrito
+ostreidae ostreidos
+feble regular
+ostra ostrea
+torcido asimetrico
+fortuito ocasional
+pteridos pteriidae
+anomidos anomiidae
+incambiable irreparable irremediable inmodificable
+reparable corregible subsanable rectificable
+mantenible sostenible
+mitilidos mytilidae
+irreparable inenmendable insolucionables
+botar saltar brincar
+citable repetible
+redundante repetitivo
+iterativo repetitivo reiterativo
+unionidae unionidos
+botar rebotar abalanzarse
+pedir requerido solicitar
+pectinidae pectinidos
+concha venera vieira
+uniforme invariable
+teredinidae teredinidos
+saltar brincar
+broma teredine
+broma teredo
+hundirse sumergirse desplomarse zambullirse
+eludir esquivar desaparecer
+cefalopodos cephalopoda
+diario cotidiano
+cefalopodo cephalopoda
+semanal semanario hebdomadario
+subir ascender elevarse
+nautilidae nautilidos
+bisemanal biseminal
+bisemanal quincenal
+bianual semestral
+bimensual bimestral
+pulpo octopoda
+argonautidae argonautidos
+nacer salir subir aparecer ascender elevarse
+nautilo nautilina
+emparentado relacionado
+emparentado consanguineo
+sumirse hundirse adentrarse
+sepidos sepiidae
+caer caerse
+jibia sepia
+caer quebrarse destruirse derrumbarse
+bajar arriar
+spirula espirula
+anexo adscrito afiliado conectado
+ligado vinculado
+craw buche
+alzar subir traer elevar aumentar levantar
+molleja cachuela
+correlativo correlacionado
+relevante pertinente
+leudar levantar
+pertinente emparentada relacionada
+atinado pertinente
+invalido irrelevante
+digresivo tangencial
+abatir caerse demoler derribar derrocar
+ortogonal inmaterial irrelevante
+zozobrar desplomarse
+caer bajar
+inadecuado inaplicable
+jaiba cangrejo
+botar desplomarse precipitarse
+atento cuidadoso consciente considerado
+tirar verter volcar descargar
+evocador nostalgica reminiscente
+torpe descuidado despistado olvidadizo inconsciente despreocupado
+sustituible reemplazable
+echar tirarse lanzarse
+permutable reemplazable intercambiable
+posarse encaramarse
+insustituible irreemplazable
+descriptivo representativo
+mimetico imitativo
+posarse aterrizar
+realista naturalista
+formal esquematico
+apuntalar desemarcar desembarcar
+alzarse erguirse empinarse
+maia maja
+alzarse encabritarse
+alzarse erguirse levantarse
+alegorico simbolico emblematico
+tomar adquirir
+pararse erguirse estirarse enderezarse
+erguir erigir levantar
+honorado reputado apreciado prestigioso
+subir aumentar incrementar
+buen honorable respetable
+ilustre glorioso respetado
+deshonroso vergonzoso
+perjudicado desacreditado desprestigiado
+infame notorio
+palinuridae familiapalinuridae
+dudoso sospechoso
+cambaro langosta bogavante
+sentar agazaparse
+astacura astacidae
+yacer tender tumbar acostar echarse radicar
+tenderse estirarse
+caer caerse hundir sumirse
+paguridae paguridos
+gamba camaron caridea langostino
+sumir hundir sumergir
+inconciliable irreconciliable
+situar colocar posicionar
+apartada distante separada reservada distanciada
+cuadrar nivelar
+discreto reservado
+apartado reservado comprometido
+kril krill euphausiacea
+mysidacea misidaceos
+caer ceder colapsar romperse desplomar derrumbarse
+abrumador penetrante incontenible irreprimible irresistible
+estallar explotar reventar desplomar
+stomatopoda estomatopodos
+encorvarse inclinarse
+sumirse hundirse naufragar sumergirse establecerse
+decidido empenado
+decidido resuelto determinado
+galera esquila squilla
+firme constante irrompible inalterable inquebrantable
+surgir emerger
+oniscidea pizarrero cochinilla
+manar brotar hincharse
+indeciso inseguro irresoluto
+avanzar anticipar adentrarse internarse
+indeciso vacilante
+invadir inmiscuirse
+buen decente
+digno noble honrado respetable
+sumiso deferente respetuoso
+jubilar retirar alejarse suprimir retroceder
+branquiopodo branchiopodan
+dafnia daphnia
+devastador fulminante aniquilador
+afrentoso desdenoso despectivo insultante despreciativo
+artemia chirocephalus
+desdenoso contencioso despreciativo
+seguir avanzar proceder continuar proseguir
+burlon ironico mofador irrisorio
+fresco frivolo descarado insolente
+marchar desfilar
+temerario imprudente irresponsable
+cirripedia cirripedos cirropodos
+seguir perseguir
+preceder anteceder
+onicoforo peripatus onychophoran
+copar guiar llevar dirigir apoderar conducir encaminar
+contenido reprimido
+despistar desorientar
+atenuado suavizado
+euforico excesivo exagerado
+ciconidos ciconiidae
+seguir rastrear perseguir
+ciguena ciconiidae
+limitado circunscrito
+alejar ahuyentar desvanecer
+marabu morabito
+exiliar desterrar
+jabiru yabiru
+limitador restrictivo constrictivo
+inhibidor represivo
+repasar desandar
+normativa regulador
+volver devolver regresar retornar reincorporar
+liberador emancipador
+tenaz retentivo
+venir llegar arribar alcanzar
+olvidadizo desmemoriado
+coger abordar
+entrar llegar
+enrejado entrelazado
+lograr alcanzar
+interconectado interrelacionado
+llegar acceder pretender
+flamenco phoenicopterus
+ardeidae ardeidos
+airon garza ardeidae martinete
+reflector reflectante
+irse partir escapar marchar
+garza garceta garcita
+quedar permanecer
+ir irse dejar salir partir marchar
+irse marcharse
+sordo resonante
+sonora resonante reverberante
+abrirse largarse esfumarse
+irse largarse esfumarse marcharse retirarse
+sordo muerto
+tardar demorarse
+reverente respetuoso reverencial
+trasladar transferir transportar
+blasfemo sacrilego irreverente
+grua grulla
+reanimado reavivado reactivado
+carrao courlan
+renaciente resurgente
+irse partir iniciar separar estrenar originar
+avivado excitado despierto despertado
+chunga cariamidae
+flamear resplandecer
+entrar llegar arribar ingresar
+antirrevolucionario contrarevolucionario
+crake polluela
+gratificante satisfactorio
+irse dejar salir partir marchar largarse retirarse
+despegar marcharse
+becada chocha swamphen
+entrar ingresar
+enfatico hinchado bombastico declamatorio
+florido ampuloso hinchado
+grandilocuo grandilocuente
+takahe notornis
+foja focha gallineta
+montar abordar embarcar
+otididae otididos
+imponerse inmiscuirse
+traspasar transgredir
+cadente cadencioso
+violar invadir vulnerar inmiscuirse entrometerse
+melodioso ondulante
+plagar infestar
+ganar pegar llegar lograr arribar obtener alcanzar contactar
+charadrii caradridos
+llegar lograr avanzar
+rico forrado afluente prospero pudiente adinerado acaudalado
+prospero acomodado
+quedar reunirse
+conocer reunirse converger encontrar
+pelado arruinado
+chorlo chorlito chorlitejo
+cruzar intersecar intersectar
+pobre misero indigente necesitado empobrecido
+reunirse agruparse congregar concentrar
+pobre pelado necesitado menesteroso
+amontonarse concentrarse
+pulsar agobiar apretujarse
+convenir convocar reunirse
+lujoso opulento suntuoso
+agrupar apinarse aglomerar
+lujoso suntuoso exuberante
+humilde miserable
+playero escolopacido
+escoltar acompanar
+rimado bordeado
+apinarse acurrucarse
+meter apinar llenar
+meter apinar
+disipar esparcirse diseminarse
+derecho diestro
+separarse disgregarse
+ambidextro ambidiestro
+disipar dispersar
+retrogrado reaccionario ultraderechista
+becada chocha gallineta chochaperdiz
+capella gallinago
+caica rayuelo agachona agachadiza
+expandirse extenderse arrellanarse
+separar divergir
+confluir juntarse
+reunirse concentrar
+astado cornudo
+aguja godwit picopando
+apartar desviar
+longlegs ciguenela stiltbird ciguenuela himantopus
+curvar encorvarse
+correcto apropiado
+arcar arquear
+justo recto honrado honorable
+censurable condenable deplorable vergonzoso reprensible
+erguirse enderezar desencorvar
+doblar torcer doblegar flexionar
+inmoral deshonroso
+equivocado desacertado
+hematopodidos haematopodidae
+encorvar flexionar
+inicuo injusto
+falaropo phalaropus
+malvado pecador perverso malicioso pecaminoso
+fuerte carnico carnoso carnudo fornida robusto musculoso corpulento
+fuerte robusto resistente
+decaer decrecer disminuir
+ondear ondular
+debil decrepito enfermizo
+doblar inclinar arquearse doblegarse
+redondo circular
+olear ondular
+global globoso esferica globular orbicular
+gavia gaviota
+ajar ajarse arruinar colapsar romperse desplomar derribarse desmoronar derrumbarse desmigajarse
+discoide discoidal
+tern charran fumarel gaviotin
+repartir distribuir
+rincopidos rynchopidae
+girar rotar orbitar
+jaeger pagalo
+girar circular
+bonxie pagalo
+anular anillado circular
+torcer desviar
+girar rodar rotar voltear revolver
+lunado bicefalo
+rodar rotar
+abovedado hemisferico
+oval ovoide oblongo ovoideo eliptico oviforme
+pasear empujar
+elipsoidal esferoidal
+girar pivotar
+girar rotar narrar
+fratercula frailecillo
+girar remolinear arremolinarse
+girar arremolinarse
+girar rotar
+pernear patalear zapatear
+gaviformes gaviiformes
+girar remolinear arremolinar
+gavia colimbo
+girar enrollar
+columbiformes colymbiformes podicipediformes podicipitiformes
+enroscar desenroscar
+podicipedidae podicipitidos
+pasar alcanzar adelantar
+somorgujo somormujo somorgujon zambullidor podicipedidae
+agrario agricola
+agreste rustico
+bucolico arcadiano
+rural rustico
+ir pasar
+pelecanidae pelecanidos
+campesino campestre
+pelicano pelecanus
+llano popular sencillo
+rodear bordear
+pasar entregar
+fregatidae fregatidos
+sulidae sulidos
+oxidado herrumbroso
+solan alcatraz onocrotalo
+falacrocoracidos phalacrocoracidae
+santo sagrado
+subir venir abordar acercar acostar encarar aproximar
+mergo cormoran corvejon phalacrocorax
+bendito beatificado
+sacro sagrado consagrado santificado
+snakebird anhingidae
+cubrir juntarse
+estirar extender desdoblar desplegar distender desenvolver
+cargar arrancar despedir disparar arremeter sacudirse
+esfenisciformes sphenisciformes
+inefable indecible inenarrable inexpresable
+acelerar apresurar
+pinguino spheniscidae
+inviolable sacrosanto
+religioso espiritual
+venerado reverendo
+procelariformes procellariiformes
+salvo seguro
+diomedeidae diomedeidos
+albatros diomedeidae
+procelaridos procellariidae
+correr lanzarse precipitar apresurarse
+paino damero petrel
+dudoso incierto inseguro arriesgado
+abalanzarse apresurarse
+riesgoso peligroso arriesgado aventurado
+fulmar fulmarus
+difundir esparcir propagar prppagar diseminar desplegarse
+colarse filtrarse
+peligroso temerario arriesgado
+hidrobatidos hydrobatidae
+suicida autodestructivo
+recular encogerse contraerse reaccionar retroceder
+retractar retraerse replegarse
+echarse disparar
+pelecanidos pelecanoididae
+empujar impeler embestir propulsar
+invendible incomerciable
+agachar inclinar
+mysticeti misticetos
+doblar retorcerse
+desrizarse desovillarse desenrollarse
+balenidos balaenidae
+homologo comparable equivalente correspondiente
+encogerse acurrucarse
+identico indistinguible
+llenar atestar abarrotar
+balenopteridos balaenopteridae
+rorcual yubarta
+opuesto antitetico
+surtido variado
+gabarte xibarte yubarta megaptera
+opuesto contrario
+salir partir marcharse
+opuesto diametral
+suborden odontoceti odontocetos
+fluir manar correr fluctuar
+fluir manar correr crecer alimentar
+fiseteridos physeteridae
+vario diverso
+derrochar rebalsarse
+zifio zifido
+pararse detenerse
+brotar escupir borbotar chorrear
+dicho citado mentado antedicho susodicho mencionado
+delfinidos delphinidae
+delfin delphinidae
+silbar sisear
+fluir correr
+echar verter derramar
+servir verter decantar escanciar
+gotear driblar
+opuesto antipoda
+gotear chorrear destilar
+irse drenar vaciar escurrirse
+percolar filtrarse
+afin analogo semejante relacionado
+platanistidae platanistidos
+analogo correspondiente
+exudar filtrar rezumar segregar desprender
+pasar seguir esfumarse deslizarse trascurrir transcurrir
+sirenios sirenidos
+volar derribar desvanecerse
+triquenidos trichechidae
+tirar escapar sacudirse deshacerse
+escapar fugarse esfumarse
+manati trichechus
+eludir evadir evitar rehuir
+poseso poseido demoniaco endiablado endemoniado
+huir irse evadir escapar fugarse librarse desatarse
+ido loco majara sonado tarado tocado chalado zumbado chiflado majareta
+huir correr evadir escapar
+loco chiflado desquiciado desequilibrado
+huir volar evadir escapar fugarse
+demente certificado
+pinnipedia pinnipedos
+idiota estupido disparatado descabellado
+pirarse largarse
+desquiciado enloquecido trastornado
+pinnipedo pinnipedia
+hebefrenico esquizofrenico
+otaridos otariidae
+evacuar abandonar desalojar
+enfermo inestable
+arrojar expeler expulsar
+ampliar expandir extenderse
+psicopatico psicopatologico
+sicotico psicotico
+copar tomar traer llevar portar acarrear transportar
+chalado excentrico
+saciable satisfacible
+devolver regresar
+presentar introducir
+focidos phocidae
+mordaz sardonico
+cinico sardonica sarcastica
+llevar dirigir conducir encauzar canalizar transmitir transportar
+mordaz sardonico saturnino
+traer traspasar
+pasable aceptable
+bien correcto
+cubrir rematar
+odobenidae odobenidos
+alentador reconfortante
+superar distanciar sobrepasar
+saltar salirse resaltar sobresalir
+fisipedo fissiped
+tender difundir esparcir extender propagar dispersar
+canidae canidos
+abonar estercolar
+plegar cerrarse
+erudito academico estudioso universitario
+loba perra
+can perra canino
+estudioso literario formalista
+perrito pichicho
+sato chucho chusco gozque mestiza perrucho
+fice feist
+apartar eliminar extirpar suprimir trasladar transferir
+sellado precintado
+incierto indeterminado
+mecer balancear
+beagle pachon
+chocar quebrarse colisionar estrellarse
+furtiva sigiloso solapado acechante subrepticia
+teckel dachsie dachshund
+girar rotar virar volver
+oculto secreto
+girar rotar virar
+obvio abierto evidente descarado flagrante
+galgo lebrel
+lebrel whippet
+sugestivo indicativo significativo
+partidista confesional
+arrojarse abalanzarse precipitarse
+seguro despreocupado
+agitar aletear golpetear
+batir agitar aletear sacudir
+seguro resguardado
+firme establecido
+meter llenar embutir
+firme seguro
+seguro aplomado
+fijo firme seguro estable
+fijo firme
+fijado sujetado
+girar rotar virar volver voltear revolverse
+azuzar achuchar apresurar
+suelto abierto
+eludir evitar esquivar
+abierto desabrochado
+cubierto asegurado
+volcar demoler derribar derrocar
+tirar lanzarse arrojarse
+seductor tentador atrayente incitante encantador embelesador
+caerse salirse
+egoista narcisista
+abnegado sacrificado
+senior superior
+inferior subalterno subordinado
+rosa sensacionalista
+entumecido insensible insensibilizado
+sensible sensitivo susceptible
+excitable irritable
+destrozar estrellar
+carea ovejero
+aliviado amortiguado
+ver sentir apreciar entender percibir comprender
+enojadizo enfadadizo susceptible
+percibir apercibir
+duro insensible
+captar recibir
+intuir adivinar
+boxer boxeador
+alano mastin
+sufrir experimentar
+cobrar recibir
+dogo buldog bulldog
+dar topars ocurrir toparse
+paranormal extrasensorial
+vidente clarividente
+sufrir soportar
+malamute malemute
+aislado separado segregado
+notar sentir
+discreto distinto diferenciada
+pug doguillo
+aislado separado
+unido agrupado conjunto combinado concertado coordinado
+solear asolear
+colectivo corporativo
+higienico sanitario
+choco caniche
+malsano insalubre antihigienico
+septico infectado infeccioso
+sucio infectado contaminado
+infecto purulento infeccioso
+corrompido putrefacto
+aturdir deslumbrar
+abobar atontar idiotizarse embrutecerse
+esteril aseptico
+cuon cyon
+germicida bactericida desinfectante
+causar excitar revolver emocionar estimular incentivar
+limpiador purificador
+hienidos hyaenidae
+hiena hyaena hyaenidae
+emocionar estremecer
+afilar aguzar acelerar despertar
+flipar alucinar
+captar percibir
+detersivo detergente
+zorro vulpini
+notar reparar advertir apreciar observar percibir
+serio sincero
+notar observar
+grave formal solemne
+desoir ignorar
+entrever vislumbrar
+picar frotar rascar restregar
+sensato considerado
+felino felidae felidos
+tonto alocado informal casquivano atolondrado
+felido felino
+frivolo casquivano
+picar escocer
+ligero frivolo
+doler sufrir lastimar
+jocoso festivo jaranero juerguista
+doler escocer
+gato gatito minino
+pillo bribon picaro
+latir palpitar
+picaro travieso
+gata reina
+gatita minino
+retozon energico jugueton entusiasta
+burlon ironico sarcastico
+serio sombrio
+elegido selecto escogido seleccionado
+duradero practico servible
+durable duradero perdurable
+heder apestar
+funcional operativo operacional
+abisinia abyssinian
+oler heder apestar
+oler catar olfatear
+oliscar olisquear
+inoperable inservible inutilizable
+aromar husmear olfatear
+puma mitzli pantera
+oler husmear olfatear olisquear
+ocelote gatopardo
+eyra jaguarondi jaguarundi yaguarondi yaguarundi
+asentado establecido
+resoplar olisquear
+perfumar aromatizar
+situado colocado
+margay tigrillo cunaguaro
+incensar perfumar aromatizar
+lynx puma lince
+tocar palpar
+errante errabundo
+temporero migratorio
+perder escaparse
+nomada errante itinerante
+atestiguar presenciar testificar
+ver mirar observar
+onza irbis
+ver atestiguar presenciar
+onza tigre jaguar yaguar pantera yaguarete
+ver mirar observar percibir contemplar
+consumado comprobado establecido
+ver entender
+ordenado decretado prescrito
+tigra tigresa
+tigon tiglon tigron
+ver mirar ojear divisar vigilar advertir observar percibir contemplar distinguir
+ver mirar
+chita chetah guepardo
+ver mirar observar contemplar
+dudoso indeciso
+abierto pendiente
+sexi sexy
+ver mirar analizar examinar explorar reconocer inspeccionar
+oso ursidae
+cachondo caliente
+coqueto coqueton
+erotico excitante
+verde picaro picante
+observar contemplar
+jugoso picante apetitoso delicioso voluptuoso
+ver mirar estimar considerar contemplar
+lascivo lujurioso libidinoso
+mirar aflorar parecer aparentar
+salaz lascivo lubrico
+creer sentir
+viverridae viverridos viverrinae
+sonar parecer
+civeta algalia
+asexual asexuado
+bearcat binturong
+reflejar reverberar
+neutro asexual asexuado
+vegetal vegetativo
+genet gineta jineta
+capado castrado emasculado
+ensenar mostrar revelar aparecer presentar evidenciar
+sexy afrodisiaco
+mostrar revelar
+estral estroso
+ichneumon meloncillo
+mierkat suricata
+torneado curvilineo
+revelar elaborar
+tetuda pechugon curvilineo voluptuoso
+chiroptera murcielago quiroptero
+megachiroptera megaquiropteros
+mostrar revelar destacar resaltar demostrar presentar
+megabat megachiroptera
+indicar mostrar manifestar
+escultural escultorico
+exhibir exponer mostrar desplegar presentar
+pituitario acromegalico
+deformado malformado distorsionado
+microbat microchiroptera
+lucir alardear ostentar presumir pavonearse fanfarronear
+revelar desvelar descubrir
+ductil maleable
+describir caracterizar
+tapar ocultar encubrir esconder
+bacilar baciliforme
+ocultar esconder
+ocultar bloquear esconder obstruir
+tapar ocultar esconder disimular
+cubrir ocultar esconder
+cubrirse enterrar sepultar soterrar cobijarse
+tapar cubrir acallar encalar encubrir blanquear disimular
+exhibir mostrar revelar demostrar obsequiar presentar evidenciar manifestar
+ver mirar capturar
+amorfo informe
+mirar vigilar
+hurgar explorar escudrinar
+comun mutuo
+escandir escanear escrutar
+elitro hemielitro
+exclusivo restringido
+caza presa
+escrutar escudrinar
+pie pata
+mirar buscar examinar registrar escudrinar
+casco pezuna
+ver espiar acechar discernir
+cortado esquilado
+divisar advertir apreciar detectar observar percibir descubrir encontrar distinguir vislumbrar
+cubierto enfundado envainado protegido recubierto
+detectar percibir
+garra zarpa
+disiparse desaparecer desvanecerse
+chuna descalzo
+sacar lanzar producir
+nublarse anieblarse
+velarse difuminar empanarse
+disfrazar disimular enmascarar
+ciego invidente
+camuflar camuflajear
+insectos hexapodos
+daltonico daltoniano
+titilar destellar centellear relampaguear
+titilar parpadear
+fulgir brillar fulgurar
+suscrito subscrito
+metabola holometabola
+importante significante significativo
+lucir brillar irradiar resplandecer
+empanar difuminar desdibujar
+capital esencial trascendente trascendental transcendental
+bajar meter atenuar
+cegar aturdir ofuscar deslumbrar encandilar
+brillar deslumbrar reverberar resplandecer
+evidencial probatorio
+pegar picar quemar
+brillar relucir rutilar fulgurar destellar centellear resplandecer
+colembolos collembola
+colembolo collembola
+vigilar controlar supervisar
+notable extraordinario
+ver avistar divisar
+proturo telsontail
+coleoptera escarabajo
+admirar contemplar
+considerar contemplar
+leve insustancial
+cicindelidae cicindelidos
+coccinelidos coccinellidae
+mirar ojear divisar
+trivial superficial
+chinita mariquita catarinita sarantonton
+registrar inspeccionar
+juzgar estimar estudiar considerar contemplar
+carabidae carabidos
+mirar ojear
+vigilar ocuparse encargarse
+explorar reconocer
+cordado cordiforme acorazonado
+lampiridos lampyridae
+lampyridae luciernaga
+cerambicidos cerambycidae
+husmear olfatear fisgonear
+crisomelidos chrysomelidae
+oboval obovado
+esferico orbicular
+atender escuchar
+dermestidae dermestidos
+atender advertir
+oir escuchar
+lamelicornios lamellicornia
+escarabeidos scarabaeidae
+aullar crujir chirriar rechinar
+ruido sonar resonar retumbar
+elitro abejorro
+golpetear tamborear martillear tamborilear
+simple sencillo
+golpetear matraquear repiquetear
+crujir crepitar
+lucanidae lucanidos
+complejo complexo complicado
+elater elaterid
+tortuoso bizantino intrincado laberintico
+ditiscidos dytiscidae
+girinidos gyrinidae
+colonial compuesto
+complejo complicado enrevesado intrincado
+anobidos anobiidae
+picudo gorgojo
+curculionidae curculionidos
+silbar susurrar
+meloidae meloidos
+cordial sincero
+franco autentico verdadero
+estafilinidos staphylinidae
+hipocrita insincero
+sonar taner tocar
+pelota adulador lameculos
+doblar repicar
+meloso cobista zalamero
+zumbar murmurar susurrar
+espurio enganoso especioso
+falso hipocrita
+crujir susurrar
+crujir chasquear restallar castanetear
+estallar reventar restallar
+embiodea embioptera
+resonar retumbar reverberar
+resonar repercutir
+taner tocar doblar
+phthirus phthirius
+maneto ladilla cangrejo
+repiquetear tamborilear
+malofagos mallophaga
+golpear aporrear golpetear
+chasquear castanetear
+sifonapteros siphonaptera
+estallar reventar
+pulga siphonaptera
+ii dos
+iii tres
+iv cuatro
+v cinco
+vi seis
+vii siete
+ocho viii
+ix nueve
+x diez
+xi once
+xii doce
+xiii trece
+xiv catorce
+xv quince
+xvi dieciseis
+murmurar gorgotear
+xvii diecisiete
+xviii dieciocho
+xix diecinueve
+xx veinte
+xxi veintiuno
+xxii veintidos
+silbar zumbar ronronear
+xxiii veintitres
+diptero dipteron
+xxiv veinticuatro
+xxv veinticinco
+pinchar intervenir interceptar
+xxvi veintiseis
+xxvii veintisiete
+xxviii veintiocho
+entender escuchar
+xxix veintinueve
+cecidomidos cecidomyiidae
+xxx treinta
+callar calmar sosegar serenarse apaciguarse tranquilizarse
+xl cuarenta
+censurar amordazar
+l cincuenta
+tsetse tzetze glossina
+arromar despuntar amortiguar
+degustar saborear
+adobar sazonar condimentar
+moscon moscardon
+lx sesenta
+alinar sazonar aderezar especiar condimentar
+catar probar degustar
+lxx setenta
+sentir detectar percibir discernir reconocer distinguir vislumbrar
+saborear saborizar
+lxxx ochenta
+oestridae hipodermatidos hypodermatidae
+asquear repeler rechazar repugnar
+xc noventa
+trino gorjeo
+tabanidae tabanidos
+azucarar confitar endulzar edulcorar dulcificarse
+azucarar endulzar
+asilidae asilidos
+c cien ciento
+trypetidae trephritidae
+acidar agriar amargar acidular asperear avinagrar acetificar acidificar
+acabar venirse correrse
+drosofilidos drosophilidae
+seguir vigilar
+d quinientos
+m mil
+dar donar otorgar regalar entregar propinar dispensar
+culicidae culicidos
+mosco plaga zancudo mosquito
+soltar escupir desembolsar
+dar dejar entregar propinar dispensar
+dar donar regalar entregar propinar dispensar obsequiar presentar
+anofeles anopheles
+anofeles anopheline
+pasar entregar repartir dispensar distribuir
+dar donar regalar
+rifar sortear
+primer primera
+tercer tercero
+punky punkey punkie
+setimo septimo
+chironomidae quironomidos
+quedar guardar conservar
+nono noveno
+tener poseer detentar ostentar sustentar
+onceno onceavo undecimo
+doceavo duodecimo
+treceavo decimotercera
+catorceavo decimocuarto
+quinceavo decimoquinto
+dejar quedar guardar mantener conservar
+decimosexto dieciseisavo
+decimoseptimo diecisieteavo
+decimoctavo dieciochoavo
+decimonoveno diecinueveavo
+ejercer desempenar
+tener poseer quedar disfrutar participar
+veinteno vigesimo veinteavo
+sciara sciarida
+tipulidae tipulidos
+copar tomar quitar llevarse apropiarse
+simulidos simuliidae
+treintavo trigesima
+recuperar redisponer
+hymenopter himenoptero hymenopteron
+tropezar encontrarse
+coger copar tomar quitar confiscar apropiarse
+abeja anthophila
+liberar libertar rescatar
+cuarentavo cuadragesimo
+mercar comprar adquirir
+maesa maestra machiega
+apidae apidos
+cincuentavo quincuagesimo
+comprar llevarse
+sesentavo sexagesimo
+alquilar arrendar contratar
+setentavo septuagesimo
+alquilar arrendar
+octagesimo octogesimo
+realquilar subarrendar
+jorge abejon bombus abejorro abejarron
+abonarse suscribirse subscribirse
+sacar tomar lograr obtener adquirir conseguir
+aduenarse encontrarse
+vespa avispon moscardon
+conseguir encontrar
+negar denegar rechazar
+unico solitario
+deducir retener recobrar descontar desgravar
+unica singular
+esfecidos sphecidae
+pagar consolidar
+asumir absorber
+subsidiar subvencionar
+dual doble binario
+dual doble duplo triple
+juntar reunir recoger acumular recopilar
+icneumonidos ichneumonidae
+varios multiples
+recoger recolectar
+triple ternario
+tentredinidos tenthredinidae
+computerizar computadorizar
+triple triplice
+cubrir respaldar
+formicidae formicidos
+hormiga formicidae
+apadrinar auspiciar patrocinar
+apadrinar auspiciar respaldar patrocinar
+pasar transferir
+botar echar tirar arrojar olvidar desechar expulsar descartar naufragar deshacerse
+tirar cargarse
+desechar librarse abandonar
+termes comejen termita isoptera
+tirar expulsar
+quitar apartar remover retirar eliminar extirpar suprimir deshacerse
+jubilar retirar
+ahorrar conservar preservar resguardar
+habil cualificado especializado
+orthoptera ortopteros
+ducho habil adepto manoso diestro experto competente habilidoso
+caelifera saltamontes
+reciclar recuperar
+genial consumado magistral
+fino delicado finisimo
+zafarse destruir sacudirse deshacerse
+relinquir renunciar despedirse
+rendirse abandonar
+tecnico especializado
+asignar destinar repartir adjudicar
+dar dejar legar heredar entregar abandonar
+inepto incompetente
+grillo criquet
+retornar reincorporar
+rudo tosco
+corton grillotalpa
+recaer iluminar
+servil humilde
+recaer acrecentar acumularse
+torpe patoso
+pasar transferir transmitir
+propagar reproducir
+dejar legar heredar transmitir
+dar ceder pasar acercar alcanzar entregar propinar dispensar traspasar
+phasmida fasmidoptero
+numerico matematico
+basto burdo
+phasmidae phasmatidae
+arenoso farinoso harinoso farinaceo granuloso
+comunicar contagiar transmitir
+phillidae phyllidae
+transferir transmitir transbordar
+llevar actualizar
+barata curiana blattodea corredera cucaracha
+bajar descargar
+repartir adjudicar distribuir
+resbaloso desplazable escurridizo resbaladizo
+ceder librar rendir entregar despachar
+corredero deslizante
+mantidae mantidos manteidae
+limoso lodoso barroso fangoso cenagoso
+echar emitir
+mantis mantodea
+tomar querer aceptar
+tucura adivino usamico tatadios cerbatana mamboreta campamocha triquitesa santateresa
+bicho insecto
+aceptar admitir recibir
+engrasado lubricado
+liso llano suave
+chinche hemiptero hemipteron
+miridae capsidae
+negar denegar rehusar declinar rechazar desestimar
+pagar honrar
+donar aportar contribuir
+lograr obtener adquirir conseguir
+tingidae tingidos
+obtener adquirir procurar
+escabroso escarpado
+emplear reclutar contratar
+buscar perseguir
+montuoso montanoso
+pujar luchar
+exprimir atormentar extorsionar
+aspero rugoso rasposo
+rocoso inhospito
+petreo rocoso roqueno pedregoso
+belostomidos belostomatidae
+nepidae nepidos
+vender expender
+dispar desparejo disparejo
+reduvidos reduviidae
+canalado estriado acanalado
+rematar subastar
+vender transar traficar comerciar comercializar
+pirrocoridos pyrrhocoridae
+dentado denticulado
+tramitar comerciar despachar
+dentado irregular
+pectineo pectinado
+saldar liquidar
+dentado serrado
+recobrar recuperar reconquistar
+dar hallar tropezar encontrar
+etnica cultural
+coccidae coccidios
+resarcir reembolsar recuperarse restituirse
+compensar remunerar recompensar
+asocial antisocial
+eremitico solitario
+pagar reparar compensar indemnisar indemnizar recompensar
+aislado recluido retirado
+varado aislado apartado abandonado
+pagar abonar cancelar retribuir
+afido afidio
+compensar indemnizar recompensar
+atrasarse inclumplir
+deber adeudar
+cosido remendado
+acordar solventar
+retornar restituir
+enviar remitir
+otorgar conceder conferir destinar adjudicar
+asentir conceder conferir permitir adjudicar
+filoxera phylloxera
+otorgar conceder conferir adjudicar
+chermidae psyllidae
+estimar valorar apreciar atesorar valorizar
+cobrar cambiar
+cicadidae cicadidos
+cicala cigala cigarra chicharra cicadidae
+redimir amortizar
+redimir rescatar
+social sociable
+cambiar intercambiar
+suplir canjear sustituir reemplazar substituir intercambiar
+jovial cordial festivo
+arisco hurano esquivo retraido insociable
+trocar cambiar canjear permutar traficar comerciar cambalachear intercambiar
+cigarritas fulgoromorpha
+regatear cambalachear
+negociar regatear
+fulgoridae fulgoridos
+trocar traficar comerciar intercambiar
+coagulado solidificado
+solido concreto
+tomarse convidar regalonear
+ephemerida efemeropteros ephemeroptera
+otorgar premiar conceder conferir adjudicar galardonar
+efemeroptero ephemeropteran
+otorgar premiar conceder conferir adjudicar
+efimera cachipolla ephemeroptera
+jubilar pensionar
+entregar presentar traspasar transferir
+dar donar
+gasificado vaporizado volatilizado
+acordar otorgar conceder conferir
+neuroptero neuropteron
+dar otorgar conceder
+mirmeleonidos myrmeleontidae
+cargar abrumar atosigar
+mirmelontido myrmeleontidae
+bendecir favorecer
+graduar licenciar
+prodigar derrochar malgastar despilfarrar
+crisopidos chrysopidae
+abonar acreditar
+canular tubular
+saldar arquear cuadrar
+contar calcular
+corydalis corydalus
+ahorrar guardar reservar
+contestable responsable
+disipar despilfarrar
+resoluble solucionable
+insoluble irresoluble
+resuelto despejado solucionado
+gastar expender
+absoluto cualquier
+copar tomar llevar ocupar apoderar
+arrojar desgastar malgastar desperdiciar
+aguacil libelula pipilacha anisoptera
+zygoptera zigopteros
+parrandear despilfarrar
+conservar preservar economizar
+frigano friganea tricoptero
+thysanura tisanuros
+pedir mendigar
+informado inteligente
+colocar invertir investir
+culto cortes refinado cultivado distinguido
+thysanoptera tisanopteros
+ingenuo infantil inocente
+trabajar especular
+credulo ingenuo confiado inocente
+tomar captar ocupar dominar invadir apoderar capturar embargar incautar confiscar conquistar
+tijereta cortapicos dermaptera
+simple simplon
+apoderar capturar embargar incautar confiscar decomisar intervenir secuestrar
+fiable seguro
+sano saludable
+anexar usurpar apoderar capturar embargar incautar confiscar
+mal inseguro arriesgado
+reclamar atribuirse reivindicar
+fuerte macizo solido
+carcomido deteriorado descompuesto
+vanesa vanessa
+espumoso burbujeante
+recobrar recuperar
+gaseosa carbonatada
+robar afanar birlar hurtar mangar quitar atrapar guindar enganchar
+asaltar atracar
+embolsar empaquetar
+ruidoso alborotador
+lucrar capitalizar aprovecharse
+osado bizarro arrojado atrevido gallardo valeroso valiente intrepido
+efusivo euforico jubiloso exultante exuberante
+lucrar aprovechar capitalizar
+valiente batallador
+fresco descarado insolente impertinente
+llevar mantener conservar preservar
+pieridae pieridos
+agil rapido
+vivaz animado
+minar acabar agotar cansar gastar
+vital vivaz animado vibrante
+acumular atesorar almacenar
+avituallar aprovisionar
+almacenar conservar
+impulsivo espontaneo
+visceral intuitivo
+falena polilla palomilla heterocero
+retener detentar
+tortricidae tortricidos
+avanzar adelantar anticipar
+expresado pronunciado verbalizado
+comprar sobornar corromper
+sobornar recompensar
+pagar saldar liquidar
+devolver regresar reembolsar reintegrar
+escrito grafica
+llevar acarrear
+recobrar encontrar recuperar
+descubrir localizar desenterrar
+hallar lograr descubrir encontrar
+geometridae geometridos
+pagar costear cancelar
+consonante consonantico
+ganar vencer adquirir triunfar
+piralidos pyralidae pyralididae
+bisilabo disilabo
+ganar hacer cobrar adquirir advertir clarificar
+ganar cobrar
+ganar merecer granjear
+acentual acentuado
+ganar adquirir aprovechar beneficiar
+despedir liquidar
+tineidae tineidos
+dar pagar rendir devengar producir
+compensar recompensar
+ganar sacar recibir
+robar embolsar embolsillarse
+tembloroso tambaleante
+gracilariidae gracillariidae
+sismico seismico
+librar devolver entregar abandonar
+inconexo staccato
+desglosar prorratear
+fluido legato
+asignar conceder destinar repartir adjudicar dispensar distribuir
+escenificado representado
+noctuidae noctuideos
+basico canonica
+juntar mancomunar
+estandar standard
+dar impartir comunicar trasmitir transmitir
+licitar ofrecer
+licitar ofrecer presentar
+normal regular
+brindar ofrecer entregar
+brindar ofertar ofrecer
+inferior deficiente subestandar
+ofertar ofrecer
+rendir ofrecer conceder entregar extender
+brindar ofrecer extender
+vender comercializar
+esfingidos sphingidae
+pujar ofertar ofrecer
+constelado estrellado
+bombicidos bombycidae
+desnutrido subalimentado
+famelico hambriento
+regular constante
+asumir aceptar admitir adquirir
+regular uniforme
+inestable irregular
+eliminar prescindir
+perder privarse renunciar prescindir
+arritmico espasmodico
+espastico convulsivo espasmodico
+vacilante titubeante
+tremulo tembloroso
+coger arrebatar
+tusseh tusser tussur tussore
+amasar apilar juntar reunir recoger acumular compilar amontonar recopilar coleccionar
+buscar recoger recopilar
+acumular atesorar amontonar
+lasiocampidae lasiocampidos
+criar recaudar
+excitante provocador controvertido
+picante atrevido
+apasionante emocionante enardecedor
+gravar imponer
+soso insulso insipido desaborido
+tasar evaluar valorar
+sedante calmante sedativo ataraxico tranquilizante
+donar aportar conceder contribuir
+unir agrupar combinar fusionar
+dar aplicar
+somnifero soporifero soporifico
+oruga lagarta
+entregar propinar dispensar
+devolver entregar regresar
+rendir referir someter devolver entregar retornar presentar
+ingresar depositar
+sacar quitar dibujar retirar suprimir
+bot rezno
+larva verme gusano
+coco cresa larva gusano
+aguileno aquilino
+pupa crisalida
+ladeado oblicuo torcido
+retirar suprimir
+quitar salvar aliviar
+refractiva refringente
+salvar aliviar mitigar
+alisar allanar arreglar
+nudoso torcido
+foronido phoronid
+rebajar reducir descontar
+sinuoso tortuoso serpentino
+estafar defraudar
+combado alabeado
+privar deprivar desnudar despojar desposeer
+brachiopoda braquiopodos
+corvo arqueado abovedado arciforme
+brachiopoda braquiopodo
+desposeer desheredar
+liberar renunciar
+aguileno ganchudo
+equinodermo echinodermata
+dar causar entregar propinar dispensar
+sinuoso ondulado
+ambulacro ambulacrum
+dar otorgar conceder conferir adjudicar
+bobinado enrollado enroscado
+asteroidea estrellamar
+ofiuroideos ophiuroidea
+depauperar empobrecer
+recto desenrollado desenroscado
+franco honesto honrado
+echinoidea equinoideos
+robar atracar desplumar
+turbio ilicito deshonesto
+cargar cobrar
+tonico acentuado
+adeudar acrecentar
+robar atracar
+robar afanar hurtar mangar quitar rapinar sustraer
+fuerte fornido forzudo robusto musculoso
+robar hurtar mangar chivarse
+duro severo
+potente poderoso
+proveer abastecer
+reforzado fortalecido
+leporidae leporidos
+adoptar emprestar
+dejar prestar
+aportar otorgar conceder propiciar contribuir
+astenico enervado debilitado
+imbuir inculcar infundir instilar transfundir
+debil flojo fragil timido debilitado
+dar inspirar
+inmolar sacrificar
+debil labil indeciso
+debil flojo palido apagado
+endeble enclenque
+terco tozudo cabezota pertinaz obstinada testarudo reaccionaria
+lebrato lebraton
+irascible intratable cascarrabias
+dotar suplir surtir aportar proveer entregar abastecer facilitar suministrar aprovisionar proporcionar
+tozudo cabezon cabezota cabezudo testarudo
+tenaz pertinaz porfiado inflexible
+ochotona ochotonidae
+lucrativo obediente complaciente
+gnawer roedor rodentia
+dominado gobernado
+enrejar enrielar
+desobediente indisciplinado
+alzado rebelde amotinado sublevado insurrecto
+rata rattus
+rebelde desobediente
+exitoso prospero afortunado triunfador
+pujante prospero floreciente
+asociar acompanar
+titular encabezar
+abastecer avituallar
+ganador vencedor triunfador victorioso
+ubicar enclavar depositar
+fallido vencido fracasado frustrado defraudado decepcionado insatisfecho
+incumplido irrealizado
+adecuado bastante suficiente
+decente aceptable confortable
+deficiente insuficiente
+amoblar amueblar abastecer suministrar
+reamoblar reamueblar
+bajo escaso exiguo insuficiente
+alojar acostar
+corto escaso
+computerizar informatizar
+meloso melifluo
+dulce azucarado endulzado
+abastecer aprovisionar
+alto sumo elevado supremo eminente
+dar ceder proporcionar
+destacado principal preeminente
+humilde modesto pequeno sencillo
+reparar reacondicionar
+armar blindar acorazar
+gran grande excelente magnifico
+completar suplementar complementar
+destacado sobresaliente
+vitaminar vitaminizar
+estirar complementar
+crecer medrar florecer acaudalar prosperar proliferar
+hamster cricetinae
+florido selecto superior excelente distinguido
+brava excelente magnifico
+maximo superior
+dar sacrificar
+destacado excepcional sobresaliente
+gerbo jerbo gerbille
+malvender sacrificar
+pagar devolver compensar reembolsar
+famoso celebre ilustre destacado
+premiar recompensar
+soberbio estupendo magnifico esplendido
+leming lemmini
+pillar saquear despojar expoliar desvalijar
+pillar saquear
+pillar plagiar saquear piratear
+malo barato chungo caseoso
+comun vulgar ordinario
+espin erinaceinae puercoespin
+adoptar apropiarse
+histricidos hystricidae
+tomar seguir adoptar
+misero penoso execrable deplorable lamentable
+pobre mediocre
+facturar comprobar
+escualido raquitico
+relegar consignar
+enviar ingresar internar institucionalizar
+sobrepuesto superpuesto
+confiar encargar
+avalar garantizar
+costear sufragar
+librar liberarse
+cotizar valorar
+amanar manipular
+colgante suspenso
+gerbo jerbo dipodinae
+saldar liquidar extinguir
+saldar cancelar
+liron gliridae
+apoyado respaldado
+pillar enganchar
+embargar secuestrar
+ayudado asistido
+comisar secuestrar
+indexar indizar
+juntar articular
+cablear alambrar
+auxiliar secundario subsidiario
+auxiliar accesorio
+certificativo certificatorio
+confirmador verificador corroborante
+hacer tener lograr
+sciuridae esciuridos
+dejar confiar entregar
+encender alimentar
+contradictorio desconcertante
+superable conquistable
+insalvable invencible insuperable
+ahorrar economizar
+insuperable inconquistable
+citellus spermophilus
+atonita pasmado asombrado estupefacto sorprendido
+dar permitir
+atonito pasmado asombrado estupefacta
+suslik souslik
+pasmado patitieso patidifuso boquiabierto
+tocar corresponder
+asustado sobresaltado
+chocante sorpresivo sorprendente
+dar entregar propinar dispensar
+pasmoso asombrosa sorprendente
+brusco subito repentino
+tamia ardilla
+alergico sensible hipersensible
+asequible convencible persuasible persuadibles
+susceptible influenciable
+propenso sensible
+sugerible sugestionable
+castoridae castoridos
+inmune resistente
+aplodontidos aplodontiidae
+vacunada immunizado
+cavy cobaya
+cuy curi cobaya
+libre exento
+capibara chiguire carpincho
+excusado disculpado
+aguti anuje
+paca cuniculus
+previsto programado
+coipo nutra nutria
+dimitir renegar resignar renunciar
+especial extraordinario
+hacer obrar actuar
+rico dulce suave
+abrocome chinchilla
+spalacidae espalacidos
+dulzon dulzaino dulzarron empalagoso
+acido agrio acidulo
+acre acerbo astringente
+acetoso avinagrado
+acida agrio
+acre acido agrio amargo
+presunto sospechado
+mama mamella
+ungulado ungulata
+abordar encarar tramitar
+bilateral isobilateral
+procavidos procaviidae
+das daman hyrax dassie hyracoidea
+ir acudir avanzar proceder
+embarcar arriesgar aventurar
+trigonal romboedrico
+desigual desequilibrado desproporcionado
+equido equino ungulados
+yegua caballo equinos
+cigomorfo zigomorfo
+hacer realizar
+perseguir proseguir
+atrayente simpatico
+brindar ofrecer levantar
+potra potranco
+potra potranca
+potro potranco
+comprobar verificar investigar
+interactuar relacionarse interaccionar
+potro cojudo entero padrillo semental
+sincronico descriptivo
+garanon padrillo semental
+montura cabalgadura
+coetaneo contemporaneo
+casual simultanea coincidente concurrente
+oponer reaccionar
+oponerse resistirse
+coetaneo contemporaneo contemporario
+paralelo simultaneo
+abdicar renegar resignar renunciar
+jubilar retirar suprimir
+poni pony poney
+bronc mesteno mustang
+rajarse acobardarse amedrentarse
+similar parecido
+tomar asumir adoptar adquirir
+renovar reanudar reasumir reactivar reiniciar
+jaco penco rocin jamelgo
+dejar dimitir resignar renunciar
+poni pony poney caballito
+racer bangtail
+irse dejar partir largarse abandonar marcharse retirarse
+locuaz voluble hablador
+poner instalar
+locuaz garrulo hablador parlanchin
+discreto diplomatico
+invitar convidar
+alta alto
+privar despojar desinvertir
+desgarbado larguirucho
+zancudo patilargo zanquilargo
+ordenar consagrar
+invertir investir
+bajo corto
+gordo grueso chaparro rechoncho regordete achaparrado
+educar entrenar preparar capacitar
+fuerte grueso fornido robusto compacto rechoncho corpulento achaparrado
+educar escolarizar
+docil manso domesticado
+educar cultivar civilizar
+domestico domesticado
+salvaje indomado montaraz silvestre
+bravo feroz fiero ferino salvaje asilvestrado
+asno burro rucio jumento pollino
+intacto indomito
+asno burro
+mula burdegano
+iniciar investir
+caotico desordenado
+excitado delirante frenetico incontrolado
+kiang onagro
+hemion chigetai
+maniaco frenetico
+fisico tocable tangible
+tactil palpable
+rhinocerotidae rinocerontidos
+asignar delegar atribuir designar
+impalpable intangible
+delegar traspasar
+estetico artistico
+trocar cambiar canjear conmutar permutar intercambiar
+anta danta tapir tapirus anteburro sachavaca
+vulgar chillon hortera vistoso llamativo estridente
+rotar alternar
+tomar asumir ocupar
+delegar sustituir reemplazar
+delegar subrogar ofrecerse sustituir
+suidae suidos
+ostentoso pretencioso
+cerdo puerco canalla
+gustoso sabroso agradable apetitoso delicioso exquisito
+delegar diputar
+chon cuto porc cerdo cochi cocho cuchi gocho tunco cochin guarro puerco chancho gorrino marrano
+lechon cerdito cochinillo
+empezar inaugurar
+lechon lechoncillo
+lechon cochino cochinillo
+cerda guarra puerca cochina marrana
+nombrar nominar designar
+agridulce semidulce
+rico gustoso sabroso suculento
+nominar designar
+rico gustoso sabroso apetitoso delicioso exquisito suculento deleitable
+facocero facochero facoquero
+tayasidos tayassuidae
+pecari tayassuidae
+ascender anticipar
+hipopotamo hippopotamidae
+picante sabroso apetitoso
+acre punzante
+laurear celebrar
+chocar relegar
+soso insipido
+panza rumen
+soso blando insulso insipido desaborido
+bonete redecilla
+libro omaso librillo
+decantar preferir favorecer
+gravable imponible
+cribar ordenar tamizar
+tasable calculable
+elegir designar
+bovido bovidae
+reelegir regresar
+nominar designar postular proponer
+frugal moderado temperado
+echar expeler expulsar
+comedido moderado
+desaforado inmoderado
+derribar derrocar
+toro vaca bovino bueyes ganado vacuno
+echar poder despedir exonerar despachar destituir finiquitar
+buey toro novillo
+severo riguroso
+anojo stirk
+tenso rigido tirante
+echar despedir despachar
+vaca vaquita
+tenso tirante apretado
+laxo suelto
+becerra novilla vaquilla
+eliminar rechazar
+excluir recortar
+flojo flaccido
+sacar alejar quitar apartar retirar eliminar extirpar suprimir
+blando flexible
+longhorn cuernilargo
+sacar quitar apartar retirar eliminar extirpar suprimir
+uro urus
+deponer destituir
+suplantar sustituir reemplazar substituir
+tsine tsaine banteng banting
+remplazar reemplazar
+agitado inquieto nervioso
+lechera milcher ordenador
+agobiado inquieto nerviosa intranquilo
+seguir suceder
+laborar presionar
+luchar pugnar batallar
+beefalo cattalo
+sereno calmado relajado tranquilo
+manejar conducir
+tamarao tamarau
+emplear contratar
+termoestable termoendurecible
+durar seguir quedarse conservar continuar
+espeso grueso
+bison bisonte
+bufalo bisonte
+elaborar trabajar
+ardia oveja ovino
+tup morueco
+fino delgado
+eximir salvar relevar
+mouton carnero
+anal borrego cordero
+paje botones mensajero
+plano aplanado
+diafano transparente
+trabajar esforzarse
+hebroso filiforme filamentoso
+chevio cheviot
+caracul karakul
+ayudar asistir
+argal argali
+fino tenue delgado
+cuajado grumoso coagulado
+arui audad aoudad
+cooperar coadyuvar colaborar
+crema cremoso
+denso espeso tupido impenetrable
+cabra chivo cabron
+cooperar colaborar
+chivo cabrito
+cabro chivo cabron
+gandulear haraganear holgazanear
+diluido atenuado
+ibex ibice
+concebible imaginable
+presumible conjeturable
+recrearse divertirse entretenerse
+impensable inconcebible
+imposible impensable inconcebible inimaginable
+goral nemorhaedus
+pensativo reflexivo meditabundo
+absorto distraida despistada ensimismado
+gamuza rebeco sarrio
+pensativo meditativo contemplativo
+afanarse fatigarse
+labrar cultivar
+irreflexivo desconsiderado
+gerenuc gerenuk
+frugal prudente ahorrador economico
+frugal economico
+soltar liberar redimir libertar
+nu gnu connochaetes
+liberar descargar
+prodigo derrochar
+bubal alcelafo
+malgastador derrochadora extravagante despilfarrador
+topi sassaby
+limpio ordenado
+aseado nitido pulcro
+dejar permitir
+pulcro ordenado
+cuidado ordenado
+refrenar reprimir suprimir
+tragelaphus strepsiceros
+sojuzgar subyugar avasallar
+sucio desaseado desordenado desarreglado desorganizado
+cudu kudu koudou
+abrumar oprimir reprimir
+dejado desaseado desalinado desastrado descuidado desarreglado
+desalinado desgrenado despeinado desmelenado desarreglado
+abrir encender
+desalinado descuidado
+dejado descuidado
+instaurar restaurar restituir rehabilitar restablecer
+fundar lanzar implantar instaurar instituir establecer
+abolir abrogar derogar eliminar suprimir
+cob kob
+orix oryx
+desastrado descuidado zarrapastroso
+aplazar retirar suspender
+dejado espeso peludo velludo
+armar citar juntar reunir coincidir congregar concentrar amontonarse
+cervidae cervidos
+ciervo venado cervido cervidae
+aliar emparentarse
+ciervo venado
+desmarcar divorciar separarse
+cervato cervatillo
+formar grabar
+separar distanciarse
+cansado fatigado
+uapiti wapiti
+gestionar administrar
+agotado derrotado
+agotado cansado rendido exhausto fatigado extenuado
+articular coordinar organizar
+alce alces
+ojeroso demacrado enfermizo extenuado macilento
+revisar reequipar remodelar
+reno caribu rangifero
+agremiar sindicarse
+aliarse asociarse
+tonificado vigorizado
+muntjac muntiacus
+unirse ingresar incorporarse
+llevadero tolerable soportable
+almizclero cervatillo
+afiliar asociarse
+reunir reasociarse reencontrarse reincorporarse
+insufrible intolerable insoportable
+tragulidae tragulidos
+agremiar sindicar
+crudo amargo
+insufrible inaceptable inadmisible intolerable inaguantable insoportable
+tolerante indulgente
+guiar ocupar tratar abordar encarar manejar regentar tramitar gestionar administrar
+fanatico intolerante
+camelidae camelidos
+rigido estricto
+camello camelus dromedario
+tratar procesar
+jirafidos giraffidae
+jirafa camelopardalis
+atizar avivar
+atizar alimentar
+abordar encarar emprender
+denton dentudo
+ocapi okapi
+pie mano
+guiar encaminar
+dirigir gobernar presidir presidente
+dirigir liderar encabezar
+liderar capitanear
+mustelidae mustelidos
+mandar dominar comandar controlar
+mustelido musteline
+mostela mustela comadreja
+regir dictar
+manejar vigilar controlar supervisar
+huron turon foumart foulmart
+operar manejar gestionar administrar
+tropico tropical
+antartico antarctico
+confirmar licenciar ratificar certificar
+lutria nutria
+llevar manejar conducir
+duro resistente
+turon mofeta
+ser seguir
+mofeta mephitis
+duro fibroso nervudo correoso musculoso
+patronear capitanear
+ablandado enternecido
+duro endurecido resistente
+aprobar confirmar ratificar certificar
+blando suavizado
+formar articular coordinar organizar constituir
+morbido delicado
+tenaz pugnaz
+tierno carinoso
+gloton carcayu carcajou
+conmovedor sentimental
+cerrar privar excluir exceptuar
+gloton carcayu
+admitir incluir englobar integrar contemplar
+venenoso mortifero virulento
+fuina marta garduna
+mediar intervenir participar
+evitar impedir entrabar prevenir
+retener aguantar contener
+impedir estorbar dificultar entorpecer obstaculizar
+taira tayra
+docil educable
+incurable intratable
+frenar retrasar
+achicar eclipsar empequenecer
+inmanejable incontrolable
+evitar impedir estorbar prevenir prohibir imposibilitar
+trompa proboscide
+alejar atajar capear eludir evitar obviar desviar detener esquivar prevenir prohibir
+edentata edentados
+favorecer privilegiar
+apoyar aprobar secundar respaldar
+sondear encuestar
+tatu gurre toche cusuco pitero ayotoste armadillo cachicamo dasypodidae quirquincho
+cortado recortado
+controlar patrullar
+agitado turbulento
+ver mirar vigilar observar
+tatouay cabassous
+peludo guacalate
+tatu tatou
+guardar proteger custodiar resguardar
+ansioso inquieto nervioso
+pichiciago pichiciego chlamyphore
+inhumar enterrar sepultar soterrar
+exhumar desenterrar
+turbado alterado inquieto angustiado preocupado intranquilo desasosegado
+alterado nervioso
+alojar cobijar albergar hospedar domiciliar
+feliz alegre tranquilo despreocupado
+mirmecofagos myrmecophagidae
+cierto verdadero
+real genuino autentico
+apodictica irrefutable
+votar elegir
+veraz veridico
+seguro indefectible
+falaz mendaz enganoso
+falso especioso
+falso erroneo
+votar balotar
+receloso desconfiado
+lomo ijada lumbus
+cinico misantropico
+anca ancas grupa culata trasero posaderas rabadilla
+correr eludir evadir esquivar
+racanear remolonear
+gallofear gandulear zanganear haraganear remolonear holgazanear
+ahorrar excusar guardarse
+fiel leal fiable fidedigno confidente
+firmar ratificar
+brazo delantera
+fiel fiable autentico fidedigno fehaciente
+fiable honesto confiable
+exiliar marginar
+echar largar
+fiel leal
+artero ladina taimada enrevesado intrincado
+dudoso turbio sospechoso
+pasar legislar
+astuto enganoso tramposo
+girado rotado
+partir desunir dividir separar escindir repartir desdoblar fragmentar
+regionalizar seccionalizar
+dividir parcelar seccionar
+tipico ejemplar emblematico
+guarisapo ranacuajo renacuajo
+autentico verdadero
+genuino autentico
+reunir unificar cohesionar concertarse
+simio simiiformes
+mono simio
+antropoides anthropoidea
+censar inscribirse
+hominido hominoideo
+entrar alistar apuntar enrolar reclutar inscribir matricular
+censar registrar
+inscribir registrar
+submarino sumergido subacuatico
+homo hombre humana
+indexar catalogar
+mundo hombre tierra humanidad
+acuoso lloricoso
+negar vetar
+vencer frustrar
+lloron lloroso
+facultar autorizar empoderar
+dotar invertir investir
+neandertal neanderthal neanthertal
+acreditar autorizar
+acusar nombrar designar
+aceptado acordado convenido
+aliado confederado
+fusionado amalgamado consolidado
+exclaustrar secularizar
+lucy lucia
+liberar libertar franquear manumitir
+acoplado conjugado
+anular derogar cancelar
+unido integrado unificado incorporado
+borrar cancelar eliminar
+entero unitario
+anular eludir evitar revocar invalidar
+abolir abrogar derogar
+validar formalizar
+formalizar oficializar
+dictar abastar proveer abastecer facilitar suministrar aprovisionar
+bifido ramoso bifurcado ramificado ahorquillado
+repartir dispensar distribuir
+pongo orangutan
+rajado hendido partido
+encargar comisionar
+gorila gorilla
+penalizar ilegalizar proscribir criminalizar
+desunido discorde separado
+legalizar legitimar despenalizar
+fiarse confiar
+pan chimpance
+mezclarse integrarse
+matar borrar echarse asesinar cargarse eliminar despachar
+rasgado desgarrado
+ejecutar ajusticiar
+gibon hylobates
+cercopitecidos cercopithecidae
+ascendente ascendiente
+mico mono simio
+freir electrocutar electrocusión
+abrasarse incendiar
+colgar ahorcar
+ahogar ahorcar cabestrar
+descendente descendiente
+papio papion babuino mandril
+citar invitar
+reunir encontrarse
+juntarse encontrarse
+visitar cumplimentar
+pico climatico culminante
+langur presbytes
+hanuman entellus
+casar desposar enlazarse matrimoniarse
+platirrinos platyrrhini
+titi callithrix
+aparear emparejar
+agasajar celebrar festejar
+tamarin leoncita saguinus
+fiestar festejar
+agasajar entretener
+desviar distraer divertir entretener
+vencido derrotado
+caraya olingo manechi araguato saraguate
+ver visitar
+titi callicebus
+censurar prohibir
+lanzar liberar
+apresar aprisionar encarcelar
+detener limitar confinar encarcelar
+explotado utilizado
+prosimii prosimio
+reciclable reutilizable
+emancipar manumitir manumisión
+usable utilizable aprovechable
+someter subyugar
+lemur lemuriformes
+liberar redimir libertar
+vano inepto inutil incapaz ineficaz inservible
+lemuridae lemuridos
+vano futil inepto inutil ocioso incapaz ineficaz
+apelar recurrir
+daubentonidos daubentoniidae
+ideal utopico quimerico visionario
+fatal distopico
+logico consecuente
+exilar exiliar deportar expulsar desterrar
+punir castigar penalizar
+nulo invalido
+indridos indriidae
+indri indris
+anulado invalidado
+victimizar represaliar
+afligir escarmentar
+valioso precioso
+tarsidos tarsiidae
+juzgar instruir
+invaluable inestimable invalorable inapreciable
+tarsio tarsero tarsido tarsius
+tasado valorado
+cinocefalos cynocephalidae
+colugo lemurido dermoptera
+proboscideo proboscidian
+elefantidos elephantidae
+exiliar deportar extradir extraditar
+elefante elephantidae
+exiliar expeler expulsar marginar desterrar
+exiliar expulsar desterrar
+variable inestable
+forzar coercer obligar presionar coaccionar
+mamut mammuthus
+proteico proteinico
+versatil inconsistente
+mastodont mammutidae
+rigido estricto inflexible
+aterrar horririzar aterrorizar
+forzar imponer obligar compeler
+diverso multiple multifacetico
+variegado abigarrado multicolor
+procionidos procyonidae
+variado variable
+molestar fastidiar
+vario diverso versatil
+uta mapache
+marcar tachar tildar delatar calificar denunciar estigmatizar
+basaride bassarisk cacomixle cacomistle cacomiztle
+kinkaju cuchumbi
+cargado cerrado
+coati cuati pizote guaches cusumbes
+enrejar emparrar
+impedir cancelar suspender
+limitar moderar contener ostentar comprobar controlar sustentar
+agalla branquia
+intocable inatacable
+bravo feroz fiero brutal furioso salvaje violento incontrolado
+regir normar regular regularizar
+desregular liberalizar
+pez peces pisces pescado
+desbocado embravecido
+pasivo pacifico
+perjudicar desfavorecer
+inicuo malvado perverso
+danar agraviar
+snoek barracouta
+vicioso depravado
+impio inicuo pecador pecaminoso
+vil infame malvado nefario perverso
+lobefin crosopterigio
+enorme grueso
+abusar malparar maltratar
+bagre barbo siluro siluriforme
+siluridae siluridos
+oculto escondido imperceptible
+exiliar comportarse
+clueco melancolico
+portar conducir comportar
+evaporable vaporizable volatilizable
+corregir enmendar compensar desagraviar
+pagar expiar enmendar
+deliberado intencional
+comprobar controlar verificar
+acusar encausar
+disentir oponerse discrepar protestar resistirse
+anacantos anacanthini
+gadido gadiforme
+guiado forzado estimulado
+demostrar manifestarse
+fortuito accidental
+fallar fracasar
+reflejo automatico
+lograr conseguir
+manejar montarselo arreglarselas
+pasar salvar
+catear suspender
+abierto indefenso indefendible
+inerme indefensa desamparado
+ganar lograr acceder triumfar triunfar conseguir
+abadejo carbonero
+macruridae macruridos macrouridae
+lograr alcanzar realizar completar conseguir
+anguila anguiliforme
+inatacable inviolable inexpugnable
+iniciar estrenar
+anguila anguilla
+alcanzar encontrar
+buscado apetecido
+amanar trufar enchufar manipular agenciarse escamotear procurarse
+congridae congridos
+conger congrio
+pifiar cagarla joderla arruinar chapucear estropear apelotonar
+teleostan teleostei teleosteo
+desechado descartado
+fallar fracasar zozobrar
+calido caliente
+fallar dejarse abandonar descuidar
+clupeidae clupeidos
+tibio templado
+fracasar hundirse zozobrar malograrse derrumbarse
+buscar probar tratar ensayar intentar pretender
+alosa sabalo
+calido amoroso caluroso afectuoso
+allis allice
+esmerarse esforzarse
+luchar afanarse procurar empenarse esforzarse
+probar tratar ensayar testear examinar demostrar
+homotermo homeotermo
+probar exerimentar experimentar
+ectotermo heterotermo poiquilotermo
+examinar comprobar constatar controlar verificar investigar
+engraulidae engraulidos
+anchoa boqueron
+dejar renunciar renunicar sacrificar
+eximir perdonar dispensar
+salmonidae salmonidos
+cortejar festejar galantear
+jotear cortejar pololear
+buscar cortejar flirtear perseguir
+influir influenciar
+menguante decreciente descendente descendiente
+vender traicionar
+asignar colocar contratar
+diminuendo decrescendo
+ritenuto ritardando rallentando
+inflacionario inflacionista
+interferir intervenir
+deflacionario deflacionista
+injerirse inmiscuirse entrometerse
+lozano enmalezado exuberante
+criar educar formar alimentar
+agradable bienvenido
+osmeridae osmeridos
+cuidar servir asistir atender
+curado cerrado repuesto recuperado cicatrizado restablecido
+servir atender
+elopidae elopidos
+tarpon megalopidae
+alburno macabijo tenpounder
+albulidae albulidos
+acatar seguir acceder cumplir obedecer
+malo enfermo achacoso enfermizo
+acatar obedecer
+minar socavar sabotear subvertir trastornar
+neutralizar contrarrestar
+mareado mareador vertiginoso
+lanzon alepisauridae
+apostar arriesgar aventurar
+osar retar atrever afrontar
+afectado aquejado
+lampridae lampridos
+opah lampris
+exponerse arriesgarse
+honrar laurear premiar recompensar
+paraplegico paraplejico
+trachipteridae traquipteridos
+honrar enaltecer dignificar distinguir ennoblecer
+regalecidae trachipteridae
+deshonrar abochornar avergonzar
+humedo mojado empapado
+ayudar asistir auxiliar
+lodoso fangoso cenagoso pantanoso
+rape pejesapo lophiiformes
+humedo pegajoso
+humedo mojado
+activar acelerar apresurar
+calado empapado
+incitar instigar
+humedo sofocante bochornoso
+agujon belonidae
+cuidar pastorear
+guiar conducir pastorear
+lluvioso pluvioso
+mimar sobreproteger
+pegajoso adherible
+salvar liberar rescatar
+halfbeak hemiramphidae
+scombresox scomberesox
+librar salvar redimir
+salvar socorrer
+quemado abrasado calcinado
+devolver restablecer
+desecado deshidratado
+seco reseco marchito
+restituir rehabilitar restablecer
+fomentar promover incentivar desarrollar
+animar alentar motivar estimular incentivar
+percoideo perciforme
+animar fomentar impulsar promover anticipar auspiciar estimular favorecer potenciar propulsar incentivar
+apoyar respaldar
+clerical administrativo
+apoyar aprobar endosar secundar respaldar
+obrero trabajador
+apenar impedir bloquear estorbar obstruir dificultar entorpecer obstaculizar
+nutritivo alimentario alimenticio
+estafar frustrar defraudar estropear contrariar desbaratar
+salubre saludable
+bueno solido abundante nutritivo sustancioso
+organico ecologico
+arruinar desbaratar
+hundir arruinar destruir estropear
+insulso insustancial
+parar detener bloquear estancar obstruir
+malsano morboso
+nocivo horrible nauseoso ofensivo asqueroso nauseabundo
+aplicar imponer
+hacer efectuar realizar
+esocidae esocidos
+usar aplicar utilizar practicar
+angosto estrecho
+hacer cumplir realizar
+constrictivo constringente
+estrechado constrenido constringido
+conico afilado ahusado
+angosto marginal insignificante
+correr ejecutar
+cumplir completar despachar
+cumplir ejecutar
+liberar exonerar
+pesado voluminoso
+condonar perdonar
+contrariar contrarrestar
+deseoso dispuesto complaciente
+dispuesto preparado
+prever anticipar
+reticente desinclinado
+pecar pifiar joderla
+reacio renuente refractario
+violar ofender insultar vulnerar transgredir
+infringir contravenir
+violar indignar
+desecrar profanar
+ejercer entrenar practicar
+pinchado intervenido
+mero epinephelinae
+pasarse exagerar excederse
+sabio juicioso
+omniscio omnisciente
+placar abordar encarar emprender
+afectar traspasar
+mimar malcriar consentir
+necio tonto
+absurdo estupido ridiculo irracional disparatado incongruente
+asnal fatuo inane necio estupido
+robar hurtar desvalijar
+tonto estrafalario
+atender escuchar importar obedecer
+timar enganar estafar embaucar defraudar petardear victimizar
+desacertado desencaminado
+alocado despistado
+boscoso arbolado
+timar estafar
+arboreo arbolado
+timar birlar enganar estafar arrancar descuerar
+boscoso selvatico
+nemoroso selvatico silvatico silvestre
+raso pelado
+enganar embaucar chasquear engatusar
+fingir falsear adulterar manipular desfigurar falsificar tergiversar
+mercenario materialista
+pillar atrapar acorralar entrampar
+mundano terrestre
+oficiar celebrar festejar
+eremitico anacoritico
+cumplir mantener
+claustral monastico conventual
+cumplir compensar
+viciar desviar depravar profanar corromper envilecer pervertir subvertir desmoralizar
+jurel chicharro
+enrarecer envenenar emponzonar
+envejecido erosionado
+raido estropeado
+demandar enjuiciar
+decrepito chirriante
+defender representar
+procesar enjuiciar
+litigar demandar pleitear proceder procesar contender
+raido sarnoso
+cometer perpetrar
+gastado estropeado
+hacer cometer
+raido andrajoso desmanado desgarbado desharrapado deshilachado
+alzarse rebelarse manifestar
+desaseado desalinado desastrado zarrapastroso
+renegar manifestar sublevarse
+negarse rehusar frustrar plantarse resistirse
+caracido characid
+dejar desertar abandonar
+agusanado carcomido vermiculado
+caribe pirana
+nuevo pristino
+digno decoroso merecedor
+agitar combatir fomentar provocar
+barbo barbillon
+loable laudable encomiable
+ciclidos cichlidae
+digno merecedor meritorio
+ejemplar modelico
+regir mandar gobernar dictaminar
+notable destacable
+mandar imponer
+grapar tratar abordar encarar soportar tramitar contender ingeniarse conformarse industriarse arreglarselas
+estimado apreciado
+xerofilo xerofitico
+afiliar relacionar
+hidrofilo hidrofitico
+higrofilo higrofitico
+agitar cruzar pulsar
+mesofilo mesofitico
+sparidae esparidos
+flirtear mariposear
+entrante reentrante
+animar presentar
+ensenar instruir representar
+pompearse pavonearse
+pasar acaecer ocurrir suceder
+cumplir satisfacer corresponder
+maligno canceroso
+repetir recalcar reiterar
+asombrar maravillar sorprender
+mezclarse enzarzarse
+raspado rascunado rasgunado
+juntar reunir recoger agruparse congregar concentrar
+crear hacer reunir componer confeccionar
+unirse juntarse
+abacial abadengo
+mulidos mullidae
+cacho salmonete
+habituarse acoostumbrarse
+empezar iniciar comenzar estrenar originar
+mugilidae mugilidos
+actinomicetico actinomicetaceo
+barracuda sphyraena
+ser haber existir
+adjudicativo adjudicatorio
+adrenal suprarrenal
+antiviral antivirus antivirico
+pomacentridae pomacentridos
+labridae labridos
+estirar alargarse ensancharse
+partir surgir empezar iniciar comenzar estrenar
+alaskeno alasqueno
+cesar finir parar acabar fenecer concluir terminar finalizar
+albanes albanesa
+albinico albinotico
+scaridae escaridos
+alquimico alquimistico
+tolerar aguantar
+acotar definir delinear precisar concretar delimitar especificar
+uranoscopidae uranoscopidos
+dactiloscopidos dactyloscopidae
+acaecer ocurrir suceder
+alelico alelomorfo
+ir acudir asistir comparecer
+adorar venerar
+brindar ofrecer
+clinid clinidae
+durar morar vivir existir
+olvidar deshacer
+morar vivir existir persistir subsistir sobrevivir
+amatistino ametistino
+ir andar salir viajar arreglarselas desenvolverse
+durar vivir perdurar persistir sobrevivir
+calionimidos callionymidae
+dragonet callionymidae
+gobidos gobiidae
+amigdalino amigdaloide
+aguantar perdurar resistir mantenerse sobrevivir
+superar sobrevivir
+ser integrar constituir representar
+anaplasico anaplastico
+crear formar constituir confeccionar
+androgino androgenetico
+androgino androgenico
+unir conectar comunicar entroncar
+conectar interconectar
+trichiuridae triquiuridos
+anginal anginoso
+escombridos scombroidea
+surgir originarse
+scombridae escombridos
+formar constituir
+sarda verdel caballa escombro
+elevar surgir derivar cultivar elaborar originar producirse desarrollarse
+venir resultar seguirse
+surgir derivar emerger aparecer despertar
+caballa cavalla
+anexional anexionista
+manar brotar
+hacer tornar volverse convertir
+atun tonina
+sarda bonito
+pedir exigir demandar implicar precisar reclamar requerir necesitar preguntar solicitar involucrar
+bonito listado bonitalo
+ansarino anserino anseriforme
+antropogenica antropogenetico
+canibal antropofago
+obviar eliminar librarse deshacerse
+excluir ignorar impedir prohibir descartar imposibilitar
+incluir contener integrar
+cubrir abarcar englobar circundar comprender
+tener quedar disfrutar presentar
+antifonal antifonario
+unir combinar
+anuro batracio
+anurico anuretico
+constar alardear ostentar preciarse
+fallir faltar carecer
+louvar emperador
+desear carecer requerir necesitar
+apiario apicola
+incluir contener englobar integrar comprender contemplar
+apneico asmatico
+constar consistir componerse
+equipararse corresponderse
+seguir derivar suceder resultar
+apofiseo apofisario
+derivar resultar
+apoplejico apopletico
+contener subsumir
+suponer entranar implicar comportar conllevar
+suponer acarrear implicar comportar ocasionar presuponer
+exigir necesitar
+suponer implicar involucrar
+acueo acuoso
+gerridae gerreidae
+implicarse involucrarse
+aracnido aracnoide
+implicar inculpar incriminar
+morar quedar permanecer
+aracneo aracnido
+quedar restar seguir perdurar permanecer
+esperar aguardar permanecer
+ganoid ganoideo
+arcangelico arcangelical
+vagar acechar pulular merodear quedarse demorarse permanecer holgazanear entretenerse
+amia grindle
+poliodontidos polyodontidae
+rondar aguaitar merodear
+acechar esconderse
+archipelagico archipielagico
+acipenseridae acipenseridos
+tardar alargar hesitar insistir
+sollo marion esturion acipenseridae
+dudar vacilar titubear
+beluga hausen
+rondar revolotear
+pausar vacilar
+araceo aroideo
+garpike lepisosteiformes
+aguantarse reservarse
+atrasar demorar retrasarse
+escorpenidos scorpaenidae
+aplazar demorar posponer retrasar postergar
+artrosporeo artrosporico
+rascacio escorpena escorpina
+reinar imperar superar perdurar predominar prevalecer
+asociativo asociacional
+pesar contar importar
+merecer meritar
+comprar adquirir equivaler
+mandar dominar controlar
+ataxico atactico
+liparidae liparididae
+aterosclerotico aterosclorotico arteriosclerotico
+imperar perdurar persistir perseverar prevalecer
+atrioventricular auriculoventricular
+primar imperar obtener perdurar prevaler prevalecer
+vivir residir
+aural auditivo
+copar colmar llenar ocupar rellenar
+atestar desbordar
+platicefalidos platycephalidae
+quedarse hospedarse
+morar vivir ocupar poblar habitar residir
+trilla escarcho chicharra
+aureo aurico
+autacoide autacoidal
+convivir cohabitar
+alojar acomodar albergar hospedar
+autogeno autogenetico
+dactilopteridos dactylopteridae
+plectognatos tetraodontiformes
+arrear disputar
+alojar albergar
+autofitico autotrofico
+balistidae balistidos
+acantonar acuartelar
+morar yacer habitar residir consistir
+aforistico axiomatico
+monocantidos monocanthidae
+aviar aviario
+acampar vivaquear
+tetraodontidae tetraodontidos ttetraodontidae
+diodontidae diodontidos
+axonal axonico
+acimutal azimutal
+abrigar amparar cobijar albergar esconder proteger refugiar
+alojarse embarcar
+bacanal bacantico
+acoger asilar recibir
+colarse instalarse
+heterosomata pleuronectiformes
+secundario alternativo
+pactar acordar igualar parecer convenir coincidir corresponder
+comprobar inspeccionar
+lucir verse parecer aparentar
+obedecer corresponder
+solla platija
+duplicar hermanar reflejar
+basilico basilical
+fletan halibut
+solapar imbricar coincidir superponerse
+behaviorista behavioristico
+variar desviar divergir
+variar cambiar
+obedecer ajustarse
+desmentir contradecir
+bibliotecal bibliotecologico
+secundar sostener confirmar sustentar corroborar
+basarse descansar
+biliar biliario
+reposar residir descansar
+ser equivaler significar
+semejar asemejar parecerse
+somite metamere
+parecerse asemejarse
+diferir discrepar distinguirse diferenciarse
+compensar contrapesar contrabalancear
+contrapesar contraponer
+matadero degolladero
+blastogenico blastogenetico
+chocar luchar
+carnal corporal
+topar chocar
+ajustar encajar corresponder
+borico boronico
+romper violar vulnerar quebrantar
+exceder rebasar superar sobrepasar trascender
+estribo contrafuerte
+exceder superar sobrepasar trascender
+acelerador estrangulador
+gas chala chola chancla chancleta acelerador
+servir ejercer
+paso acceso enfoque entrada
+accesorio complemento
+cumplir realizar satisfacer
+igualar rivalizar
+hospedaje alojamiento
+corregir compensar contrapesar
+demoniaco cacodemonico
+nivelar equilibrar
+apodo ceciliano
+cesante cesural
+destacar resaltar aventajar descollar sobrepasar sobresalir distinguirse
+calceolado calceiforme
+calizo calcareo calcifero
+sobresalir distinguirse
+paracetamol acetaminofeno
+destacar sobresalir
+copiar imitar remedar
+imitar remedar parodiar
+fenacetina acetphenetidin acetofenecidina
+sonar recordar
+lsd zen acido dosis elvis ilusión superman inyección
+copiar emular
+calicial calicino calicinal caliciforme
+tocar ataner palpar referir relatar incumbir tratarse concernir respectar
+centrar enfocar concentrar
+afectar influir implicar involucrar comprometer
+implicar enredarse pringarse involucrar
+enredar confundir embrollar
+actuador accionador
+ocupar aficionar interesar preocupar
+caprino capruno
+x xtc adam cristal extasis
+fascinar intrigar
+ladron adaptador
+calificar habilitar licenciarse
+sostener prolongar
+cancerigeno carcinogeno
+seguir mantener continuar persistir preservar sustentar
+cardiopulmonar cardiorespiratorio cardiorrespiratorio
+boca entrada
+cerrar cortar
+cesar dejar parar acabar terminar descatalogar descontinuar discontinuar
+adyuvante complementario
+carolingio carlovingio
+carotida carotideo
+adorno ornamento decoración
+mantener sostener conservar
+esbozo esquema bosquejo
+azuela hacheta
+aerosol pulverizador
+posquemador postquemador postcombustion
+anular suspender interrumpir
+categorial categorico
+seguir continuar extenderse
+obispal episcopal
+caducar expirar
+seguir guardar continuar proseguir
+celeste celestial
+celular citologico
+tocar lindar contactar
+ir pasar acudir ampliar dirigir liderar prolongar extenderse
+ir dar llevar
+avion aeronave aeroplano
+radiar irradiar
+liderar encabezar
+palingenesico palingenetico
+censorio censorino
+cubrir seguir ampliar continuar prolongar extenderse
+solapar traslapar
+cerebrospinal cerebroespinal
+difundirse esparcirse propagarse desplegarse desarrollarse desparramarse
+ventosa espiraculo
+esparcir tachonar clavetear constelar
+cerval cervino cervuno
+cetaceo cetaseo
+aerovia aerolinea
+rondar alcanzar extenderse
+mentir ocupar radicar hallarse extenderse
+benefico caritativo
+drome aerodromo aeroporto aeropuerto
+preceder anteceder antedatar
+zepelin aeronave dirigible
+sentar asentarse
+pista franja
+fisioquimico fisicoquimico
+pasillo corredor
+quiasmal quiasmico
+alarma despertador
+situar ubicar emplazar enclavar localizar
+corneo quitinoso
+hueco nicho hornacina apartadizo
+torrar amenazar elevarse predominar encumbrarse
+filmico cinematico cinematografico
+alzarse erguirse
+civil civico
+surgir aparecer asomarse presentarse
+amenazar conminar arriesgar
+civico ciudadano
+encarnar representar caracterizar personificar
+callejon callejuela
+clerical eclesiastico
+clonal clonico
+definir determinar
+encarnar representar materializar personificar
+biungulado artiodactilo
+epitomar tipificar
+colegial colegiado
+adecuar ajustar convenir concordar
+encajar armonizar concordar
+colorectal colorrectal
+ir casar combinar fusionarse
+llevar portar poseer contener encerrar soportar sostener
+comunal comunitario
+girola deambulatorio
+retener conservar
+alojar albergar hospedar
+aguantar permanecer
+amidopirina amidopyrine
+valer costar
+ceder acceder rendirse
+rayar rondar
+rayar acercarse
+anfeta anfetamina
+corneo corneal
+corimbiflero corimbiforme
+pesar ponderar
+durar perdurar
+coliseo anfiteatro
+alargar arrastrar prolongarse
+anfora cantaro
+pertenecer corresponder
+principen ampicilina polycillin
+ahorcajarse esparrancarse
+dudar vacilar
+rielar relucir
+amuleto talisman filacteria
+criptologico criptografico criptoanalitico
+aguantar desafiar resistir soportar sostenerse
+afrontar desafiar perdurar
+aplicar colaborar
+anodino analgesico
+desafiar oponerse rechazar resistir
+citoarquitectural citoarquitectonico
+veranear vacacionar
+citoplasmico citoplasmatico
+cistico quistico
+ancla ancora
+androide humanoide
+confluir converger
+bordear limitar confinar
+anestesia anestesico
+cercar confinar encerrar
+angiotonin angiotensina
+recaer depender
+sudorifico diaforetico
+codo escuadra cantonera
+digital dactilar
+exceler protruir proyectar sobresalir
+ala anexo pabellon
+bandlet bandelet
+empujar impeler propulsar
+hincharse pandearse
+teatral dramatico
+pulular hormiguear
+hall zaguan entrada antesala recibidor vestibulo antecamara
+abundar explotar
+antibiotico bactericida antibacteriano
+copar cargar llevar portar
+caer pender balancearse columpearse columpiarse
+anular compensar contrarrestar
+compensar contrarrestar
+adherir cumplir
+decoagulant anticoagulante
+boquear bostezar
+cataforetico electroforetico
+electrostatico electroestatico
+soler tender inclinar
+natural elemental
+antidoto contraveneno
+viure habitar radicar residir pertenecer
+deducirse deriverse concluirse
+fungicida antimicotico
+obispal episcopal pontificio
+hipico ecuestre
+antimetabolico antimetabolito
+constar figurar
+eritroide eritiroideo
+formular plantear proponer obsequiar presentar introducir
+rabiar encolerizarse
+antiperspirante antitranspirante
+etico moral
+febrifugo antipiretico
+ilustrar demostrar tipificar ejemplificar
+datar remontar
+excretorio defecatorio deposicional
+recluir enclaustrar
+ir favorecer
+entroncar emparentar relacionar interrelacionar
+estancar rebalsarse
+estancarse rebalsarse paralizarse
+abstenerse refrenarse
+yunque bigornia
+piso vivienda apartamento departamento
+ferrico ferroso ferruginoso
+amenazar cernerse
+abertura apertura
+abejar colmenar
+ceramico figulino
+equipo aparato dispositivo
+ropa atavio vestimenta
+apendice anadidura
+escamoso laminoso hojaldrado
+carnoso sarcoide
+aparato electrodomestico
+foliado frondoso
+gizmo gadget aparato ingenio armatoste artilugio utensilio adminiculo dispositivo
+cotonete aplicador
+topar tropezar encontrarse
+notarse parecer
+leer decir digamos
+mandil delantal
+quedar restar seguir perdurar persistir hospedarse permanecer
+absida apside
+pecera vivero acuario
+acotar converger
+ducto acueducto
+cenador pergola enramada
+arboreto arboretum
+gastrico estomacal
+arcada columnata
+brillar relucir
+arco arcada
+alzar aguantar levantar
+genico genetico
+retratarse fotografiar
+durar quedar guardar aguantar conservar mantenerse
+pesar pender
+area zona
+ir caber entrar
+ayudar facilitar
+arena campo palestra
+definir delinear
+gravitatorio gravitacional
+derivar proceder provenir resultar descender
+arma armamento
+freirse quemarse
+brazal brazalete
+butaca sillon
+serpentear zigzaguear
+armet yelmo
+sisa sobaquera
+recibir encontrar
+flojear flaquear
+encarnar personificar
+colgar pender exhibir
+armeria arsenal maestranza
+apoyabrazos reposabrazos
+aguantar soportar sostener
+lavarse limpiarse
+hagbut arcabuz
+impulsar llevarse conducirse
+galas atavio arrequives
+significar representar
+venir derivar provenir resultar
+brotar surgir derivar provenir resultar
+humanista humanistico
+surgir aparecer abalanzarse
+mercancia mercaderia
+admitir permitir
+arma artilleria
+zafacon basurero
+comunicar entroncar
+inerte inercial
+ornar adornar decorar ornamentar
+ilativo deductivo
+ensamblaje ensambladura
+ser haber pasar ocurrir suceder
+isleno insular
+intuitivo institucionista
+ionico jonico
+estiptico astringente
+isentropico isoentropico
+suspensor suspensorio
+atlas atlante telamon
+atmometro atmidometro
+judicial juridica
+plomizo plumbeo
+legal jurisprudencial
+spray aerosol atomizador nebulizador vaporizador pulverizador
+legal juridico
+dispensar distribuir
+anexo accesorio
+lazo union atadura ligadura
+traje veste atavio atuendo
+llover precipitar
+logografico logogramatico
+caer bajar precipitar
+azotar chispear
+audimetro sonometro audiometro
+garuar lloviznar
+rociar escupir chispear salpicar lloviznar
+sala auditorio auditorium
+espurio bastardo
+wimble barrena taladro berbiqui
+autobahn autopista
+matinal matutino
+prender encender incendiar
+prender encender inflamarse
+menopausia menopausica
+encender inflamar conflagrar
+golem robot automata
+encender inflamar prenderse
+irse apagar extinguir
+autopiloto autodirección
+anular borrar tachar obliterar silenciar
+arder quemar abrasar incinerar
+arder llamear
+meiotico meyotico
+calle avenida bulevar bulevard boulevard
+averia aviario pajarera
+titilar agitarse
+lesna lezna alesna punzon subilla
+lucir brillar relucir relumbrar resplandecer
+carpa tolda tendal
+llamear encenderse
+titilar chispear centellear
+relumbrar deslumbrar
+zidovudina azidotimidina
+recibir absorber absorver
+chupar tragar
+monofisita monofisista
+azactam aztreonam
+brillar relucir reflejar
+moreo moraceo
+chispear centellear
+ratonil ratonero
+carrito carriola cochecito
+espaldar respaldo
+brillar cintilar centellear
+humear vahear
+quemar abrasar brillar incendiar achicharrar
+nominalismo nominalistico
+bolson fardel macuto morral tamuga mochila barjuleta
+nosocomial hospitalario
+numeral numerico
+numerologia numerologico
+rebotica trascuarto trastienda
+olfativo olfatorio
+nube nublar anublar
+abrir aclarar mejorar despejar
+repunte pespunte
+oral bucal
+mojar empapar
+sable espadon montante
+agostar desecar resecar
+backup respaldo
+carbonizar requemarse achicharrarse
+traspatio traspuesta
+bafle tornavoz deflector
+mala maleta valija
+bolsa cartera
+bagatela garambaina
+bagaje maleta equipaje
+paschal pascual
+gaita cornamusa
+monetario pecuniario
+podal pedial
+cebo cimbel anzuelo carnada senuelo
+tahona panaderia
+verdugo pasamontanas
+balalaica balalaika
+escala balanza
+bala fardo
+bola balon pelota
+bola pelota
+lastre balastro
+cojinete rolinera rodamiento
+plumbeo plumbico
+balon globo
+positiva positivista
+birome boligrafo esferografo
+balsamo unguento
+faja tira
+banda cinta franja
+protesico prostetico
+venda aposito vendaje cataplasma
+panuelo paliacate
+podrido putrido putrefacto
+canana bandolera
+radiofonico radotelefonico radiotelefonico
+tarima quiosco templete escenario
+dije fallal baratija chachara chucheria quincalla perendengue
+banner pancarta estandarte serpentina
+baranda pasamano barandilla balaustrada
+banqueta taburete banquillo
+bar barra
+aquicultura hidroponico aquicultural
+barra haltera
+barberia peluqueria
+barbacan barbacana
+veronal barbital
+sartorio sartorial
+hoy barca bombo panga barcaza gabarra lanchon
+escolar escolastico
+galpon establo granero
+laico seglar mundano secular
+barraca caserna cuartel
+cuba tonel barril
+canon barril
+garito barrelhouse
+zanfona organito organillo
+barrera obstaculo
+septal septico
+bar tasca ginmill taberna
+sideral sidereo
+pie base peana stand soporte pedestal fundamento
+friso zocalo rodapie mopboard
+sotano subterraneo
+esplenico irritable esplenetico
+limpio deportivo
+cesta handbasket
+aro canasta
+estatutario reglamentario
+astral estelar sideral
+bombo tambora
+violon contrabajo
+tuba sousafon susafono sousaphone
+suburban suburbano
+bajon fagot piporro
+hilvan embaste
+bastion baluarte
+alcazar bastion baluarte ciudadela
+bano lavabo
+bano tina banera banadera
+tecnico proficiente
+posta testigo
+tecnico tecnologico
+varal liston alfarjia
+pila bateria acumulador
+almena cresteria
+bazuca lanzagranadas
+termal termico calorico calorifico
+carro furgon ranchera carmelita
+faro baliza pharos almenara
+cuenta abalorio astragalo junquillo
+babera barbote
+cama lecho
+lecho cuadro
+capa asiento
+loquera gallinero manicomio
+cuna silleta
+alcoba camara cuarto recamara dormitorio habitación
+vagal neumogastrico
+colcha cobertor cobertura cubrecama sobrecama
+cama cabezal
+galan churro
+panal colmena
+biper busca mensafono buscapersonas
+bar cantina taberna
+virgen virginal
+galvanico fotovoltaico
+faja cinto cincho correa cinturon
+mirador belvedere belvedire
+ronda variante disyuntor circunvalación
+banco banquillo
+codo curva angulo pliegue
+acodadora curvadora plegadora
+longitudinal lonigtudinal
+limfocitico limpocitico
+coy litera camarote
+fungico fungoso
+bacteriano bacteriologico
+bisel chaflan chaflanado
+antibacterial antibacteriano
+bisel chaflan
+bang bhang
+bicorne bicornio
+pentagono pentagonal
+bici bicicleta
+octagonal octogonal
+posmoderno postmoderno
+bide bidet
+ulnar cubital
+h scag skag trueno heroina
+gaza laza
+bikini biquini
+podon hocino podadera
+cartel cartelera acaparamiento
+bote cubo balde
+vulval vulvar
+vocacional profesional
+tapa portada cubierta encuadernación
+ungueal ungulado
+gemelos aclinico binoculares prismaticos
+sigmoide sigmoidal sigmoideo
+bovido bovino
+crinoid crinoide
+lingual linguistico
+jaula alcahaz
+cardial cardiaca
+bonete birreta
+alfil arfil
+bistro restauran
+pizarra tablero encerado pizarron
+diluvial torrencial
+porra cachiporra
+fiscal financiera financiero
+filo hoja cuchilla
+lacteo lactico
+manta colcha frazada
+blazer chaqueta sudadera
+hematico sanguineo
+batidora licuadora mezcladora
+cortina pantalla persiana
+icoroso sanioso
+casado marital conyugal matrimonial
+bloqueo estorbo obstrucción
+mastoide mastoidal mastoideo
+bloque cierre parada bloqueo oclusión detención obstrucción
+aparejo polipasto
+blocao fortin
+bragas calzon cajones bombacha pantalon
+soplador ventilador
+maza clava porra garrote cachiporra
+blueprint cianotipo cianografia
+tabla plancha tablero
+pericardico pericardiaco
+fonda pensión
+tablas teatro escenario
+pasarela entablado
+bote nave barca embarcación
+jipe panama canotier jipijapa
+fenomenal fenomenico
+eucariota eucarionte
+boya bobfloat
+procariota procarionte
+pectoral toracica toraxica
+huso bobina canilla carrete devanador
+clip prendedor
+jubon almilla corpino
+objetivo acusativo
+armadura panoplia
+genitiva posesivo
+visceral esplacnico
+cuerpo exterior carroceria
+boiler caldera calentador
+bita noray baliza bolardo
+cabezal larguero travesano travesero
+perno tornillo
+bomba explosivo
+mesodermal mesoblastico
+mucoso mucosidad
+chupa cazadora
+propioceptivo proprioceptivo
+interocepción interoceptivo
+obus bomba
+gustativo gustatorio
+tactil haptica palpable
+hueso badajo maracas platillos castanuela
+ocular optico visual
+trasto carraca cacharro
+ocular optico
+libro volumen ejemplar
+orbital orbitario
+suborbital suborbitario
+album libro
+angelico angelical
+vade vademecum
+estante libreria biblioteca estanteria
+marcador separador marcapagina
+eliseo elisio
+estante librero libreria biblioteca estanteria
+bumeran bumerang boomerang
+impulsor repetidor sobrealimentador
+peuco patuco
+cabina caseta quiosco
+stand parada puesto
+oreja arranque lengueta
+orla borde frontera
+barreno taladro
+cutaneo epidermico dermatologico
+dermal dermico
+dermal dermico cuticular epidermico
+frasco botella
+subcutaneo hipodermico
+hipoglucemia hipoglucemico
+tetero biberon mamadera
+intradermal intracutaneo intradermico
+mandibular inframaxilar
+abridor destapador abrebotellas descapsulador
+carguero fletador mercante
+boudoir camarin tocador gabinete
+ramo ramita corsage ramillete
+menstrual catamenial
+tienda boutique
+fore proa
+viral virico
+glotal glotico
+bol tazon cuenco
+genital venereo
+derby hongo bombin
+cigotico zigotico
+lacito monita corbatin pajarita
+renal nefritico
+espinal raquideo vertebral
+ring cuadrilatero
+taquilla boleteria
+lexico lexical
+sicosexual psicosexual
+freno aparato frenillo tirantes corrector
+coital copulatorio
+pulsera brazalete
+puntal consola soporte
+tacha saetin clavillo puntilla
+galon trenza
+marino nautico maritimo
+oceanico pelagico
+balata ferodo
+endovenoso intravenoso
+sosten brasier corpino soutien ajustador sujetador
+brasero brasier
+neural neuronal
+dique espigon malecon escollera rompeolas
+pelvico pelviano
+bucolico pastoral
+peto egida pechera plastron patrocinio
+alcohometro alcoholimetro
+calza calzon shorts
+tubal tubaria tubarica
+cervecera cerveceria
+fusleria chucheria curiosidades
+tectonico arquitectonico
+organizativo organizacional
+aparejo calicanto mamposteria enladrillado
+tejar ladrillar
+boveda puente
+factico factual efectivo
+acondroplasia acondroplastico
+hieratico sacerdotal
+cartera maletin cartapacio
+slip calzon shorts gallumbos calzoncillos
+brigandine brigantina
+lado borde
+mucoso mucoide mucoideo
+directivo administrativo
+neural nervioso
+brogan patoso zapaton
+grill parrilla
+broche breastpin prendedor
+bionomico ecologico
+computacional computazionale
+brocha pincel cepillo escobilla
+cubo tobo balde pozal cubeta
+quiromancia quiromantico
+bufer buffer
+sobrenaturalista supernaturalista sobrenaturalistico
+bufet aparador
+toxicologia toxicologico
+casa edificio inmueble edificación construcción
+sicoanalitico psicoanalitico
+complejo instalaciones
+bula bulla
+topadora bulldozer aplanadora excavadora motoniveladora
+bala proyectil
+geriatrico gerontologico
+bala shinkansen
+lidia corrida
+megafono altoparlante
+bumper parachoques
+insurrecional insurreccional
+haz lio fajo atada bulto fardo garba gavilla mostela
+bung tapon bitoque falsete
+chale cabana chalet bungalow
+litera tumbona colchoneta
+fosa bunker trampa
+facha fascista
+sepulcro sepultura
+judio hebreo judaico hebraico israelita
+judio judaico
+buril punzon
+burka burqa
+yute estopa canamazo arpillera
+islamico musulman
+hindu indostanico
+budico budista
+bus bondi micro autobus autocar omnibus motorbus charabanc
+bote heap cacharro cafetera armatoste changarro mamotreto
+bus embarrado
+sintoista shintoismo
+jainista yainista
+coturno borcegui
+automotor automotriz automotrices automovilistico
+pava bacha chiva pucho punta chenca chinga calilla chicote colilla
+americano estadounidense norteamericano
+indio amerindio
+hindu indio
+sudamericano suramericano
+abotonador abrochador
+boterete contrafuerte
+taxi taximetro
+cabriole cabriolet descapotable
+club cabare cabaret discoteca
+panteismo panteista
+caber tronco
+cabina camarote
+epitelio epitelial
+armario vitrina
+armario taquilla casillero
+monocigotico monozigotico
+biovular dicigotico dizigotico
+cable linea
+choche funicular teleferico
+lobado lobulado
+ventral abdominal
+pulmonar neumonico pneumonico
+enterico intestinal
+cafe cafeteria
+comedor cafeteria autoservicio
+adjetivo adjetival
+canguro impermeable
+escriptural escrituristico
+caldera cacerola
+calandria calandrado calendario
+calico percal
+epiciclico epicicloidal
+expiatorio propiciatorio
+calpac kalpac
+conductista behavioristico comportamental
+camail almofar ventail aventail
+batista cambray
+videocamara videograbadora
+ambiental medioambiental
+camisola picardias combinación
+canesu camisola underbodice
+percutaneo transcutaneo
+camo camuflage
+campo vivac canton vivaque campamento acantonamiento
+libidinal libinidal
+campanilo campanario
+educativo educacional
+trailer caravana remolque
+trasatlantico transatlantico
+sinergico sinergetico
+bote lata
+dualista maniqueo
+almenara candelabro
+vela bujia candela cerillo
+bujia candelero candelabro
+mecha pabilo torcida
+rombal rombico romboidal
+estructural morfologico
+estructural morfologico geomorfologica
+bote lata pote
+grifa maria yerba canamo hierba cannabis chocolate mariguana marihuana marijuana
+tactico estrategico
+canoa kayac kayak piragua
+circulativo circulatorio
+dosel toldo
+cantina cantimplora
+cantina comedor
+voladizo cantilever
+lona lienzo
+tela lienzo
+atrape caparazon
+capa manto
+capital capitel
+autosomal autosomico
+capuz capote
+argue cabestrante cabrestante
+celta celtica gaelica
+germanico teutonico
+auto carro coche maquina turismo vehiculo automovil
+espanol hispanico
+luso lusitano portugues portuguesa
+fines finlandes
+tren coche vagon automotor
+nordico escandinavo
+danes danesa dinamarques
+caja camarin
+gondola barquilla
+holandes holandesa neerlandes
+jarra garrafa decantador
+caravasar caravansar caravansaray
+polaca polones
+magiar hungaro
+checo checoslovaco
+bombona garrafa damajuana
+carta naipe tarjeta
+leton latvio
+rebeca cardigan
+cardiografo electrocardiografo
+ucranio ucraniano
+carga envio flete remesa carguio partida cargamento
+nipon japones
+tiovivo calesita carrusel caballitos
+brasileno brasilera
+paraguayo paraguayano
+coche vagon carruaje
+manchu manchuriano
+catracho hondureno
+carril calzada
+capazo moises
+veneto veneciano
+carro carreta
+egipcio egiptano egipciaco egipciano
+nepali nepales
+pastilla portaagujas
+canana cartuchera
+eyector expulsor
+clip cargador cartuchera
+vitrina expositor escaparate
+metastasico metastatico
+caja maleta
+gastroenterico gastrointestinal
+cachemir cachemira
+alcancia registradora
+marco bastidor
+argelino algeriano
+joyero arqueta
+casete cassette
+perinasal perinatal
+otico auricular
+retinal retiniano
+castro castillo
+tiroide tiroideo
+tumulo catafalco
+tiroide tiroidea
+balista bricole arbalest arbalist mangonel catapulta fundibulo trebuchet trabuquete
+catecismal catequistico
+laud falucho
+aldaba pestillo
+tope seguro
+gato oruga
+tripa catgut
+duomo catedral
+molinete molinillo
+sonda algalia cateter
+hipertermico hipertermales
+caveto esgucio
+nudista naturista
+ultracef cefadroxilo
+claforan cefotaxima
+fortaz ceftazidima
+rocephin ceftriaxona
+celebrex celecoxib
+pila celula
+cana celda calabozo bartolina
+celda celula cubiculo
+teologico teleologico
+cano cava bodega
+cello chelo violoncelo violoncello violonchelo
+simico simiesco
+embolico sedimentario
+faucal gutural
+incensario botafumeiro
+locomotor locomotivo
+cpu ucp procesador
+separador centrifuga
+nacarado nacarino
+keflex keflin
+palatal palatino
+bol tazon
+trimestral cuatrimestral
+rotativo rotatorio
+sumidero vaciadero
+chadar chador
+nazi nacionalsocialista
+cadena cadenilla
+evolutivo evolucionario evolucionista
+remonte telesilla
+nutritiva alimenticio nutricional
+divan chaise meridiana
+chale chalet
+gravimetrico hidrometrico
+copa caliz
+gis tiza creta
+gredal calvero chalkpit
+bacin orinal perico sillico bacineta orinador bacinilla
+bema entrecoro presbiterio
+cereo ceroso sedoso
+arana lucerna almenara
+chamfron chanfron testiere frontstall
+punteiro caramillo
+fusain carboncillo
+carbon carboncillo
+amuleto mascota talisman
+mapa carta
+hipofiseo hipofisario
+neuropsiquiatria neurosiquiatrico neuropsiquiatrico
+psicofarmacologia sicofarmacologico psicofarmacologico
+salival salivar
+bambula estopilla
+mieloide mieloideo
+miocardial miocardiaco
+darwiniana darwinista
+larval larvario
+arca baul arcon cofre
+comoda cajonera
+helenico helenistico
+cheuron chevron
+griego heleno
+pollera gallinero
+comoda chifonier chiffonier
+gong carillon
+chimenea chimeneas
+loza china porcelana
+taxonomico sistematico
+euterio euterianos placentario
+proteolisis proteolitico
+chintz zaraza cretona
+chip microchip microplaqueta microprocesador
+zafireo zafirino
+cincel formon escoplo
+hioideo hioides
+chloromycetin cloramfenicol cloranfenicol
+arbustivo fruticoso
+clorotiacida clorotiazida
+clorpromacina clorpromazina
+parisino parisiense
+cuna calzo
+starter ahogador estarter
+collar gargantilla
+crisma chrisom
+mejicano mexicano
+shakesperiano shakespeariano
+skinneriano eskinneriano skinneariano
+aristotelico peripatetico
+lechera mantequera
+puro chicote cigarro tagarnina cigarrillo
+cortapuros cortacigarros
+cigarro pitillo cigarrillo
+petaca pitillera
+isabelino elisabetiano
+chisquero encendedor
+cine cinema cinematografo
+cipro ciprofloxacina
+aro rueda circulo redondela
+jungiano junguiano
+placa tarjeta
+ruptor disjuntor cortacircuitos
+circuito circuiteria
+mahometano muhammadiano
+tanque cisterna
+citara citole
+carcel abrazadera
+aula clase
+hebreo hebraico
+alexia alexico
+amebiano ameboideo
+fiador cornamusa abrazadera
+manija abrazadera cuchillero
+cuchilla tajadera
+triforio claristorio
+boer afrikaner
+premarital prenupcial antenupcial prematrimonial
+clinica hospital
+antiguano antigueno
+apelante apelatorio
+portapapeles sujetapapeles
+arabe arabigo
+capa manto manton
+esfera cuadrante
+baptismal bautismal
+geta sabot zueco chanclo galocha almadrena
+butani butanes
+binomial binomico
+betuminoso bituminoso
+closeup acercamiento
+blastodermico blastodermatico
+blastular blastoferico
+ropa traje atavio prenda vestido vestuario habiliment vestimenta indumentaria
+canibal antropofago canibalesco
+carpal carpiano
+club porra tranca
+club trebol
+catalan catalana
+congoles congoleno
+copto coptico
+tico costarricense costarriqueno
+saco abrigo casaca chaqueta
+percha colgador
+bano capa mano recubrimiento revestimiento
+blason escudo
+adoquin guijarro
+coca farla nieve polvo basuko blanca harina perica cocaina farlopa
+cabina carlinga
+yibutiano yibutiense
+gallera palenque
+declamatorio elocucionario
+endometrial endometrico
+arcas arteson caseton
+eritreo eritrense
+caja urna ataud cajon feretro
+oruga pinon eslabon
+cofia tocado
+aduja roleo rosca helice voluta espiral
+bobina carrete
+feudal feudatario
+fiyiano fidjiano
+helice espiral
+c blow coca nieve caramelo
+colador escurridor
+galo galico
+tajadera cortafrio
+collage montaje
+collar cuello tirilla
+godo gotico
+tintometer colorimetro
+herciano hertziano
+pilar columna
+islandes islandesa
+pilar poste columna
+ario indoeuropeo
+indoeuropeo indogermanico
+irani persa
+chupo chupon tetina chupete
+cursiva italico
+jamaicano jamaiquino
+bien genero articulo producto mercancia mercaderia
+sala salon
+keniano keniata
+curdo kurdo
+compacto utilitario
+cd compacto
+compartimento compartimiento
+latina romance romanica
+elemento componente integrante constituyente
+recinto complejo
+macedonio macedonico
+malgache madagascareno
+malario paludico
+compresor motocompresor
+malaui malawiano
+ordenador calculador computador procesador
+malines maliense
+maltusiano malthusiano
+mauritano mauriciano
+metacarpial metacarpiano
+acordeon concertina
+mogol mongol
+goma condom condon preservativo profilactico
+moro morisco
+mozambicano mozambiqueno
+namibio namibiano
+canal ducto conducto
+dulceria confiteria
+confesonario confesionario
+chaya confeti papelillo
+nicaragueno nicaraguense
+conector conexion
+torreta torrecilla
+nitrico nitroso
+estufa invernaculo invernadero
+omani omanita
+contacto tangencia
+envase contenedor recipiente
+pakistani paquistani
+palacial palaciego
+alijo chivo contrabando
+contrabajon contrafagot
+contraceptivo anticonceptivo
+penil falico
+consola tablero
+conversor convertidor
+cabriole convertible descapotable
+medio transporte
+polinomial polinomico
+trasportador transportador
+cocina hornillo
+pretorial pretoriano
+prefectoral prefectural
+enfriamiento refrigeración
+probabilista probabilistico
+procesal procedural procedimental
+copia replica imitación
+punico cartagines
+purgativo purgatorio purificador
+purgativo purificador
+repisa mensula
+hilo cable cordel cordon cuerda
+catari qatari
+quincentenario cincuecentenario
+tirabuzon sacacorchos descorchador
+chaflan esquina
+txoko recodo rincon recoveco
+residual restante remanente
+corneta trompeta
+reversible reversionario
+cenefa doselera
+cale gitano romani cingaro
+rotativa rotatoria rotacional
+faja cinto corse cotilla
+traje disfraz
+saudi saudita
+esquizoide esquizofrenico
+serico seroso
+taquilla mostrador
+siames tailandes
+siames siamesa tailandes
+tacon contrafuerte
+ficha contador
+cingales singales
+ceilanes esrilanques
+balance contrapeso ecualizador
+casal quinta caseria
+cupe coupe
+campo pista
+fila hilada hilera
+patio callejon
+pista cancha
+sustantival substantival
+cubierta cobertura
+tartarico tartasico
+colcha cobertor
+establo vaqueria vaqueriza
+esquila cencerro
+tejano texano
+termionico termoionico
+crack piedra
+barberil tonsoril
+manivela manubrio
+tuneci tunecino
+chalina panuelo
+crayon creyon
+crema unguento emoliente
+quesera cremeria lecheria queseria mantequeria
+belen pesebre
+crepe crespon
+lanero lanudo
+xerografia xerografico
+yemeni yemenita
+zimbabuo zimbabuense zimbabwense
+croche crochet ganchillo
+grecofilo filohelenico
+pote cantaro
+loza vajilla
+alar axilar
+rupestre rupicola
+faustico faustiano
+incitador invitador
+aldaba travesano
+vado cruce
+cruceta travesano
+palanca alzaprima palanqueta
+osicular osificado
+corona diadema
+abolicionario abolicionista
+adicional accesional
+rapaz accipitrino
+cruz crucifijo
+crewet aceitera vinajera angarilla vinagrera
+ceta zeda zeta
+ataharre baticola
+moledora machacadora trituradora
+subclavio subclavicular
+saloncito chiribitil trasalcoba
+casilla celdilla casillero chiribitil
+cubo terron
+codal codera
+jebe porra garrota
+puno ruedo
+yunta gemelo
+cuisse muslera quijote
+cullis canalon
+cloaca alcantarilla
+copa taza
+closet alacena armario vitrina despensa compartimento
+domo cupula
+rareza curiosidad peculiaridad singularidad
+rulo bigudi chicho
+rizador moldeador tenacilla
+cursor puntero
+cortina cortinaje
+cojin almohadon
+raja hendedura
+errante vagaroso
+sable cutlas chafarote
+cubierto cuberteria
+desinfectado esterilizado
+chorreante torrencial
+apinado apretujado
+apilado amontonado
+cuter cutter
+jabonificado saponificado
+bombona cilindro
+plato cimbalo platillos
+dacron terylene
+daga punal
+granja lacteos lecheria vaqueria
+ambo podio podium tarima estrado pulpito tribuna entarimado
+dique presa represa
+sisa pinza
+dardo flecha
+diario dietario
+calcomania decalcomania
+hamaca tumbona
+decodificador descodificador
+deli delicatessen
+garrafon damajuana
+jean denim dungaree mezclilla
+densimetro densitometro
+placa dentadura
+deodourant desodorante
+almacen deposito depositaria
+dermatomo dermatotomo
+adorno diseno figura patron
+plano boceto diseno anteproyecto
+buro bufete pupitre escritorio
+destructor destruidor
+chale torre chalet
+sonda sensor detector
+detector desmodulador
+rodeo desvio desviación
+aparato mecanismo dispositivo
+esquema diagrama
+panal dodotis servilleta
+pesario diafragma
+valium diazepam
+cacho cachito cubilete cuchumbo
+cataflam diclofenaco
+cuno troquel
+casa posada pensión aposento hospedaje trincheras alojamiento domiciliación
+dihidrostreptomicina dihidroestreptomicina
+dimer dimmer interruptor
+diner comedor cafeteria
+dingui lancha
+tux smoking esmoquin
+fiambrera palangana portaviandas
+disco discoteca
+disco platillo
+plato fuente
+bayeta fregador estropajo
+pano trapo
+lavaplatos lavavajilla
+floppy disquete
+ambulatorio dispensario
+dispensador dosificador
+muestra exhibición presentación
+display pantalla visualizador
+pantalla cartelera
+vitrina vidriera escaparate
+alcoholera destileria destilatorio
+delco distribuidor
+antabus disulfiram
+zanja cuneta
+dique darsena
+cosa truco vaina adorno chisme chucho trasto chunche artilugio chingadera
+doyley tapete mantelito servilleta
+dolman dorman
+dongle mochila
+puerta seguro
+jamba quicio
+pomo manija manilla perilla tirador picaporte
+cuna sujetapuertas
+acceso entada portal puerta entrada
+buharda buhardilla
+dosel dossel
+jubon doblete
+espiga clavija
+adapin doxepin sinequan hydrochloride
+boceto bosquejo
+bajante desague sumidero desaguadero
+escurridor escurridera escurreplatos
+cajon gaveta
+calzon gallumbos calzoncillos
+dibujo figura imagen retrato
+dray carreta carreton
+traje vestido
+clac bimba galera chistera cubilete
+bata batin
+camarin camerino
+coqueta tocador
+frac chaque
+broca mecha
+vial paseo rambla alameda
+bordon bourdon
+droga farmaco narcotico medicamento
+botica farmacia
+tambor timpano membranofono
+parche tempano
+baqueta palillo
+canal ducto tuberia conducto
+canoa piragua
+salterio dulcemele
+pesas mancuerna
+dumper volquete autovolquete
+calabozo mazmorra
+copia duplicado
+copiador autocopista multicopista
+bata gabardina guardapolvo
+casa piso vasa hogar morada vivienda domicilio habitación habitaculo residencia
+audifono auricular auriculares
+aro arete arito chapa arracada caravana pantalla zarcillo pendiente
+atril caballete borriquete
+butacon tumbona poltrona
+ala alar alero
+filo borde
+orla ribete
+efigie figura simulacro
+nevera refrigerador
+electrometro electroscopio
+ascensor elevador
+extensión alargamiento
+dique ribazo terraplen
+adorno ornamento embellecimiento
+labor adorno bordado recamado bordadura
+vomito emetico nauseant
+casco envase
+cercado recinto
+resto retal retazo
+motor maquina locomotora
+ensena insignia
+cornisamento entablamento cornisamiento
+boca acceso entrada ingreso
+trinchera atrincheramiento
+dragona hombrera charretera
+hombrera espaldaron
+goma borra borrador
+placydil etclorvinol
+eter dietileter
+lodine etodolac
+eufonio euphonium bombardino
+salida desahogo
+expres rapido semidirecto
+autovia autopista
+extensión supletorio
+alargador extensión
+ojera lavaojos
+pano tela trapo genero tejido textil material
+local servicio instalación
+fax telefax facsimil telecopiador
+molino planta fabrica factoria
+loza fayenza
+falce bracamante bracamarte
+abanico aventador ventilador
+turbojet turborreactor
+turbofan turbojet
+banano rinonera
+finca fundo masia granja caserio cortijo heredad estancia hacienda
+casal chacra granja caseria cortijo alqueria hacienda quinteria
+cierre ligadura sujeción
+grifo llave
+sillon fauteuil
+fedora fieltro homburg
+falua faluca falucho
+seto cerca valla alambrada
+guardafango guardalodos salvabarros guardabarros
+contera regaton casquillo
+barco ferri ferry transbordador
+faja fess
+grillos grillete
+baranda cabillero guindaste barandilla
+caza cazabombardero
+figurilla estatuilla
+archivo fichero archivero
+capa pelicula
+traste diapason
+lar fuego hogar hoguera
+arma pistola
+fogon horno
+piola traca petardo triquitraque
+extintor matafuego extinguidor
+lar llar hogar chimenea
+alambrera guardafuego
+firewall cortafuego
+hamo anzuelo
+sedal palangre volantin
+bandera pabellon
+laja losa baldosa
+flabiol dulzaina flageolet
+mayal mangual
+lanzallamas arrojallamas
+brida oreja patin golilla pestana reborde
+flap flaps alerones
+flash lampara linterna
+plateria cuchilleria
+chancla chancleta
+piso suelo
+piso planta
+antro cotarro
+floreria florista floristeria
+nasa harinero
+macizo terraza parterre
+fliscorno fluegelhorn
+rohypnol flunitrazepan
+fluoroscopio roentgenoscope
+prozac fluoxetina
+bano inodoro
+estria canaladura
+matamoscas atrapamoscas
+espadin florete
+folio hojuela
+redil majada aprisco
+follaje foliación
+bateria candilejas
+puf tuffet escabel estribo apoyapie reposapies descansapie
+forja fragua
+fuerte alcazar fortaleza
+fular foulard
+pie base cimiento fundación fundamento cimentación
+forja funderia fundición
+fuente surtidor brollador manantial
+pluma estilografo
+parte fracción
+cesta canastilla
+armazon carcasa armadura infraestructura
+farala volante voladura
+casaca levita
+portal portada
+fulcro pivote
+horno caldera calefacción
+moblaje mueblaje
+adornos atavios
+mueble mobiliario
+plomo fusible
+faldon aguilon gablete hastial
+chismes artiligios artilugios cachivaches
+galera galeota
+horca cadalso patibulo
+horca gallous
+timba leonera tablaje
+plancha pasarela
+gap resquicio intersticio
+garage garaje
+garaje taller
+ropa prenda vestido indumento
+adorno aderezo
+fuerte guarnición
+liguero portaligas
+junta obturador zapatilla empaquetadura
+bencinera gasolinera
+baqueta revolver
+verja porton puerta barrera
+cogida frunce
+gasa velo
+mazo martillo
+gazebo cenador quiosco glorieta pabellon
+chisme equipo accesorios parafernalia
+tren cambio marcha engranaje
+joya tesoro
+faja cinto cenidor cintura pretina cinturon
+copa vaso
+vidrieria cristaleria
+velero planeador
+campanologo glockenspiel
+diabeta gliburida micronase
+estilo gnomon
+gol area meta porteria
+gong tantan batintin
+pano panel
+gola gorjal gorguera
+aguada guache gouache
+jicara zapallo calabaza tecomate calabacino
+toga vestido
+grafiti pintada graffiti
+gramola gramofono
+troj cilla alfoli horreo posito granero
+finca granja
+arpeo garfio garabato
+reja rejilla enrejado
+rallo rallador
+tumba yacija sepulcro sepultura
+pointel pointrel
+losa lapida
+gaban abrigo paleto sobretodo
+fruteria verduleria
+vivero plantel invernaculo invernadero
+esmeril amoladora
+muela afiladera amoladera volandera esmoladera
+abasto colmado mercado abaceria supermercado ultramarinos
+gro grosgrain
+masa tierra
+bajo entresuelo
+huerta vergel arboleda plantación
+tanga colaless
+jarana sonanta guitarra
+arma obus canon pistola escopeta
+curena encabalgamiento
+armamento artilleria
+borda regala
+forro escudete refuerzo
+canalon canalera
+giroscopo giroscopio
+gyrostabiliser gyrostabilizer
+talega albanega redecilla
+bisone anadido postizo cabellera
+pinche horquilla
+bisarma alabarda
+semitonos fotograbado
+capero cuelgacapas
+sala pasillo vestibulo
+bozal cabestro
+cesta canasta
+aguja indice manecilla
+esquila campanilla
+carro carreta carretilla
+esposas manilla
+artesanal artesania manualidad
+hankey moquero panuelo
+asa mango manija asidero manejar manilla tirador cogedero tomadero asimiento agarradera empunadura
+guia manillar manubrio
+handstamp estampilla
+gancho percha colgadero
+soga ahogadero
+fierros hardware ferreteria
+ferreteria quincalleria
+harem haren serail serrallo
+arpa harpa armonica harmonica
+organo armonio armonium harmonio harmonium
+arreos guarniciones
+arnes arreos
+arpa harpa
+clavecin clavicordio clavicembalo
+grada rastra trailla rastrillo
+figon picada
+quif tate hachis mandanga chocolate
+broche cerrojo falleba
+cinta cintillo
+byrnie hauberk
+asilo oasis
+arganeo hawsepipe
+cabo guindaleza
+henal henar henil
+cinta diadema cintillo
+mojinete albardilla
+dintel lintel
+sede cuartel
+sede administración
+cabezal reposacabezas
+cascos auriculares
+spa gimnasio
+cerbatana trompetilla
+audifono sonotone
+copas corazon
+calefactor calentador
+calorifero calefacción
+tacon talon
+helicon bombarda
+autogiro helicoptero
+orla bastilla dobladillo
+ermita hermita
+jaco caballo heroina
+autopista carretera
+autovia autopista carretera
+mango empunadura
+estorbo impedimenta interferencia
+gozne bisagra charnela
+pico chute
+azada sacho azadon
+cabria elevador
+colgador agarradera
+hueco agujero cavidad orificio
+hogar clinica sanatorio
+garito tugurio honkytonk
+capo cofre bonete capucha cogulla capirote
+gancho garfio
+garra gancho garfio
+calean chicha kalian nargileh narguile
+montaje acoplamiento
+crinolina mirinaque
+bocina claxon
+potro caballo
+alberge hospicio hospedaje hospederia
+clinica hospital enfermeria
+fonda hotel meson hostal posada albergo auberge parador hosteria hospedaje hospederia
+globo aerostato
+hotel albergue
+hornillo calientaplatos calientafuentes
+cardhouse cardcastle
+casa vivienda
+choza cabana casuca casucha chabola chamizo covacha cumucho tugurio zahurda cambuche quilombo cuchitril
+hovercraft aerodeslizador hidrodeslizador
+houdah howdah
+guarache huarache
+buje maza
+copa taza tapon tapacubos tapabocinas taparruedas
+casco carena quilla
+microzide hidroclorotiazida
+areometro densimetro hidrometro
+vistaril hidroxicina
+hiper hipermercado
+piolet piqueta
+hielo cubito
+dios idolo
+ignición encendido
+dibujo figura ilustración
+tofranil imipramina
+forjar imitación contrahechura falsificación
+rueda rodete turbina impulsor
+injerto implante
+implemento herramienta instrumento
+huella impronta impresión
+indocin indometacin
+inductor inductancia
+subestructura infraestructura
+componente ingrediente
+idea creación bodeguero inspiración
+utillaje instrumento instrumental
+integrador planimetro
+interfono intercomunicador
+internet ciberespacio
+interruptor interrumpidor
+cruce carrefour encrucijada intersección
+invento invención innovación
+negador inversor invertidor
+ferreria herreria fundición
+aguera cacera acequia reguero sangradera
+isoniacida isoniazida
+boliche cantillos
+gobi penal pokey carcel gayola talego trullo penalti prisión calabozo presidio
+jamba marco
+bote pote tarro vasija
+fauces mandibula
+jeans bluyin tejanos vaqueros
+landrover todoterreno
+chaleco justillo
+niqui camisa jersey polera playera camiseta
+jet reactor
+gema joya rubi alhaja
+joya joyeria
+birimbao guimbarda
+curro trabajo
+bate kiki leno peta porro canuto spliff carruco trompeta
+munon gorron
+gramola jukebox nickelodeon
+comba saltador
+traperia baratillo
+k jet green verde
+caaba kaaba
+calidoscopio caleidoscopio
+kantrex kanamicina
+kat qat khat quat
+kayac kayak
+recuerdo reliquia souvenir
+barril cunete barrilete
+cucha perrera
+gorra quepi quepis
+orudis oruvial ketoprofeno
+caldera hervidor
+atabal timbal timpano
+clave llave
+tecla interruptor
+khadi khaddar
+caqui caquis khakis
+kiln horno
+kimono quimono
+cinescopio kinescopio
+macuto morral petate mochila
+fregadero lavaplatos
+cometa lechuza pandero chiringa pandorga papagayo papalote chichigua
+clistron klistron
+filo tajo
+tejido tricot
+cachiporra knobkerrie
+aldaba llamador picaporte
+lazo nudo
+cris kris
+lager acantonamiento
+lazo encaje
+lazo cordon trenza agujeta pasador
+hueco vacio blanco laguna
+cazo cucharon
+candil lampara
+lampara luminaria
+rellano descanso descansillo
+manga salabardo
+planchada embarcadero desembarcadero
+farol linterna
+dragona acollador
+laptop portatil
+lazo pial reata riata mangana
+pestillo picaporte
+llavin picaporte
+letrina retrete
+greca calado enrejado entramado
+lavalier lavaliere lavalliere
+corte tribunal
+dalle guadana segadora cortadora cortacesped motosegadora
+lazareto leproseria
+regleta interlinea
+alpende cobertizo
+correa atadura coyunda trailla
+escay polipiel
+atril facistol
+lense lente
+unitard leotardo
+abrecartas paperknife
+palanca alzaprima
+chapa placa matricula
+tapa tapadera cobertera
+flotador salvavidas
+bombilla ampolleta
+briquet mechero yesquero encendedor
+fotometro exposimetro
+limo limusin limosina
+via linea ferrolinea
+linimento embrocación
+nexo nudo enlace linkup vinculo
+linotipo linotipia
+carmin pintalabios
+andas litera
+sala salon salita locutorio
+lan ral intranet
+candado cerradura
+llave cerrojo
+medallon relicario guardapelo portafotos guardamechones
+posada pensión hosteria
+loft atico desvan buharda sobrado guardilla sotabanco zaquizami buhardilla chiribitil
+desvan buharda sobrado buhardilla
+registro corredera
+atalaya observatorio
+saetera aspillera
+ativan lorazepam
+bafle baffle altavoz altoparlante
+lumbrera persiana
+maletero portamaletas
+baca portaequipaje
+serreria aserradero
+desvan trastera
+lungi longyi lungyi
+lsd acido
+panga perica machete
+maquina maquinaria
+machmeter machmetro
+mac macintosh chubasquero impermeable
+arsenal deposito polvorin
+gaussmeter magnetometro
+lupa amplificador magnificador
+mail correo
+cartera portacartas
+mailboat paquebote
+buzon casilla
+relleno contrapeso
+ficha pieza
+pesebre comedero
+mangle calandria
+mansión palacete
+armadura protector
+cepo porcini
+mapa plano figura
+bola mable maule metra bolita canica boliche
+marimba xilofono
+marca senal marcador indicador
+chacra huerta
+taracea marqueteria
+masjid musjid
+careta mascara
+mascara mascarilla
+mastaba mastabah
+master matriz maestro original
+tope calces espiga
+estera felpudo colchoneta alfombrilla
+cerilla fosforo lucifer
+par pareja semejante contraparte equivalente coincidencia
+cerillero fosforera
+bagaje furgon
+azadon alcotana zapapico
+macho acotillo almadana almadena mandarria
+mayo cucana
+medio manera metodo
+farmaco remedio medicina medicación medicamento
+almacen memoria almacenar
+zoo zoologico
+parche zurcido remiendo
+menora menorah
+manicomio siquiatrico psiquiatrico
+merbromina mercurocromo
+genero articulo producto mercancia mercaderia
+parcela messuage
+orciprenalina metaproterenol
+metro medidor contador
+metanfetamina deoxyephedrine
+mdma extasis metanfetamina
+metro subte metropolitano
+flagyl metronidazol
+mezanina entrepiso entresuelo entreplanta
+micro microfono
+molino moledora molinillo
+aserrado cordoncillo
+caz saetin millrun
+mimeo ciclostil mimeografo
+alminar minarete
+picadora triturador
+minador lanzaminas
+cazaminas barreminas buscaminas dragaminas
+moto minimoto motocicleta
+minibus microbus
+miniordenador microordenador minicomputadora
+mini minifalda
+minivan monovolumen
+minutero manecilla
+escena escenografia
+miton manopla
+mesana mizenmast
+mocasin mocassin
+boceto maqueta
+modelo maqueta simulación representación
+molde vaciado
+cenobio convento monasterio
+ocular monoculo
+monorail monorrail monorriel monocarril
+monotipo monotipia
+custodia ostensorio
+vespino velomotor ciclomotor motocicleta
+morgue funeraria tanatorio
+morrion cabasset
+obus mortero lanzabombas
+muesca mortaja
+lancha motora motonave
+moto motociclo motocicleta
+vespa escuter scooter
+moron tumulo monticulo
+btt bicimontana
+base montura soporte
+mouse raton
+gomina fijador
+boquilla embocadura
+taza tazon
+mukataa muqataa
+mantillo acolchado
+mainel parteluz
+multiplexor multiplexador
+munición pertrechos
+banqueta banquillo
+relafen nabumetona
+esmalte pintaunas
+narcan naloxon
+aleve aflaxen anaprox naproxeno
+narcotico estupefaciente
+cadena collar gargantilla
+labor cosido bordado costura
+serzone nefazodona
+bata ropon neglige
+fradicin neomicina
+nefoscopio nephoscope
+red malla
+arco porteria
+diario periodico
+kiosco quiosco
+punta plumin
+lazo dogal
+morral cebadera caparazon
+cuaderno portatil
+tobera boquilla
+item articulo producto
+cascanueces rompenueces
+nilon nylon nailon
+oboe hautbois
+obstaculo impedimento obstrucción
+odometro hodometro mileometer cuentakilometros
+obra producción
+ohmetro ohmimetro
+hule encerado
+velon candil quinque candelero
+tanquero petrolero
+crema salve pomada balsamo unguento
+claro abertura
+calado enrejado
+opiata opiaceo
+orquesta orquestra
+tubo canon tuberia
+camon mirador
+hospicio orfanato orfelinato
+auriscope auroscope otoscopio
+puf puff
+guija ouija
+anejo anexo accesoria dependencia
+desembocadero desembocadura
+traje atavio atuendo
+jakes vater meadero retrete urinario
+puesto presidio fortificación
+horno estufa
+mono overol
+sobremarcha superdirecta
+panza desplome saledizo extraplomo
+sobrepeso sobrecarga
+surprint sobreimpresión
+daypro oxaprozina
+terramicina oxitetraciclina
+ostral ostrero
+fardo paquete
+bodega vinateria botilleria aguardenteria
+basto albarda
+relleno acolchamiento
+pala remo canalete
+pala paleta
+pintura pigmento
+brocha pincel
+cuadro imagen lienzo pintado pintura
+paisley cachemira
+pijama piyama
+palacio castillo
+estacada palizada empalizada
+obenque sudario
+pale paleta
+gocete pectoral
+alleviant paliativo
+panacea curalotodo sanalotodo
+panatela panetela panetella
+panel tablero
+panel zocalo boiserie paneleria artesonado
+seron banasta
+diorama panorama ciclorama
+pantie pololo
+pernil pernera
+bodega despensa reposteria
+panti panty pantis pantys pantimedias
+clip sujetapapeles
+plegadera cortapapel
+bares paralelas
+pretil parapeto antepecho guardalado
+parasail planeador
+parasol quitasol sombrilla
+sorbona sorbonne
+parka anorac anorak
+paxil paroxetime
+parque entarimado parqueterie
+vicaria rectoria
+parte porción
+divisor partición separador
+paso pasaje
+tunel galeria pasillo corredor
+coche vagon
+parche guarache remiendo
+centon arambel almazuela
+senda camino
+acera senda camino vereda sendero
+patina verdete cardenillo
+patio terraza
+pabellon entoldado
+paves pavis
+fiador matraca trinquete
+peavy peavey
+basa peana plinto zocalo pedestal basamento
+pedicab bicitaxi peditaxi velotaxi
+podometro cuentapasos
+mirilla atisbadero
+claveta clavija
+tolete escalamo
+boli pluma boligrafo
+estuche plumier
+maquineta sacapuntas
+colgante pinjante
+penal carcel presidio penitenciaria
+navaja cortaplumas
+banderin banderola
+atico sobradillo sobreatico
+fenobarbital pentobarbital
+trental pentoxifilina
+metazol metrazol pentilenetetrazol pentilenotetrazol
+esencia perfume
+pc microordenador microcomputadora
+pda organizador
+pilon majadero
+saya viso forro enagua refajo combinación guardainfante
+remedio medicamento
+nardil fenelzina
+butazolidin fenilbutazona
+vial ampolla ampolleta frasquito
+disco plato
+foto figura imagen retrato exposición fotografia
+piano pianoforte
+clave teclado
+flautin octavin piccolo
+pico piqueta
+pua plectro
+estaca palido
+valla estacada empalizada
+picop troca troque camioneta furgoneta
+foto imagen retrato fotografia ilustración
+trozo pedazo
+pano estraza sabanilla
+muelle malecon muellaje embarcadero descargadero desembarcadero
+pilar columna pilastra
+hucha alcancia
+gragea pildora tableta pastilla comprimido
+pildora pastilla anovulant
+toca gorra casquete turbante
+cepo potro picota
+almohada cabecera
+pin aguja alfiler
+bandera banderola
+binoculo quevedos
+pinzas tenazas
+acerico agujero alfiletero almohadilla
+caneria tuberia conducto
+gaita chiflo flauta
+pistola revolver
+embolo piston
+cantaro aguamanil
+horca bieldo tornadera
+pel pixel
+individual salvamanteles
+planetario planetarium
+agenda planificador
+planta fabrica factoria
+tirita esparadrapo
+chapa placa plancha
+portaplatos cuelgaplatos
+tarima entarimado plataforma
+carta naipe baraja
+parque corralito
+mall plaza galerias
+doblez pliegue plisado
+pleximeter plessimeter
+tenaza alicate
+arar arada
+tapon corcho
+sonda plomada
+plomeria fontaneria
+felpa peluche
+triplay multilaminar contrachapado
+hurgon atizador
+asta palo vara polaco garrocha
+furgon lechera grillera
+polo chemise poloche
+pomo arzon
+borla pompon
+punal estilete
+calesa calesin tilburi cabriole
+charca estanque
+cepo cepillo
+ceramica porcelana
+porche portico soportal
+porta tronera canonera barbacana
+portal entrada
+carpeta cartera portafolio
+tronera portilla
+maleta valija
+postigo poterna
+posmodernismo postmodernidad
+buzon apartado
+cazo olla pote
+pote sens costo grifa maria polen canamo hierba cannabis chaqueton chocolate marihuana marijuana
+maceta matero potera tiesto plantera jardinera
+casco tiesto tejoleta tepalcate
+loza ceramica clayware alfareria
+bolsa saquito
+emplasto cataplasma
+sierra motosierra
+prazosin minipress
+receta prescripción
+prensa imprenta
+imprimir estampado
+carcel prisión penitenciaria
+rectoscopio proctoscopio
+acuciar aguijon
+producto producción
+saliente protuberancia
+autocue prompter apuntador teleapuntador
+punta diente prolongación
+apoyo pilar
+helice propulsor
+propjet turbohelice turborreactor turbopropulsor
+protector protección
+psilocina psilocibina
+sicofarmaco psicofarmaco
+sicrometro psicrometro
+bar pub taberna taphouse
+bano aseos urinario servicios mingitorio evacuatorio
+polea roldana garrucha
+jersey pulover pullover slipover
+punzon perforadora
+titere fantoche marioneta
+laxante purgante catartico depurativo
+depurador purificador
+cartera monedero
+boton pulsar
+puzle puzzle rompecabezas
+cuadrafonia quadraphony
+cuarto trimestre
+dama reina
+pluma calamo
+colcha edredon
+pique acolchado
+atebrina quinacrina
+aljaba carcaj
+cuna clave
+aro tejo
+ghb chicota
+rabato rebato
+pista circuito hipodromo
+potro rueda
+radio radiofonia radioreceptor radiorreceptor
+radiofaro radiobaliza
+skiagram skiagraph radiografia
+radiofotografia radiophotograph
+radio radiorreceptor
+radiotelegrafo radiotelegrafia
+radiofono radiotelefono
+balsa patera almadia
+viga cabio cabrio contrapar
+jiron trapo harapo andrajo
+via ferrocarril
+gabardina impermeable
+udometro pluvimetro pluviometro
+ramjet estatorreactor
+muro bastion muralla baluarte
+baqueta varilla
+granja rancho propagación
+espada estoque
+matraca trinquete
+sonaja sonajero
+navaja cuchilla rastrillo afeitadora verduguillo
+licuadora exprimidora
+dorso enves fondo reves reverso trasera
+recipiente receptaculo
+recibidor recibimiento
+tumbona dormilon
+tocata fonografo tocadiscos
+recambio repuesto
+correccional reformatorio
+nevera heladera frigorifico refrigerador
+asilo refugio santuario
+estreno lanzamiento
+relevo relieve rilievo
+teca relicario
+cura remedio curativa remisión medicamento terapeutico
+mando remoto control telemando
+replica reproducción
+mausoleo monumento
+figura representación
+brafonera rerebrace guardabrazo
+embalse pantano
+resistor resistencia
+inhalador respirador
+comedor restoran restaurante
+freno limitación restricción
+enter intro return
+dorso reves reverso
+mono cinta
+criba cedazo escogedor
+cresta cumbrera parhilera
+fusil rifle
+jarcia cordaje
+anillo sortija
+pista patinadero
+tacha chicharra
+ruta calle camino carretera
+biplaza runabout
+firme afirmado pavimento
+calzada pavimento
+mecedor balancin
+vioxx rofecoxib
+hataca uslero rodillo
+techo tejado cubierta techumbre
+sala cuarto aposento habitación
+soga corda cuerda maroma
+corderia ropewalk sogueria cordeleria
+rosario camandula
+rosa roseton
+rosticeria rotisserie
+chapa rojete arrebol colorete
+boceto borrador
+router ruteador enrutador encaminador direccionador
+goma gomita elastico
+timon gobernalle
+manta tapete moqueta alfombra alfombrilla
+peldano travesano
+arpillera harpillera
+silleria guarnicionerias
+fiador seguro
+seguro imperdible
+lona tela vela
+lona loneta
+velero balandra
+fuente bandeja
+soyuz salyut
+junco sampan
+chala chinela sandalia
+sarcenet sarsenet
+pareo sarong
+vade cartera mochila
+satelite orbitador
+raso saten satin
+aserrador aserradero
+saxo saxofon
+saxhorno bombardino
+andamio andamiaje
+balanza bascula
+bisturi escalpelo
+escaner explorador
+puntal alfarda
+scarer espantajo espantapajaros
+fular bufanda echarpe
+vista escena visión perspectiva
+escena decorado escenario
+esquema esquematismo
+colegio escuela
+bulto mochila
+escuna goleta
+sax tijera
+hioscina escopolamina
+azote flagelo
+raedor rascador raspador
+rosca tornillo
+rayajo garabato pintarrajo
+office recocina fregadero antecocina trascocina
+embornal imbornal
+dalle guadana
+sello timbre
+cierre precinto
+foca lacre
+hidroavion hidroplano
+proyector reflector
+seconal secobarbital
+arquimesa escribania escritorio
+parte sector sección segmento
+sedante calmante depresor sedativo ansiolitico tranquilizante
+hoya vivero almaciga semillero seminario
+balancin subibaja
+sismografo sismometro
+cequi sequi lentejuela
+sarga estamena
+zoloft sertralina
+servo servosistema servomecanismo
+retallo compensación
+sofa canape
+trabas cadenas cuerdas grillete
+casco anicos fragmento
+afilador sacapuntas
+afeitadora rasuradora
+chal echarpe
+shawm chirimia caramillo
+funda vaina
+cubierta revestimiento
+barraca cobertizo
+balda repisa anaquel estante estanteria
+obus granada proyectil
+caja carcasa cubierta
+asilo abrigo refugio
+asilo abrigo amparo cobijo refugio resguardo protección
+escudo rodela broquel
+canillera espinillera
+nave bajel barco buque navio embarcación
+varadero astillero atarazana
+cordon agujeta
+berlina furgoneta
+tienda almacen negocio comercio establecimiento
+carrito carretilla
+shorts bermudas
+arcen berma
+trituradora desfibradora
+arca relicario santuario
+pluma volante rehilete
+faz cara lado
+postigo portillo
+acera anden andito vereda calzada escarpa banqueta
+tamiz cedazo colador zaranda pantalla
+tamiz tambor cernedor
+viagra sildenafilo
+repisa antepecho
+plata plateria cubiertos
+pila lavabo fregadero lavamanos
+sitar citara
+armazon armadura esqueleto estructura
+esbozo croquis estudio bosquejo
+espeto pincho espeton brocheta broqueta fierrito anticucho
+skibob esquibob
+batel skiff esquife
+balaclava pasamontanas
+odre cuero zaque pellejo
+portaesquis portaesquies
+falda enaguas
+solideo casquete
+claro celaje lucera lumbre buharda lucerna montera lumbrera tragaluz claraboya lucernario
+torre rascacielos
+losa tabla lamina plancha valdosa
+funda manga
+cortadora rebanadora
+diapositiva transparencia
+ziper cierre bragueta cremallera
+honda gomero tirador baladora hondilla resortera tirachinas
+babucha chancla chinela pantufla zapatilla
+ranura abertura hendidura
+tragaperras tragamonedas
+canal presa esclusa compuerta
+esclusa compuerta
+bote barca batel
+humero chimenea
+fumador fumadero
+bar bufe cafeteria
+bridon filete barbada
+gafete corchete
+caja tarola redoblante
+retal retazo recorte snippet
+molletas despabiladera espabiladeras
+g ghb max
+fosa encaje
+luminal fenobarbital
+sofa divan sillon
+escarpe sabaton solleret
+somnifera soporifera
+canal fuente
+aeronave astronave cosmonave
+pica espada
+spandex elastano
+enjuta spandril
+sparker encendedor
+botin polaina
+lanza lancero
+gafas lentes anteojos especificaciones
+espectrograma espectrografia
+espectografo espectrografo
+espectrometro espectrofotometro
+baden resalto
+taquimetro velocimetro
+espermicida spermatocide espermaticida
+esfigmometro esfigmomanometro
+vertedor wasteweir aliviadero derramadero
+spinnaker espinaquer
+voluta espiral
+cocinilla infernillo infiernillo
+cocinilla infernillo
+asador espeto
+derrame alfeizar
+empalme empalmadura
+ferula tablilla
+rayo radio
+foco proyector
+cano pico canal piton canalon canilla pitorro chorrera surtidor
+ramita ramillete
+espatula aplicador esparcidor
+muelle resorte
+exprimidor exprimidera exprimelimones
+buscapies carretilla
+cuadra estable caballeriza
+jaeces talabarteria guarnicioneria
+arena estadio
+escena escenario
+escena portaobjetos
+calesa diligencia
+vitral vidriera trasparente transparente
+escalera escalinata
+caseta puesto tenderete
+poste escora puntal montante
+grada graderia
+pendon bandera banderola estandarte
+grapa corchete
+grapadora staplegun engrapadora
+grapadora engrapadora
+nave astronave cosmonave
+cebador starter
+figura estatua
+chophouse steakhouse
+aplanadora apisonadora
+aceria acereria
+aguja chapitel campanario
+guia timon volante cabrilla manubrio
+estarcido plantilla
+stent canula
+step escalon peldano escalera
+estetoscopio fonendoscopio
+palo vara stick
+palo barra
+estribo estribera
+stogey stogie
+peto stomacher
+canteria calicanto mamposteria
+silla banqueta taburete
+porche zaguan
+crono cronografo cronometro
+bateria acumulador
+almacen deposito
+colca panol almacen gambuza deposito despensa trastero
+cocina estufa hornillo
+filtro colador
+correa bandolera
+canita pajita popote pajilla pitillo sorbeto calimete absorbente
+rua calle
+trole tranvia trolebus carretilla
+farol lampion
+recta tramo
+percusor percutor
+hilo guita cordel cordon cuerda mecate bramante
+tira banda
+bastion baluarte fortaleza
+afilon afilador
+estructura construcción
+puntal tornapunta
+roblon tachon
+potrero acaballadero
+cosa chismes trastos
+tope stupa estupa
+establo pocilga zahurda chiquero cochinera gorrinera cochiquera porqueriza
+estilo estilete
+aguja estilete
+tema contenido
+pigboat submarino sumergible
+submarino sumergible submergible
+subsección subdivisión
+sudatorio sudatorium
+flux terno traje vestido conjunto
+suite cuarto habitación
+sulfa sulfamida sulfonamida
+clinoril sulindac
+suma total
+solana solario solarium
+superordenador supercomputadora
+super autoservicio supermercado
+apoyo soporte
+base apoyo soporte
+cala supositorio
+mapo mopa mocho suape coleto fregar fregona lampazo mechudo trapero chascona estropajo trapeador
+vendaje envoltura
+jersey sueter chaleco
+buzo poleron sudador sudadera
+chandal sudadera
+pileta alberca piscina natatorio
+banador taparrabos
+trusa banador calzonera calzoneta
+aguja desviación interruptor
+espada garrancha
+aljama templo sinagoga tabernaculo
+jeringa inyectadora jeringuilla
+unidad sistema
+sagrario tabernaculo
+tabi tabis
+cuchara cucharada
+placa tabla
+tabor tabour tamboril
+taquitoscopio taquistoscopio
+tacometro cuentavueltas
+cialis tadalafil
+pandero pandereta
+tampax tampon
+tandoor tandoori
+tanque deposito
+bock jarra pichel
+teneria curtiduria pellejeria
+grifo espita
+cinta cassete
+metro tapeline
+platina pletina
+grabadora magnetofon
+arras tapiz
+taque alzavalvulas
+diana blanco
+asfalto macadam macadan
+lona tino toldo
+tasse tasset escarcela
+encaje frivolite
+tasca taberna
+telegrafo telegrafia
+telefoto telefotografia
+zum zoom teleobjetivo
+anteojo catalejo telescopio
+telex teletipo
+televisor televisión
+tv tele televisor televisión
+telferage telpherage
+piso vivienda infravivienda
+espiga almilla
+carpa tienda
+clavo estaca estaquilla
+hytrin terazosina
+lamisil terbinafina
+cochera terminal
+polo borne terminal
+termino terminal
+thc tetrahidrocannabinol
+tetraskele tetraskelion
+paja balago
+termostato termorregulador
+pentotal pentothal
+hilo hebra
+trilladora desgranadora
+cuello garganta
+chinche tachuela chincheta
+tiara diadema
+cuti terliz
+traviesa durmiente
+scarfpin sujetacorbata
+malla medias leotardos
+teja baldosa alicatado
+reloj horologe
+temporizador sincronizador
+iodo yodo
+taparo yescas yesquero
+pua punta
+rueda caucho llanta cubierta neumatico
+tnt trinitrotolueno
+petaca tabaquera
+puntera capellada
+togs vestidos
+lav aseo bano lata vater lavabo inodoro retrete excusado
+aseo bano taza vater water lavabo orinal inodoro retrete cagadero excusado servicio
+peaje tollhouse
+peaje tollbar
+hacha tomahawk
+metralleta ametralladora
+tonico reconstituyente
+util utensilio herramienta instrumento
+palillo mondadientes limpiadientes escarbadientes
+tapa tapadera
+top peonza trompo pirinola
+antorcha linterna
+tupe bisone peluquin
+grua remolque
+plotter trazador indicador
+pista senda camino cartroad
+carril carrilera
+via rieles
+rotonda glorieta redondel
+isleta burladero
+tren locomotora ferrocarril
+tranvia teleferico
+ataraxico barbiturico tranquilizante
+crucero transepto
+trasformador transformador
+trasmisión transmisión
+emisor transmisor
+montante travesano
+transponder transpondedor
+transito transporte
+cepo trampa
+trampilla escotillon
+trave barrote sopanda travesano
+rastra traina
+jabega trainera
+batea azafate bandeja charola
+escalon peldano
+suela dibujo
+enrejado espaldar espaldera treillage
+guerrera trinchera
+cartabon triangulo
+trike triciclo
+trisquel triskelion
+pamema minucia bagatela nimiedad pequenez trivialidad
+troica troika
+premio trofeo
+herales pantalon
+llana paleta
+pinte triunfo
+baul trompa
+celosia entramado
+cuba tina
+cano tubo canal tuberia
+lorza jareta alforza
+tuileries tullerias
+tupek tupik
+molinete torniquete
+torreon torreta torrecilla
+uke ukelele ukulele
+parasol paraguas sombrilla
+calzon calzoncillo
+penn pennsylvania
+forro tapizado tapiceria guarnecido
+tapizado tapiceria
+orinal urinario mingitorio
+utensilio cachivache
+vacuna vaccinum
+diovan valsartan
+llave valvula
+brazal vambrace avambrazo
+furgon furgoneta
+rulot caravana autocaravana
+van furgoneta
+jarron florero
+vatican vaticano
+boveda cripta panteon
+velludo terciopelo
+chapa barniz enchapado
+venograma flebograma phlebogram
+porche galeria portico veranda
+vermifugo antihelmintico
+calibre vernier
+versalles versailles
+vaso barco embarcación
+vaso vasija recinto recipiente receptaculo
+chaleco chalequillo
+vestidura vestimenta
+vibrafono vibraharp
+vitrola victrola
+videocasete videocasette videocassete
+vcr video magnetoscopio videograbadora
+dvd videodisco
+video videograbación
+video videocinta
+visor visionador
+estampa esbocito
+torre villa
+vina vinedo vinzza
+espineta virginal
+gasa voile
+friso ensamblado revestimiento
+wakeboard tablaestela
+paseo camino pasarela
+tacata andador tacataca
+muro pared muralla
+cartera billetera
+peag wampum wampumpeag
+sala crujia
+closet ropero armario placard
+vestuario guardarropa
+vestuario guardarropia
+carga ojiva
+lavabo jofaina aljofaina lavatorio palangana
+lavabo jofaina aljofaina lavamanos palancana palangana
+pano toalla
+lavadora lavarropas lavavajillas
+bano servicios
+lavabo palanganero
+vigia atalaya
+wc bano vater water inodoro retrete excusado servicio
+termo termosifon
+regadera rociadera
+tuberia conducto
+via camino trayectoria
+arcen cuneta
+armas armamento
+veleta giralda
+red enredo
+cincha correa
+presa compuerta vertedero
+vira cerquillo
+muela afiladera amoladera
+fuete fusta latigo
+azote sobrehilado
+pito silbato
+burdel meuble lupanar mancebia puticlub bawdyhouse prostibulo
+mimbre cesteria
+tepe tipi wigwam
+torno cabestrante cabrestante
+abrigadero cortavientos
+ventana ventanilla
+cristal ventana
+alfeizar antepecho
+parabrisas guardabrisa
+escobilla limpiaparabrisas lilmpiaparabrisas
+tino lagar
+bodega vinateria
+lateral bambalinas bastidores
+wifi wlan
+wirework alambrada
+grabado xilografia
+bafle woofer
+obra trabajo
+tajo curro trabajo
+taller obrador
+web www internet
+envoltura envoltorio envolvedero
+lei corona coronal guirnalda
+restos ruinas
+pulsera wristlet brazalete munequera
+patio corral curtilage
+penol yardarm
+kipa yarmelke yarmulka
+fruto producción
+zepelin zeppelin dirigible
+zigurat zikurat
+zill crotalos
+rasgo caracteristica
+cosa caracteristica
+perfil personalidad
+identidad individualidad
+espiritismo espiritualidad
+aislamiento reclusividad
+retiro intimidad seclusión privacidad apartamiento
+indole naturaleza
+talante caracter disposición temperamento
+animo espiritu
+ansiedad nerviosidad
+moral entusiasmo
+agitación inquietud desasosiego nerviosismo intranquilidad
+amor apego afecto afección
+amor afecto carino ternura
+cursileria sensibleria blandengueria sentimentalismo superficialidad susceptibilidad
+schmalz schmaltz melifluidad
+ardor fervor pasión exaltación vehemencia acaloramiento apasionamiento
+sangre caracter
+friamente desapasionadamente
+frialdad frigidez
+despego sequedad imparcialidad
+ascetismo estoicismo asceticismo impertubabilidad
+vida alegria
+tristeza melancolia taciturnidad
+brio animación
+vida viveza lozania vivacidad
+vigor alegria presteza alacridad animación brusquedad
+vigor nervio energia
+brio energia fogosidad vitalidad
+garbo alegria
+animación irreprimible irreprimibilidad
+animosidad efusividad efervescencia
+efusión euforia alborozo animación entusiasmo exaltación exhuberancia
+alma empuje impetu energia
+marcha pizzaz energia actividad animación dinamismo
+inercia inactividad
+letargo languidez
+apatia desidia abandono desinteres indiferencia
+acidia pereza indolencia
+faineance ganduleria
+pereza desidia
+galbana incuria holgazaneria
+tolerancia permisividad
+dulzura delicadeza
+severidad austeridad reciedumbre rigurosidad
+rigor dureza adustez rigidez severidad austeridad inclemencia rigurosidad
+paciencia tolerancia resignación longanimidad
+respeto sumisión deferencia
+desabrimiento irritabilidad
+intolerancia intransigencia
+acritud acrimonia
+pugnacidad agresividad
+violencia agresividad
+grado talante complacencia
+prontitud disponibilidad
+franqueza receptividad
+desgana noluntad ronceria reticencia
+aversión hesitación reluctancia indisposición
+seriedad formalidad
+gravedad sobriedad
+calma solemnidad ponderación
+pesadez pomposidad
+veleidad futilidad frivolidad superficialidad
+necedad tonteria
+alegria ligereza frivolidad atolondramiento
+humor alegria jocosidad
+descaro frescura desparpajo
+animación vivacidad deportividad
+astucia malicia capricho sagacidad
+fluidez elocuencia locuacidad volubilidad
+labia garruleria garrulidad locuacidad vocingleria charlataneria
+hermetismo confidencialidad
+reticencia taciturnidad
+camaraderia companerismo
+simpatia benevolencia
+agrado bonhomia afabilidad amabilidad campechaneria condescendencia
+confianza franqueza intimidad familiaridad
+flexibilidad adaptabilidad
+rigidez inflexibilidad
+reflexion deliberación
+temeridad imprudencia inconsideración
+fervor impetu
+prisa precipitación
+atención cortesia
+esmero cuidado
+tiento caución
+viveza diligencia
+alerta atención vigilancia
+descuido distracción
+insensatez imprudencia
+insensatez imprudencia irreflexion inadvertencia irresponsabilidad
+laxitud descuido
+hombria virilidad masculinidad
+feminidad womanlike
+pluma afeminación
+solvencia fiabilidad formalidad integridad credibilidad confiabilidad
+veleidad arbitrariedad
+minuciosidad meticulosidad
+perfección detenimiento
+rigor severidad
+indiferencia despreocupación
+cara aspecto presencia apariencia
+efecto impresión
+forma aspecto facciones fisonomia apariencia
+imagen personaje
+color matiz semblanza apariencia
+guisa pretexto semejanza apariencia pretensión
+rostro expresión semblante apariencia
+aspecto estampa expresión apariencia
+marca senal senalización
+cruz marca entramado
+mota mancha
+raya trazo
+pilosidad vellosidad
+hirsutez pilosidad hirsutismo
+guapa belleza
+gloria esplendor resplandor
+primor pulcritud pulimiento
+glamour hechizo atractivo
+encanto fermosura hermosura preciosura preciosidad
+majeza guapeza guapura apostura hermosura
+atracción atractivo
+pegue carisma
+gancho encanto atractivo seducción
+seducción tentación fascinación
+encanto aliciente atractivo
+ridiculez caricatura distorsión extravagancia
+horridez horribilidad
+deformidad desfiguración
+tara marca tacha macula mancha defecto imperfección
+rosa lunar nevus antojo
+corte muesca
+raya marca aranazo rascada rasguno cicatriz raspadura
+tizne baldon mancha tiznon manchon zurrapa churrete manchurron
+mancha erupción
+senal huella imprenta
+mancha descolorido decoloración
+berruga verruga
+sencillez simplicidad
+pobreza desnudez austeridad
+vistosidad elaboración
+barroco barroquismo
+remate acabado retoque
+frita brillo
+nitidez claridad
+trasparencia transparencia
+diafanidad traslucidez translucidez semitransparencia
+turbidez turbiedad
+neblina nebulosidad
+vaguedad indistinción
+agudeza perspicacia
+obviedad evidencia
+soltura simpleza facilidad naturalidad simplicidad
+rigor adustez severidad rigurosidad
+dureza enormidad
+agobio pesadez molestia opresión
+sutileza sutilidad delicadeza
+contratiempo inconveniente
+armonia harmonia
+acuerdo compenetración
+acuerdo conformidad correspondencia
+belleza justicia corrección exquisitez
+propiedad adecuación conveniencia
+arabilidad cultivabilidad
+idoneidad adecuación
+calificación cualificación
+elegibilidad eligibilidad admisibilidad
+ventaja comodidad
+ocasión oportunidad pertinencia
+accesibilidad manejabilidad disponibilidad
+inepcia inaptitud ineptitud inadecuación inconveniencia
+inaptitud incapacidad
+inepcia ineptitud
+incomodidad contratiempo inconveniente
+genio espiritu
+calidad cualidad
+calana madera natura naturaleza
+aire aura
+onda rollo vibra vibración
+calibre cualidad embergadura
+fineza finura pureza
+maravilla notabilidad admirabilidad
+grandeza grandiosidad magnificencia
+grandeza majestad enormidad majestuosidad
+marca sello
+matiz punto aspecto
+mutabilidad variabilidad inestabilidad
+conmutabilidad transmutabilidad
+veleidad inconstancia inestabilidad
+fungibilidad intercambiabilidad
+permutabilidad transposicionalidad
+progresión progresividad
+peripecia vicisitud
+igualdad semejanza similitud
+otredad alteridad
+igualdad identidad
+unidad unicidad
+semejanza similitud
+paralelismo correspondencia
+cotejo comparación
+imagen reflejo
+parecido semejanza similitud similaridad
+aire afinidad parecido
+equidad igualdad identidad coincidencia equivalencia
+diferencia distinción
+desacuerdo divergencia discordancia discrepancia
+desemejanza disimilitud
+disparidad distinción
+diferencia desemejanza disimilitud
+cambio mejora variedad
+desnivel inecuación desigualdad
+disparidad desigualdad
+abismo desconexion distanciamiento
+escabrosidad irregularidad
+firmeza seguridad determinación
+firmeza finalidad conclusión inapelabilidad
+garantia seguridad
+indudabilidad incuestionabilidad
+prueba demostración
+opción probabilidad verosimilitud
+incerteza precariedad incertidumbre
+duda cuestion
+indefinición indeterminación
+personalidad individualidad
+unicidad peculiaridad singularidad
+distinción especialidad peculiaridad distintividad
+mania peculiaridad idiosincrasia
+catolicidad universalidad
+simpleza sencillez simplicidad
+complejidad tortuosidad complicación
+detalle complejidad elaboración laboriosidad
+igualdad invariabilidad
+oscilación fluctuación
+desnivel desigualdad variabilidad
+inseguridad inestabilidad
+locomoción motricidad
+holgura soltura amplitud
+tensión tirantez
+fijeza continuidad pervivencia persistencia
+firmeza seguridad
+agrado placer amenidad comodidad
+majeza afabilidad amabilidad
+antipatia desagrado
+horror terror espanto
+fiereza atrocidad
+fiabilidad credibilidad
+casticidad legitimidad autenticidad
+rigor validez
+plausibilidad verosimilitud
+logica racionalidad
+ilogico insensatez contrasentido inconsecuencia irracionalidad
+modestia sencillez
+pose humos
+efectismo teatralidad
+engano apariencia pretensión fingimiento
+pompa aparato ostentación
+virtudes cualidades
+toxicidad peligrosidad
+podredumbre putrefacción putrescencia
+satisfacción aceptabilidad admisibilidad satisfactores
+improcedencia inadmisibilidad
+rareza extraneza desconocimiento
+rareza peculiar peculiaridad singularidad excentricidad
+rareza extraneza
+alienismo extranjeria
+frescor novedad
+convención formalismo convencionalidad
+conformidad osificación
+academismo academicismo escolasticismo
+propiedad corrección correctitud
+error falacia equivocación
+rigor verdad exactitud precisión
+rigor precisión puntualidad
+merito merecimiento
+merito laudabilidad
+bajeza vileza villania bastardia
+infamia deshonra ignominia verguenza
+desprestigio impopularidad
+validez vigencia
+nulidad invalidez inviabilidad
+brio estilo encanto elegancia
+fineza finura delicadeza fragilidad
+cortesia majestuosidad
+educación elegancia refinamiento
+swank estilo elegancia modernidad
+brio gala animo garbo gracia galanura
+grandeza esplendor brillantez grandiosidad magnificencia
+boato fasto pompa rumbo fausto esplendor esplendidez fastuosidad ostentación
+inelegancia deslucimiento
+desmana torpeza desgarbo chambonada
+desaseo desalino
+bastedad groseria zafiedad tosquedad ordinariez vulgaridad chabacaneria
+rudeza crudeza
+zafiedad incultura cerrilismo rusticidad ramploneria
+pomposidad ampulosidad ostentación aparatosidad rimbombancia
+soseria insulsez insipidez
+charrada zafiedad horterada garruleria ordinariez astracanada chabacaneria recargamiento
+claridad comprensibilidad
+lucidez nitidez claridad transparencia
+exactitud precisión
+explicitud explicitación
+oscuridad obscuridad
+hurania esquivez
+vaguedad imprecisión inconcreción
+confusión incertitud
+polisemia ambiguedad
+evasivo evasión equivoco vacilación prevaricación tergiversación
+rectitud derechura
+devoción religiosidad
+sumisión obediencia respetuoso
+maldad injusticia perversidad
+maldad pecado perversidad
+bondad humanidad humanitarismo
+piedad compasión misericordia
+bondad clemencia
+lenidad indulgencia
+barbarie atrocidad salvajada barbaridad
+sana barbarie ferocidad brutalidad salvajismo
+recompensa generosidad
+largeza generosidad magnanimidad munificencia munificiencia
+altruismo abnegación
+altruismo desinteres
+rona racaneo roneria angurria cicateria racaneria ronoseria tacaneria
+miseria pobreza
+egoismo galleria
+egoismo egocentrismo
+egolatria narcisismo
+ventajismo oportunismo conveniencia coyunturalismo
+empuje dinamismo
+empuje empresa iniciativa
+brio energia
+lucha competitividad
+militancia belicosidad beligerancia combatividad militantismo
+intrusión importunidad indiscreción
+cara valor osadia audacia descaro temeridad desfachatez atrevimiento desverguenza
+arrojo audacia atrevimiento
+caridad compasión comprensión
+gracia merced
+atención miramiento consideración
+finura sutileza delicadeza diplomacia discreción
+manejo mundologia
+malicia malevolencia
+rencor puteria resentimiento
+empatia sensibilidad
+indiferencia insensibilidad
+dureza insensibilidad
+dureza crueldad
+inconsideración desconsideración
+desatino indiscreción
+honradez probidad honestidad
+virtud excelencia
+pudor pureza virtud castidad
+justeza justedad justicia
+corrupción depravación degeneración
+inmoralidad deshonestidad
+mal maldad
+maldad vileza
+vicio flaqueza
+santidad sanctitude
+curación curabilidad
+valor coraje valentia
+animo valor coraje nervio temple agallas corazon entereza valentia
+valor heroismo heroicidad
+valentia impavidez intrepidez
+bravura intrepidez
+frialdad impasibilidad
+osadia audacia atrevimiento
+osadia audacia temeridad
+cinismo descaro desfachatez desverguenza
+valor arrojo coraje osadia hombria valentia gallardia
+cobardia canillera gallineria
+bajeza amilanamiento
+cobardia apocamiento pusilanimidad
+firmeza resolución determinación
+autocontrol autodominio
+aplomo serenidad
+porfia tozudez testarudez cabezoneria empecinamiento
+terquedad obstinación inflexibilidad
+proposito resolución determinación
+tenacidad pertinacia cabezoneria persistencia perseverancia
+firmeza constancia
+esmero entrega asiduidad aplicación constancia dedicación concentración
+verdad realidad
+franqueza sinceridad
+doblez falsedad duplicidad
+beateria santeria santurroneria
+bombo pesadez hipocresia untuosidad
+honradez honorabilidad
+honor honra
+nobleza grandeza
+decencia respetabilidad
+honradez honestidad sinceridad
+candor franqueza
+verismo veracidad
+varacidad veracidad
+deshonor deshonra
+engano fraude fraudulencia
+agiotaje intrigas chanchullos
+mauleria socarroneria
+engano falacia mentira
+amano arteria astucia
+entrega devoción dedicación consagración
+lealtad fidelidad
+patriotismo nacionalismo
+jingoismo chovinismo chauvinismo patrioteria patrioterismo ultranacionalismo
+infidencia volubilidad inconstancia
+insidia alevosia perfidia traición
+mundologia sofisticación
+candor sencillez ingenuidad
+inocencia ingenuidad naturalidad
+candidez credulidad
+abnegación autodisciplina
+ascetica austeridad nonindulgence
+abstención abstinencia prescindencia
+mesura control contención moderación
+templanza moderación temperancia
+indulgencia autoindulgencia
+descontrol disipación incontinencia
+vaguedad imprecisión
+locura insensatez extravagancia
+gula glotoneria
+rapacidad voracidad
+orgullo autoestima
+dignidad autoestima autorespeto
+vanidad presunción
+jactancia presunción vanagloria fanfarronada
+fuero toldo copete entono ufania altivez elación lozania orgullo penacho pescuezo soberbia altaneria descuello hinchazon ventolera arrogancia inmodestia pretensión prepotencia suficiencia endiosamiento encumbramiento desvanecimiento envalentonamiento
+desden altaneria suficiencia condescendencia
+desprecio desconsideración
+hibris hybris
+tirania despotismo autoritarismo
+snobismo esnobismo
+sumisión docilidad
+flaqueza debilidad apocamiento encogimiento
+seso juicio sensatez sabiduria
+saber sabiduria sapiencia
+discreción discrección discernimiento
+cautela prudencia circunspección
+desatino insensatez
+desatino fatuidad estupidez majaderia ridiculez absurdidad
+juicio criterio discernimiento
+previsión providencia
+sobriedad templanza austeridad frugalidad
+parquedad parsimonia
+gasto derroche despilfarro prodigalidad
+fe confianza certidumbre
+recelo cautela sospecha suspicacia desconfianza incredulidad
+aseo limpieza
+aseo pulidez pulcritud acondicionamiento
+dejadez abandono desalino descuido
+desorden desbarajuste desconcierto
+maneras modales conducta proceder comportamiento
+maneras modales
+decoro aptitud probidad seriedad propiedad corrección procedencia
+decoro pundonor
+gazmonada gazmoneria pedanteria presunción mojigateria
+recato discreción
+recato circunspección
+decoro decencia gentileza
+decoro decencia
+decoro modestia moderación
+remilgo melindre disfuerzo gazmoneria pudibundez mojigateria camanduleria
+inoportunidad inprocedencia
+desaire groseria descortesia indelicadeza
+impudicia liviandad salacidad frivolidad obscenidad
+calma serenidad compostura autodominio ecuanimidad tranquilidad
+calma sosiego placidez serenidad tranquilidad
+turbación alteración descompostura
+ansiedad agitación inquietud desasosiego nerviosismo
+agitación confusión inquietud sobresalto azoramiento
+docilidad tratabilidad
+sumisión condescendencia
+servilismo rendimiento sometimiento obsequiosidad
+sicofanta servilismo
+indocilidad insubmisión
+desafio rebeldia
+bulla estrepito
+voluntarismo voluntariedad
+tozudez terquedad testarudez obstinación
+tozudez terquedad cabezoneria obstinación perversidad empecinamiento
+canallada terquedad
+maldad malicia
+diablura picardia bufoneria travesura
+manera talante
+porte empaque presencia comportamiento
+suavidad gentileza mansuetud amabilidad
+etiqueta formalidad
+cortesia corrección
+cortesia urbanidad
+insipidez zalameria
+nobleza caballeria galanteria generosidad caballerosidad
+respeto deferencia consideración respetuosidad
+civilidad urbanidad
+groseria ordinariez descortesia vulgariedad
+incivilidad desconsideración
+sequedad brusquedad
+desden menosprecio
+descaro insolencia procacidad atrevimiento desverguenza impertinencia
+chutzpa cinismo descaro hutzpah caradura desfachatez
+inmediatez inmediación
+educación instrucción
+linaje abolengo alcurnia ascendencia
+cuna origen extracción ascendencia
+anejo cosecha
+frescor frescura
+nineria puerilidad infantilidad
+via moda forma guisa estilo manera
+estilo lenguaje
+modo manera
+estructura arquitectura conformación
+armazon fundamento
+composición constitución
+eubstance consistencia
+untuosidad pegajosidad
+babosidad limosidad
+adhesión adherencia adhesividad
+gelatinosidad mucilaginosidad
+espesor espesura
+fluidez liquidez
+esponjosidad compresibilidad
+flacidez flojedad flaccidez
+blandura pastosidad
+bronquedad fragilidad
+friabilidad desmigajamiento desmenuzabilidad
+compacidad compactibilidad
+espesor densidad
+retención retenimiento
+tendencia inclinación
+negatividad electronegatividad
+sed ansia hambre
+avidez codicia
+codicia avaricia
+feel tacto tiento
+lustre suavidad viscosidad
+grosor rugosidad tosquedad
+aspereza abrasividad
+fragosidad desigualdad
+jaspeado jaspeación marmolación
+luz claridad iluminación
+aura halo nimbo aureola
+brillo brillantez luminosidad
+brillo fulgor resplandor
+chispeo glister titileo centelleo
+destello fogonazo
+tornasol irisación iridiscencia opalescencia
+brillo esplendor radiancia brillantez resplandor refulgencia
+resplandor refulgencia
+viso brillo lustre brunido tornasol
+brillo lustre realce esplendor brillantez lucimiento
+barniz pulimento
+mate matidez
+tez color
+tono matiz tinta sombra tintura colorido tonalidad
+matiz tinte
+negro negror negrura
+ebano sable carbon
+blanco blancura
+hueso perla marfil
+rojo rojez
+grana carmin
+carmin carmesi
+fucsia magenta
+bermellon escarlata vermellon
+verde verdor
+azul azur zafiro celeste ceruleo lazuline
+turquesa aguamarina
+morado purpura violeta
+lila violeta
+pink rosa
+salmon melocoton albaricoque
+cafe pardo marron moreno castano bronceado carmelito
+canela topacio
+beis beige crema
+caoba sepia siena
+tono color matiz tinte
+chroma pureza viveza intensidad saturación
+lividez palidez achromasia
+palidez claridad
+olor aroma
+aroma fragancia
+jaleo ruido estrepito
+calma quietud silencio tranquilidad
+mudez enmudecimiento
+calma quietud tranquilidad
+lirismo liricidad
+ruido cacofonia
+bullicio vocingleria
+tono altura
+tiple soprano
+tono tonalidad
+timbre cualidad
+dureza aspereza bronquedad
+afonia tajada ronquera ronquedad carraspera enronquecimiento
+madurez riqueza plenitud
+sonoridad resonancia
+estridor estridencia
+fuerza volumen intensidad
+forte fortissimo
+piano pianissimo
+brisura cadencia
+melodia tonillo
+picor acritud acrimonia intensidad
+acedia acidez
+agrura acerbidad
+acedia acerbidad avinagración
+amargor amargura
+gusto ricura sabrosura
+jugosidad suculencia
+desabor insipidez desabrimiento
+digeribilidad digestibilidad
+fisico complexion constitución
+tipo somatotipo
+ectomorfo ectomorfia
+grasa gordura adiposidad corpulencia
+adiposis crasitud obesidad sobrepeso adiposidad carnosidad corpulencia
+adiposis obesidad sobrepeso carnosidad corpulencia
+magrez flacura magrura delgadez flaqueza
+desmedro demacración extenuación enflaquecimiento
+talla estatura
+aire garbo gracia salero
+agilidad ligereza
+torpor desmano torpeza
+animación vivacidad
+insensibilidad insensitividad
+sexo genero sexualidad
+androginia bisexualidad
+absorción absortividad
+reflexion reflectividad
+eco reverberación
+entropia aleatoriedad
+frio fresco gelidez
+fresco frescor
+luz luminancia
+elasticidad resiliencia
+temple tenacidad
+plasticidad maleabilidad
+torpor entumecimiento
+meq miliequivalente
+ligereza liviandad ingravidez
+impetu momentum
+viabilidad sostenibilidad sustentabilidad
+fuerza nervio musculo
+poder fuerza poderio potencia
+robustez resistencia
+firmeza solidez consistencia
+indomabilidad invencibilidad
+coraje aguante entereza fortaleza
+moxie valor coraje huevos nervio agallas cojones discernimiento
+aguante resistencia
+fuerza aguante resistencia
+paciencia resignación
+tolerancia resistencia
+fuerza eficacia potencia
+vigor fuerza
+impulso momentum
+vigor fuerza energia
+agudeza gravedad seriedad severidad
+rigor pluviosidad
+gravedad seriedad
+enfasis vehemencia
+furia fuerza braveza bravura fiereza ferocidad violencia vehemencia
+endeblez inconsistencia
+delicadeza fragilidad
+lasitud letargo inanición
+desabrigo desamparo indefensión desprotección
+insolación solarización
+serie sucesión secuencia
+prioridad antelación precedencia anterioridad
+exactitud puntualidad
+retraso tardanza
+sincronia simultaneidad
+conjunción coincidencia concurrencia
+solapo traslapo superposición
+simultaneidad contemporaneidad
+actualidad simultaneidad contemporaneidad
+modernez actualidad modernidad contemporaneidad
+longevidad longevidade
+dilatación prolongación
+constancia continuidad
+continuidad pervivencia persistencia
+efimeridad evanescencia
+audio audiofrecuencia
+rapidez velocidad
+paso ritmo marcha velocidad
+rapidez celeridad
+inmediatez instantaneidad
+prisa sopeton apresuración
+retardación deceleración ralentización desaceleración
+calma lentitud
+dilación morosidad
+linealidad linearidad
+forma contorno conformación configuración
+asimetria desequilibrio
+sesgo soslayo desviación oblicuidad inclinación
+talud desnivel gradiente pendiente inclinación
+caida pendiente inclinación
+empinamiento precipitación
+corvadura curvatura
+lugar sitio posición situación ubicación colocación radicación localización emplazamiento
+equilibrio proporción
+exterioridad externalidad
+ademan actitud postura posición
+cercania vecindad proximidad aproximación
+adyacencia contiguidad continuidad
+empate batalla
+ubicación dispersión distribución
+difusión diseminación
+densidad concentración
+raridad tenuidad
+dimensión proporción
+medida dimensión
+grado nivel
+ligereza superficialidad
+labia desparpajo marrulleria
+octavo octavilla
+medida tamano
+masa mole volumen
+fuerza intensidad
+perimetro circunferencia
+contorno circunferencia
+calibre diametro
+r radio
+grosor espesor espesura
+delgadez tenuidad
+bulto volumen voluminosidad
+grandeza inmensidad
+amplitud capacidad espaciosidad
+aforo cabida
+plenitud voluminosidad
+gigantez gigantismo
+pequenez poquedad
+menudez menudencia
+finura minucia pequenez delicadeza insignificancia
+cortedad pequenez impedimento inferioridad
+numero cuantia cantidad
+aumento incremento
+ganancia amplificación
+complemento acompanamiento
+baja bajon caida descenso
+pobreza carencia deficiencia insuficiencia
+escasez poquedad exiguidad
+falta deficit carencia deficiencia
+escasez parquedad
+caudal nubada pletora abundancia copiosidad
+lleno plenitud totalidad
+lujo riqueza derroche profusión abundancia
+lozania exuberancia frondosidad voluptuosidad
+verdor verdura reverdecimiento
+selva confusión
+falta escasez apretura carestia parvedad exiguidad
+escasez penuria desabastecimiento
+rareza raridad infrecuencia singularidad enrarecimiento
+desman exceso
+demasia abundancia exorbitancia
+lujo derroche extravagancia
+sobreabundancia superabundancia
+sobra desman exceso demasia pletora sobrante excedente remanente superavit surplusage
+demasia saciedad
+harton hartura panzada hartazgo hartazon
+demasia pletora superfluidad
+parvedad poquedad
+alcance extensión
+raya limite frontera
+limite maximo
+marco ambito esfera alcance
+campo ambito horizonte
+amplitud extensión
+area superficie
+largo longitud
+hora minuto
+altura altitud elevación
+largo longitud extensión prolongación
+abreviación acortamiento
+ancho anchura amplitud
+angostura estrechez
+fineza delgadez
+altura alzada
+bajeza bajura
+merito virtud
+demerito ineptitud desmerecimiento
+nimiedad menudencia mezquindad
+vacio vanidad futilidad insignificancia
+valor precio
+bien bueno
+provecho beneficio
+bien interes provecho beneficio
+costa precio importe
+carestia encarecimiento
+gravamen tasación valoración
+lujo fasto opulencia fastuosidad suntuosidad magnificencia
+modicidad razonabilidad
+ganga rebaja ocasión
+riqueza fertilidad proliferación
+aridez esterilidad infructuosidad
+pobreza indigencia
+util provecho efectividad
+uso papel función proposito
+ayuda asistencia
+inutilidad inoperancia
+practicidad factibilidad
+realismo pragmatismo
+viabilidad practicabilidad
+quijoteria quijotismo
+aptitud capacidad competencia
+pericia habilidad suficiencia
+incapacidad inhabilidad incompetencia
+baza bien activo virtud recurso ventaja
+ayuda recurso soporte asistencia
+recurso refugio apelación
+inventiva ingeniosidad
+ventaja delantera superioridad
+peso fuerza influencia
+ventaja handicap
+ventaja delantera liderazgo
+fuerza preeminencia
+ganancia provecho beneficio
+oportunidad conveniencia
+enchufe recomendación apadrinamiento
+fuerte oficio especialidad especialización
+bien interes provecho utilidad beneficio
+solidez validez
+sensatez racionalidad
+falta defecto deficiencia imperfección
+torpeza molestia incomodidad inconveniencia
+perdida privación
+coste precio
+remora obstaculo desventaja impedimento inconveniente entorpecimiento
+castigo sanción penalización
+asertividad autoafirmación
+chuleria petulancia prepotencia atrevimiento desenvoltura engreimiento
+negatividad negativismo
+importancia prominencia
+relevancia significación
+importancia repercusión consecuencia trascendencia transcendencia
+urgencia necesidad
+pequenez tenuidad futilidad trivialidad
+levedad insignificancia intrascendencia
+necedad fatuidad inanidad estupidez
+entrada admisión
+regalia privilegio prerrogativa
+derecho titularidad reivindicación
+voto sufragio
+prioridad preferencia
+uso beneficio
+poder potencia
+viveza energia vivacidad intensidad
+dominio influjo influencia
+influjo influencia
+dominio autoridad dominación autorización
+imperio imperium
+domino esfera senoria
+alcance disposición
+eficacia efectividad
+mordacidad penetración
+eficacia diligencia efectividad
+aptitud capacidad habilidad
+desamparo impotencia
+paro quietud inactividad
+insipidez monotonia aburrimiento
+tedio hastio desgana pesadez desinteres prolijidad aburrimiento
+banalidad insipidez inconsistencia
+ineficacia inutilidad incapacidad incompetencia
+infinito infinidad infinitud
+goce disfrute
+totipotence totipotencia
+soma carne forma cuerpo figura fisico anatomia
+cuerpo muerto restos cadaver
+cuerpo muerto restos cadaver cenizas fiambre
+area zona region
+estria corredera vallecula
+septo tabique
+surco sulcus
+carena carina
+filum filamento
+glabela mesophyron
+rete plexo
+aparato sistema
+piel cutis tegumento
+papo papadilla
+cuticula epidermis
+cutis derma dermis
+peca lentigo
+barbo comedon espinilla
+salpinx salpinge
+porta puerta abertura orificio
+poro espiraculo
+via canal conducto
+ductule ductulus
+pelo cabello
+cabello cabellera
+raya retiro carrera partido partidura
+estilo tocado peinado
+corte peinado
+onda rizo rulo bucle mecha chicho caracol sortija tirabuzon
+tupe copete
+rizo caracolillo
+barba vibrisas
+barba bigote mostacho
+cepillo mostacho
+pera chiva piocha chivera perilla
+nodo nodulo
+muestra especimen
+taba chita astragalo
+triquetum trapezoide triquetrum
+malar pomulo cigomatico
+coxis coccix
+zancajo calcaneo
+ileon ilion
+quijada mandibula submaxilla
+rafe rhaphe
+metacarpo metacarpiano
+bonelet osezuelo ossiculum huesecillo
+escapula omoplato paletilla
+glena socket
+dientes dentadura dentición
+cornete turbinal
+cuenca orbita
+medula meollo tuetano
+anlage primordio
+tripas viscera entranas
+ligula lengueta epiglotis
+boca nariz
+yap boca pico morro ladrido
+boca desembocadura
+papila tastebud
+diente paleta anterior incisivo
+canino colmillo
+premolar bicuspide
+molar muela
+amigdala tonsilla
+uvula galillo campanilla
+redano mesenterio
+ojo oculus
+ceja supercilium
+parpado palpebra
+membrana diafragma
+lente cristalino
+oido oreja
+utriculo utriculus
+oreja auricula
+malleus martillo
+coclea caracol
+glandula secreter secretor
+atrio auricula
+tum buche panza barriga granero estomago
+calostro colastro
+grumo coagulo
+menorrea menorrhea
+suero plasma
+lefa leche semen corrida esperma
+sudor sudoresis diaforesis perspiración traspiración transpiración
+bile hiel bilis colera
+noradrenalina norepinefrina
+acth corticotropina
+adrenalina epinefrina
+colecistocinina colecistoquinina
+gonadotrofina gonadotropina
+pitocina oxitocina
+sinovia sinovial
+moco mucus mucosidad
+flema esputo flegma
+baba saliva
+baba babaza saliva leseras espumarajo
+lochia loquios
+pus icor humor podre sanies secreción pirulencia purulencia supuración ulceración
+cap pca
+variz varice
+abdomen vientre
+energid protoplasto
+cigoto zigoto
+heterocigoto heterozigoto
+homocigoto homozigoto
+carioplasma nucleoplasma
+gen cistron
+alelo alelomorfo allelomorph
+homeobox homeocaja
+cromatida cromatide
+centromero cinetocoro
+condriosoma mitocondria
+organela organulo
+ameloblasto ameloblastina
+globulo corpusculo
+hematie eritrocito
+esperma espermatozoo espermatozoide
+espermatida espermatide
+glia neuroglia
+astroglia macroglia
+oligodendria oligodendroglia
+axon neurita cilindroeje
+proceso apendice protuberancia
+barba zarzo barbilla caruncula
+espicula spiculum
+nervio nervus
+filete lemnisco
+cerebro encefalo
+neopalio neocortex neopallium
+archipalio arquipalio paleocortex archipallium paleocorteza
+dura duramadre
+hipofisis hipofosis pituitaria
+cortex corteza
+cerebro telencefalo
+giro circunvolución
+proencefalo prosencefalo
+diencefalo interbrain
+pallidum paleostriatum
+sexo partes genital entrepierna
+bolsa bolsillo marsupio
+quiste vesicula
+seno madre utero matriz
+parias placenta
+placenta secundinas alumbramiento
+cono cuca raja choro cocho punta almeja chichi chocha chucha concha conejo patata vagina panocha
+cono vulva
+gonada huevos
+bola cojon huevo turma didimo gonada pelota testiculo
+falo pene pijo pipe pito chota polla poste verga carajo pirula garompa miembro poronga papirola
+nabo pico pipe pito bicho huevo picha pichi pinga polla poste reata turca verga cipote paloma pilila pichula
+microfalo micropene
+orofaringe bucofaringe mesofaringe
+tripa entrana intestino
+piloro portanario
+ileo ileon
+recto rectum
+ano anus ojete
+culo gilipollas
+perine perineo
+punta cabeza
+coco bonce melon tarro
+corona mollera
+craneo calavera
+frente frontal
+tuberculo tuberosidad
+cara quijada mandibula
+nuca cerviz cuello pescuezo
+nuca cerviz cogote pescuezo
+faringe garganta
+baipas bypass
+via derivación
+axila sobaco
+torso tronco
+lado costado
+pecho torax pectus
+seno pecho pechuga
+mama teta
+mama seno teta busto melon pecho macoca pechera
+teta niple pezon tetina tetilla
+talle tronco barriga cintura
+guata panza tripa barriga vientre
+baul panza tripa barriga vientre
+pupo onfalo ombligo omphalus
+tronco abdomen barriga vientre estomago
+ano fin cola culo poto rule tras tuje ancas fondo grupa nalga ocote posas suelo cachas pompis traste asiento gluteos keister pandero trasero cachetes posaderas posterior asentaderas
+anca nalga
+miembro extremidad
+munon chueca
+pata pierna
+cana canilla espinilla
+pes pie pata
+mano pata manus palma zarpa
+dedo digito
+dedo pollex pulgar
+pinky menique
+genu hinojo rodilla
+dedo casco
+talon calcano calcanal
+codo cubitus
+agnail repelon padrastro
+carpo muneca
+artejo nudillo
+armazon osamenta esqueleto estructura
+osamenta esqueleto
+endoesqueleto neuroesqueleto
+exoesqueleto dermatoesqueleto
+raquis espalda rosario espinazo
+eje axis
+fibula perone
+tibia espinilla
+articulatio articulación
+coxa coxal cadera coxofemoral
+nariz olfato
+napia picota schnoz narizota schnozzle
+pera barba menton barbilla
+papada buccula
+nariz narina
+faz cara rostro
+faz rostro fisonomia semblante fisionomia fisiognomia
+rasgo facción
+cacha nalga cachete mejilla
+nous mente cabeza psique cerebro
+lugar sitio espacio
+superyo superego
+ojo vista
+razon cacumen caletre chirume mollera pesquis inteligencia
+prudencia discreción circunspección
+tiento cautela cuidado recaudo previsión miramiento precaución prevención
+poder ingenio capacidad
+pericia habilidad
+sabiduria sapiencia
+agudeza cerebro ingenio mentalidad inteligencia
+intelecto entendimiento
+agudeza rapidez prontitud
+genio talento brillantez
+viveza acuidad agudeza vivacidad
+ingenio capacidad habilidad inteligencia
+mana taima astucia malicia picardia taimeria zorreria inventiva ingeniosidad socarroneria
+astucia sagacidad perspicacia
+sutileza perspicacia
+aptitud talento capacidad
+ambito alcance limites comprensión entendimiento
+don talento presente facultades
+mana tino traza
+inventiva creatividad
+genio magia genialidad hechiceria
+hada ninfa
+eliseo paraiso
+eliseo elysium
+eliseo paraiso valhalla walhalla
+orco hades abismo averno infierno submundo inframundo
+infierno perdición
+gehenna tartarus
+sueno quimera
+diseno invento invención concepción innovación
+idea mana ingenio inventiva
+armeria arsenal inventario
+orologia relojeria
+disección taxidermia
+talento destreza habilidad
+arte aptitud tecnica destreza habilidad
+mana pericia destreza artesania habilidad
+alfabetismo alfabetización
+arte pericia maestria
+nautica marineria
+teatralidad espectacularidad
+destreza habilidad
+pericia experiencia
+versatilidad adaptabilidad
+mano destreza habilidad
+mana pericia destreza habilidad
+idiotez estupidez
+atraso retraso
+retraso anormalidad
+moronidad imbecilidad
+idiocia idiotez
+locura desatino tonteria insensatez
+desmana torpeza ineptitud
+ineficacia ineficiencia incompetencia
+atención concentración
+habla lenguaje
+lexico lexicon vocabulario
+memoria retentiva
+razon intelecto inteligencia entendimiento
+albedrio volición voluntad
+sensatez delicadeza receptividad sensibilidad
+reacción receptividad sensibilidad
+excitabilidad irritabilidad
+vista visión
+acuidad agudeza
+oido audición
+gusto gustación
+nariz olfato olfacción
+analogia simulación
+habito rutina costumbre tradición
+norma pauta regla modelo normal patron formula convención
+uso habito rutina costumbre
+animo entusiasmo
+interes inquietud preocupación
+cosa asunto aspecto cuestion
+apagon amnesia
+olvido descuido
+olvido inconsciencia
+conciencia consciente consciencia conocimiento
+conciencia conocimiento
+estesis aestesia sensibilidad
+vela vigilia velación trasnochada
+ignorancia desconocimiento
+estupor atontamiento aturdimiento estupefacción aletargamiento semiconsciencia semiinsconsciencia
+estupidez embotamiento aletargamiento entorpecimiento
+narcosis narcotismo
+husmeo curioseo fisgoneo indagación
+desorden confusión
+despiste distracción desorientación
+aturdimento estupefacción
+ofuscación abobamiento alelamiento perplejidad atontamiento desconcierto atolondramiento atontolinamiento
+enigma misterio
+lio enredo marana embrollo laberinto revoltijo complicación
+dilema disyuntiva
+pega problema obstaculo dificultad impedimento complicación
+problema impedimento inconveniente
+freno estorbo obstaculo impedimento
+remora escollo
+atar lata murga latazo fastidio ligadura
+traba barrera obstaculo dificultad impedimento obstrucción
+barrera barricada
+pega problema tropiezo obstaculo dificultad impedimento complicación
+dificultad impedimento
+determinante condicionante
+marca huella
+apoyo sosten corroboración
+pilar puntal
+cebo gancho anzuelo senuelo
+juego combinación
+suplente sustituto substituto
+certeza seguridad
+aplomo certeza autoridad confianza seguridad convicción certidumbre autoconfianza
+certitud certidumbre
+fe confianza
+duda pregunta incertidumbre
+cautela reservas reticencia
+recelo sospecha desconfianza
+abulia indecisión irresolución indeterminación
+titubeo vacilación
+inquietud preocupación intranquilidad
+fijación obsesión
+despiste distracción
+acto proceso
+atención observación
+trauma cuelgue complejo
+desvelo vigilia vigilancia
+inatención desatención
+confusión distracción aturdimiento
+descuido negligencia inobservancia
+preterición pretermisión
+excepción exclusión exceptuación
+emoción sensación premonición presentimiento
+penetración perspicacia
+comentario observación
+detección averiguación identificación
+estesis aestesis impresión sensación
+olor aroma esencia perfume fragancia
+tufo fetor hedor peste foetor pebete fetidez pestazo hediondez pestilencia
+pong tufo hedor peste tufillo hediondez
+gusto sabor
+dulzor dulzura dulcedumbre
+salinidad salobridad salsedumbre
+soseria insipidez
+musica eufonia
+armonico sobretono
+ruido estrepito estruendo disonancia
+sensación somestesia
+picor comezon picazon prurito hormigueo cosquilleo hormiguillo
+picor comezon escozor picazon prurito
+ardor calor
+frio frialdad
+doblepensar contradicción
+orden sistema disposición organización
+plan trazado proyecto
+trama latice reticula entramado cuadricula
+evaluación valoración valorización
+atribución adscripción
+tasa avaluo tasación valuación evaluación valoración justiprecio calificación
+sobreestimación sobrevaloración
+menosprecio subestimación infravaloración
+nota puntuación calificación
+test ensayo prueba informe comprobación
+immunoensayo inmunoensayo
+reajuste revaluación reevaluación
+distinción diferenciación
+contraste diferencia distinción contraposición
+linea contraste demarcación
+gusto apreciación perceptividad discernimiento
+moda estilo tendencia
+moda furor
+delicadeza discreción discrección
+adquisición aprendizaje
+condicionante acondicionamiento
+incorporación interiorización
+caletre memorización
+transferencia generalización
+asimilación aculturación
+recuerdo reminiscencia
+evocación recordación remembranza rememoración
+mente mientes
+identificación reconocimiento
+conexion asociación
+convergencia superposición
+simbolo simbolización
+tipificación ejemplificación
+imagen pintura retrato representación
+imagen representación
+sonar sueno
+sueno utopia ensueno ilusión onirismo ensonación
+reflexion meditación intelección pensamiento
+ilación deducción inferencia
+previsión predicción anticipación
+vaticinio predicción pronosticación
+previsión premonición
+necromancia nigromancia
+quirologia quiromancia
+horoscopy horoscopia
+abstracción generalización
+deducción implicación consecuencia
+factoraje factorización
+raciocinio raciocinación
+pensar estudio cogitación
+reflexion consideración
+ponderación deliberación consideración
+reflexion cavilación meditación pensamiento ponderación especulación consideración contemplación ensimismamiento
+ombliguismo omphaloskepsis
+acuerdo resolución
+reconsideración replanteamiento
+placer satisfacción
+desecho marginada
+favorita preferido predilecto
+opción decisión elección alternativa
+oportunidad posibilidad
+reflexion concepción
+principio fundamento
+base fundamento
+colusión connivencia confabulación
+estudio interes atención encuesta exploración investigación
+test ensayo prueba probatura experimento verificación
+ensayo prueba
+sondeo indagación investigación
+sondeo encuesta solicitud
+blason heraldica
+idea estimación presupuesto aproximación
+subestimación infraestimación
+sapiencia aprehensión comprensión entendimiento discernimiento
+idea intuición
+comprensión entendimiento reconocimiento
+luz iluminación
+mundo realidad
+vida existencia
+amor pasión devoción
+recuerdo souvenir
+fantasmas recuerdos
+tema asunto materia cuestion
+area campo terreno
+medida lectura medición
+hecho prueba evidencia
+punto detalle pormenor particular particularidad
+pamema nimiedad pequenez frusleria futilidad tecnicismo
+ejemplo precedente
+condición circunstancia consideración
+base evidencia fundamento
+chequeo confirmación constatación verificación sustanciación
+refutación impugnación
+pista rastro
+cante soplo chivatazo confidencia
+input estimulo sugestion
+refuerzo reforzador
+senal estimulo
+papirote bonificación
+gozo placer alegria deleite delicia
+lata joroba puneta fastidio macanazo molestia molienda irritación aburrimiento
+espina irritación
+quebradero preocupación
+peso carga preocupación
+asunto problema
+pena dolor pesar tristeza aflicción infelicidad
+idea pensamiento
+fuente germen semilla
+idea concepto construir concepción construcción
+concepción percepción
+noción concepto
+juicio opinion parecer
+decisión conclusión resolución determinación
+tipo clase forma genero especie
+titulo encabezamiento
+versión variante
+estilo genero
+tipo especie variedad
+clase indole
+norma regla regulación
+cortapisa limitación restricción
+recursión recurrencia
+pauta directriz
+virtud atributo cualidad propiedad
+calidad caracter caracteristica
+faceta aspecto
+apariencia exterioridad
+peculiaridad particularidad
+lado aspecto sección
+lado parte
+campo ambito esfera sector
+correlato correlativo
+constante invariable
+suma monta total adición cantidad montante
+polinomio multinomial
+parte sección división
+comienzo principio
+medio centro
+fin final termino
+factor elemento componente ingrediente constituyente
+complejo conjunto
+grupo conjunto sindrome
+insurrección insurreccionalismo
+bases rudimento abecedario fundamentos
+regla principio
+teoria hipotesis posibilidad
+marco modelo
+conjetura suposición especulación
+asunción supuesto suposición
+exigencia requisito
+dado presunción presupuesto precondición presuposición
+error equivocación malentendido
+argucia sofisma sofista sofisteria
+confusión equivocación malentendido
+ilusión fantasia
+ilusión espejismo
+fantasma aparición
+sombra wraith espectro fantasma aparición
+plan programa
+activismo militancia
+dibujo diseno figura esquema proyecto
+tactica maniobra
+plan tactica estrategia
+ruta itinerario
+ardid trampa estratagema trapisondeo
+antiterrorismo contraterrorismo
+complot conjuración
+intriga maquinación confabulación
+agenda horario planing programa
+generalidad generalización
+salah salat
+zakat azaque
+haj hadj hajj
+indirecta insinuación
+creencia impresión sentimiento
+intuición presentimiento
+alma corazon
+antojo noción capricho
+tema motivo
+implicación significado significación
+quid centro medula meollo nucleo corazon esencia enjundia sustancia
+esencia quididad
+tono tenor
+proposito significado
+extensión denotación referencia
+ideal idolo dechado parangon perfección
+modelo ejemplo
+reconditez complejidad profundidad
+estereotipo estereotipia
+papel parte figura personaje
+embolado papelito
+sicosexualidad psicosexualidad
+forma estructura
+rejilla cuadricula
+vista imagen visión
+vista escena aspecto panorama perspectiva
+dejo regusto resabio gustillo retrogusto
+imagen impresión
+modelo dechado ejemplo muestra
+imagen ejemplo epitome arquetipo paradigma prototipo
+original arquetipo
+molde modelo
+guia pauta modelo plantilla
+visión aparición apariencia
+ilusión semblanza
+borron mancha
+forma expresión encarnación representación
+creencia convicción
+certeza convicción certidumbre convencimiento
+ismo doctrina filosofia
+expectativa perspectiva
+idea visión opinion parecer apreciación convencimiento
+fe credo creencia religion
+prejuicio preconcepción
+promesa esperanza
+arcoiris imposible
+duda recelo desazon aprensión aprehensión
+espiritismo espiritualismo
+abusión superstición
+norma mainstream
+predestinación predeterminación
+racionalismo librepensamiento
+humanitarismo humanitarianismo
+magia ilusionismo taumaturgia
+laicismo secularismo
+confucianismo confucionismo
+deconstrucción desconstrucción
+empirismo empiricismo sensacionalismo
+fisicalismo materialismo
+innatismo nativismo
+escolastica escolasticismo
+semiotica semiologia
+sensualismo sensacionalismo
+conjuro encantamiento
+evocación invocación convocación
+brujeria hechiceria jorguineria nigromancia
+aojo auteria hechizo brujeria maleficio hechiceria sortilegio
+embrujo encanto
+descredito incredulidad descreimiento
+agnosticismo escepticismo incredulidad indiferentismo
+iconoclasia iconoclasta
+fin meta objetivo finalidad proposito
+meta objetivo
+meta objeto intento finalidad intención proposito intencionalidad
+idea objetivo intención
+educación formación instrucción
+vivencia experiencia
+folclor folklore
+beca ciencia erudición sabiduria aprendizaje ilustración conocimiento enciclopedismo
+edificación sofisticación
+desengano desencanto desilusión
+oscuridad ignorancia
+ignorancia oscurantismo inconsciencia desconocimiento
+impericia inexperiencia
+maltusianismo malthusianismo
+area ramo tema campo ambito estudio terreno disciplina
+mates matematica
+algorismo algoritmo
+coordinar coordenada
+derivada diferencial
+media promedio
+varianza variancia
+universo población
+biometria bioestadistica
+eugenesia eugenismo
+cacogenics disgenesia
+endodoncia endodontologia
+geriatria gerontologia
+nosologia diagnostico
+tocologia obstetricia
+otiatria otologia
+siquiatria psiquiatria psicopatologia
+audiologia audiometria
+otologia otorrinolaringologia
+bionomia ecologia
+exobiologia xenobiologia astrobiologia
+foresteria silvicultura
+teriologia mastozoologia
+algologia ficologia
+neurologia neurocienca neurociencia
+aeronautica astronautica
+cosmogonia cosmologia
+quasiparticle cuasiparticula
+darvinismo darwinismo
+lamarckismo lamarquismo
+cinetica dinamica
+hidrodinamica hydrokinetics
+aerodinamica aeromechanics
+morfologia geomorfologia
+oceanologia oceanografia
+litologia petrologia
+geografia geographics
+ergonomia bioingenieria biotecnologia
+computación informatica
+animatronica animatronics
+futurologia prospectiva
+sicologia psicologia
+conductismo behaviorismo
+neuropsicologia psicofisiologia
+ip computación informatica
+economia economicas
+penologia criminologia
+artes letras humanidades
+derecho jurisprudencia
+gnoseologia epistemologia
+metrica prosodia
+filologia linguistica
+criptologia criptografia criptoanalisis
+morfofonologia morphophonemics
+pragmatica pragmalinguistica
+mitzva mitsvah mitzvah
+trascendentalismo transcendentalismo
+transustanciación transubstanciación
+actitud postura disposición
+credito aceptación
+orgullo altaneria
+actitud mentalidad
+actitud postura posición
+tendencia propensión inclinación predisposición
+corriente tendencia
+simpatia comprensión entendimiento
+propensión proclividad
+orientación preferencia predilección
+partidismo parcialidad
+sesgo prejuicio inclinación parcialidad predisposición
+localismo provincialismo
+equidad ecuanimidad imparcialidad
+candor franqueza sinceridad
+desinteres neutralidad desasimiento indiferencia
+chauvinismo campanilismo
+provincialismo provincianismo
+fanatismo dogmatismo intolerancia
+estima aprecio respeto consideración
+estimación apreciación
+vista visión perspectiva
+optica visión perspectiva
+sesgo angulo enfoque
+cosmovisión weltanschauung
+herejia heterodoxia
+absolutismo totalitarismo
+centrismo moderantismo
+conservatismo conservadurismo
+monaquismo monarquismo
+panteismo politeismo
+wahabismo wahhabismo
+saktismo shaktismo
+tantra tantrismo
+shinto sintoismo
+mazdeismo zoroastrismo
+vudu vodoun vuduismo
+anagoge anagogia
+difusión propagacio divulgación
+medio vehiculo
+hoja folio papel pliego cuartilla
+hoja folio
+recto anverso
+dorso enves verso reverso
+portadilla anteportada
+membrete encabezamiento
+enlace conexion contacto coordinación
+cine film cinema celuloide
+diario gaceta
+gaceta periodico
+tableta tabloide
+columna editorial
+noticia articulo
+paper articulo
+reedición reimpresión
+telefono telefonia
+llamada telefono telefonazo
+cable cablegrama
+radiograma radiotelegrama
+radiofonia radiotelefono radiotelefonia
+radiotelevisión radioteledifusión
+radio radiocomunicación
+tv tele video televisor televisión
+video imagen
+audio sonido volumen
+email correo emilio
+smiley emoticon
+fibreoptics fibrooptica
+demodulación desmodulación
+idioma lengua lenguaje
+frase oración
+palabra vocablo
+antonimo contrario
+forma descriptor significante
+reclamo guideword
+holonym holonimo
+homonimo homonimia
+hibrido loanblend
+calco loanword prestamo
+capicua palindromo
+base raiz tema radical
+retronym retronimo
+sustantivo substantivo
+sinonimo sinonimia
+lenguaje nomenclatura terminologia
+troponym troponimo
+final sufijo desinencia terminación
+infijo interfijo
+objeto complemento
+clausula proposición
+frase sintagma
+nombre sustantivo substantivo
+nombre denominación
+intensivo intensificador
+conjunción conjuntiva
+sexo genero
+apodo agnomen sobrenombre
+praenomen prenombre
+mote apodo apellido cognomen apelativo remoquete sobrenombre
+mote alias apodo seudonimo
+alias seudonimo pseudonimo
+titulo apelativo denominación
+aga agha
+sr senor
+baronia baronazgo
+titular cabecera
+acapite subtitulo
+titulo leyenda subtitulo comentario
+surtitle supertitle
+trascripción transcripción transliteración
+taquigrafia estenografia
+escritura ortografia
+script escritura
+grafia ortografia
+clave codigo
+cifra clave criptografia criptografico
+argumento parametro
+firmware microcodigo microprograma
+escrito alegoria escritura
+tetragrama tetragramaton
+escrito escritura
+revisión corrección
+texto escrito lectura
+relato historia
+saga zaga epopeya
+thriller whodunit
+fabula leyenda
+cuento historieta
+aplogo fabula apologo alegoria parabola
+mito leyenda
+trama asunto argumento
+drama dramatica dramaturgia
+pastoral pastorela
+oda poema verso poesia
+balada romance
+egloga idilio bucolica
+elegia lamento
+epos epica
+envoi despedida
+cookie galleta
+borrador bosquejo
+plazo entrega
+parte sección apartado
+articulo clausula
+corolario aditamento
+abertura apertura comienzo
+exordio preambulo encabezamiento
+final cierre conclusión terminación finalización
+perorata peroración
+adenda addenda posdata apendice suplemento
+parrafo paragrafo
+pasaje extracto fragmento
+analepsis flashback retrovisión
+diario bitacora
+blog bitacora
+letra escritura caligrafia
+letra caligrafia
+garfio garabato garrapato cacografia escarabajo garambaina pintarrajo chafarrinon
+firma signatura
+firma autografo
+aval endoso refrendo consentimiento
+holografo manuscrito
+versión adaptación
+tesis tesina memoria disertación
+tracto tratado opusculo
+tema informe trabajo redacción composición
+disertación disquisición
+resena critica
+bestseller superventas
+tomo volumen
+folleto libreto panfleto
+abece silabario
+agenda cuaderno memorando memorandum
+cantoral himnario
+lexico diccionario
+lexico vocabulario
+glosa glosario
+lexico tesauro
+manual vademecum enchiridion
+biblia escritura
+callejero directorio
+agenda listin
+numero telefono
+corte supresión
+borron borradura
+revisión reescritura
+subbase sermoneo
+libro biblia
+ester esther
+revelación apocalipsis
+torah pentateuco
+tanaj tanach tanakh
+nebiim profetas
+rezo oración plegaria
+coran koran quran alcoran
+sura azora
+mishna mishnah
+brahmana brahamana
+resumen sumario extracto sintesis
+capsula resumen compendio reducción abreviación abreviatura condensación
+cv curriculo historial curriculum
+sumario compendio
+epitome resumen
+resumen sumario abstract extracto sinopsis
+esbozo croquis bosquejo
+cedula papeles documento
+balota papeleta
+credencial certificado certificación
+forma formulario
+encuesta cuestionario
+titulo diploma
+encargo comisión
+registro inscripción matriculación
+lista repertorio
+item punto
+lugar puesto posición
+agenda agendum
+formación alineación
+carpeta directorio
+numeración enumeración
+faq pmf puf
+menu carta
+lifo pila
+lista nomina
+horario programa itinerario
+abece alfabeto abecedario
+programa plataforma
+dosier legajo dossier historial expediente
+entrada registro
+copia transcripción
+memo memoria memorando memorandum
+libro registro
+tarjeta marcador
+acta actas minutas protocolo
+resolución declaración
+solicitud aplicación
+pedido demanda petición instancia solicitud
+colecta petición petitoria solicitud
+cronica historia historial
+anamnesis protocolo
+cuenta recibo albaran factura
+nota cuenta
+bono vale cupon resguardo comprobante justificante
+boleto pasaje ticket billete entrada
+tique entrada
+poliza seguro politica
+pacto alianza contrato
+sociedad asociación
+tasa tasación evaluación valoración
+sobretasación sobrevaloración
+poder mandato procura
+ley acta
+nulidad invalidez
+traducción interpretación
+estatuto reglamento
+acto auto orden edicto decreto sentencia
+queda cubrefuego
+ukaz ucase
+entredicho interdicto prohibición interdicción proscripción
+enjoinment entredicho conminación
+voluntad testamento
+acta acto titulo tutela escritura
+cesión asignación
+orden warrant
+orden mandato disposición requisitoria
+mandato autorización
+citación llamamiento
+citación comparendo
+alegato alegación
+alegato disculpa pretexto
+cargo querella
+contrareplica contrarreplica
+ley estatut
+paquete programa software
+applet miniaplicación
+browser navegador explorador
+loop bucle
+función subrutina subprograma procedimiento
+orden comando directiva directriz instrucción
+hiperenlace hipervinculo
+macro macrocomando macroinstrucción
+edición impresión
+colección compendio
+divan diwan
+omnibus compilación
+revista periodico
+revista semanal semanario
+mag revista magazine
+numero ejemplar
+revista dietario
+tema mensaje contenido
+tema asunto objeto materia contenido
+aparte excurso parentesis
+significado significación
+acepción significado significación
+meollo nucleo esencia
+laguna escapatoria
+intención significado
+moral lección moraleja moralina
+hokum nonsense tonteria disparate sinsentido desproposito
+absurdo adefesio ridiculez
+parloteo desatinos majaderia necedades
+absurdo sinsentido
+farfulla guirigay algarabia jerigonza galimatias
+incoherencia ininteligibilidad
+farsa momeria mojiganga mistificación
+palabreria charlataneria
+chorreces estupideces
+rollo necedades tonterias
+balbuceo parloteo
+barboteo tonteria chorradas chuminadas
+embarullo jerigonza
+ambiguedad ambiguedades
+jabber monserga parloteo algarabia charloteo tarabilla
+bobadas boloney chorradas tonterias disparates
+mierda huevada
+memez burrada idiotez buncombe chorrada animalada disparate estupidez majaderia barbaridad pendejadas paparruchas desproposito
+paja borra basura bobadas bagatela baratija morralla chorradas hojarasca jerigonza majaderia tonterias aguachirle
+sandeces chorradas tonterias
+analecta extractos selección florilegios
+recorte articulo recortadura
+cita citación
+cine film pelicula producción
+escena fotograma
+docudrama reportaje documental
+fundido encadenado
+show teatro espectaculo
+emisión programa
+noticia noticiario telediario
+repetición reposición
+colorcast colourcast
+serie serial
+capitulo episodio
+serial comedia culebron telenovela
+cable telegrama
+expreso express extraordinario
+carta letra misiva
+gratitud reconocimiento
+bye chao chau adios sayonara despedida arrivederci
+salva saludo salutación
+acogida recepción recibimiento
+pax paz
+acogida bienvenida
+ciao aloha
+targeta tarjeta
+excusa disculpa retractación
+pesame compasión condolencia
+enhorabuena felicitación congratulación
+info información
+datos material
+hecho evidencia
+registro relación
+principios rudimentos fundamentos
+indice indicant
+nuevas noticia
+pista indicio
+huella pisada
+marca signo muestra
+pista huella rastro vestigio
+traza huella rastro
+registro constancia
+comprobación verificación
+testimonio testimonial
+pro pros
+confirmación ratificación
+certificación corroboración
+guia orientación
+idea aviso consejo ventaja filtración indicación información
+norma regla prescripción
+interpalación interpelación
+precepto principio
+tope techo
+base minimo
+codigo codificación
+aviso advice consejo advertencia asesoramiento recomendación
+aviso admonición amonestación
+ejemplo lección escarmiento
+arcano secreto
+cabala qabala
+consigna password contrasena
+temario programa syllabus curriculo curriculum
+rotograbado huecograbado
+colotipia fototipia
+relato cronica informe articulo historia relación reportaje
+boletin newsletter
+parte boletin comunicado
+despacho comunicado
+noticiero noticiario telediario informativo
+compromiso dedicación
+voto juramento
+aval garantia
+sanción garantia aprobación imprimatur autorización refrendación consentimiento
+ok bien okeh okey vale aprobación
+credito reconocimiento
+memorial conmemoración
+complicidad connivencia
+animo coraje aliento incitación
+vitor aplauso ovación aclamación reconocimiento
+palmas aplauso
+viva vitor ovación
+viva hurra
+loa elogio credito alabanza enhorabuena felicitación congratulación
+aleluya congratulación
+elogio encomio eulogio apologia panegirico
+elogio panegirico
+cumplido cumplimiento
+halago lisonja candonga adulación zalameria
+coba lisonja adulación zalameria
+camelo pamema carocas enlabio candonga
+zalameria obsequiosidad
+honor laurel premio galardon distinción espaldarazo condecoración
+tributo homenaje referencias
+grado titulo diploma
+master maestria
+dentista odontologo
+doctor medico
+corona banderin insignia gallardete
+sello cachet prestigio distinción
+medalla medallon condecoración
+censura condena rechazo desaprobación
+condenación desaprobación
+censura condena rechazo animadversión desaprobación
+ataque explosión
+regano reproche salmorejo reprensión reprimenda reprobación
+sermon consejo predica reprensión
+censura constricción
+bronca regano repulsa reganina reprimenda increpación
+bronca regano repaso golpiza andanada reganina reproche increpación reprobación recriminación
+bronca explosión
+censura reproche vituperio
+autocensura autoreproche
+culpa acusación
+charla sermon discurso
+castigo sanción correctivo escarmiento
+admonición amonestación
+cortesia cumplido
+respeto descortesia
+insulto contumelia revilement
+mofa burla escarnio irrisión ludibrio derrisión guachafita
+befa mofa burla burleria rechifla
+derrota aplastar
+anulación ridiculización
+desden desprecio menoscabo menosprecio depreciación
+despectivo denigración maledicencia
+calumia calumnia impostura difamación denigración
+desden condescendencia
+calumnia difamación traducement maledicencia
+calumnia malignment vilipendio desprestigio envilecimiento
+calumnia difamación
+groceria vituperio chocarreria
+invectiva vituperio improperio vituperación
+descaro frescura impudencia desfachatez desverguenza impertinencia
+descoco insolencia impertinencia
+afirmación declaración
+afirmación declaración manifestación
+pregon anuncio proclama promulgación
+proclama manifiesto
+aserto dictum aforismo dictamen sentencia declaración autorización pronunciamiento
+aserción afirmación aseveración
+afirmción alegación
+opinion argumento
+formula expresión
+confesión afirmación
+reiteración reafirmación
+postulación predicación
+prueba evidencia
+atestación testimonio testificación atestiguamiento
+afidavit affidavit
+puja oferta remate apuesta licitación
+explanandum explicandum
+queja denuncia protesta
+causa razon motivo fundamento
+defensa vindicación
+excusa defensa apologia disculpa
+excusa coartada autojustificación
+exposición planteamiento
+solución solvente respuesta resultado resolución
+desenlace denouement
+dictamen respuesta contestación
+anuncio comunicación notificación
+banas amonestaciones
+boletin comunicado
+esquela obituario necrologia
+cartel programa
+predicción pronostico
+predicción meteorologia
+previsión prognosis predicción pronostico
+profecia vaticinio adivinación
+premisa supuesto
+condición estipulación
+clausula condición provisión disposición
+bola trola embuste mentira patrana falsedad infundio
+bola trola embuste mentira patrana falsedad historia infundio pelicula
+bola cuento embuste mentira patrana historia
+camelo patrana
+bolazo mentiron
+mentirilla mentirijilla
+fabula ficción invención elucubración
+bulo filfa embuste patrana pajarota
+engano fraude mentira decepción impostura tergiversación
+fachada apariencia
+litote eufemismo atenuación
+estafa fraude
+disimulo apariencia pretensión fingimiento
+bluff farol fanafarronada
+achaque asidero cubierta pretexto
+choro hipocresia
+rodeo demora efugio socapa tapujo callejuela subterfugio
+trampa cachondeo trapicheo tejemaneje mistificación
+dolo doblez engano fraude trampa duplicidad fraudulencia
+evasión equivoco
+circunloquio circunlocución
+elusión evasiva evasión
+argucia esencia evasiva sutileza
+reserva salvedad prudencia requisito discreción calificación
+comento comentario
+nota glosa notación anotación comentario
+cita mención remisión referencia
+nota leyenda
+posdata postscript
+juicio comentario observación consideración
+truco gambito tactica estratagema
+mención referencia
+alusión mención referencia
+idea reflexion pensamiento razonamiento
+idea broma pulla chiste salida agudeza chufleta cuchufleta ocurrencia
+mofa burla pulla dicterio escarnio rehilete sarcasmo
+hincapie reafirmación
+mitificación mitologización
+error yerro equivoco desacierto
+errata gazapo
+errata gazapo erratum literal
+trabucación trastrocamiento
+pacto acuerdo compromiso
+termino condición
+pacto trato
+pacto trato acuerdo alianza convenio concordato
+pacto acuerdo tratado convenio concertación
+paz pacificación
+convenio convención
+humor agudeza jocosidad
+genialidad ingeniosidad
+dicho agudeza proverbio
+ironia satira sarcasmo
+chispa agudeza ingenio rapidez
+broma fisga replicas impertinencia
+broma chanza chiste gracia jocosidad ocurrencia
+gag coronación
+broma chiste
+imitación caricatura
+burla farsa satira parodia pasquin ridiculización
+bosquejo caricatura
+cona guasa cachondeo
+calambur retruecano paronomasia
+vista opinion parecer criterio
+surmisal conjetura suposición especulación
+postura posición
+tema asunto topico aspecto materia titular cuestion encabezado
+enigma acertijo
+enigma acertijo misterio adivinanza interrogante rompecabezas
+koan aporia
+guia consejo instrucción orientación
+destino dirección
+remite remitente
+toponimo toponimia
+receta formula
+credo evangelio
+dogma principio
+senal signo senalización
+cartel poster rotulo anuncio letrero pancarta
+cipo mojon panel senalizador
+marca senal mancha estigma
+porte sello timbre franqueo estampilla
+canto reclamo
+indice indicio indicant
+senaletica senalización
+contorno isohipsa isolinea
+vistazo vislumbre
+nuncio heraldo presagio precursor anunciador predecesor
+pista insinuación
+alarma alerta advertencia
+dit punto
+silbo chiflido
+gesto senal
+cifra numero numeral
+linga lingam
+coma punto
+indice exponente
+antilog antilogaritmo
+marca signo
+flecha indicador
+grafia grafema caracter
+tilde acento
+cedilla virgula virgulilla
+crema trema umlaut dialefa dieresis metafonia
+font fuente tipografia
+negrita negrilla
+cursiva italica
+serif gracia seriph
+letra caracter
+digram digrafo
+sigla inicial
+x equis
+z zed ezed zeta izzard
+ceta zeta dseta
+mu my
+ro rho
+ipsilon upsilon
+ji chi khi
+alef aleph
+gimel guimel
+kaf kaph
+lamed lamedh
+samej samekh
+ayn ayin
+kuf qoph
+logograma logograph
+admiración exclamación
+raya guion
+contraste autenticación
+gama escala
+glisando glissando
+submediant submediante
+subtonic subtonica
+tono escala
+pauta varas personal pentagrama
+llave tonalidad
+bar compas
+pausa silencio
+nota tono
+corona calderon
+solfa solfeo
+do doh
+soh sol
+redonda semibreve
+fusa demisemiquaver
+semifusa hemidemisemiquaver
+quiebro apoyatura acciaccatura
+alto contralto
+sena gesto senal
+gesto ademan mimica gesticulación
+sena gesto
+rictus contracción
+cara mueca rictus visaje
+mohin mueca puchero
+ceno frunción
+sonreir sonrisa
+demo demostración
+signo indicio muestra exhibición
+reflejo expresión manifestación
+ejemplo ilustración
+divisa emblema simbolo alegoria
+placa medalla
+insignia distintivo
+suastica svastica swastika esvastica hakenkreuz
+pala charretera
+muestra despliegue exposición demostración
+visionado proyección
+avance prevue trailer
+show espectaculo
+charanga fanfarria ostentación
+bravata fantasmada bravuconada
+vanidad fanfarronada
+adorno floritura
+f sesión función actuación ejecución performance realización presentación interpretación representación
+bit acto numero
+audición concierto
+estreno premiere
+función ejecución realización presentación interpretación
+idioma lengua
+cheyen cheyenne
+cri cree
+micmac miquemaque
+ojibwa ojibway chippewa
+chocta choctaw
+mukosgee muskogee
+cherokee cheroqui
+arawak arahuaco
+carib caribeno
+nahua azteca nahuatl
+yokuts mariposan
+maya yucatan yucateca
+turki turquico
+aceri azeri
+tatar tartaro
+uzbeco uzbeko
+uigur uighur
+kirguis quirguiso
+chuvash chuvacho
+tungu evenqui
+wu vuyu
+min taiwanes
+karen kayin carenico karenico
+akha hani
+yi lolo
+chin kuki
+tai thai
+chan shan
+lao laosiano
+nun nung
+buyi bouyei
+jemer khmer camboyano
+fijiano fiyiano
+indones indonesio
+tagalo filipino
+tosk tosco
+eslavo eslavonico
+serbocroata servocroata
+sorabo sorbio
+ingles english
+juto jutish kentico
+scots escoces
+aleman alemana
+yidis yidish yiddish
+holandes neerlandes
+africaans afrikaans
+faroes feroes
+frisio frison
+comi komi
+mari queremis
+ugrio ugrica
+nenets nencico
+enets encico
+aram tangui enganasan
+selkup selcupo
+celta celtico
+escoces gaelico
+gales welsh cimrico cymrico
+anglonormanda anglonormando
+occitan occitana provenzal
+vasco euskera
+espanol castellano
+ladino judeoespanol
+retico romanche retorromanico
+elamita susiano
+turfan turfano
+sindi sindhi
+romani romano
+urdu hurdu
+asames asamiya
+marati marathi
+gujarati guyarati
+panjabi panyabi punjabi
+sinhala cingales singales
+indico indoario
+kashmiri cachemiro
+zend avestan
+farsi persa
+tajiki tayiko tayiqui
+pasto afgano pashto pashtu
+luvio luvita
+griego helenica
+romaic demotico
+coine koine
+atico jonico
+dravido dravidico
+canares kannada
+malabar malayalam
+curuj kurux
+brahui birahui
+tera yamaltu pidlimdi
+amarico amharico
+bereber berebere
+tuareg tamacheq
+ndebele matabele
+josa xhosa
+sotho sesotho
+basuto sesotho
+tswana sechuana setswana
+suaheli suajeli suajili swahili
+gur voltaico
+fula peul fulani
+cua kwa
+akan acano
+efe ewe
+dinca dinka
+songai songhai
+arte grafico
+graficación ilustración representación ejemplificación
+tabla cuadro grafico
+grafo grafica
+ordinograma organigrama
+tira historieta
+ecg cardiograma electrocardiograma
+eeg encefalograma electroencefalograma
+teatro dramaturgia
+escena teatro
+guion trama script libreto escenario playscript
+dialogo conversación
+linea papel
+pie apunte
+guion libreto
+frase linea verso renglon
+arenga parloteo perorata parrafada palabreria
+farsa actuación
+acceso chorreo efusión arranque arrebato estallido ebullición
+lloro llanto
+acceso arranque explosión
+seriocomedy tragicomedia
+sitcom telecomedia
+bufonada payasada slapstick
+auto misterio
+variedad variedades
+monodia monofonia
+ton aire linea cuerda melodia
+motivo leitmotiv
+voz parte
+discant contrapunto
+canto cantico
+obra opus pieza composición
+arreglo adaptación
+duo dueto dupla duette
+octava octeto
+cantata oratorio
+serenata divertimento
+etude estudio
+riff rifeo
+cadenza cadencia
+mezcla popurri pastiche
+vocal canción
+antifona antifonia
+arieta arietta
+juglaria jugleria
+cantinela tonadilla cancioncilla
+treno elegia endecha requiem gorigori
+nana berceuse
+letra texto lirica
+stanza estrofa estancia
+serenata campanazo cencerrada
+bop bebop
+estilo discurso
+jerigonza galimatias
+altisonancia altilocuencia grandilocuencia grandiloquencia
+vulgarismo coloquialismo
+habla modismo lenguaje
+dicción terminos palabreria verbosidad fraseologia
+redondez rotundidad
+monotono canturreo monotonia
+cese cesura
+tilde acento enfasis acentuación
+ritmo compas cadencia
+modulación transición
+bla chorrada pomposidad ampulosidad altisonancia rimbombancia charlataneria
+giro expresión
+brevedad concisión concreción
+linea pauta estilo
+facundia verbosidad
+verborrea palabreria
+palabreria prolijidad verbosidad
+ambage perifrasis circunlocución
+pleonasmo tautologia redundancia
+sigla acronimo
+poema verso poesia
+metro ritmo medida cadencia
+dactilo esdrujulo
+yambo iambus
+pariambo pirriquio
+epifora epistrofe conversión
+poliptoton traducción
+anafora epanafora epanaphora
+anastrofe inversión
+apophasis paralipsis
+reticencia aposiopesis
+ecfonesis ecphonesis exclamación
+enalage enallage
+corrección epanortosis
+endiadis hendiadis hendiadys
+litote meiosis atenuación
+paralepsis paralipsis paraleipsis
+tropo imagen metafora
+prosopopeya personificación
+ceugma zeugma
+emisión discurso enunciado expresión vocalización
+habla speech
+vox voz fonación vocalización
+fono fonema sonido
+ablaut apofonia
+glide semivocal semiconsonante
+dental alveolar
+africación fricatización
+tole grito clamor algarada protesta vociferación
+grito clamor alarido bramido chillido
+holla rugido aullido berrido bramido
+silbas abucheo rechifla
+clamor voceria algarada algazara barbulla clamoreo griterio guasabara vocingleria
+grito chillo ululato
+grito alarido aullido chillido
+pitada abucheo
+obscenidad vulgaridad
+taco voto reniego garabato groseria blasfemia juramento maldición palabrota improperio profanidad
+ganido graznido
+adios caray caramba caspita demonio diablos diantre
+ay queja gemido lamento quejumbre
+aullido ululato
+cacareo cloqueo
+risita carcajada
+risotada carcajada
+risilla estertor
+groseria vulgaridad
+homografo homografia
+homofono homofonia
+deje tono acento
+dicción enunciación
+charla conversación
+intercambio encontronazo
+charla platica confabulación
+charla gabfest palique chachara
+comadreo cotilleo charladuria chismografia
+garla charla charloteo conversación
+dialogo platica conversación
+malarky payasadas frivolidades
+cacareo chachara cotorreo parloteo tarabilla
+parleta chachara disparate
+parla friolera parloteo
+halagos piropos lisonjas cucamonas
+detalle pormenor
+discurso discusión
+charla platica conversación
+felicidad enhorabuena felicitación congratulación
+debate palabra discusión intercambio
+debate argumento discusión
+congreso conferencia
+coloquio tertulia
+consulta audiencia entrevista
+tutoria cursillo tutorial
+dialogo gestion negociación tramitación
+regateo mercadeo negociación
+arbitraje mediación
+dicho refran locución expresión
+lema mote divisa eslogan shibboleth
+axioma maxima aforismo sentencia
+aforismo apotegma
+pulla epigrama
+dicho adagio refran aforismo proverbio sentencia
+cliche topico nimiedad banalidad frusleria futilidad trivialidad perogrullada
+obviedad perogrullada
+modismo locución
+acento dialecto
+dialecto vernaculo
+argot jerga patois dialecto lunfardo jerigonza
+argot jerga slang germania
+hechizo sortilegio
+hex maldición
+monologo soliloquio
+oferta propuesta proposición
+propuesta proposición
+propuesta sugerencia proposición ofrecimiento
+soplo indirecta insinuación
+punto toque sombra
+tentativa aproximación
+oferta ofrecimento ofrecimiento
+oferta propuesta
+orden dictado
+anulación cancelación contraorden
+orden mandato
+llamada llamamiento
+encargo encomienda
+directiva directriz
+mandato injunción interdicto intimación requerimiento
+petición solicitud
+aclaración elucidación explanación dilucidación clarificación esclarecimiento
+equivocación malentendido
+lio embrollo
+fiat venia anuencia consenso aprobación beneplacito conformidad aquiescencia asentimiento otorgamiento consentimiento condescendencia
+acuerdo conformidad
+asenso accesión asentimiento
+ajuste acomodo acuerdo adaptación
+termino conclusión culminación
+acuerdo arreglo avenencia transacción
+adhesión suscripción subscripción
+validación confirmación ratificación
+armonia concierto concordia concordancia
+endoso aprobación
+desacuerdo desavenencia discrepancia
+pugna conflicto encuentro encontronazo confrontación enfrentamiento
+discordia disensión
+división desacuerdo
+disputa repunta querella discusión diferencia
+lid rina pelea bronca disputa quimera polemica discusión pendencia controversia
+polemica controversia
+rina roce brega pelea choque dustup pleito camorra disputa reyerta palabras pelotera trifulca altercado discusión encontron
+gresca camorra paloteo reyerta altercado paloteado
+roce tiff pique disputa altercado discordia desavenencia
+oferta ofrecimiento
+pedido petición instancia solicitud
+anuncio notificación participación
+deseo petición voluntad
+convite invitar convidar
+ruego suplica petición imploración
+demagogia demagogismo
+suplica petición
+petición solicitud solicitación
+apuro urgencia importunidad impertinencia
+cortejo festejo galanteo
+oración comunion petición
+gracia bendición
+suplica invocación
+ruego rogativa
+demanda llamado
+cargo facturación
+demanda petición exigencia reclamación
+ultimato ultimatum
+demanda llamada reclamo
+preguntas interrogatorio
+demanda functor consulta cuestion pregunta indagación averiguación interrogación investigación
+inquisición investigación
+cuestion pregunta interrogante
+final revalida
+quiz prueba concurso
+respuesta contestación
+refutación impugnación contraataque
+imagen retrato delineación descripción representación caracterización
+retrato descripción
+esbozo sketch vineta esquema
+aserto aserción afirmación aseveración
+mentis denegación desmentida
+negativa desestimación
+repudio negación negativa
+palinodia abjuración retracción retractación retractaction
+rechazo negación
+anulación cancelación invalidación
+rechazo denegación desestimación
+desaire repulsa
+reto recusación
+queja protesta querella
+reparo demurral excepción postergación
+reclamo protesta
+barboteo refunfuno
+queja jeremiada lamentación
+llanto gimoteo quejido lloriqueo lamentación
+lloro queja gemido llanto lamento
+destape revelación divulgación descubrimiento
+revelación desvelamiento descubrimiento
+informe relación referencia
+estudio informe memoria reporte
+parte informe debriefing
+anecdota historieta chilindrina
+cuento relato historia narración
+relato narración narrativa
+cuento conseja
+fabula leyenda rondalla
+relato relación
+brete cocoa chisme cuecho mitote vinazo chambre chirmol copucha chimento cotilleo bochinche chismorreo murmuración
+voz rumor chisme fabula hablada cotilleo hablilla chismorreo habladuria
+cotilleo palabreria conventillo murmuración
+aviso alarma advertencia
+alarmismo catastrofismo
+aviso amenaza advertencia intimidación
+palabra promesa juramento
+promesa garantia afirmación declaración
+promesa compromiso
+promesa esponsales desposorios
+voto manda promesa
+gracias agradecimiento
+aprecio agradecimiento
+farde autobombo jactancia autoadulación
+bravata pavoneo baladronada bravuconeria fanfarronada fanfarroneria
+bravata fanfarronada rhodomontade
+alarde jactancia vanagloria
+petulancia presunción
+acrofonia acrophony
+denotación indicación
+reto desafio
+reto convocatoria
+desafio provocación
+vilipendio excoriación
+diatriba fulminación
+diatriba filipica invectiva
+condena maldición execración
+maldición imprecación
+denuncia acusación imputación
+acusación imputación procesamiento
+acusación impeachment
+demanda querella acusación
+agravio injuria
+acusación condenación inculpación
+delación denuncia información
+inculpación acriminación incriminación
+vareta indirecta reticencia insinuación
+autoinculpación autoincriminación
+speech discurso
+charla lectura conferencia
+oración oratoria
+arenga sermon predica soflama diatriba filipica perorata despotrique
+rollo sermon
+delirio desvario
+arenga sermon discurso predicación
+persuasión convencimiento
+campanologia solicitación
+incitación exhortación
+sugestion iniciativa
+reparo objeción protesta reconvención
+arma recurso
+promoción propaganda publicidad
+endoso endorso mancheta propaganda endorsement recomendación
+bombo jaleo alboroto propaganda exageración
+spot aviso anuncio reclame publicidad advertizement
+anuncio clasificado
+ofertas demandas
+spot anuncio comercial
+infomercial informercial publirreportaje
+volante circular
+ovación vitores
+apoyo avance fomento promoción fortalecimiento
+acicate aguijon empujon espuela exhorto estimulo aguijoneo incentivo incitación
+acicate incitación provocación
+cohecho soborno
+desanimo disuasión desaliento
+rendición claudicación
+parasicologia parapsicologia
+presciencia precognición
+psicociensis telequinesia telequinesis psicoquinesia psicoquinesis
+calcetin paracaidas
+palo jalon poste estaca puesta
+fuente referencia
+norma pauta regla medida patron criterio estandar
+criterio benchmark
+diana marca blanco objetivo
+trafficator intermitente
+bip parpadeo
+ruido clutter trastos
+input entrada
+bocina bocinazo
+boya baliza
+vara baculo
+baculo cayado crozier
+vara cetro verga varita
+marca senal marcador
+hito mojon miliario
+logo logotipo
+pegata rotulo etiqueta pegatina
+adhesivo estiquer etiqueta pegatina calcomania
+marbete etiqueta
+despido pasaporte
+negación contradicción
+hecho suceso acontecimiento
+coocurrencia acompanamiento
+horror espanto
+augurio presagio auguración
+aguero anuncio augurio auspicio presagio pronostico premonición
+ordalia calvario suplicio sufrimiento
+vista visión aparición
+problema dificultad contrariedad
+milagro prodigio maravilla
+prodigio maravilla
+drama tragedia
+evento contingencia eventualidad
+inicio comienzo principio comenzamiento
+final llegada conclusión terminación finalización
+fin final
+resultado consecuencia
+decisión resolución
+repercusión consecuencia
+merecido comeupance
+secuela continuación
+pago recompensa
+cambio evolución variación alteración modificación
+bomba trueno bombazo
+sorpresa revelación
+golpe disgusto conmoción
+azar accidente casualidad coincidencia
+choque colisión
+golpe choque colisión trompada
+fuego incendio
+fogata hoguera
+chamara chamarasca
+incendio conflagración
+traves desgracia infortunio
+pena lastima
+pesar aflicción pesadumbre sufrimiento
+alivio disembarrassment
+calvario martirio
+explosión detonación
+vez caso ejemplo instancia
+vez ocasión
+curvatura encorvadura encorvamiento
+compresión contracción condensación
+percance desventura
+pinchazo reventon
+desastre tragedia calamidad hecatombe siniestro cataclismo catastrofe
+hambre hambruna
+azar casualidad coincidencia
+choque trompazo
+traspie tropezon tropiezo
+caida ruina descenso decadencia hundimiento
+disfunción disfuncionalidad
+falla apagon
+exito acierto
+fallo yerro olvido desacierto
+navidad nacimiento
+parto nacimiento parturición
+renacimiento reencarnación
+trasmigración transmigración
+ingreso inmersión
+parusia adviento parousia advenimiento
+visión espectro espiritu aparición
+epifania manifestación
+origen genesis comienzo
+genesis generación
+emergencia crecimiento
+subida aumento
+inicio comienzo
+alba albor amanecer
+preludio preliminar
+origen efusión procesión
+factor component
+creación concepción
+saque partida arranque lanzamiento
+azar hado sino destino
+kismat kismet
+aniquilación arrasamiento desintegración
+desarraigo destrucción devastación eliminación extirpación erradicación obliteración
+debilitación desmadejamiento
+desapego desunion separación alejamiento desprendimiento
+difusión transmisión
+extinción exterminio desaparición erradicación exterminación
+calamidad fatalidad
+obito deceso trance partida perdida transito defunción expiración liberación fenecimiento fallecimiento
+derribo demolición destrucción derrumbamiento
+ruina perdición
+desolación devastación
+ruina tormento desolación destrucción
+esfumación desaparición
+afan apuro molestia desgracia dificultad infortunio
+golpe porrazo
+variación fluctuación
+golpe toque choque golpazo porrazo batacazo topetazo trastazo trompazo golpetazo
+choque sacudida concusión
+roce toque contacto fricción
+repetir repetición
+serie sucesión
+revancha repeticio
+reaparición recurrencia
+cachon oleaje rompiente
+wavelet ondulación perturbación
+vibración oscilación
+onda ondulación
+oleaje marejada tumefacción
+ola oleada
+tsunami maremoto
+tiron empujon elevación
+culatazo retroceso repercusión
+estrujon estrujadura
+lance bolada lanzamiento
+torsión torcimiento
+ola onda
+vuelco zozobra
+tablas ahogado
+exito triunfo victoria
+z omega
+obito deceso muerte transito defunción expiración desaparición fallecimiento
+baja caida mengua rebaja descenso reducción aminoración disminución
+aumento incremento crecimiento
+alivio respiro sosiego desahogo descanso moderación aligeración
+giro salto brinco
+cambio conver mutación alteración modificación transmutación transformación
+pirolise pirolisis
+contagio infección
+derrumbe hundimiento subsidencia
+cese termino cesación detención suspención
+bajada subsidencia derrunbamiento
+caida despeno
+ocaso puesta crepusculo
+ducha chorro lluvia cascada aguacero chaparron
+inmersión sumersión sumergimiento
+remojo chapuzon
+bamboleo tambaleo
+fiasco descalabro
+fiasco debacle fracaso
+alto parada interrupción
+parada paralización inmovilización
+partida desviación diferencia divergencia
+deformidad malformación
+atrocidad monstruosidad
+grieta trizadura
+pausa receso parentesis interrupción
+respiro suspensión
+eclipse ocultación
+ajuste atemperación
+escalada alpinismo montanismo
+ruido sonido
+lio lata alboroto molestia problema escandalo
+tribulación atribulación
+fusión unificación
+mezcla combinación
+mezcla preparado
+poción brebaje menjunje
+levantamiento solevantamiento
+be balido
+estallido explosión
+pip pitido
+fragor cacofonia estrepito estruendo estridencia
+trueno retumbo estruendo
+pio piada gorjeo
+tintin tintineo
+trino gorjeo chirrido
+chug resoplido
+estrepito estruendo
+clo cloqueo
+zureo arrullo
+crujido chasquido
+crujido crepitación chisporroteo
+paso pisada
+rugido grunido
+borboteo gorgoteo
+siseo silbido rechifla
+alarido aullido
+tole grita jaleo gresca alboroto batahola bullicio guirigay algarabia barahunda gregueria guachafita rebullicio zurriburri
+zumba murmullo
+golpeo llamada golpeteo
+miau miaul maullido
+mu mugir
+rumor barboteo bisbiseo murmullo
+relincho relinchito
+ruido bullicio
+rap golpecito palmadita
+retumbo estruendo
+chasquido estallido restallido
+cuac cuack
+tantaran tantarantan
+tanido tintineo campanilleo
+ruido redoble retumbo
+frufru crujido susurro murmullo
+chirrido rascadura chirriante
+canto tonada canción melodia
+chorreo salpicadura chisporroteo
+chillido chirrido
+chasqueo estridulación
+tilin retintin
+pio piada silbada
+runrun rechino zumbido
+pitido silbato
+yip trino ganido aullido quejido
+silbido zumbido
+pulso latido pulsación
+marea mareas
+bajamar cuadratura
+aegir eagre macareo
+corriente contracorriente
+derrumbamiento desprendimiento
+alud avalancha
+riada avenida crecida aguaducho
+escorrentia desbordamiento
+caudal efusión vertido descarga
+rebote carambola
+pina golpe leche hostia derribo lechazo tortazo cinturon mamporro zambombazo
+golpeo martilleo
+galleta palmada tortazo bofetada
+parpareo centelleo
+reflejo reverbero
+chispazo destello
+destello vislumbre
+rayo relampago
+roce pincelada
+carino caricia carinito
+subida ascenso aumento
+encuentro acercamiento
+conversión transición reconversión
+crisis coyuntura
+apuro urgencia emergencia
+apuro limite
+compresión densificación
+rarefacción enrarecimiento
+conservación preservación
+resolución terminación
+tormento maldición
+dano perjuicio detrimento
+dano deterioro perjuicio
+pulso pulsación
+fallo averia
+atenuación desvanecimiento
+caida ruina perdición
+turbación perturbación
+chaka sismo seismo temblor sacudida terremoto
+temblor microsismo
+precurs temblor
+invasión intrusión
+diafonia crosstalk
+estatica parasitos
+goteo chorrillo
+revesa remolino contracorriente
+vortice remolino voragine torbellino
+emisión excreción expulsión
+distorsión deformación
+salto zambullida
+abono fecundación fertilización
+brote comienzo erupción estallido irrupción desencadenamiento
+peste epidemia
+recrudescencia recrudecimiento
+racha chorro
+fuga escape derrame
+fecundación fertilización
+aleteo revuelo agitación revoloteo
+oleada oleaje borboton
+vuelta rotación revolución
+revolcon revuelco
+enredo carrera corrida escalera
+distensión relajación aflojamiento
+permutación sustitución substitución
+subida ascenso ascensión
+propagación diseminación
+traslado traslación
+spray espray aerosol
+acto suceso función ocasión acontecimiento
+fiesta carrete pachanga reventon celebración
+reyerta guateque pachanga
+fiesta celebración
+ceremonia ceremonial
+funeral entierro
+funeral sepelio entierro sepultura inhumación enterramiento
+boda casorio himeneo nupcias hymeneals casamiento esponsales matrimonio
+pompa espectaculo
+apertura comienzo inauguración
+rememoración conmemoración
+coronación envestidura investidura entronización
+prueba certamen concurso contienda campeonato competencia competición
+slalom eslalon
+torneo competición
+semi semifinal
+gincana gymkhana
+javelin jabalina
+partido encuentro
+justa torneo
+reves percance tropiezo adversidad descalabro contratiempo
+tunda paliza
+quiebra hundimiento
+desmayo patatus sincope deliquio soponcio deliquium lipotimia
+afecto emoción
+pasión apasionamiento
+desenfado desenfreno
+ardor fervor fogosidad
+sensibleria sentimentalismo
+flema apatia impasibilidad
+flema apatia impavidez impasividad indiferencia impasibilidad imperturbabilidad
+apatia lasitud languidez
+gana deseo
+sueno ambición aspiración pretensión
+ansia regosto
+gana deseo apetito apetencia
+hambre apetito
+afan deseo
+sed pujo acucia anhelo hambre regosto suspiro anoranza
+espejismo ilusionismo
+morrina saudade anoranza nostalgia
+enamoramiento amartelamiento encaprichamiento
+morrina anoranza nostalgia
+eros deseo calentura concupiscencia
+erotismo aphrodisia
+frigidez anafrodisia
+deseo pasión
+rijo sensualidad voluptuosidad
+erotismo cachondez
+libido libidine
+deseo comezon lujuria picazon prurito lascivia quemazon hormigueo reconcomio
+lujuria lascivia salacidad carnalidad lubricidad
+antojo impulso capricho ventolera extravagancia
+goce placer
+goce deleite delicia delectación
+extasis arrebato embeleso
+diversión entretenimiento
+gusto condimento entusiasmo
+solaz consuelo
+alivio respiro sosiego desahogo descanso tranquilidad
+algofilia algolagnia algophilia
+dolor pesar angustia aflicción pesadumbre
+punzada remordimiento
+mal agonia tortura martirio suplicio tormento sufrimiento
+agonia tormento
+desgaste rozamiento
+agonia tortura angustia martirio suplicio torcedor tormento
+autotortura autotormento
+gusto agrado afición simpatia
+apego gusto afecto carino estima afición inclinación parcialidad
+hechizo embeleso atracción fascinación embebecimiento
+gusto inclinación preferencia predilección
+tendencia propensión inclinación
+amistosidad amigabilidad
+estima aprecio admiración
+asco aversión disgusto antipatia desagrado
+enemistad hostilidad
+desafecto extraneza alienación alejamiento desafección enajenación
+repelo inquina aversión disgusto antipatia repulsión repugnancia malquerencia
+desden desecho desprecio vilipendio menosprecio
+asco nausea repelo nauseas repulsa aversión fastidio repulsión repugnancia
+asco odio hastio horror aversión repulsión execración abominación detestación repugnancia aborrecimiento
+horror repulsión revulsión repugnancia
+asco nausea
+gratitud agradecimiento
+ingratitud desagradecimiento
+atención solicitud
+desinteres indiferencia despreocupación
+apatia indiferencia
+distancia alejamiento
+separación distanciamiento
+timidez apocamiento
+desazon disgusto humillación zaherimiento mortificación
+confusión desconcierto
+rubor noneria cortedad encogimiento
+embarazo turbación desconcierto descompostura
+ego egoismo egotismo
+ufania viento vanidad hinchazon jactancia ventolera arrogancia ahuecamiento engreimiento endiosamiento envanecimiento
+docilidad mansedumbre
+pasmo asombro estupor sorpresa admiración estupefacción
+asombro maravilla admiración entusiasmo fascinación
+pasmo asombro sorpresa desconcierto estupefacción
+estupor conmoción aturdimiento
+emoción intriga tensión suspense
+levedad ligereza
+gozo jubilo regocijo jovialidad
+seriedad solemnidad
+inquietud desasosiego nerviosismo intranquilidad
+revuelo agitación conmoción
+alboroto trastorno
+calma sosiego tranquilidad
+flema cachaza frialdad imperturbabilidad
+quietud silencio tranquilidad
+paz reposo sosiego ataraxia ataraxis serenidad tranquilidad
+ira enojo rabia colera enfado bravura
+ira furor
+furia furor rabia
+ofensa resentimiento
+genio malhumor
+suplicio vejación contrariedad
+humor irritación resentimiento
+exacerbación exasperación
+acoso tormento
+miedo pavor susto temor terror espanto
+alarma espanto nerviosismo consternación intranquilidad
+emoción tiriton espeluzno hormigueo escalofrio estremecimiento
+pavor horror
+histeria histerico
+horror panico terror
+miedo temor terror reverencia veneración sobrecogimiento
+pavor temor recelo terror aprensión
+agitación turbación
+palpito corazonada presentimiento
+suspense incertidumbre
+miedo susto
+pudor timidez verguenza verecundia
+timidez apocamiento inseguridad encogimiento
+ansia zozobra angustia ansiedad preocupación
+cuita zozobra problema aflicción inquietud tribulación preocupación
+miedo temor cuidado inquietud preocupación
+ansia angustia ansiedad inquietud desasosiego intranquilidad
+duda recelo escrupulo
+zozobra nerviosismo
+angst angustia
+valor coraje bravura valentia
+alegria felicidad
+bonheur confort bienestar
+joya alegria ilusión
+gozo joya jubilo alegria ilusión regocijo
+jubilo exultación
+trinfo triunfo
+regocijo excitación
+emoción entusiasmo excitación
+jubilo alegria regocijo felicidad hilaridad
+cercania intimidad proximidad
+camaraderia solidaridad companerismo
+despejo frescura optimismo
+alegria contento satisfacción
+orgullo satisfacción
+suficiencia complacencia autocomplacencia autosatisfacción
+suficiencia triunfalismo autosuficiencia
+regodeo refocilo regocijo
+desdicha tristeza melancolia infelicidad
+abstracción ensimismamiento
+tedio hastio
+pena dolor pesar aflicción
+pena desdicha tristeza
+abandono descuido desamparo desolación
+pena dolor pesar tristeza aflicción
+contrición remordimiento arrepentimiento
+dolor congoja angustia aflicción desconsuelo sufrimiento
+dolor dolour
+pesar pesadumbre
+compunción hormiguilla remordimiento arrepentimiento
+culpa culpabilidad
+penitencia arrepentimiento
+depre depresión
+debilidad desamparo impotencia
+abatimiento desconsuelo desesperanza desfallecimiento
+descontento inconformidad insatisfacción
+descontento insatisfacción
+tedio apatia hastio aburrimiento
+grima mohina disgusto desagrado
+chasco disgusto decepción desilusión
+derrota fracaso frustración
+desesperanza imposibilidad
+rendición resignación
+enamoramiento encaprichamiento
+amor apego filia afecto carino afición ternura afección simpatia
+apego carino estima
+gamofobia misogamia
+despisal desprecio
+aversión antipatia enemistad hostilidad animadversión
+mania tirria inquina repulsio animosidad
+agresividad acometividad
+encono rencor amargura resentimiento
+comezon quemazon
+mohina murria
+mania rencor agravio
+celo envidia
+malignidad malevolencia
+insidia malicia despecho
+humor temperamento
+hosquedad taciturnidad
+iracundia irascibilidad
+furia colera
+piedad simpatia compasión
+piedad compasión
+pena piedad lastima compasión conmiseración
+bondad ternura
+clemencia misericordia
+compatibilidad compenetración
+afan ansia ardor anhelo avidez impaciencia
+afan brio celo ardor ahinco fervor
+comida alimento
+vianda viveres vitualla comestible
+ruta plato
+golosina exquisitez
+dieta comida alimentación
+dieta regimen
+dieta regimen alimentación
+manduca pitanza manducatoria
+mesa cocina
+comida nutriente
+fibra forraje
+acemite afrecho salvado
+comida alimento sustento nutrición nutriente nutrimento
+cocina gastronomia
+comida viveres alimento provisiones
+almuerzo desayuno
+comida tiffin almuerzo colación dejeuner merienda refrigerio
+cena comida
+bufe bufet buffet
+jira picnic
+braai barbacoa
+colación aperitivo tentempie piscolabis refrigerio
+festin fiesta convite banquete comilona
+ración porción
+gota bocado porción
+bolo taco tapon mascada masticable
+agregado entremets guarnición acompanamiento
+entrante antipasto
+tapa abreboca aperitivo
+entremes aperitivo
+relish escabeche sazonador condimento
+guiso cocido
+gulash gulasch
+lobscuse lobscouse
+zarzuela caldereta
+bullabesa bouillabaisse
+bocado golosina chucheria
+dulce confección
+dulce golosina
+dulce caramelo golosina
+veza arveja garroba garrofa arvejana arvejona garrubia algarroba
+bombon caramelo
+tofe toffy toffee caramelo
+succade confitura
+ate manjar
+panocha penoche penuche
+gomas gominola
+orozuz alcazuz regaliz
+loli piruli chupeta chupetin piruleta chupachus colombina chupachups
+gragea losange pastilla
+nube marsmelo carlotina malvadisco malvavisco
+nougat turron
+bombon praline
+dulce postre
+nectar ambrosia
+flan tarta
+budin pudin pudding
+pud budin puding
+polo sorbete
+nieve helado
+cornete cucurucho
+polo paleta sorbete
+sandy sundae
+crema natilla
+tapioca mandioca
+alcorza suspiro glaseado
+sabayon zabaione zabaglione
+miga migaja
+miga migaja breadcrumb
+pastas pastel pasteleria reposteria
+masa pasta pasteleria
+tarta tartaleta
+pirogi pirozhki
+torta pastel empanada
+baclava baklava baklawa
+petisu lionesa
+cake coca tarta torta pastel bizcocho
+quesada quesadilla
+ponque quequi cupcake magdalena
+polvoron mantecado shortbread
+macaroon macarron mostachon almendrado
+dona donut rosquilla
+beignet bunuelo
+crep filoa torta hojuela pancake tortita panqueca tortilla panqueque
+blini bliny
+blini blintz
+confitura mermelada
+jalea mermelada
+jalea gelatina
+aves galloanserae
+pollo poulet gallina volaille
+pollo broiler
+menudo menudillos
+entranas visceras
+asadura menudos
+mollejas lechecillas
+lechecilla menudillos
+biriani biryani
+cacho rodaja tajada
+chuleta costilla
+espalda paletilla espaldilla
+falda pecho
+falda costillar
+bife biste biftec bistec filete
+bife biste biftec bistec
+filete solomo palomilla solomillo
+lomo tapa
+turnedos tournedos
+entreco entrecot
+tripa callos
+buey boeuf vacuno
+chopsteak hamburguesa
+pemican pemmican
+veau ternera
+porc cerdo
+corva jamon jambon pernil
+bacon lardo beicon tocino panceta
+piel cascara corteza
+panceta cansalada
+asadura menudos chitlins gallinejas
+gorron chicharro chicharron
+lardo manteca
+sebo gordo
+oleo margarina
+goteo chorreo
+embutido salchicha salchichon
+prieta morcilla
+hotdog frankfurt salchicha wienerwurst
+linguica longaniza
+bun mono bollo rosca rodete panecillo
+jala hallah
+crouton cuscurro
+forma hostia
+pan barra
+matza matzoh
+brindis torrada tostada
+oblea hostia galleta
+barra baguete baguette
+rusk biscote bizcocho
+cuerno cruasan croissant
+bagel beigel panecillo
+oblea barquillo
+bocata sanduche sandwich bocadillo emparedado
+bocata sandwich bocadillo
+perrito italiano frankfurt
+zep hoagie submarino
+fideo tallarin
+espagueti espaguetis
+espagueti spaghetti
+linguine linguini
+fettuccine fettuccini
+fideos vermicelli
+macarron makarones
+ravioli ravioles raviolis
+tallarines tagliatelle
+cuscus couscous
+noqui noquis gnocchi
+wantan wonton
+gachas papilla
+gachas avenate
+verdura legumbre hortaliza
+verdura hortaliza
+papa tater patata
+chaco batata camote boniato moniato
+pieplant ruibarbo
+col berza
+brecol broculi
+brecol brocoli
+zucchini calabacin
+pataca sunchoke aguaturma tupinambo topinambur
+betarraga beterraga remolacha
+bleda acelga
+aji chile guindilla
+cebolleta escalonia
+porro puerro
+faba haba judia pocha alubia frijol habichuela
+haba judia alubia
+judia habichuela
+soja soya
+chicoria escarola achicoria
+endibia endivia escarola
+pipoca palomitas
+berro mastuerzo
+colinabo colirrabano
+seta hongo
+scorzonera escorzonera
+chirivia pastinaca
+sueca nabicol colinabo rutabaga
+grelo nabiza
+aceda acedera agrilla
+mani cacahuey cacahuate cacahuete
+piel corteza
+mirtilo arandano
+mora zarzamora
+fresa freson frutilla
+kaki caqui
+acerola semeruco
+citrus citrico
+china naranja
+kumquat quinoto
+limon citron
+pomelo toronja
+cidra acimboga
+damasco albaricoque
+durazno melocoton
+higo breva
+pina anana
+banana cambur platano
+maracuya granadilla
+curuba parcha maracuya
+melon sandia
+cereza guinda
+yaca guanabana
+papaya lechosa
+huito jagua
+kiwi quivi
+mangostan mangostino
+cura palta aguacate
+ginjol azufaifa
+lichi litchee
+oliva aceitunas
+merey cajuil caujil pajuil maranon anacardo
+chincapin chinkapin
+pecan pacana
+pinon pignolia
+lubina robalo
+bagre barbo
+atun thunnus
+sarda berdel caballa escombro
+calamar teuthida calamares
+caracol escargot
+bigaro litorina
+mujol salmonete
+clupea arenque
+abadejo bacalao
+eglefino morlango
+acedia platija
+solla platija rodaballo
+paltus halibut hipogloso
+lagosta langosta bogavante
+cigala scampo
+gamba camaron
+sabalo saboga
+eperlano esperiano
+espadin sardineta
+ovas hueva
+alosa almona sabalo
+comida provisiones
+pasto pienso zacate forraje
+pasto eatage forraje
+ensilado ensilaje
+heno zacate
+fleo timoti
+grano molienda
+bulgur bulghur
+trigo triticum
+emplasto mazacote
+bazofia tichate
+alpiste canamon
+curtida coleslaw
+aspic gelatina
+tabule tabbouleh
+flavorer flavourer condimento
+alino aderezo condimento
+yerba hierba
+especia condimento
+tabasco malagueta
+cerafolio cerefolio perifolio perifollo
+cebolleta cebollino
+sinfito consuelda
+cilantro culantro coriandro
+hinojo finocchio
+alholva fenogreco
+levistico ligustico
+oregano mayorana mejorana
+jedrea ajedrea saborea morquera
+catsup catchup ketchup
+cardamum cardamomo
+aji cayena pimenton
+adobo marinada
+paprika pimenton
+picles pickles encurtido escabeche pepinillo
+vanilla vainilla
+salsa aderezo condimento
+mahonesa mayonesa
+alioli ajiaceite
+besamel bechamel
+demiglace demiglase
+gravy salsa
+alemana alemanda allemande
+clara albumen albumina ovoalbumina
+revoltijo revoltillo
+sufle souffle
+nata crema
+manteca mantequilla
+yogur yogurt
+mondas mondaduras
+cottage requeson
+humus hummus
+tahina tahini
+endulzante edulcorante
+arrope coulis jarabe jarope sirope almibar
+melado melaza almibar
+masa pasta
+rissole croqueta
+guiso picadillo
+kebab quebab broqueta
+lasana lasagna
+lutfisk lutefisk
+paste empanadilla
+musaca moussaka
+pilaf pilau pilaw
+gacha puches polenta
+rijstafel rijstaffel
+chucru chucrut
+escalope scallopine scallopini
+tempura tenpura
+beber trago potable
+mezcla amasijo
+yerba hierba pocima poción brebaje brevaje bebedizo
+copa bebida
+kava kavakava
+copetin aperitivo
+pocima poción brevaje
+birra cerveza
+pilsner pilsener
+ale biter
+kvas kvass
+aguamiel hidromiel
+enomiel oenomel
+cosecha vendimia
+tinto morapio
+espumante burbujeante
+cava champan champana champagne
+borgona burgundy
+burdeos bordeaux
+vermu vermut
+moscatel muscadel muscadelle
+licor trago alcohol aguardiente
+orujo aguardiente
+akvavit aquavit
+arac arak
+conac brandi brandy
+marc casca orujo
+gin ginebra
+mescal mezcal
+whisky guisqui whiskey
+licor cordial
+ajenjo absenta absintio
+anis ojen anisete
+cumel kummel
+kalua kahlua
+coctel cocktail
+clara radler
+daikiri daiquiri
+schorle spritzer
+screwdriver destornillador
+champan gaseosa
+capuchino cappuccino
+moca moka
+sidra sidrina
+batido licuado
+jugo zumo
+naranjada anaranjada
+soda bebida gaseosa refresco
+soda sosa sifon bebida gaseosa refresco
+cafe java cafeto
+tisana infusión
+camomila manzanilla
+orden formación
+clon clonus clonico
+gente pueblo personas
+joven juventud
+muerta difunta extinta fallecida
+gente plebe vulgo pueblo
+hato grupo cumulo hatajo conjunto colección acumulación
+monton conjunto cuadrilla totalidad
+datos corpus
+escala escalera
+suma total sumatorio
+tiraje edición
+grupo cumulo manojo punado racimo cluster amontonamiento
+mechon tussok
+bola bulto pella trozo terron bodoque bultito
+pila cumulo monton montana monticulo aglomerado acumulación
+muladar basurero estercolero
+garbera tresnal
+escorial escombrera
+pila monton
+pajar almiar zacatera
+cuerpo comunidad asociación corporación
+raza carrera
+clan saga tribu familia
+linaje familia pariente hermandad
+linaje familia dinastia
+orla radical extremista
+reunion agrupación
+tiro recua yunta
+duo pareja
+trio trinca trinidad
+triada triple terceto
+afluencia asistencia concurrencia
+pareja matrimonio
+conyugues matrimonio
+cria prole nidada lechigada
+hato manada rebano bandada
+fieles feligreses congregación
+biota biologia
+piara manada rebano
+banco cardumen
+conejal conejar
+set juego conjunto
+clase familia categoria
+filial subsidiaria
+campo cuerpo
+suite mobiliario
+lio mazo bulto paquete
+filial afiliada
+hezbola hezbollah hizbollah hizbullah
+jayshullah jayshullan
+club asociación
+regimen gobierno autoridad
+papado pontificado
+instituto institución
+colectivo cooperativa
+koljos koljoz kolkhoz
+empresa compania sociedad
+corp corporación
+casa firma empresa compania
+casa firma fabricante manufactura
+sociedad consorcio
+asunto empresa negocio
+asesoria consultoria
+editor editorial
+defensa guardia
+armero armerol
+cofradia hermandad
+tiburon especulador
+casa hogar menaje familia
+fe iglesia religion
+protestante protestantismo
+judaismo hebraismo
+sunismo sunnismo
+bramanismo brahmanismo
+sivaismo shivaismo
+visnuismo vaisnavismo
+raza variedad
+saga casta linea linaje origen sangre estirpe pedigri abolengo parentela parentesco ascendencia descendencia
+forma variante
+clero iglesia clerecia sacerdocio
+prelacia prelatura
+consejeria ministerio
+erario tesoreria
+dod defensa
+irs hacienda
+uci uvi
+culto secta
+culto feligresia
+santidad santoral
+clero iglesia clerecia
+qing manchu
+gente pueblo ciudadania ciudadanos
+legislador legislatura
+junta asamblea
+gerencia gobernanza organización administración
+judicatura magistratura
+pais nación pueblo
+pais nación republica
+ue cee
+nato otan
+superpoder superpotencia
+sobrepoblación superpoblación
+mundo pueblo publico
+masa gente plebe vulgo pueblo multitud populacho
+proletariado trabajadores
+villanaje campesinado
+masa monton multitud
+turba gentio runfla caterva multitud muchedumbre agolpamiento
+horda hueste legion
+masa turba manada multitud
+ejercito multitud movimiento muchedumbre
+turba gentio muchedumbre aglomeración
+cola fila tapon atasco trancon tranque caravana trabazon retención congestion embotellamiento
+hueste legion
+nube horda manada rebano tropel enjambre muchedumbre
+turba chusma asonada canalla garulla gentuza patulea gentualla populacho turbamulta muchedumbre
+visita compania
+empresa compania
+banda grupo conjunto
+coro coral
+unidad sección
+armada marina
+usmc marines
+fuerza unidad
+fas ejercito
+muyahid muyahidin mujahadein
+dotación personal plantilla
+equipo cuadrilla escuadron
+agentes guardia policia
+hombres personal trabajadores
+escolta guardia guardaespaldas
+retaguarda retaguardia
+peloton sección
+dotación personal
+cuadrilla escuadron
+vuelo bandada
+sección división departamento
+publico audiencia
+televidente espectadores telespectador
+tribuna graderias
+entrada publico
+claca claque
+fan fandom afición fanatico admirador
+barrio vecindad
+consistorio ayuntamiento municipalidad
+aldea pueblo poblado pueblito
+aldea caserio aldehuela
+club liga lodge logia gremio colegio cofradia sociedad asociación fraternidad
+liga alianza conferencia
+masoneria francmasoneria
+consorcio sindicato
+trust cartel
+clase curso
+división categoria
+grupo circulo conjunto
+pena clica cenaculo pandilla camarilla
+junto cabala facción camarilla
+brigada partida cuadrilla tripulación
+banda pandilla
+apacheta ladronera
+hampa submundo inframundo
+hampa gangdom
+banda grupo
+secta facción
+farra jaleo gresca jarana juerga zambra guaracha parranda
+agape festin convite banquete
+social velada sociable tertulia
+partida compania
+tabla tabular
+galaxia nebulosa
+hato basca grupo panda pandilla cuadrilla
+banda tropa
+parvulario preescolar
+colegio escuela instituto universidad
+cantera academia
+academia instituto
+madrasa madraza
+liceo instituto secundaria
+claustro facultad
+cultura civilización
+hippies hipsters
+sicodelia psicodelia
+flota flotilla
+alianza coalición
+federación confederación
+union coalición sindicato
+reunion concurrencia
+caucus camarilla
+consejo concilio
+concejo consejo
+panchayat panchayet punchayet
+kneset knesset
+sinodo concilio
+buro junta comite consejo
+comite comisión
+subcomite subcomisión
+presidium praesidium
+corte juzgado tribunal
+agencia oficina departamento
+capital capitolio washington
+burocracia administración
+cuorum quorum
+cadre celula cuadro
+autarquia autocracia despotismo
+republica democracia
+nazismo nacionalsocialismo
+marxismo leninismo sovietismo bolchevismo colectivismo
+posteridad descendencia
+generación contemporaneos
+clave combinación
+colonia poblado asentamiento
+cadena concatenación
+curso linea hilera trazado transcurso trayectoria
+ulama ulema
+marginación segregación discriminación segregacionismo
+dirección directiva dirreción directorio
+patronal dirección administración
+casa banca
+mando jefatura dirección liderazgo
+cita hora compromiso esponsales
+senorio aristocracia
+inteligencia inteliguentsia intelligentsia intelectualidad
+nobleza aristocracia
+fusileros mosqueteria
+reten milicia reserva
+tropa milicia efectivo soldados militares soldadesca
+caballo caballeria
+sabbat aquelarre
+mezcla surtido variedad miscelanea
+mezcla farrago mezcolanza
+camada ventregada
+lote hornada
+negocio clientela parroquia patronaje
+chusma flaite canalla gentuza gauchaje bahorrina gentualla gentecilla
+lacra basura escoria
+asamblea convocatoria
+comite comisión delegación diputación encomienda
+ramo sector
+contingente destacamento
+expo exhibición exposición
+ala facción
+instituto secundaria bachillerato preparatoria
+prepa preparatoria
+internado pensionado
+guarderia parvulario
+inspección inspectorado
+agregada aglomeración conglomerado
+trafico transito circulación
+cabalgada cabalgata
+parada desfile
+cortejo sequito comitiva acompanamiento
+cola fila
+fila columna
+fila linea hilera
+cola fila linea
+fila hilera columna
+esquema sistema
+gremio oficio
+flora vegetación
+broza marana boscaje bosquete floresta matorral bosquecillo
+canizal canizar canaveral
+bosquete bosquecillo
+brena maleza chaparro matorral chaparral
+selva bosque floresta
+selva jungla
+selva pluviselva
+maleza sotobosque
+tirania dictadura autocracia despotismo absolutismo estalinismo autoritarismo totalitarismo
+ley jurisprudencia
+burocracia burocratismo
+cuna nexo junta enchufe vinculación
+desfile procesión
+racha sarta
+curso flujo corriente
+panoplia despliegue
+vanguardia vanguardismo
+fovismo fauvismo
+realismo naturalismo
+secesión sezessión
+surrealismo superrealismo
+unionismo sindicalismo
+jabad chabad lubavitch
+azeri azerbaiyano
+pathan pashtun
+wica wicca
+casa pais hogar
+ambiente atmosfera
+apex apice
+antapex antiapex
+apolune aposelene
+area region
+aire atmosfera
+colonia dominio provincia territorio
+interior conchinchina
+bitinia bithynia
+yermo baldio desierto
+brezo brezal
+raiz fuente germen origen venero principio nacimiento
+fontanal manantial
+cuna origen procedencia proveniencia
+cara lado
+limite frontera
+mete limite frontera delimitacio delimitación
+lugar parcela terreno propiedad
+camping vivaque campismo campamento
+cuenca darsena
+caucaso caucasia
+cielo esfera empireo firmamento
+panteon camposanto cementerio necropolis
+medio mitad centro
+ojo medio centro corazon
+urbe ciudad capital
+megaciudad megalopolis
+recinto distrito
+afueras aledanos arrabales periferia alrededores
+conurbano extensión conurbación
+lado canton
+claro calvero desmonte
+dula ejido
+tusa zuro marlo olote mazorca
+rincon esquina
+milpa maizal trigal
+pais nación tierra
+cima cresta cumbre
+gueto aljama juderia
+abadia abadengo
+arzobispado archidiocesis arquidiocesis
+arcedianato archidiaconia
+archidiocesis arquidiocesis
+diocesi diocesis obispado episcopado
+eparquia virreinato
+pais zona comarca dominio distrito territorio circunscripción
+afueras arrabal suburbio
+dominio territorio
+senorio sobirania
+morada dirección domicilio residencia alojamiento
+basural basurero tiradero vertedero wasteyard escombrera
+muladar muradal
+norte septentrion
+sudeste sureste
+noreste nordeste
+eden cielo nirvana paraiso
+borde canto margen orilla frontera
+fin final extremo termino acabamiento
+cabo final
+entorno ambiente inmediaciones
+medio entorno
+calle fairway canalizo
+cultivo plantio labranza sembrado plantación
+campo terreno labrantio sembradio
+vega henar prado dehesa pradera
+mediocampo centrocampo
+rastro mercado rastrillo mercadillo
+cabeza frente vanguardia
+front frente
+habitat habitación
+habitat habitaculo
+vivero criadero piscifactoria
+nucleo corazon
+guarida escondrijo madriguera
+huronera escondite escondrijo escondedero
+cima cumbre
+shire condado
+medio corazon
+irredenta irridenta
+isogram isopleta
+cubil encame manida guarida huronera querencia madriguera
+grama pasto prado cesped pradera
+borde extremo
+linea trazo
+latitud paralelo
+arenal litoral
+atalaya mirador
+magreb maghreb
+prado pradera herbazal
+minimo minimum
+patria terruno
+perfil contorno
+parque reserva
+comun parque
+parque parking parqueo aparcadero parqueadero aparcamiento estacionamiento
+lea ley pasto prado pastura pradera pastizal
+ruta camino recorrido itinerario
+cima pico cresta cumbre cuspide
+periastro periselene
+pampa llanura pradera
+lugar posición
+casbah kasbah
+rango dehesa
+parte region
+ancladero fondeadero
+amarre atraque amarradero
+rada fondeadero
+arsenal astillero atarazana
+lugar barrio cercania vecindad vecindario inmediaciones fraccionamiento
+cuadra manzana
+frente presencia
+retiro refugio
+pais campo
+sabana savana
+sombra oscuridad
+camposanto cementerio
+plaza asiento localidad
+area sector
+favela barriada
+vacio vacuidad
+pais provincia
+parada paradero detención
+sustrato substrato
+techo tejado
+cabeza cabecera principio
+lugar punto sitio paraje
+villa ciudad pueblo población
+ciudad pueblo municipio
+villa pueblo localidad población asentamiento
+aldea pueblo caserio aldehuela
+parcela terreno extensión
+semitropics subtropicos
+terreno territorio
+solar parcela
+atalaya mirador miradero
+sede lugar sitio escenario
+cima apice colmo apogeo cumbre cuspide vertice
+spa banos balneario abrevadero
+divisoria parteaguas
+curso rumbo camino dirección trayectoria
+curso trazado tendencia
+parador paradero
+yermo desierto naturaleza
+cenit zenit apogeo
+tauro taurus
+leo leon
+libra balanza
+capadocia cappadocia
+afganistan afghanistan
+durres durazzo
+algeria argelia
+alger argel
+burma myanmar birmania
+rangun yangon
+bujumbura buyumbura
+camboia camboya cambodia kampuchea
+sri ceilan ceylon
+chad tchad
+yamena ndjamena
+rpc catay china
+pekin peking pequin beijing
+chongqing chungking
+canton guangzhou kuangchou
+hebei hopeh hopei
+dairen dalian
+lushun lushunkou
+hangchou hangzhou
+nanjing nanking
+shangai shanghai
+mukden shenyang
+tianjin tientsin
+sian xian
+sinkiang xinjiang
+china taiwan formosa
+taipeh taipei
+macao macau
+kinshasa leopoldville
+abiyan abidjan
+belice belize
+mejico mexico
+habano havana
+guadalupe guadeloupe
+haiti hispaniola
+chequia republica
+checoslovaquia checoeslovaquia
+praga praha
+benin dahomei dahomey
+seeland zelanda selandia zelandia
+yibuti djibuti djibouti
+svalbard spitsberg spitzberg
+nidaros trondheim
+suecia sverige
+estocolmo stockholm
+goteborg gotemburgo gothenburg
+rfa germany alemania deutschland
+sachsen sajonia
+aachen aquisgran
+bavaria baviera
+koln colonia
+brunswich braunschweig
+francfort frankfurt
+munich munchen muenchen
+nurnberg nuremberg
+renania rheinland
+turingia thuringia
+asmara asmera
+etiopia abisinia
+fiji fiyi
+finland finlandia
+carelia karelia
+helsinki helsingfors
+lesbos mitilene mitilini
+cnossos knossos
+itaca ithaki
+salonica tesalonica thessaloniki
+jerusalem jerusalen
+golgota calvario
+hefa haifa
+yafo jaffa
+italy italia
+pompeii pompeya
+lucania basilicata
+napoli napoles
+ischia isquia
+bolona bologna bolonia
+lacio lazio
+tibur tivoli
+milan milano
+piamonte piemonte
+turin torino
+pulla apulia puglia
+cerdena sardegna
+acragas agrigento
+firenze florencia
+padua padova
+bucarest bucharest bucuresti
+ruanda rwanda
+serbia yugoslavia yugoeslavia
+josova kosovo
+slovenia eslovenia
+liubliana ljubljana
+ragusa dubrovnik
+dalmacia dalmatia
+gronland groenlandia
+terranova newfoundland
+camberra canberra
+sidney sydney
+adelaida adelaide
+tarawa bairiki
+polinesia polynesia
+borneo kalimantan
+viena vienna
+bahrain bahrein
+banglades bangladesh
+dacca dhaka
+belgica belgique
+bruselas bruxelles
+anvers amberes antwerp
+gand gent gante
+luik liege
+butan bhutan
+botsuana botswana
+recife pernambuco
+eire irlanda
+england inglaterra
+london londres
+cornwall cornualles
+canterbury cantorbery
+guernsey guernesey
+eire ireland irlanda
+escocia scotland
+edimburgo edinburgh
+hebridas hebrides
+cymru gales wales
+anglesea anglesey
+sultania sultanato
+egypt egipto exipto
+alejandria alexandria
+gizeh guiza
+menfis memphis
+sakkara saqqarah
+sikin sikkim
+panyab penjab
+calcuta kolkata
+bombai bombay mumbai
+madras chennai
+gujarat guyarat
+katmandu kathmandu
+tibet xizang
+sumatra sumatera
+celebes sulawesi
+jakarta yakarta djakarta
+bandong bandung bandoeng
+iran persia
+meshed mashhad
+esfahan isfahan
+syrah shiraz
+urmia orumiyeh
+qom qum
+irak iraq
+bagdad baghdad
+basia basra
+edirne adrianopolis
+babilonia babylonia
+sumer sumeria
+asiria assyria
+ninive nineveh
+japan japon nihon
+yedo tokio tokyo yeddo toquio
+kioto kyoto
+aman amman
+kenia kenya quenia
+koweit kuwait
+galia gallia
+france francia
+avinon avignon
+lyon lyons
+marsella marseille
+nice niza
+strasbourg estrasburgo
+tolosa toulouse
+alsace elsass alsacia
+aquitaine aquitania
+auvergne auvernia
+borgona burgundy bourgogne
+ardenas ardennes
+corse corcega corsega corsica
+gascuna gascogne
+lemosin limosin limousin
+lorena lorraine lothringen
+martinica martinique
+granada grenada
+paises holanda netherlands
+nimega nijmegen
+roterdam rotterdam
+frisia friesland
+hungary hungria
+iceland islandia
+reikiavik reykiavik reykjavik
+corea korea
+pionyang pyongyang pyeongyang
+seul seoul
+inchon incheon
+vientian vientiane
+tripoli tarabulus
+biblos byblos
+lesoto lesotho basutoland basutolandia
+libia libya
+bengasi bengazi benghazi
+luxembourg luxemburgo
+malaui malawi
+malasia malaisia malaysia
+timbuktu tombuctu tombouctou
+valetta valletta
+nuakchot nouakchott
+mauricio mauritius
+urga ulaanbaatar
+morocco marruecos
+fes fez
+marrakech marraquech
+tanger tangier
+abuja lagos
+mascat masqat muscat
+kashmir cashmere cachemira
+pakistan paquistan
+belau palau
+palau palaos
+filipinas philippines
+poland polonia
+warsaw varsovia warszawa
+krakow cracovia
+breslau wroclaw breslavia
+katar qatar
+catar katar qatar
+riad riyadh
+meca makkah
+yida jedda yidda jeddah jiddah
+najd nejd
+hejaz hijaz hedjaz
+mogadishu mogadiscio
+sudafrica surafrica
+urss rusia
+moscu moscow
+astracan astrakhan
+chechnya chechenia
+grozni grozny
+rusia russia
+leningrad petrogrado
+perm molotov
+tsaritsyn volgograd stalingrado
+cheliabinsk chelyabinsk
+belarus bielorrusia
+gomel homel
+tallin tallinn
+latvia letonia
+lituania lithuania
+vilna vilnius
+kovno kaunas
+moldova moldavia
+chisinau kishinev
+ucrania ukraine
+colchis colquida colquide
+donetz donetsk
+jarkov kharkiv kharkov
+odesa odessa
+sebastopol sevastopol
+armenia hayastan
+erevan ierevan yerevan
+azerbaijan azerbaiyan azerbaidzhan
+georgia sakartvelo
+tiflis tbilisi
+abjasia abkhazia
+adjaria adzaria
+kazajstan kazakstan kazajistan kazakhstan
+akmola astana
+kirgistan kirguisia kirguistan kyrgyzstan kirguizistan
+biskek bishkek
+tajikistan tayikistan tadzhikistan
+dusambe dushambe dushanbe stalinabad
+turkmenia turkmenistan
+asjabad ashjabad ashkhabad
+uzbekistan uzbequistan
+taskent tashkent
+samarkand samarcanda
+latinoamerica hispanoamerica
+espana espanya espainia
+cataluna catalonia catalunya
+galiza galicia
+calpe penon gibraltar
+jartum jartun khartoum
+swaziland socilandia suazilandia
+suiza schweiz svizzera switzerland
+basel basilea
+genf geneve ginebra
+lausana lausanne
+alepo halab aleppo
+siam thailand tailandia thailandia
+tunez tunicia tunisia
+sfax safaqis
+curdistan kurdistan
+turkey turquia
+angora ankara
+antakya antioquia
+dardanelos helesponto
+estambul istambul istanbul constantinopla
+brusa bursa
+izmir esmirna
+dubai dubayy
+eeuu america
+ak alaska
+fenix phoenix
+conneticut connecticut
+hawai hawaii
+luisiana louisiana
+md maryland estadolibre
+misisipi mississippi
+misuri missouri
+nj jersey
+bayona bayonne
+albuquerque alburqueque
+bufalo buffalo
+carlota charlotte
+pa pensilvania pennsylvania
+filadelfia philadelphia
+tejas texas
+annam vietnam
+sana sanaa
+rhodesia zimbabue zimbabwe
+harare salisbury
+negev neguev
+lascar illascar
+causa razon
+causa razon motivo ocasión
+estimulo aliciente incentivo
+energia impulso dinamica
+freno desestimulo desincentivo
+pronto impulso instinto
+potomania dipsomania alcoholismo
+necrofilia necromania
+tricotilomania trichotillomania
+obsesión compulsión
+etica moral
+conciencia consciencia
+incitación provocación
+sima abismo
+acheron aqueron aqueronte
+adige adigio
+altocumulo altocumulus
+altostrato altoestrato altostratus
+amonita ammonoidea
+apertura orificio
+aguila aquila
+arturo arcturus
+arroyo riachuelo
+cuesta subida ascenso
+asteroide planetoide
+bajio banco
+vera margen orilla ribera
+bajo bajio banco barra
+costa playa
+fondo lecho
+lecho yacimiento
+copo atomo jiron miaja parte pizca triza brizna migaja pedazo retazo trocito fragmento
+marjal pantano tremedal
+bootes boyero pastor
+pena bloque penasco pedrejon
+cuesta ladera pendiente
+brecha bateria boquete
+arroyo caleta riachuelo
+pompa burbuja campanilla
+conejera ratonera madriguera
+piedra calculo concreción
+canal arteria
+canon barranca congosto desfiladero
+capricornio capricornus
+caribe caribeno
+casiopea cassiopea cassiopeia
+cueva gruta caverna
+gruta caverna
+centauro centaurus
+cefeus cepheus
+camaleon chamaeleon
+canal estrecho
+fosa sima canon abismo fisura garganta precipicio
+ceniza pavesa carbonilla
+cwm circo corrie
+cirrocumulo cirrocumulus
+risco cantil penasco acantilado precipicio despenadero
+congo zaire
+cala ensenada
+cubierta envoltura protección
+raja fisura grieta rendija quebraja hendidura quebradura resquebradura
+pena penon penasco
+costra incrustación
+cumulo cumulus
+cuquenan kukenaam kukeenaam
+manto cortina
+cisne cygnus
+danau danubio
+fosa abismo
+paso colada congosto estrecho garganta angostura cortadura desfiladero
+caida bajada declive descenso pendiente declinación inclinación
+necesidad desiderata desideratum
+draco dragon
+poso concho zurrapa
+duna medano algaida
+globo mundo tierra
+ebre ebro
+elba elbe
+electron negatron
+supresor surpresor
+ascua brasa tizon carbon rescoldo
+capa membrana cobertura envoltura
+escarpa escarpadura
+ria estuario
+expansión extensión
+barbecho barbechera
+falla fisura fractura
+afluente tributaria
+fondo suelo
+selva bosque boscaje foresta arbolado arboleda floresta timberland
+bilestone colelitiasis
+geiser geyser
+helero glaciar glaciares
+canada barranca
+gorja colada congosto garganta cortadura desfiladero
+gosainthan shishapangma
+poso zurrapa
+sima golfo abismo
+surco arroyada barranca torrentera
+loma cerro monte otero colina collado montana
+hoyo hueco agujero cavidad orificio
+hoya hueco socavon
+termas hervidero
+hidrus hydrus
+iceberg tempano banquisa
+iguazu iguassu
+abra cala rada seno bahia ensenada
+isla islas
+isla isleta islote
+jordan jordania
+kanchajanga kinchijunga
+loma mota colina cerrito collado monticulo montecillo
+estero laguna albufera
+lago estanque
+suelo tierra terreno
+suelo tierra
+aterrada recalada
+escape gotera agujero perdida
+cantil saledizo saliente
+hez lias heces posos solera
+leteo lethe
+geosfera litosfera
+llano llanura
+lira lyra
+continente continental
+paul tolla marjal cenagal cienaga fenland marisma pantano
+denali mckinley
+meson mesotron
+meteoro meteoroide
+mosa mosel
+micrometeor micrometeorito micrometeoroide
+moca tolla fangal cenagal cienaga lodazal pantano barrizal lodacero tremedal
+luna satelite
+erial yermo paramo turbera
+morena morrena
+monte montana
+menester necesidad requisito requerimiento
+nido madriguera
+america norteamerica
+ob obi
+mar oceano
+claro abertura apertura
+ofiuco ophiuchus
+creston farallon afloramiento
+pangea pangaea
+parte trozo pedazo porción
+paso puerto
+curso camino dirección trayectoria
+china guijarro
+pegaso pegasus
+pergelisol permafrost pergelisuelo
+perseo perseus
+pinar pineda
+fosa hoyo pozo brecha cavidad
+costa playa litoral
+campo llano plana campana llanura planicie
+polinia polynia
+poza charca aguazal pozanco rebalsa lagunajo encharcada
+positron antielectron
+bache baden
+barranco derrumbe precipicio derrocadero despenadero derrumbadero
+farallon promontorio
+pyxis brujula
+cuark quark
+cuasar quasar
+conejera gazapera madriguera
+sierra cordillera
+canada barranco quebrada torrente
+cabezo escollo arrecife rompiente
+regulo regulus
+resto sobras
+rin rhin
+tema tira
+cresta ridgeline
+rasgon desgarron rasgadura
+rio rios
+alveo cauce lecho
+arroyuelo riachuelo
+roca piedra
+sagitario sagittarius
+salina saladar
+seca banco sirte medano placer secano barbada
+satisfaciente satisfactorio
+scorpio escorpio escorpion
+escultor sculptor
+costa playa costera litoral
+costa litoral
+parte muestra sección
+deposito sedimento
+gajo segmento
+bajo bajio
+costa orilla ribera
+costa orilla
+cenote dolina
+sirio sotis sirius canicula
+eter cielo firmamento
+corte hendedura hendidura
+falda cuesta subida pendiente inclinación
+barrial cienaga lodazal pantano
+balago espuma jabonadura
+sudamerica suramerica
+spall spawl
+spica espiga
+astilla esquirla
+fuente surtidor brollador emanación manantial
+astro estrella
+paso seno estrecho
+estrato stratus
+arroyo corriente
+vaguada arroyada
+cienaga humedal marisma pantano embalsadero
+cinturon ringlera
+oleada crecida
+mesa meseta ajarafe aljarafe altiplano altiplanicie
+tajo tagus
+enredo marana laberinto
+tarn laguna
+sarro tartaro
+banco bancal terraza
+tiber tevere
+tor risco
+zanja profundidad
+tepe cesped champa terron
+mundo cosmos creación universo macrocosmo naturaleza
+val valle dolina
+crater volcan
+uadi wadi
+muro pared
+cascada catarata
+azul yangzi yangtse yangtze
+yenisei yenisey
+zambeze zambezi
+alienigena extraterrestre
+bigfoot sasquatch
+sosias tocayo
+coco cuco bogeyman
+parca segador
+ogra orca
+regulo cocatriz
+aglaia aglaya
+grifo grifon
+arpia harpia
+hipnos hypnos
+casiopea cassiopeia
+mantiger manticora mantichora
+piton python
+trol troll
+lobison licantropo
+wivern wyvern guiverno
+oculto sobrenatural
+hado sino destino
+dios deidad inmortal divinidad
+arianrod arianrhod
+amen amon ammon
+anpu anubis
+aten aton
+nut nuit
+tot toth thoth
+ashtart astarte
+damkina damgalnunna
+lilit lilith
+zarpanitu zarpanitum
+tashmit tashmitum
+utu utug
+ganesa ganesh ganapati
+sri lakshmi
+parvati anapurna annapurna
+sakti shakti
+siva shiva
+avatar encarnación
+jagannath juggernaut
+buda gautama siddharta
+bodhisatva bodhisatwa boddhisatva bodhisattva
+dios deidad divinidad
+yave yhvh yahve jehova yahveh yahweh jehovah
+ala allah
+maicol miguel michael
+fay hada duende
+elfo gnomo silfo duende gremlin geniecillo
+enano gnomo
+coco trasgo fantasma
+genio daimon diablo demonio mandinga
+demonio cacodemon diablillo cacodaemon
+sucubo succubus
+dibbuk dybbuk
+satan diablo luzbel belcebu demonio lucifer satanas beelzebub
+gol gul
+duende trasgo hobgoblin
+kelpy kelpie
+lamia vampiro vampiresa
+alma espiritu
+alma sombra espectro fantasma
+espectro fantasma aparición
+hesperidas hesperides
+nayade sirena
+tetis thetis
+driada driade
+hamadriada hamadriade
+apolo phoebus
+venus urania
+tanatos thanatos
+nix nyx nicte
+romulo romulus
+cintia artemis
+demeter demetra
+asclepio esculapio
+nox noche
+gea gaea
+efeso hefesto
+jano janus
+momo momus
+nice nike
+urano ouranos
+kore persefone
+aides hades pluton
+pitia pitonisa
+tique tyche
+mnemosina mnemosyne
+tetis tethys
+psique psyche
+leto latona
+heracles hercules
+freia freya freyja vanadis
+frigg friia fricca
+hodr hoder hodur
+idun ithunn
+volund wayland
+urd norna
+adam adan
+ajax ayax
+odiseo ulises odysseus
+eneas aeneas
+agamenon agamemnon
+ifigenia iphigenia
+elena helena
+mefistofeles mephistopheles
+mayor adulta
+raro extrano
+aspirante candidato solicitante
+cita nombramiento
+pregonero subastador
+conductista behaviorista
+ayudador benefactor bienhechor
+benefactora bienhechora
+adversario concursante contendiente participante
+codeudor cofirmante cosignatario
+tutor guardia valedor defensor apoderado protector
+parti panelista interlocutor conferencista conferenciante
+polemista disputador
+ingeniera ingeniero tecnologa
+enologo fermentologist
+artista animador humorista
+elogiador encomiasta panegirista
+perito experto
+vecina morador habitante residente
+nativa aborigen indigena
+nativo natural autoctono
+ingenuo inocente inexperto
+menor juvenil
+amante enamorada
+lider autoridad dirigente
+macho varon hombre masculino
+mediador intercesor intermediario
+par igual
+espectador observador
+ganador titular receptor beneficiario destinatario
+turista viajera viajante
+desdichado desgraciado desventurado
+antipatico desagradable
+infractor malhechor delincuente
+darky darkey darkie
+mono negro nigra mayate negraso negrito negrote negrillo
+abjaso abjasio
+honky honkie blanquito
+nahoa nahua nahuatl naguatle
+arapaho arapahoe
+calapuya kalapuya calapooya kalapooia
+mohave mojave
+cresta mohawk mohicano
+patwin patween
+shoshon shoshoni
+siux sioux
+teton lakota lakhota
+anabaptista anabautista
+menonita mennonita
+goy gentil pagano
+gentil pagano
+quaker cuaquero
+judia hebrea
+yid hymie judio
+moro muslim islamico musulman mahometano
+chii chiita
+sunita sunnita
+hindu hinduista
+rasta rastafari
+pathan pashtun pushtun
+argelina algeriano
+bangladesi bangladeshi
+brasilena brasilero
+bulgara bulgaro
+camerunes camerunesa
+congoles congolena congolesa
+costarricense costarriqueno
+egipcio egipciaco egipciano
+lombardo longobardo
+fula fulbe fulani
+finlandes finlandesa
+frances francesa
+parisien parisino parisiense
+griega heleno
+arcadio arcadiano
+guyanes guyanesa
+holandes neerlandes neerlandesa
+miao hmong
+magiar hungara hungaro
+dublines dublinense
+wop dago ginzo
+veneto veneciana
+nipon japones japonesa
+sudcoreano surcoreana
+sami lapon
+latino sudaca latinoamericana
+luxemburgues luxemburguesa
+mauritano mauriciana
+charro mejicana mexicana
+marroqui marroquin
+mozambicano mozambiquena
+gorkha gurkha
+kiwi neocelandes neozelandes
+omani omanes omanesa omanita
+portugues portuguesa
+nordigo norteno escandinavo
+vikingo viquingo
+escoces escocesa
+frances franceses
+taiwanes taiwanesa
+togoles togolesa
+tuneci tunecina
+ugandes ugandesa
+nago yoruba
+neoyorkino neoyorquino
+tarheel norcarolino
+boricua portorriqueno puertorriquena
+gales galesas
+berlines berlinesa
+priora abadesa superiora
+abad archimandita archimandrita
+abominador aborrecedor
+abridger abreviador compendiador
+complice promotor incitador instigador
+emancipador abolicionista
+nativo autoctono
+abuson abusador violador maltratador
+lector docente profesor academica
+tomador aceptador
+acompanante accompanyist
+contable contador economista controlador
+acusada defendido demandado procesado querellado
+acusador demandante acriminador denunciador
+as wiz crack ducho genio hacha maven mavin diestro experto estrella virtuoso asistente superestrella
+exito ganador
+acolito misario
+amiga amistad conocido
+actor actriz artista histrion actuación comediante interprete
+actor factor hacedor
+destinatario consignatario
+juez adjudicador
+edecan ayudante
+ejecutivo administrador
+adorador admirador
+chica muchacho adolescente quinceanero
+adultero follador fornicador
+puta golfa fresca fulana pendon ramera pendejo adultera fornicadora
+enemigo oponente opositor contraria adversaria antagonista contendedor
+asesor consejera consultor orientador especialista
+vocero defensor portavoz partidaria proponente representante
+abogado consejero
+aerofilo aerophile
+agente broker factor corredor intermediario
+agitador instigador provocador
+agricola agronomo labrador cosechero agricultor cultivador
+auxiliar ayudante
+alarmista catastrofista
+zaque privota borracho catavinos dipsomano alcoholico dipsomaniaco
+edil concejal
+alergista alergologo
+aliada coligado companero confederado
+monacillo monaguillo
+alumna graduado titulado diplomado
+amateur aficionada
+virago amazona
+amnesico desmemoriado
+amora amoraim
+enamorado romantico
+analista sicoanalista psicoanalista
+anarco nihilista anarquista sindicalista
+ancestra antecesor antepasada ascendente progenitor ascendiente
+narrador anecdotista
+anestesista anestesiador anestesiologo
+sponsor avelista promotor patrocinador
+anglofilo probritanico
+analista cronista
+locutor anunciador presentador
+vocero anunciante
+jubilado rentista pensionista
+antediluviano antidiluviano
+gorila orangutan
+antinomico antinomiano
+arcaista anticuaria
+apostol discipulo
+apelante demandante recurrente
+fawner groveler zalamera lameculos
+aspirante candidato solicitante pretendiente
+aprendiz meritorio
+tasador valuador apreciador
+juez referi arbitra mediador intercesor intermediario
+arb arbitrajista
+arcediano archidiacono
+arquera flechero
+disenador arquitecta
+archivero archivadora
+jerarca mitrado prelado primado cardenal prelatura arcipreste
+arriana arianist
+patricio aristocrata
+armero artificiero
+piromano quemador incendiaria
+canonero servidor artillero ametrallador
+bravo asesina sicario assassinator
+cerdo cabron huevon capullo pendejo bastardo hideputa hijoputa hijueputa gilipollas
+apoderada asignatario beneficiario
+auxiliar ayudante asistente
+socio asociado
+astronauta cosmonauta
+astronomo uranologist
+atea ateista
+atleta deportista
+agresor atacante asaltador
+ajudant ayudante camarero asistente encargado sirviente
+oyente auditor
+augur auspex
+tia tita tiita
+autora escritora
+tirano despota dictador autoritario
+maestro autoridad entendido
+zombi automata
+vengador justiciero vindicador
+piloto aviador aeronauta
+airwoman aviadora aviatress
+ayo ayah
+ayatola ayatollah
+nena nina
+menor pequena benjamin
+bebe nene nina rorro guagua infante neonato criatura lactante
+ninera canguro
+menade bacante
+menade bacanal bacante
+soltero bachiller
+miron entrometido
+loro cacatua petardo
+perdida perdularia
+esbirro alguacil
+balker baulker
+bailarina ballerina
+aeronauta aerostata ascensionista
+torera diestro maestro matador lidiador
+bandido forajido atracador bandolera pistolero
+concursado insolvente
+baptista bautista
+barbero peluquero
+vate bardo poeta trovador
+barmaid barwoman camarera bartender tabernera
+mogol magnate potentado archipampano
+bart baronet
+barrater estafador
+abogado barrister legalista
+barman camarera cantinero mixologist
+cambista baratador
+basileos basileus
+cager baloncestista
+cestero basketweaver
+bajon fagot
+espurio bastardo exposito adulterino
+rotador bastonero batonista
+batedor bateador
+arpia bruja
+bavaro bavariano
+raquero vagabundo
+beadsman bedesman
+jotera pantalla
+bruto fiera animal bestia barbaro salvaje
+esteticien cosmetologo esteticista
+abejera apicultor colmenero
+mendigo mendicante
+abuela anciana
+adorador creyente
+devoto creyente partidario
+mozo fajin botones
+bella beldad belleza hermosura
+sol amor amado cielo carino corazon querida
+asediador pedigueno
+jugador apostador
+apuesta interesado
+beg bey
+postor licitador
+fanatica intolerante
+bimbo mantenida protegida
+picante mordedor
+desollador chantajista concusionario extorsionador
+herrera herrador
+pegador barrenero
+blogger bloguera
+marino marinero navegante
+sabia sabihonda
+farolero fanfarron
+balsero barquero
+culturista fisicoculturista
+escolta guardaespaldas
+valet criado sirviente
+boffin cientifico
+rojo marxista comunista bolchevique
+sierva esclava
+aval fiador
+ladron mechero
+limpia betunero limpiabotas
+pelma pesado pelmazo
+jefa patron
+botanica phytologist
+carronero oportunista aprovechador
+gorila bouncer portero
+pugil boxeador
+hijo nino chico gardi zagal chaval hijito muchacho
+novio pareja pololo companero enamorado prometido
+bocon jaque rajon echador vaunter baladron bravucon facistol fantasma fantoche farolero jaqueton valenton fanfarria fanfarron matamoros matasiete palangana plantista presumido jactancioso
+peleador camorrero alborotador pendenciero
+alarife albanil
+tia gachi
+camarada companero
+brunet morena morocha
+pal amigo cuate socia colega edecan amigota hermana amigueta camarada companera compinche acompanante
+gris poli tira bofia guili pasma tombo guripa madero marron pitufo romano policia guindilla polizonte
+maton gorila hampon rufian gallito vandala gamberra hooligan matachin patotero matasiete camorrista bullanguero pendenciero perdonavidas
+topo torpe inepto negado patoso fumbler incapaz manazas chapuzas chapucero desatinado frangollon tropezador tapagujeros incompetente
+conejo conejita
+ganzua ladron topero topista ventoso escalador palanquista
+alcalde burgomaestre
+bosquiman bosquimano
+empresario negociante
+empresaria negocianta
+burgues empresario negociante comerciante distribuidor
+huron fisgon curioso bullebulle chisgarabis entrometido metomentodo
+jifero matarife carnicero
+mayordomo despensero maestresala
+risa pelele hazmerreir
+cliente comprador consumidor adquiriente
+miron espectador transeunte circunstante
+paje galopin grumete
+pillo truhan canalla granuja sinverguenza
+plebe cadete
+figurer tasadora estimador calculista computador
+calif kalif kaliph
+abonado cliente comprador solicitante
+escort escolta
+caligrafa pendolista
+genoves calvinista
+camara operador cameraman fotografo camarografa cinematografo
+nominada candidata
+campista explorador excursionista
+aspirante candidata
+remero canoero palista canoista piraguista
+tahur fullero
+trepa arribista
+velador conserje vigilante
+ebanista madedero carpintero
+toter portador recadero mensajero porteador repartidor distribuidor transportista
+carrero carretero furgonero trajinante
+casanova seductor
+herido victima accidentado
+sofista casuista
+neofito catecumena
+vaquero ganadero
+cavalier monarquico
+galan caballero
+troglodita cavernicola
+oficiante celebrante
+famoso celebridad
+chelista violoncelista violonchelista
+censor censurador prohibidor
+centro central centrocampista
+moderado centrista
+heroe paladin luchador
+rector canciller
+premier canciller
+tio nino tipo bloke chico muchacho
+duena carabina chaperon escopeta acompananta
+parroco capellan
+chofer conductor
+tipo elemento excentrico
+auriga cochero
+adulador zalamero encantador
+cotorra chismoso hablador charlador charlatan parlanchin parloteador
+patriotero chauvinista
+sexista machista falocrata
+misero mezquino
+revisor inspector verificador
+revisora inspectora
+aclamador alentador ovacionador
+animador porrista cheerleader
+adepto defensor admirador simpatizante
+khufu cheops
+cria nene nino tike chico joven menor alevin chango chaval chiquelo criatura chiquillo mozalbete pececillo jovenzuelo muchachuelo
+hija nina ninzzo
+deshollinador limpiachimeneas
+callista pedicuro podiatra podologo
+cantor chantre
+corista suripanta vicetiple
+bobo primo tonto cipote idiota panoli gaviota imbecil berzotas estupido mameluco
+feligres feligresa
+nadie ningun quidam pelanas tirillas currinche pelagatos cualquiera
+civil paisano
+actor demandante
+lavandero tintorero tintoreria
+pastor clerigo reverendo sacerdote eclesiastico
+clerigo eclesiastico
+oficinista secretario escribiente administrativo
+trepador escalador
+peletero cloakmaker
+panero ropero sedero mercero camisero
+bufon clown payasa
+bufon payaso zoquete
+tutor preceptor instructor
+mister gerente tecnico director entrenador instructor adiestrador seleccionador
+cochero mayoral
+minera carbonero
+socio companero
+traidor colaborador colaboracionista
+colega companera
+colono colonial
+titan coloso figura monstruo
+columnista articulista editorialista
+guerrero luchador batallador beligerante combatiente
+comic humorista comediante
+comando montaraz
+portero conserje
+vocal comisionado
+edil regidor concejal conciliar
+rojo comunista
+amigo camarada companera acompanante
+cajista tipografo compositor linotipista
+negociador conciliador pacificador
+coima daifa amante manceba querida favorita odalisca barragana concubina cortesana
+director conductor
+cobrador conductor
+dulcero confitero pastelero repostero
+secuaz esbirro complice colaborador
+confesor confesante penitenciario
+intimo confidente
+timador estafador embaucador enganabobos
+timador trapala tramposo estafador trapacero trapacista sacacuartos sacadineros
+enlace contacto
+enchufe contacto padrinos
+perito conocedor entendida cognoscente connaisseur
+debelador conquistador
+conservador conservativist
+conformista contemporizador
+conjurado maquinador conspirador confabulador
+enlace contacto intermediario
+portador transportador
+preso recluso convicta condenada presidario prisionero presidiaria
+convicto condenado
+chef cocinero
+cubero tonelero barrilero carralero candiotero
+socio asociado consocio coparticipe
+cobrero calderera
+aper copion copycat copiador emulador imitador plagiador imitamonas
+copista escriba copiador copiante plumista amanuense escribano escribiente
+redactor copywriter
+vamper coqueta seductora vampiresa
+cabo caporal corporal
+newswriter periodista corresponsal newspaperwoman
+pirata bucanero corsario filibustero
+coestrella coprotagonista
+asesor consejero
+vendedor dependienta
+topo counterspy informante contraespia
+paisano compatriota
+aulico cortesano palaciego
+modisto disenador
+vaca bruja
+huaso cowboy gaucho llanero vaquero
+cowboy vaquero
+loco locato pirado chalado chalupa locatis locuelo chiflado colifato piantado tarambana excentrico tabardillo estrafalario
+oficial artesana artifice
+ido majara pirado chalado chiflado majareta
+persona creatura criatura
+rarito espectro estrafalario
+criminal forajido malhechor trasgresor delincuente transgresor
+coja tunco baldado lisiado tullido impedido mutilado disminuido
+critico criticon
+crupie croupier tallador
+novato rookie novicio pipiolo aprendiz
+cabron cornudo novillo cuclillo cornupeta
+puta arpia perra zorra ramera
+copero escanciano escanciador
+cura pastor rector parroco vicario ministro
+curador conservador
+cicatero testarudo cascarrabias
+tutor guarda custodio
+tallador trinchador
+ciberpunk cyberpunk
+ciborg cyborg
+cimbalero cimbalista
+cinico criticon sacafaltas
+zarina czaritza tsaritsa
+dacoit dakoit
+pa pop papa papi papito papaito
+lechera quesera ordenadora
+lechero tambero
+dallier remolon roncero
+tia moza nena bomba chica gachi polla muneca muchacha
+damisela doncella senorita damoiselle
+dama senora
+bailaor bailador bailarin danzante danzarin terpsicore terpsichorean
+dandi dandy galan guapo lindo gomoso figurin narciso currutaco petimetre pinturero pisaverde boquirrubio
+danseur bailarin
+alocado tronera botarate calavera tarambana temerario arriesgado calvatrueno
+amado querido favorito preferido predilecto
+darwiniano darwinista
+vil cagon
+cita escolta acompanante
+hija nina
+dayboy externo
+colgado automarginado
+dean decano
+polemista tertuliano
+deudor debitor
+deb debutante
+tramposo estafador
+decorador ornamentador ornamentalista
+acuanauta escafandrista
+libeler maligner traducer vilifier difamador infamador calumniador maldiciente
+deista libertino librepensador
+recadero repartidor
+agitador demagoga
+demandante solicitante
+semidios ubermensch superhombre
+cortesana demimondaine
+democrata populista
+demografo demographist
+poseso poseido demoniaco
+demostrador representante
+denturist protesico denturista
+dentista odontologo estomatologo
+goer departer
+depositador cuentacorrentista
+desertor trasfuga transfuga
+apostata desertor renegado transfuga
+bandido forajido
+ruiner destructor destruidor
+preso detenida
+tec detective investigador
+detractor depreciador desacreditador menospreciador
+promotor desarrollador
+diarista periodista
+lider tirana despota dictador autocrata potentado
+dietista nutricionista
+diemaker fresador diesinker
+atun bobo lila memo zote ganso vaina cateto simple tarado bobales bodoque borrico ceporro imbecil lechuzo percebe zopenco majadero tontaina bobalicon cebollino cernicalo gaznapiro mentecato tontorron alcornoque
+gestor gerente manager director administrador
+director directivo
+infiel agnostica descreido incredulo
+adepta seguidor adherente discipulo partidario
+dj pincha discjockey pinchadiscos
+apatrida exiliado desplazado
+objetor disidente objetante manifestante contestatario
+licorista destilador
+bus buzo saltador
+buzo saltadora submarinista escafandrista
+adivina clarividente
+ex exesposa
+dm doc doctor medica facultativo
+gato zorro astuta pajara pajaro picara picaro pajarraca
+fosil carroza carcamal vejestorio
+dogmatico doctrinario
+criado asistente domestico
+domine dominus
+don senor
+donjuan tenorio
+dador donador donante
+portero conserje ostiario guardabarrera
+ostiario ostiarius
+doble imagen
+quinto colimba recluta miliciano conscripto
+dramatico dramaturgo comediografo
+panero sedero lencero
+girado librado
+gancho atracción
+sastra modista costurera
+chofer conductor motorista
+cochero conductor
+peon bracero galeote
+junky yonqui narcomano drogadicto toxicomano drogodependiente
+bastonera batonista majorette
+majorette guaripolera
+tambor bateria baterista tamborilero
+ebrio tomador borracho borrachin alcoholico
+duce lider cabeza caudillo
+bobo memo tonto tarugo palurdo zoquete bobalicon
+bobo burro melon rocin tonto animal cipote idiota tarugo ceporro imbecil zoquete mendrugo cernicalo alcornoque
+rayo abeja torbellino
+espia fisgon escuchon husmeador
+geek excentrico estrafalario
+ahorrador economizador
+editor redactora
+educador pedagoga educacionista
+igualitario igualitarista
+egoista egotista swellhead
+mayor senor
+chispa electricista
+defalcator desfalcador malversador
+emerito emeritus
+outgoer emigrado
+amir emir
+enviado emisaria
+emperador emperatriz
+empleada trabajador
+patron empleador empresaria
+hechicera encantador
+bruja hechicera encantadora
+tigresa seductora tentadora vampiresa provocadora
+foeman enemiga
+ingeniero maquinista
+otologo otorrino otorrinolaringologo
+bugologist entomologa
+empresario comerciante emprendedor
+ecologista ambientalista conservacionista medioambientalista
+goloso gurmet gourmet epicureo sibarita gastronomo
+fugado escapista
+inuit esquimal
+escritor literato ensayista
+esteticista estheticienne
+etiologo etiologist aetiologist
+eunico eunuco castrado
+misionero evangelista evangelizador
+inspector examinador
+cambista intercambiador
+sayon verdugo
+albacea ejecutor testamentario
+albacea testamentaria
+exhibidor expositor
+chulo fardon chulapo chuleta figuron papelon vacilon chulapon compadre fachenda farolero pinturero principote fafarechero exhibicionista
+exiliado expatriado
+terminador exterminador
+radical extremista
+bombon maciza belleza preciosidad
+especial maniatico caprichoso
+loca mona puto pluma queer marica sarasa bujarra maricon bujarron mariposa mariposon
+fakir faqir faquir
+cetrero halconera
+amiga amante devota fanatica aficionada apasionada entusiasta
+exaltado fanatico
+aficionado entusiasta
+fantast futurista futurologo
+granjera labrador ranchero campesina sodbuster agricultor
+granjero labriego agricultor
+fatalista determinista
+papa papi padre
+gordo botija guaton talego gordito barrilete cuartazos mostrenco regordete repolludo gordinflon
+privado favorito
+mae tio bato tipo
+lola moza nena nina chica joven rapaza zagala chavala pequena muchacha jovencita chiquitina
+feminista liberacionista
+esgrimista espadachin
+novio prometido
+apoderado fiduciaria mandatario
+saboteador quintacolumnista
+archivero archivador
+cienasta cineasta productor
+moneyman financiero
+malsin soplon canario delator infiltrado informante
+guardabosque guardaparque
+adulador zalamero lisonjeador
+tontorrona flibbertigibbet
+inutil desastre
+pelota cobista pelotillero
+flauta flautista
+enemigo oponente opositor contraria
+juglar trobador trovador
+secuaz seguidor partidaria
+bobo corto necio tonto imbecil
+adivino vidente vaticinador pronosticador
+padre antepasado
+foraneo forastero outlander extranjera
+extrano intruso marginado
+jefa gaffer patron caporal capitoste
+silvicultor arboricultor
+jefa patrona
+falseador falsificador
+forjador falsificador
+vate adivina vidente
+padre fundador
+cunero exposito inclusero
+francofila afrancesado
+aborto engendro monstruo
+buitre gorron mangante aprovechon aprovechador
+mason francmason
+nuevo mechon novato
+fraile mendicante
+monje monacato
+amiga camarada
+tapadera encubridor testaferro
+frutero verdulera
+adefesio espantajo
+lata palo
+desertor fugitivo transfugo
+batanero abatanador
+integrista fundamentalismo
+pingo pindonga callejero corretero azotacalles
+tahur jugador
+montaraz alimanero guardabosque
+ganster mafioso gangster pistolero pandillero
+loro cotorra bachiller charlatan palabrero
+gasista fontanero
+colado paracaidista
+autor artifice
+genetico geneticista
+ancestro antepasado progenitor
+crack genia cerebro einstein
+senor caballero gentilhombre
+geologo geofisico
+geriatra gerontologo
+titan coloso gigante
+gigolo seductor mantenido conquistador
+nina chica fille joven muchacha senorita jovencita mujercita
+chica mujer
+chica novia pareja companera prometida
+amiga novia
+bestiario gladiador
+glazer vidriero cristalero
+vidriero cristalero
+gloton goloso tragon comilon hambron tragaldaba gourmandizer
+ganef ganof gonif goniff
+golero arquero portero guardameta guardavalla
+cabrero cabrerizo guardacabras
+madrina padrino
+ambicioso arribista emprendedor
+follon inutil trasto calamidad cantonero mequetrefe pelafustan ablandabrevas
+gondolero gondoliere
+gazmono meapilas santurron
+cotilla chismosa arguendero copuchento
+aya norsa nurse gobernanta institutor institutriz
+grabber arrebatador
+examinador motoniveladora
+posgrado postgraduado
+yayo abuelo gramps abuelito
+nan abue gran tata yaya abuela abuelita
+abuelita matriarca
+ex separado divorciado
+enterrador panteonero sepulturero
+frutero verdulero
+abacero tendero lonjista verdulero
+grunon quejica polvorilla cascarrabias
+fan groupie
+grunon proteston refunfunon
+aval fiador garante garantizador
+tornillo carcelero
+guarda guardia
+base escolta
+guerrilla guerrillero
+huesped invitado convidado
+huesped pasajero
+guitarra guitarrero
+sicario pistolero
+armero escopetero
+tio tipo hombre
+cale roma gitana romani cingaro
+arpia bruja vieja harpia viejuja
+hagiografo hagiologist hagiographist
+estilista peluquero
+haji hadji hajji
+burro necio idiota imbecil zoquete estupido
+cam ham cham
+impedido invalido disminuido minusvalido discapacitado
+criada azafata
+manitas handyman
+verdugo ahorcado
+acosador aguilucho
+harper arpista
+clavicordio clavecinista
+segador cosechero cosechador agavillador
+reliquia antigualla
+modista sombrerera
+jefe lider cabeza responsable
+cazacerebros cazatalentos cazaejecutivos
+jefa cacique
+infiel pagano
+embrollon embrollador
+evasor equivocator equivoquista tergiversador tergiversator
+pagano sibarita hedonista
+hemophile haemophile hemofilico
+pastor arriero
+androgino hermafrodita
+eremita recluso ermitana hermitano solitario troglodita solitudinarian
+hetero heterosexual
+bandido bandolero
+caminante excursionista
+cateto paleto palurdo hillbilly
+hippie hipster
+bracero jornalero
+mercenario alquiladizo
+historiador historiografo
+autostopista autoestopista
+alzador elevador
+titular poseedor
+gay homosexual
+agasajado distinguido galardonado homenajeado
+maton bandido
+jinete ecuestre caballero cabalgador caballista
+jinete amazona
+ventero fondista mesonero posadero anfitrion hospedero hostelero
+mesonera hostalera
+anfitrion hospedador
+hotelero hotelman hostelero
+huesped invitado
+casera gobernanta
+buhonero revendedor mercachifle
+humanista humanitario
+curco giboso cheposo jorobado maletudo corcovado contrahecho
+esposo hombre marido
+ex exmarido
+falso fariseo tartufo farsante impostor embustero hipocrita mentiroso santurron comediante camandulero
+hielero heladero
+bobo memo corto necio tonto idiota cretino imbecil estupido retardado retrasado
+vago gandul ocioso haragan holgazan
+bolonio inculto pollino ignorante
+imam iman
+inmigrado expatriado
+bicho pillo mocoso picaro diablillo
+imitador impostor suplantador
+procer primate gerifalte personaje
+farsante impostor embustero simulador embaucador
+titular encargado funcionario
+peon infante
+intruso infiltrado
+fuente informador
+delator confidente informador
+ingenua inocente
+ingrato descastado desagradecido
+sabio pandit erudito
+erudito polimata
+asker querier interrogador
+inquisidor perquisidor interrogador
+iniciador instigador
+soplador incitador instigador
+rebelde amotinado sublevado insurgente insurrecto
+decorador disenador interiorista
+interne houseman
+traductor interprete
+entrevistador interviuvador
+intruso entrometido
+invalido minusvalido
+autor artifice inventor descubridor
+inversor inversionista
+celador cuidador vigilante
+ferretero hardwareman
+irridentist irredentista
+islena insular
+jacobeo jacobita
+bedel casero conserje
+chapucero tapagujeros
+yoqui jinete jockey yoquey
+operador conductor pinchador
+bufon bromista chistoso humorista hazmerreir cuentachistes
+gafe jonas
+juez togado arbitro magistrado
+juglar malabarista saltimbanqui
+jurista jurisperito jurisconsulto
+cafre caffer
+teclista tecladista
+kibitzer metemuertos
+raptor capturador secuestrador
+asesino homicida
+rey monarca
+jefazo mandamas papacote capitoste
+cognado pariente consanguineo
+familia pariente
+agnado patrikin patrisib
+amante besador besucon besucador osculator
+enterado listillo sabidillo sabihondo sabelotodo marisabidilla
+majara chiflado majareta
+doula monitrice
+peon obrero
+dama noble aristocrata
+ama dama senora
+senor hacendado terrateniente
+farolero encendedor
+ama duena casera patrona arrendador propietaria terrateniente
+lapidario lapidarist
+moza nina chica joven rapaza zagala chavala muchacha
+tardon rezagado
+tornero tornerno
+laureado galardonado
+abogada jurista letrada notario defensor picapleitos
+lego laica seglar profano secular
+flojo manta badana holgazan perezoso
+galan protagonista
+infiltrado informante
+aprendiz estudiante
+inquilino arrendatario
+lector docente
+docente conferencista conferenciante
+esponja parasito estrujador sanguijuela
+prestador prestamista
+leproso lazarino
+lepidopterologo lepidopterologist
+tribade lesbiana tortillera
+casero alquilador arrendador
+falsario embustero mentirosa prevaricador
+liberal progresista
+liberador libertador
+concesionario licenciatario
+licenciado licenciatura
+banero salvavidas socorrista guardavidas
+farero torrero guardafaro
+linkboy linkman
+zopas ceceoso ceceador
+hermano hermanito
+guarda guardia sentinel centinela vigilante
+lord noble senor aristocrata
+tapado desvalido desamparado
+bocazas boceras fantoche fanfarron
+bobo gawk bruto necio patan porro tonto idiota simple palurdo zopenco zoquete
+leal lealista legitimista
+ludita ludista
+lenador hachador maderero
+astro notable lumbrera eminencia
+loco demente locatis maniaco lunatico
+piromano incendiario
+miron fisgon lurker lurcher
+ma mama mami madre
+macer macero macebearer
+mecanico operario maquinista
+experto maestra
+mago ilusionista prestidigitador
+juez magistrado
+maraja maharaja
+mahdismo mahdista
+mahout cornaca
+doncella senorita
+ama gata moza chopa nacha chacha criada cholera doncella asistenta domestica sirvienta
+correo cartero
+mayor comandante
+senescal mayordomo
+desafecto revoltoso descontento malcontento
+mozo nino chico joven chaval garzon muchacho jovencito
+malhechor trasgresor transgresor
+maleante malhechor
+remolon simulador zanguango absentista escaqueado
+varon hombre
+hombre persona
+jefa directora
+mandante mandatario
+modelo maniqui
+productor fabricante industrial
+maqui maquis
+buitre merodeador
+jack marino marinera navegante
+tirador pistolero francotirador
+marshal alguacil mariscal marshall
+martir sufridor
+masoca masoquista
+alarife albanil cantero picapedrero
+embozado disfrazado enmascarado
+maestra profesional
+patron capitan capitana
+conductor presentador
+matriarca materfamilias
+alcalde regente alcaldesa intendente burgomaestre
+ganador medallista
+metiche metijon buscavidas catacaldos entremetido entrometido metomentodo
+medium sensible espiritista espiritualista
+megalomano megalomaniaco
+remendon reparador remalladora
+lacayo ganapan machaca mandado sirviente cenicienta
+sabio mentor
+mercader negociante comerciante
+bobo badulaque
+estafeta mensajero
+recadero mandadero
+mezzo mezzosoprano
+comadre matrona partera comadrona
+emigrante inmigrante
+miladi milady
+activista militante
+belicista militarista
+milor milord
+mimo pantomimo
+mimo arrendajo remedador parodiador
+acolito adlatere chupamedia
+ministra consejera
+rata rona ruin avara ronica ronosa tacana cicatera mezquina miserable
+misogamo misogina
+misionera evangelista evangelizador
+misionera misionario
+amiga amante manceba querida entretenida
+modelo dechado
+modelador maquetista
+mogol magnate
+realista royalista monarquico
+monogamo monogynist
+monopoliser monopolista monopolizador
+ogro fiera diablo demonio malvado monstruo
+buitre chupon gorron sablista sableador chupoptero
+mama madre progenitora
+motera motociclista
+chofer conductor motorista automovilista
+cotorra charlatan
+alpinista montanero
+charlatan embaucador sacamuelas saltabanco saltimbanqui
+doliente lamenter planidera
+portavoz representante
+cotilla chismoso muckraker
+muecin almuecin almuedano muadhdhin
+mujahid muyahid
+arriero recuero harriero acemilero
+mula mollah mullah
+asesina homicida
+maton gorila forzudo
+musico instrumentista
+mutante mutación
+mudo sordomudo
+mujik muzjik
+mycophage mycophagist
+nabab indiano
+naif inocente
+figura nombre persona
+tocaya homonimo
+nan abuelita
+ama aya nana tata norsa nurse chichi ninera nodriza pilmama
+narciso narcist
+narrador cuentacuentos
+naturista naturopata
+nabab nawab
+nazi fascista
+simplon mentecato
+negociador comisionado intermediario
+vecina projimo
+neocon neoconservador
+bebe neonato
+nerd mateo
+neurastenia neurastenico
+neurobiologo neurobiologia
+nuevo newbie novato
+newsvendor quiosquero
+avaro tacano
+noctambulo trasnochador
+bobo memo popa primo tonto panoli zoquete fantoche badulaque bobalicon mentecato papanatas
+truhan ausente campanero absentista
+notaria escribana
+tiro novato novicio iniciado primerizo principiante
+nudista naturista desnudista
+madre monja hermana religiosa
+huri ninfa
+ninfa bombon ninfula
+boga remero bogador remador
+oboe oboista
+oscurantista obscurantista
+comentador observador comentarista
+obstetra tocologo tocoginecologo
+ochenton octogenario
+oferente ofertante
+mandadero ordenanza
+oficial funcionario
+vastago descendencia descendiente
+viejo abuelo anciano
+tarra viejo pureta anciano carroza carcamal veterano anticuado matusalen antigualla vejestorio
+ombudsman protector
+curioso espectador expectador balconeador contemplador
+operador operario manipulador
+oculista oftalmologa
+ventajista aprovechado oportunista
+oponente contraria oposición
+opresor atosigador
+oculista optometra
+orador retorico
+creador causante conceiver inspirador originador
+guacho doctrino huerfana orfandad
+paria marginado proscrito desterrado
+amo senor
+capataz mayoral director inspector supervisor superintendente
+ama amo duena propietaria
+ama amo duena posesor poseedor propietaria
+disarmer pacifista antibelicista
+embalador envasador empaquetador
+page paje doncel
+paleografo paleographist
+fossilist paleontologo
+palmister chiromancer quiromantico
+mimador malcriador
+folletista panfletista
+estafador falsificador
+parasicologo parapsicologo
+paraca paracaidista
+padre progenitor
+feligres parroquiano
+socio cooperador colaborador coparticipe
+baja pacha
+viandante transeunte
+pastelero repostero
+patriarca paterfamilias
+parricida patricida
+patriota nacionalista
+cliente parroquiano
+colaborador patrocinador
+pobre pelado pobreton indigente
+pagador remunerator
+pagador habilitado
+lugareno campesino pueblerino provinciano
+basto patan bestia charro barbaro grosero palurdo zamarro zambombo montanero
+labrador campesino
+pedante escolastico
+peaton caminante viandante
+pedofila paidofila
+tirador lanzador
+penologo penalista penitenciarista
+tagarote cagatintas tinterillo chupatintas
+jubilado pensionista
+pentatleta pentaatleta
+artista ejecutante interprete
+cuca mona belleza
+autor culpable instigador perpetrador responsable
+depravado degenerado pervertido
+lapa pelma peste plaga moscon pesada quiltro machacon moscardon
+postulante suplicante solicitante peticionario
+boticario apotecario farmaceutica
+altruista filantropo
+inculto filistea
+filologo philologue
+lensman fotografa retratista
+frenologo craniologist
+fisioterapeuta fisicoterapeuta
+arrancador recolector
+ratero carterista cortabolsas robacarteras
+colonista pelegrino peregrina
+chulo golfo ponce cafiche macarra alcahuete proxeneta
+novador pionero innovador
+gaitera flautista
+twirler lanzador
+pirata plagiador plagiario plagiariser
+actor acusador demandante querellante
+contriver planificador
+colono hacendado terrateniente
+yesero enlucidor
+golfo virote playboy mujeriego
+jugador participante
+plebe pechero plebeyo
+garante pledger
+lento torpe parado calmoso simplon tortuga lentorro
+arador labrador
+plomero lampista fontanero
+asaltante saqueador filibustero
+poeta poetisa versificador
+paco agente guardia oficial policia policial
+agente policia municipal
+pol politico
+encuestador headcounter
+cobarde miedoso defector desertor renegado
+pelado infeliz pringado pelagatos desdichado descamisado desgraciado
+pobre marginado
+papa pontifice
+tocinero chacinero charcutero
+faquin fardero ganapan changador changarin palanquin
+limner retratista
+positivista racionalista
+solver solucionador
+ama duena propietaria
+motero porrero porreta marihuanero
+alfarero cantarero ceramista
+pollero gallinero
+poder fuerza
+bromista burlador cachador embustero estafador trampista
+oración rezador suplicante
+predicador sermoniser
+racionero prebendado
+antecesor predecesor
+premie prematuro
+director presidenta
+prexy rector
+moderador presidenta
+presa blanco
+cura mosen pastor parroco capellan reverendo sacerdote presbitero
+diva primadona
+conde infante principe
+infanta princesa
+pdg preso cautivo recluso prisionero
+agente detective
+moroso perezoso cunctator desidioso postponer
+censor monitor vigilante
+comadre tercera alcahueta celestina cobertera proxeneta encandiladera encandiladora trotaconventos
+prodigo derrochador dilapidador malgastador despilfarrador
+monstruo portento prodigio maravilla superdotada
+profesional profesionista
+profesor catedratico
+logrero acaparador especulador
+codificador informatico programador
+obrera proletaria trabajador
+promotor patrocinador
+difusor propagador
+adivino profeta vidente clarividente
+profeta profetisa
+oferente promotor promovedor proponente
+fiscal procurador
+explorador prospector
+puta golfa zorra fulana ramera meretriz alcahueta prostituta
+rondador merodeador
+cucufato mojigato puritano remilgado
+psefologo psephologist
+loquero siquiatra psiquiatra
+sicologa psicologa
+sicopata psicopata
+sicoterapeuta psicoterapeuta
+sicotico psicopata psicotico
+cantinero publicano tabernero
+publiciser publicista publicizer
+guinolista titiritero marionetista
+narco camello traficante narcotraficante
+impulsor propulsor
+cadi quadi
+peleon buscapleitos
+cantero pedrero picapedrero
+quaterback quarterback
+furriel furrier
+reina monarca
+sofista equivoquista
+quin quintillizo
+rabi rabino
+timador estafador chantajista
+radiologo radioterapeuta
+guinapo descamisado
+disoluto libertino licencioso
+vaquero ranchero
+ranter vociferador
+raper violador
+ponente relator
+inmovilista reaccionario ultraderechista ultraconservador
+contralmirante contraalmirante
+razonador ratiocinator
+refuter confuter disprover
+rapsoda recitador
+recordman plusmarquista
+fichaje recluta
+revisor redactor refundidor
+jesus cristo redentor redimidor jesucristo rescatador
+colorin pelirroja redheader
+cruzado reformador
+asilado refugiada
+regente regencia
+grabador registrador
+asiduo habitual
+eremita ermitano anacoreta
+renegado volteado chaquetero
+reporter reportero newsperson periodista
+salvador rescatador recuperador
+ocupante residente
+encuestado entrevistado
+menorista minorista detallista
+farrero fiestero jaranero juerguista parrandero
+lector arbitro critico evaluador
+subversor subversivo revolucionario
+poetiser poetizer versificador
+grosero obsceno
+rica potentada millonaria
+milmillonario multimillonario
+jinete ciclista
+riflero escopetero
+tirador fusilero escopetero
+rival retador aspirante adversaria competidor desafiador competición contendiente contrincante
+ladron agresor atacante asaltador atracador delincuente
+pillo bribon picara picaro belitre bellaco canalla granuja bregante golfante malandrin sinverguenza
+jaranero juerguista alborotador bullanguero
+doncella pimpollo
+git rata perro zorro bribon cabron fulano vomito canalla villano miserable vagabundo gilipollas sinverguenza
+soberano gobernador
+dinasta dinastia
+princesa subcampeon vicecampeon
+enano canijo renacuajo
+sillera guarnicionera
+sadu sadhu
+marinero tripulante
+angel santo
+san santa
+tendero empleado vendedor comerciante dependiente
+vendedora dependienta
+vendedor comerciante dependiente
+salvador recuperador
+minador zapador
+satirico panfletista
+satiro lascivo lujurioso braguetero
+peaton paseante caminante
+barbaro salvaje
+carnero esquirol rompehuelgas
+chismoso difamador gacetilla conventillero
+bribon canalla granuja
+alocado danzante saltarin tolondro tolondron despistado cascabelero desmemoriado
+guionista escenarista
+intrigante maquinador conspirador trapisondista
+tonto idiota badulaque bobalicon
+gorron schnorrer aprovechado sacadineros
+docto sabio erudito estudioso especialista
+escolar colegial
+alumno escolar discipula
+alumna escolar colegiala
+maestra profesora
+companera condiscipula
+maestra profesor
+retono vastago descendiente
+burlon guason mofador escarnecedor
+tragon zampon
+anotador goleador marcador
+guia explorador
+ojeador cazatalentos
+escrutador escudrinador
+pinche marmiton
+escultor tallador tallista entallador
+alferez subteniente
+sectario sectarist
+quester buscador investigador
+vidente espectador
+segregator segregacionista
+sismologo seismologista seismologistus
+egoista interesado
+tratante vendedor comercial traficante comerciante
+remitente transmisor
+romantico sentimental
+ilota siervo villano
+sericultor sericicultor
+criado servidor sirviente
+servidor sirviente
+colona poblador colonizador
+cosedor costurera
+cha sah sha shah
+aparcero chacarero
+pastor ovejero
+sem shem
+sherif sheriff alguacil
+armador naviera naviero
+fletador exportador
+tendera comerciante
+tirador pistolero
+paleador excavador
+arpia bruja harpia vibora tarasca
+timido vergonzoso
+trampista abogaducho
+turista excursionista
+firmante signatario signatorio
+sij sikh
+bobo tonto
+platera silverworker
+ababol simple credulo ingenuo simplon inocente
+cantor cantante vocalista
+pecador malhechor
+sir senor
+sor hermana
+muneco mantecon afeminado alfenique mariquita calzonazos
+indeciso vacilante irresoluto
+esceptico incredulo
+bocetista dibujante
+hostigador escaramuzador
+buceador submarinista
+skin skinhead
+vago maula gandul haragan remolon zangano holgazan
+puta zorra putona
+negrero esclavista
+sonambulo noctambulo somnambulo noctambulist
+liron marmota dormilon
+sabueso detective
+cerdo dejado guarro
+vago gandul holgazan
+vago haragan holgazan perezoso
+lulu mujer bombon belleza maravilla preciosidad
+pelota cobista smoothie
+metedor pasador matutero traficante contrabandista
+randa mangui ratero chorizo quinqui
+moco pijo snob esnob pituco siutico mojigato presuntuoso
+trepa trepador arribista principote
+socialista izquierdista
+colectivista izquierdista
+mundano socialite
+mollejon membrillo blandengue sentimental
+solista concertista
+somelier sumiller
+baladista compositor cancionista
+maga bruja hechicero encantador taumaturgo
+chaman curandera
+brujo hechicero
+bruja jorguina hechicera
+alma psique
+monarca soberana
+hispano hispanic
+orador hablador verbaliser
+testigo espectador televidente telespectador
+foniatra logopeda ortofonista logoterapeuta
+expender gastador derrochador
+prodigo gastador manirroto manisuelto derrochador despilfarrador
+manirroto derrochador
+solterona sotlerona
+gafe cenizo aguafiestas
+vocero portavoz
+voz portavoz interprete representante
+gorron cafiche
+fan hincha seguidor aficionada
+esposa conyuge consorte
+sprinter esprinter velocista
+ocupa okupa
+ardid treta
+gago tartaja tartamudo
+cabecilla abanderado
+doble suplente sustituto substituto
+estrella protagonista
+copista amanuense taquigrafo escribiente estenografo taquimecanografo
+alnado entenado hijastro
+entenada hijastra
+entenado hijastro
+estiba cargador arrumador
+azafata aeromoza sobrecargo
+mozo administrador
+azafata aeromoza
+severo rigorista detallista
+bolsista agiotista
+cantero cincelador picapedrero
+bolero liante trolero cuentista embustero enredador fabulista
+llovido polizon
+strayer rezagado
+extrano intruso forastero extrangero extranjero
+encordador engarzador
+barredero barrendero
+lumi puta coima golfa zorra fulana furcia gigolo pendon rabiza ramera buscona hetaira meretriz mesalina cantonera cualquiera pelandusca prostituta
+stripper striptease estriptista stripteaser
+macho machote
+alumna pupila educando estudiante
+pureta virote estirado
+tonto idiota camueso ciruelo jumento calabaza estupido mendrugo gaznapiro mastuerzo peruetano
+sojuzgador subyugador
+subalterno subordinado
+suscriptor contribuyente
+lector abonado suscriptor subscriptor
+reserva suplente
+suicida suicidio
+portero vigilante supervisor administrador
+extra comparsa staffage figurante supernumerario
+asentista proveedor abastecedor suministrador aprovisionador
+amiga adepta seguidor aficionada entusiasta
+cirujana matasanos
+alterno sustituto
+topografo agrimensor
+sobreviviente superviviente
+amado corazon dulzura
+banista nadador natator
+porquero porquerizo
+golfa desinhibido
+cambiavia guardagujas
+nerd empollon tragalibros
+adulon pelota cobista adulador candongo pelotero cepillero lameculos lavacaras sicofanta sicofante quitamotas quitapelillos
+silfo silfide
+tactico estratega
+lapa arrimadizo
+sartor sastra modista
+curtidor zurrador
+provocador mortificador
+tapster bodeguero
+catador probador
+fisgon fuelle bocazas chivato cotilla chismoso cuentista murmurador taleteller correveidile
+tasador evaluador
+tributante tributario contribuyente
+maestra monitor profesor instructor
+camionero transportista
+ganso burlon bromista chunguero
+abstemio antialcoholico
+teleologo teleologia
+escrutador secretario
+temp eventual temporero
+inquilino locataria arrendataria
+colono rentero masadero quintero inquilino
+bisono pipiolo pardillo
+diablo diablillo
+azote terror amenaza
+examinada examinanda
+deponente declarante
+teorico teorizante
+teosofo teosofia
+curador sanador curandero terapeuta terapista
+caco ladron mangante
+baldosador embaldosador enbaldosador
+latero chapista estanero lampista hojalatero
+bebedor borrachin
+nino bambino pequenin chiquitin
+nob majo pijo esnob pituco chuleta currutaco lechuguino
+machona machote machorra machirulo marimacha
+abanderado portahachon
+atosigador torturador atormentador
+agraviador injuriador
+pajero pajillero
+duro chulo
+turista veraneante
+espabilado cazaclientes
+voceador pregonero
+monger mercader tratante comerciante distribuidor
+unionista sindicalista
+porfiada testaruda tradicionalista
+entrenador preparador amaestrador
+traidor treasonist
+traidora colaboracionista
+hobo mendigo indigente vagabundo
+cedente transferente
+travesti travestido transformista
+cepero trampero
+corredor viajante
+viajero caminante
+embrollon follonero pleitista revoltoso alborotoso camorrista bullanguero perturbador buscapleitos
+mediador conciliador
+trompeta trompetero
+acrobata volteador
+lila tonto chabon ninchi capullo ceporro merluzo pendejo percebe piernas berzotas estafermo pavipollo inflagaitas soplagaitas
+cuate cuache gemela guacho guares jimagua mellizo
+teclista mecanografa dactilografa
+tirana despota dictador autocrata
+unitario unitariano
+harijan intocable
+admonitor reprensor reprochador reprimendador
+arribista nuevorico advenedizo
+gamin galopin granuja golfillo arrapiezo mataperros
+guia acomodador
+ujier portero
+logrero usurera prestamista
+tasador estimador
+subdito vasallo
+vegana vegetariana
+rapavelas sacristan
+vip dignidad dignatario personalidad
+veterano excombatiente
+albeitar veterinaria
+prima incauta victima engrupido inocenton
+aldeana lugareno pueblerino
+bribon bellaco canalla villano sinverguenza
+malo bandido villano
+vinatero vinicultor
+vinatero bodeguero
+violador corruptor embaucador
+trasgresor transgresor
+doncel virgen doncella senorita
+zahori iluminado visionario
+arpia zorra
+sibarita voluptuoso
+devoto adorador
+elector votante
+garante avalador verificador
+viajera navegante
+miron voyer voyeur
+vulcaniser vulcanizador
+bromista chistoso
+carrero carretero tartanero
+garzon mesera camarera
+mesera camarera
+sereno vigilante
+waltzer valsador
+vagabundo trotamundos
+almacenero almacenador guardalmacen
+avisador amonestador
+relojero horologer orologisto
+guarda sereno celador guardia velador vigilante
+viajero caminante journeyer peregrino
+naco wuss debil pelele poroto merengue piltrafa alfenique debilucho enclenque sietemesino
+doliente planidera
+lloron llorica
+moroso picaro mangante estafador
+wencher adultero fornicador
+ama aya nodriza
+ruedero carretero
+whig liberal
+pupas lloron quejon quejica jeremias rezongon proteston refunfunon
+ojeador azotador
+mocoso fantoche mequetrefe chiquilicuatro
+delator whistleblower
+dominico dominicano
+agustino agustiniano
+chulo putanero alcahuete proxeneta
+putero putanero
+mago brujo wicano
+mujer esposa marido senora conyuge
+lloron quejica jeremias
+ala extremo lateral
+ganador vencedor
+limpiaventanas limpiacristales
+repipi pedante insolente sabidillo sabihondo sabelotodo wisenheimer weisenheimer
+brujo curandero hechicero
+testigo informante
+ligon gallinazo mujeriego braguetero rompecorazones
+trabajolico workaholico
+empleada trabajadora
+obrera currita contratada
+colega asociado
+canalla sabandija
+fusspot worrier receloso sufridor aprensivo maniatico
+dignitario notabilidad
+pleitista perdonavidas
+demoledor destructor
+matman luchador
+canalla miserable
+autor escritor
+xilofonista xylophonist
+jerker yanker
+yankee yanqui
+yardmaster trainmaster
+chismosa entrometida
+yoghi yogui
+patan grullo paleto palurdo rustico zamarro pardillo chawbacon
+mozo joven pollo zagal chavea imberbe muchacho adolescente
+zelota fanatico
+abraham abrahan
+andrea andres
+aristofanes aristophanes
+satchmo armstrong
+ashurbanipal assurbanipal
+augusto augustus
+avicena avicenna
+betsabe bathsheba
+boltzman boltzmann
+brida brigid bridget
+brown marron
+bruegel breughel brueghel
+capone scarface
+carlemany carlomagno
+cristobal christopher
+confucio confucius
+dostoevski dostoyevsky
+edward eduardo
+isabel elizabeth
+erasmo erasmus
+eratostenes eratosthenes
+fatima fatimah
+gilgames gilgamesh
+goliat goliath
+gromiko gromyko
+habacuc habakkuk
+adrian adriano
+aggeus haggai
+herman armando
+herodoto herodotus
+hirschprung hirschsprung
+homer homero
+hughes hugues
+isacar isachar issachar
+jaime santiago
+jesus cristo jesucristo
+joachim joaquin
+jose joseph
+kruschev jrushchov
+lancelot lanzarote
+leadbelly ledbetter
+leibniz leibnitz
+linneo linnaeus
+luis louis
+lutero luther
+maldelstam mandelstam mandelshtam
+mark marcos
+markov markoff
+mary martin
+marx groucho
+mary maria miriam
+levi mateo matias
+minuit minnewit
+mahoma mahomet mahound mohammad muhammad
+mussorgsky moussorgsky
+napoleon bonaparte
+carlos sanchez
+nemrod nimrod
+reyes neruda
+obadiah obadias
+oliver oliverio
+ovid ovidio
+pedro peter
+felipe philip
+tolomeo ptolomeo
+rebeca rebekah
+rin rhine
+sacagawea sacajawea
+schonberg schoenberg
+smollet smollett
+esteban stephen
+svedberg swedenborg
+chaikovski tchaikovsky
+tales thales
+tomas thomas
+tutankamon tutankhamon
+ulfila wulfila
+walter gualterio
+javier xavier
+zaharias didrikson
+zoroastro zaratustra zarathustra
+floración eflorescencia
+efecto resultado consecuencia
+bajon mella
+efecto impacto consecuencia
+azar suerte fortuna peligro ventura
+suerte fortuna
+aberración distorsión
+abiogenesis autogenesis
+estela rebufo
+xenogenesis heterogenesis
+digenesis metagenesis
+corona aureola
+autoflorescencia autofluorescencia
+desdicha percance desgracia desventura infortunio contratiempo
+haz rayo irradiación
+bise bize
+brisa cefiro
+aura ventolina
+fohn foehn
+podredumbre putrefacción descomposición
+aluvion terrero deposito derrubio sedimentación
+mena vena veta filon
+vataje voltaje
+aluvion avenida diluvio avalancha inundación
+foco enfoque
+clima bonanza
+bruma niebla neblina
+fricción frotamiento
+agarre tracción adherencia
+temporal vendaval ventarron ventolera
+borrasca temporal tormenta tempestad
+noreste noreaster
+churra chiripa buenaventura
+serendipia serendipismo
+gravedad gravitación
+racha soplo rafaga
+piedra granizo pedrisco
+pedrisco granizada
+bruma calina
+inducción inductancia
+luminescence luminescencia luminiscencia
+bioluminescencia bioluminiscencia
+deshielo derretimiento
+bruma calima calina niebla neblina
+gangrena necrosis
+sundog parhelia
+boreas cierzo aquilon tramontana
+tensión voltaje potencial
+soplo bocanada vaharada
+lluvia aguacero precipitación
+tormenta chaparron llovedera
+nubada pelter diluvio turbion aguacero chubasco torrente chaparron chaparrada
+garua jarina llovizna serimiri sirimiri calabobos chirimiri tapayagua cernidillo
+chubasco llovizna
+birefringencia birrefringencia
+impedancia resistencia resistividad
+cellisca aguanieve
+humo vapor
+nevar nieve
+ampo copo
+nevada nevasca ventisca ventisquero
+conducción conductividad conductibilidad
+racha rafaga turbion borrasca chubasco turbonada
+rayo trueno
+tronada tormenta
+par torsión
+tensión voltaje
+clima tiempo condiciones
+remolino torbellino
+aire viento
+pileo sombrero carpoforo sombrerete sombrerito sombrerillo
+musgo verdin
+antocerotaceas antocerotaceos
+musci briopsidos
+esfagno sphagnum
+hepaticae hepaticas
+marcanciales marchantiales
+sphaerocarpos sphaerocarpus
+conidio conidioforo conidiospore
+fanerogama spermatophyta
+pimpollo plantula
+gimnosperma gymnospermae
+gnetofitos gnetopsida
+cicadales cycadales
+cicadacea cycadophyta
+cicadaceas cycadaceae
+coniferophyta coniferopsida
+pino pinus
+larix alerce
+melis larice
+abeto abies
+abeto pinabete
+cedro cedrus
+abeto picea
+cupresaceas cupressaceae
+criptomeria cryptomeria
+enebro ginebro junipero juniperus
+savin sabina
+secoya secuoya sequoia
+araar tetraclinis
+thuja libocedro
+antofitos angiospermae angiospermas
+dicotyledones dicotiledoneas
+dicotiledon magnoliopsid dicotiledonea
+monocotyledones monocotiledoneas
+liliopsid monocotiledonea monocotiledoneas
+florete flosculo
+amento candelilla
+polinia pollinium
+gineceo pistilo
+poro estoma
+testa episperma tegumento
+gema yema gemma
+mesocarpo mesocarpio
+hueso endocarpo endocarpio
+vaina capsula
+vaina silicua siliqua
+silicle silicula
+megasporangium macrosporangium
+megaspora macrospora
+corola trompa
+perianto periantio perigonio
+papo vilano
+anona guanabana
+papaya asimina chirimoya
+caulofilo caulophyllum
+ceratofilacea ceratofilaceas
+lauro laurel
+persea aguacate
+palto aguacate
+sasafras sassafras
+liriodendro liriodendron
+ninfaceas ninfeaceas
+golfan ninfea nenufar
+nuphar nenufar
+paeony peonia saltaojos paeoniaceae
+ranunculo ranunculus
+ranunculo francesilla
+verga napelo pardal anapelo
+wolfbane matalobos
+aguilena aquilege aquilegia colombina farolillo campanilla
+calta verruguera
+clematis clematide
+espuela albarraz delfinio
+eleboro helleborus
+hepatica liverleaf
+wintera pseudowintera
+miricales myricales
+miricaceas myricaceae
+junco junquillo
+fabaceas leguminosae
+legumbre leguminosa
+dipteryx coumarouna
+meliloto melilotus
+trebol trifolium
+cassie huisache
+albizia albizzia
+saman zaman
+pithecolobium pithecellobium
+camachile huamachil
+mesquit mezquita
+mezquite algarrobo
+tornillo screwbean
+acocanthera acokanthera
+kurchi conessi
+dipladenia mandevilla
+adelfa baladre
+plumeria plumiera
+rauvolfia rauwolfia
+vinca brusela vincapervinca
+mirto murta arrayan
+araceae araceas
+arum yaro
+cala calla
+taro macal
+lisiquiton lysichiton lysichitum
+potos scindapsus
+macal yautia malanga
+aro cala jaro
+lemnaceae lemnaceas
+araliaceae araliaceas
+hedera hiedra
+yedra hedera hiedra
+panax ginseng
+pistolochia aristolochia
+cerastio pamplina cerastium
+clavel carnalización
+knawe knawel
+silene campion colleja
+amelo stellaria
+aizoaceas tetragoniaceae
+kokihi tetragonia
+amaranto amaranthus
+quenopodio chenopodium
+salado chicalote
+bassia kochia
+betabel betarraga remolacha
+acelga remolacha
+barrilla kelpwort
+allioniaceae nictaginaceas
+buganvilla bougainvillaea
+comomosi veranera papelillo buganvilia buganvilla trinitaria bougainvillea
+cacto cactus cactaceae
+saguaro sahuaro
+corifanta coryphantha
+mezcal peyote
+pereskia peireskia
+fitolaca phytolacca
+scoke garget
+pussley verdolagas
+caparaceas capparidaceae
+cruciferae cruciferas
+col repollo
+brecol brocoli broccoli
+colinabo rutabaga
+colza canola nabina
+capsella silicula
+ruca oruga rucula roqueta jaramago
+capuchina nasturtium
+amapola dormidera adormidera papaverales
+opio adormidera
+hummemannia hunnemannia
+asteraceae asteraceas compositae compuestas
+aquilea achillea
+anthemis magarzuela
+arctium bardana clotbur lampazo
+artemisa artemisia
+ajenjo alosna absintio
+altamisa artemisa
+ajenjo absintio
+chiribita margarita
+maravilla flamenquilla
+aciano azulejo
+crisantemo chrysanthemum
+alcacil alcaucil alcachofa
+dalia dahlia
+felisa felicia
+girasol mirasol tornasol maravilla helianthus
+hypochaeris hypochoeris
+hawkbit leontodon
+onopordon onopordum
+piretro pyrethrum
+calendula tageteste
+calendula maravilla margarita flamenquilla
+boja abrotano tanaceto
+pelitre piretro
+amargon colleja
+barbon salsifi tragopogon
+farfara tusilago
+campanula campanilla
+orquideas orquidaceas
+orquidea orquidacea
+vanilina vainillina
+primula primavera
+bellorita clavelina
+ciclamen pamporcino
+euro monetaria moneywort
+gramineae gramineas graminaceas
+graminea gramineas
+grama pasto cesped hierba
+pasto herbaje
+agrostis bentgrass
+sandbur sandspur
+ragi coracan corakan
+joyo lolium ballico
+cizana rabillo
+paspalum dallisgrass
+knotgrass centinodia
+cisca bejuco carrizo
+cana calamo
+sorgo sorghum
+doura durra dourah
+federita feterita
+escanda espelta
+maiz mijo zara adaza millo borona
+bambu arundinaria
+ciperaceas cyperaceas
+junco juncia carrizo
+erioforo eriophorum
+lauhala pandano
+typha totoras
+anea boga enea totora espadana
+anea enea nailrod espadana
+sparganiaceas esparganiaceas
+grano cariopside
+calabaza calabacera
+ayote calabaza calabacera
+calabaza calabacin
+zapallo zucchini calabacin calabacita
+briony bryonia
+naju okra chimbombo guingambo molondron quimbombo quingombo
+abelmosk abelmosco
+algodon algodonero
+hibisco hibiscus
+bimli kanaf
+roselle rozelle
+purau balibago
+houhere lacebark
+durio durion
+calabura silkwood
+currajong kurrajong
+fremontia fremontodendron
+heritiera terrietia
+cacao cacaotero
+arere samba obechi
+hierba herbacea
+vegetal verdura legumbre hortaliza
+mielero honeypot
+fresa madrono fragaria
+rododendro rhododendron
+abedul betula
+aliso homero
+carpe carpinus
+centaura centaurea
+olivo aceituno
+oliva aceituna
+forsitia forsythia
+jazmin jasminum
+alhena ligustro aligustre ligustrum
+ocozol copalma liquidambar
+nogal juglans noguera
+mirtales myrtales
+dhava dhawa
+haloragaceas haloragidaceae
+mirtaceas myrtaceae
+mirto myrtus arrayan
+murta arrayan
+pimenta pimienta
+guayaba psidium
+eucalipto eucaliptus eucalyptus
+circae circaea
+fucsia fuchsia
+wicopy ropebark
+melastomaceae melastomataceas
+achira arrurruz
+banana platano bananero
+gutiferas guttiferae
+maria calaba
+mamon papaia papaya asimina
+ladano mangla ladanum
+sunrose helianthemum
+tiaong tangile
+hydnocarpus taraktagenos taraktogenos
+granadilla pasionaria
+gualda reseda
+taray tamarisco
+viola violeta
+ortiga urtica
+boehmeria bohemeria
+helxine soleirolia
+panamica panamiga
+canabidaceas cannabidaceae
+canamo cannabis marihuana
+maria canamo hierba mariguana marihuana
+bine lupulo
+moral morera
+pipal pipul
+ficus cauchera
+ulmaceae ulmaceas
+tala almez ramon
+lis lirio
+croco crocus azafran
+fresia freesia
+gladiolo gladiolus
+narciso trompon
+lilaceas liliaceas
+lis lirio azucena
+kentan tigridia
+kurrat ajipuerro
+chalota escalonia
+cive cebollin cebolleta
+aloe sabila
+tritoma kniphofia
+camassia quamassia
+camas camass
+funka hosta
+scilla albarranilla
+catbrier bullbrier
+pita agave cabuya maguey
+pita agave
+yuca yucca
+fisostigma physostigma
+canafistola canafistula
+garroba algarroba
+haematoxylon haematoxylum
+amphicarpa amphicarpaea
+angelim andelmin
+dak dhak palas
+cocobolo granadillo
+retama genista
+gualda woadwaxen
+anil indigo
+kennedia kennedya
+codeso laburno laburnum
+almorta khesari
+chocho lupino altramuz
+alfalfa lucerna
+esparcet onobrychis pipirigallo
+judia alubia frejol
+arveja guisante
+padauk padouk
+frijolito frijolillo
+tojo ulex aulaga
+veza arveja
+veza arveja alverja alverjana
+glicina wisteria
+palmae palmas palmaceae
+palma palmera
+grugru macamba
+lontar palmira
+coco cocotero
+caranday carnauba
+caranda caranday
+livistona livinstona
+nipa nypa
+phenicophorium phoenicophorium
+rafia raffia raphia
+ribwort ribgrass
+romaza acedera
+commelina commelinacea
+flor pipewort
+naias najas
+hidrocaridaceas hydrocharidaceas hydrocharitaceas
+rosaceae rosaceas
+rosa rosal
+zarza brezal zarzal
+icaco chrysobalanus
+espino cambron majuelo majoleto oxiacanta
+espino marzoleto
+membrillo membrillero
+fresa fragaria frutilla
+gariofilea cariofilada
+albaricoque albaricoquero
+cereza cerasus
+guinda mazzard
+durazno duraznero melocoton melocotonero
+pera peral
+framboise frambueso
+espirea spiraea
+cafe cafeto
+quino chinchona
+quina cascarilla
+bedstraw cuajaleche
+woodruff asperilla
+lonicera madreselva
+viburno mundillo viburnum
+carda teasle teazel cardencha escobilla
+scabiosa escabiosa
+geranio geranium
+alfilaria alfileria
+protio protium
+nim margosa
+langsat langset
+ruda ruta
+pomelo pampelmusa
+cidro toronja
+rangpur lemanderin
+limon limonero
+cumquat fortunella
+tropeolaceas tropaeolaceas
+guayaco guaiacum
+coville hediondilla
+alamo chopo
+pobo abele alamo
+alamo chopo temblon lamparilla
+eucarya fusanus
+aalii chirca
+longan lungen
+melicocca melicoccus
+ginep mamoncillo
+ilex acebo agrifolio
+ilex encina
+cotinus fustete
+manga mangifera
+pistacho alfoncigo
+mata lentisco
+rhus zumaque
+molle turbinto
+ebano abenuz
+satinleaf caimitillo
+sapote zapote
+nepentaceas nepenthaceae nepenthaceas
+crasulaceas crassulaceas
+orpin livelong
+hortensia hydrangea
+celinda syringa jeringuilla
+saxifraga breakstone
+darmera peltiphyllum
+miterwort mitrewort
+platan platano
+flox phlox
+guira jicaro
+borraja tailwort
+lappula hackelia
+myosotis raspilla nomeolvides
+cumfrey symphytum
+convolvulo convolvulus
+correhuela enredadera
+ipomea campanilla
+labiadas labiatae
+coleus solenostemon
+hisopo hyssopus
+lavanda espliego lavandula
+sphacele lepechinia
+oregano origanum
+oregano mejorana
+melisa toronjil citronela
+menta hierbabuena
+catnip nebeda catmint
+koellia pycnanthemum
+ramona salvia
+satureia satureja
+thymus tomillo
+sesamo alegria ajonjoli
+antirrino antirrhinum
+castilleia castilleja
+digital dedalera digitalis
+gerardia stenandrium
+linaria toadflax
+gordolobo verbascum candelaria
+sudario veronica
+solano solanum belladona dulcamara
+solano dulcamara dulzamara solanacea
+papa patata patatera
+capsicum pimiento pimentero
+paprika pimenton pimiento
+tamarillo cyphomandra
+datura chamico estramonio
+lycopersicon lycopersicum
+tomate tomatera
+mandragora mandragula
+capuli uchuva physalis alquenqueje alquequenje
+halicacabo alquequenje
+uchuva aguaymanto
+euforbio euphorbia
+tartago euforbio
+malcoraje mercurial
+cherva ricino
+gari mandioca
+camelia camellia
+apiaceae umbeliferas umbelliferae
+angelica angelique
+astrancia astrantia masterwort
+anis matalahuga
+smurnium smyrnium
+corno cornus cornejo
+valeriana valerianacea
+colleja canonigo
+mastuerzo marsileaceas
+marsilea mastuerzo
+ofioglosales ophioglossales
+stroma estroma
+plasto plastidio
+chromoplast cromoplasto
+tulostomaceas tulostomataceas
+tulestoma tulostoma
+entomphthorales enthomophthorales
+liquen liquenes
+fungi hongo fungus
+deuteromicetes deuteromycetes
+basidiomicetes basidiomycetes
+rebozuelo chantarela chantarelle
+lactario lactarius
+lamina laminilla
+lepiota lepiotaceae
+volvaria volvariaceas
+euascomicetes euascomycetes
+morel colmenilla
+gastromycete gasteromycete
+cornsmut huitlacoche
+moho micetes
+moho mildiu
+traqueofita tracheophyte
+yuyo maleza
+nodulo tuberculo
+espolon espuela
+aculeo aguijon
+espina aguijon
+gloquidio glochidium
+poro tubo tubulo
+sporophyl esporofilo sporophyll
+parafisis paraphysis
+gametangio gametangium
+carpelo gineceo
+indusio indusium
+anulo anillo
+anterozoide espermatozoide
+carne pulpa
+albura samago
+nervio nervadura
+vid trepadora enredadera
+tijereta zarcillo
+planton pimpollo
+maleza algaida
+mata arbusto
+suffrutex subarbusto
+zarza cambron zarzamora
+liana bejuco
+xerofila xerofito
+epifito aerophyte
+saprofago saprofito
+saprobe saprobio saprofito
+autophyte autotrofo
+pie cepa
+rizoma portainjerto
+cladodio cladophyll phylloclad phylloclade
+talamo receptaculo
+pezon cabillo peciolo rabillo
+pedicelo pediculo pedunculo
+pepita semilla simiente
+nuez nucula
+nucleo almendra
+casco hollejo
+pseudocarp seudocarpo seudofruto pseudofruto infrutescencia
+avellano avellanero
+vitaceas vitidaceae vitidaceas
+uva vid parra
+esquizocarpo esquizocarpio
+chlorantus chloranthus
+hoja follaje
+fronda verdor follaje verdura
+foliolo hojilla
+bractlet bracteola
+lema glumela glumilla
+aguja acicula
+rama ramita vastago verdugo verdugon
+mimbre vimbre bardaguera
+brote retono
+brote retono vastago
+ramo verdugo verdugon
+cepo gajo rama
+filicales filicineas filicineos filicopsida
+filicales polyopodiales
+mirmecofita myrmecophyte
+adiantaceae adiantaceas
+thyrsopteris thyrsopteridaceae
+pteretis matteuccia
+polybotria polybotrya
+equisetatae sphenopsida
+belcho equisetum
+lycopsida licopsidos
+licopodineas lycopodineas
+licopodiaceas lycopodiaceas
+selaginelales selaginellales
+selaginelaceas selaginellaceae
+thelipteridaceas thelypteridaceas
+rizomorfo rhizomorph
+sarcostema sarcostemma
+soma haoma
+posesión tenencia
+bien posesión propiedad pertenencia
+herencia hereditament
+bien patrimonio pertenencia
+enseres mobiliario
+cosas efectos enseres
+finca tierra dominio terreno hacienda
+accionado accionariado
+prebenda sinecura
+arriendo arrendamiento
+subarriendo subarrendamiento
+chacra parcela minifundio microfundio
+granja caserio
+finca terreno
+fortuna riqueza
+haber bagaje fortuna riqueza hacienda patrimonio posesiones
+trastos bartulos
+heredad hacienda
+ganga comprar
+ganancia beneficio
+retorno ingresos
+pib pnb
+derechos regalias
+lucro ganancia beneficio
+lucro garito ganancia
+redito ingresos rendimiento
+tasación tributos impuestos recaudación contribución
+botin presa despojo
+botin presa saqueo sacomano
+legado heredad herencia
+dadiva regalo obsequio presente
+dadiva presente
+apoyo ayuda auxilio
+beca ayuda subvención
+subsidio subvención
+propina gratificación
+premio galardon
+donación donativo aportación contribución
+fondos dotación
+donación presente ofrecimiento otorgamiento
+prima recompensa
+plus incentivo
+gasto desembolso
+pago abono desembolso
+paga jornal nomina sueldo salario soldada ganancias asignación estipendio retribución remuneración
+rebaja descuento bonificación
+compensación indemnización
+pensión subsidio
+pensión alimentos alimenticia manutención
+recompensa gratificación
+coima alfadia cohecho matraca mordida soborno bacalada
+soborno incentivo
+parte porcentaje
+caridad limosna
+paga asignación
+interes participación
+parte tajada provecho
+rembolso reembolso reintegro
+danos enmiendas indemnidad reparación restitución compensación indemnización resarcimiento indemnificaciones
+contrapeso desbalance compensación equivalencia
+expiación vindicación compensación satisfacción
+residual remanente
+salario estipendio
+renta alquiler
+subsidio prestación
+plus ayuda extra
+adehala propina baksheesh pourboire
+saldo finiquito liquidación
+giro envio remesa remisión
+pago reembolso reintegro devolución amortización
+impago morosidad
+multa penalización
+retribución compensación
+pena multa
+multa amercement
+letra plazo
+dano precio importe condiciones
+precio soborno
+porte porteo
+tarifa billete
+impuesto recaudación
+tasa canon carga gabela tributo gravamen impuesto imposición contribución
+poliza timbre
+recargo sobretasa
+tarifa arancel
+arqueo tonelaje
+cuota tarifa honorario estipendio
+prima comisión corretaje
+prestación retribución remuneración contrapartida
+matricula colegiatura
+agio prima agiotage
+demora estadia sobreestadia
+porte franqueo
+tipo tarifa
+recargo extratasa sobretasa sobrecarga sobreprecio
+flete porte transporte
+deficit perdida
+perdida perjuicio
+desgaste depreciación desvalorización
+rebaja perdida
+deducción desgravación
+bienes haberes
+suma monto importe cantidad
+capital equidad participación
+valores participaciones
+apuesta postura
+bote pote
+seguro recaudo protección
+seguro aseguramiento
+montepio mutualidad
+fianza garantia
+arras senal entrada adelanto anticipo
+senal serio
+arles fianza
+fianza prenda garantia
+peon empeno prenda pignoración
+fianza caución
+caudal riqueza opulencia prosperidad
+medios recursos
+cuenta contabilidad
+dinero fondos caudales finanzas posibles recursos
+fondos fortuna
+bolsa bolsillo
+fisco erario hacienda
+fondo capital
+sustento manutención
+servicios comodidades prestaciones
+vale cupon
+alijo tesoro reserva
+reten acervo acopio reserva repuesto
+abasto viveres munición provisión bastimento pertrechos subsistencia
+roca brillante
+suplido adelanto anticipo prestamo
+letra libranza libramiento
+sobregiro descubierto
+ingreso deposito
+talon cheque
+juro retiro pensión jubilación
+dinero divisa
+dinero divisa moneda
+kale lana cucas guita lucro mosca parne pasta pelas dinero cuartos simoleons
+divisa moneda
+efectivo metalico
+cambio vuelta
+suelto efectivo metalico acunación calderilla
+cambio menudo efectivi metralla morralla picadillo calderilla
+pieza divisa moneda
+byzant besante bezzant
+centavo centimo penique
+cobre moneda calderilla
+pavo dolar
+deficit descubierto
+pagare abonare
+credito prestamo emprestito
+gravamen hipoteca
+apoca recibo finiquito
+leger libro
+apunte asiento partida
+abono credito
+debito salida
+debe pasivo
+examen revisión
+bolsa cantidad
+chequera talonario portacheques
+plica deposito fideicomiso
+iou vale
+titulo valores certificado
+bono obligación
+paga mesada asignación
+destete ablactación
+abrasión desgaste rozadura corrasión corrosión
+aclimatación ambientación
+aumento acumulación
+adsorción captación
+aeración aireación oxigenación ventilación
+senectud senescencia envejecimiento
+anisogamy anisogamia
+antropogenia antropogenesis
+apogamy apogamia
+apomixia apomixis
+absorción asimilación
+anabolismo biogenesis biosintesis
+cierne eclosión floración florecimiento
+antesis floración florecimiento
+carbonación gasificación carbonatación efervescencia
+caries cariadura
+cenogenesis kenogenesis caenogenesis cainogenesis kainogenesis
+parto nacimiento alumbramiento
+división segmentación
+quemado combustion
+recuperación convalecencia
+erosión desgaste corrosivo corrosión
+deterioro decadencia declinación
+pudrición podredumbre pudrimiento putrefacción descomposición
+deyección defecación deposición
+deflación contracción
+desecación deshidratación
+desalación desalinación desalinización
+desertización desertificación
+desorción desasorción
+peoria desmejora deterioro empeoramiento
+evolución desarrollo
+diacinecia diacinesis
+digestion putrefacción descomposición
+ruina deterioro
+expulsión eliminación
+disolución desintegración
+destilación distillment alambicamiento
+teleproceso teletratamiento
+deyección excreción defecación deposición evacuación
+elisión sinalefa
+elipsis eclipsis
+evolución filogenia
+retroacción realimentación retroalimentación
+flama fuego llama lumbre incendio
+congelación solidificación
+helada rosada escarcha
+globalización mundialización
+glicolisis glucolisis
+ontogenia desarrollo maduración crecimiento ontogenesis
+desarrollo crecimiento
+curación endurecimiento solidificación
+escotilla incubación
+cura curación
+caldeo caldeamiento calentamiento
+hemaglutinación hemoaglutinación
+ectorragia proctorragia
+hemogenesis hemopoyesis haemogenesis hematogenesis hematopoyesis sanguificación
+hemimetabolismo hemimetamorphosis
+holometabolia holometabolismo
+polihidrosis hiperhidrosis
+epistasia epistasis
+aumento crecida incremento crecimiento multiplicación
+aflujo entrada afluencia
+afluir avalancha irrupción
+hinchazon intumescencia
+isogamy isogamia
+llanto lagrimeo lacrimación
+crianza lactación lactancia
+lixiviación lixivización
+licuación liquidación licuefacción
+linfopoyesis linfocitopoyesis
+imanación imantación magnetización
+menorragia metrorragia
+mes regla periodo menstruo catamenia menstruación
+metastasis metabolismo
+metabolismo metamorfosi metamorfosis
+orina micción
+monogenesis esporulación
+angostamiento estrechamiento
+nicturia nocturia
+omisión supresión
+marcha función operatividad funcionalidad
+orogenia orogenesis
+efluxion emanación
+recalentamiento sobrecalentamiento
+patogenia patogenesis
+pis pipi
+peristalsis peristaltismo
+sudor hidrosis sudación diaforesis transpiración
+procesado tratamiento
+radiación radiactividad radioactividad
+reposición sustitución reaprovisionamiento
+refino refinadura
+reflación reactivación
+descarga liberación
+reabsorción reabsorpción
+reabsorción recaptación
+maduración envejecimiento
+arraigo enraizamiento
+oxidación enmohecimiento
+bajon caida
+remojo remojon soakage
+suavización ablandamiento reblandecimiento
+ordenamiento clasificación
+estallido espalación
+stagflación estanflación
+sinapsis synapsis
+sinergia sinergismo
+dentición odontiasis
+fusión deshielo fundición derretimiento
+sudación sudoración transpiración
+despliegue florecimiento
+absorción captación
+vapor evaporación vaporización
+lavado derrubio
+merma perdida
+ampliación ensanchamiento
+baud baudio
+kt quilate
+cuenta computo recuento
+puntaje marcador resultado puntuación
+record plusmarca
+b barn
+bbl barril
+galon congius
+cc ml mililitro
+cl centilitro
+dl decilitro
+l litro
+dl dal dkl decalitro dekaliter dekalitre
+hl hectolitro
+kilolitro quilolitro
+nibble nybble
+byte octeto
+kib kibibyte kilobyte
+kbit kilobit
+kibit kibibit
+mib mebibyte megabyte
+mbit megabit
+gb gib gibibyte gigabyte
+gb gigabit
+tib tebibyte terabyte
+pebibyte petabyte
+zebibyte zettabyte
+yobibyte yottabyte
+ybit yottabit
+milifarad millifarad milifaradio
+farad faradio
+coulomb culombio
+mho siemens siemensio
+ampere amperio
+abamp abampere abamperia
+weber weberio
+lx lux
+phot fotio
+lm lumen
+cd candela
+abvolt abvoltio
+miliwatt milivatio
+w wat vatio
+var voltiamperio
+milicurio millicurie
+ohm ohmio
+pdl poundal
+yd yarda
+estadio furlong
+kos coss
+codo vara
+palmo cuarta
+parsec secpar
+femtometer femtometre
+picometre micromicron
+angstrom angstromio
+nanometro millimicron micromilimetro micromillimeter micromillimetre
+micra micron micrometro
+cm centimetro
+dm decimetro
+m metro
+dkm decametro dekameter dekametre
+hm hectometro
+km kilometro quilometro
+mym myriameter myriametre
+nudo milla
+euro eurocopa
+baht tical
+florin forint
+sol inti
+at att
+krona corona
+krone corona
+qintar qindarka
+kurus piastra
+copec kopek
+grosz groschen
+kwai yuan
+grosz groszy
+pa pascal
+milibar hectopascal
+baria microbar
+db decibel decibelio
+sone sonio
+phon fonio
+grado diploma
+obolo obolus
+dram dracma
+lb libra
+kiloton kilotonelada
+megaton megatonelada
+mcg macg microgramo
+mg miligramo
+ng nanogramo
+dg decigramo
+g gm gr gram
+dkg dekagram decagramo
+hg hectogramo
+kg kilo quilo kilogramo quilogramo
+myg myriagram
+erg ergio
+j joule julio
+caloria kilocaloria
+resto diferencia
+fracción quebrado
+factor divisor
+tercio tercera
+ochavo octavo
+doceavo duodecimal
+centimo centesimo
+nix zip cero nulo
+cifra digito
+cero cifra
+duo par pareja tandem
+tres trey trio troika terceto ternion
+cinco cuatro cuarteto cuaternion
+cinco quint cinque
+seis sise hexad sixer sestet sexteto
+siete heptad sevener
+ocho octad
+niner nueve noveno
+diez decada decena
+doce docena
+cinco cincuenta
+cien siglo ciento centenar
+mil millar chiliad
+meg millon
+adición aumento incremento
+pizca trozo pedazo
+toque salpicadura
+pizca atisbo minimo
+saco bolsa talega
+bol cuenco
+carro viaje carretada
+recogedor dustpanful
+manojo punado
+jarra cantaro
+taza mugful
+saco talega
+pala paletada
+gota lagrima
+gota chispa gotita
+dosis dosificación
+carga cargamento
+trago chupito traguito
+asomo traza sombra indicio
+apice pizca adarme smidge smidgin smidgeon
+fajo lote pila cumulo monton passel burrada montana cantidad mogollon multitud avalancha enormidad barbaridad bestialidad
+masa batallon ejercito multitud
+diluvio inundación
+jillion gazillion chorrocientos
+provisión suministro
+fajo gobs lote pila slews tanda cumulo monton runfla burrada cantidad mogollon multitud avalancha enormidad barbaridad bestialidad
+sitio espacio
+capacidad contenido
+trato contacto relación intercambio
+función correspondencia
+arcsen arcsin arcocoseno
+arccos arcoseno
+arctan arcotangente
+cotan cotangente
+fundación fundamento
+base cimiento fundamento cimentación
+co union vinculo conexion interrelación
+relevancia pertinencia
+pertinencia aplicabilidad
+impertinencia improcedencia inoportunidad
+flexion accidente inflexion
+iterativo frecuentativo
+hiponimo hiponimia
+hypernymy hiperonimia superordinación
+holonymy holonimia
+parte porción componente
+detalle elemento
+modulo unidad elemento
+resto sobra residuo restante remanente
+restos sobras desperdicios
+afinidad relación
+simpatia sintonia
+relación parentesco parentezco
+cognación consanguinidad
+saga linaje origen ascendencia
+escala cognation
+pct porciento porcentage porcentaje
+ratio razon indice cociente relación proporción
+rotación facturación
+morbididad morbilidad
+ortogonalidad perpendicularidad
+levante oriente
+sud sur
+competencia competición
+quimica alquimia
+mutualidad interdependencia
+simbiosis mutualismo
+mutualidad reciprocidad
+inverso reciproca
+precursor antecedente
+sincronia sincronismo sincronización
+asincronia asincronismo desincronización
+nono novena
+onceno onceavo undecima
+treceavo decimotercero
+catorceavo decimocuarta
+quinceavo decimoquinta
+veintavo vigesimo veinteavo
+treintavo trigesimo
+inconsistencia incompatibilidad
+inverso opuesto contrario
+cambio variación alteración modificación
+comba combadura
+ola onda ondulación
+trasdos extrados
+giro curva recodo vuelta curvatura
+bahia ensenada
+perpendicular perpendicularidad
+enlace conexion
+circulo circunferencia
+hemiciclo semicirculo
+crenación crenature
+generadora generatriz
+voluta vortice remolino convolución
+oval elipse
+tetragono quadrangle cuadrilatero
+triangulo trilateral
+trapecio trapezoide
+pentaculo pentagrama
+exagono hexagono
+octagono octogono
+eneagono nonagono
+undecagon endecagono
+rectangulo cuadrilongo
+caja casilla
+paralelepipedo parallelepipedon
+cuboide ortoedro
+sinuosidad tortuosidad
+torsión tortuosidad
+arco boveda
+zag zig zigzag culebreo zigzagueo
+buzamiento inclinación
+acimut azimut
+surco estria ranura hendidura acanaladura
+surco rodera
+bulto joroba corcova extrusión excrecencia prominencia protuberancia
+nodo bulto engrosamiento protuberancia
+creciente medialuna
+marca impresión
+altura altitud
+contrapeso equilibrio
+simetria proporción
+desmesura desproporción
+bola esfera pelota
+bola orbe esfera
+toro toroide
+barril tambor cilindro
+bolita pelotilla egagropila
+gota perla
+ondulación acanaladura
+borde llanta
+borde limite frontera
+borde limite margen frontera perimetro
+borde periferia
+borde limite umbral frontera
+mella muesca aranazo incisión
+comba pandeo combadura
+surco arruga
+raja fisura grieta rendija quebraja hendedura quebradura
+raya arruga doblez plegado pliegue dobladura
+cicloide epicicloide
+vacio oquedad vacante
+nodo nudo
+union juntura articulación
+gancho espolon
+gollete constricción embotellamiento
+rayo semirrecta
+saco bolsa bolsillo
+cubo bloque
+cuna cuneus
+resalto saliente
+condición situación circunstancias
+trance coyuntura situación
+trato relación
+enredo embrollo
+ligue amorio idilio romance aventura
+amor amour amorio asunto enlace affaire aventura intimidad implicación
+salsa elemento
+lio pollo follon
+incubo pesadilla
+impas aprieto
+cuadro escena
+tamano magnitud realidad
+normalización estandarización
+fase etapa grado nivel punto tramo
+auge cima pico apogeo summum tiptop cuspide superlativo
+medida alcance
+vagancia vagabundaje
+caso ocasión
+cosa rollo movida
+congestion apinamiento
+cargo poder
+lugar rango status estatus posición prestigio distinción
+par igualdad equivalencia
+rango categoria
+puesto posición condición
+antiguedad superioridad
+prioridad precedencia
+superioridad trascendencia transcendencia
+servilismo subordinación
+villania villanaje
+bastardia ilegitimidad
+retiro jubilación
+ser existencia
+realidad realismo
+eternidad atemporalidad
+convivencia coexistencia cohabitación
+ubicuidad omnipresencia
+mentira falsedad
+falta ausencia
+vida animación
+aguante resistencia supervivencia
+defunción extinción
+trascendencia transcendencia
+union enlace connubio matrimonio
+endogamia inmarriage
+celibato solteria
+paro desempleo desocupación
+paz tranquilidad
+paz armonia harmonia concordia
+paz sosiego
+paz calma sosiego tranquilidad
+tregua armisticio
+acuerdo armonia convenio avenencia
+desorden disturbio desenfreno
+acracia anarquia
+inmunodepresión inmunodeficiencia
+caos confusión pandemonio desbarajuste desconcierto
+farrago batiborrillo
+motin amotinamiento
+jolgorio escandalo
+lio cacao ruido sarao movida tomate barrila ruptura tumulto alboroto bullicio encargos quehacer agitación confusión conmoción disturbio kerfuffle revoloteo trastorno pendientes trapisonda perturbación
+revuelo agitación
+temporal tormenta
+tumulto estruendo
+turbulencia solevantamiento
+fermento agitación inquietud
+rabia colera
+enemistad hostilidad antagonismo
+conflicto enfrentamiento
+disensión desacuerdo
+luz iluminación luminosidad
+negrura oscuridad
+apagon dimout
+sombra cortina
+umbra penumbra
+penumbra oscuridad
+animo humor espiritu
+turbación azoramiento desconcierto
+extasis exaltación arrebatamiento
+dicha felicidad
+dicha gloria euforia extasis embeleso regocijo transporte arrobamiento
+desdicha infelicidad
+pena espina amargura tristeza compunción desconsuelo
+luto duelo aflicción
+culpa crimen criminalidad
+complicidad encubrimiento
+libertad autonomia
+autonomia liberalismo
+autogobierno autodeterminación
+permiso licencia autorización
+libertad flexibilidad
+subyugación sometimiento
+vasallaje sevidumbre servidumbre
+coerción limitación restricción
+cautiverio cautividad encarcelación
+delegación representación
+autonomia autodirección independencia autosuficiencia autoresponsabilidad
+balance equilibrio
+homeostasia homeostasis
+desequilibrio inestabilidad
+cimbreo temblor vibración palpitación trepidación
+rio torrente corriente
+estatismo inmovilidad
+acción actividad
+manejo funcionamiento
+inacción inactividad
+desuso espera suspenso suspensión
+alto parada detención
+quietud dormancia
+inmovilismo paralización estancamiento anquilosamiento
+torpor letargo torpeza
+lasitud letargo
+impasse callejon estancamiento
+fatiga lasitud cansancio agotamiento extenuación desfallecimiento
+ebriedad borrachera embriaguez
+agalactia agalactosis
+anquilosis anquilosamiento
+vela desvelo vigilia insomnio
+sueno dormir
+autohipnosis autosugestion
+sopor sueno modorra chavalongo sonolencia somnolencia adormecimiento
+preparación disponibilidad
+urgencia exigencia necesidad
+ira furia furor rabia colera
+tieso erección
+celo brama estro rodada rodera
+anestro anestrum anoestrum
+diestro diestrum
+ansia pasión
+filisteismo filistinismo materialismo
+hambre inanición
+desnutrición subalimentación infraalimentación
+acapnia hipocapnia
+esterilidad infecundidad infertilidad
+prenez prenado embarazo gravidez gestación
+embarazo gravidez
+embarazo gestación
+energia vitalidad
+viveza frescura
+brillo esplendor
+fecundidad fertilidad
+desorden trastorno desarreglo transtorno
+acolia colestasis
+achaque alifafe afección dolencia problema enfermedad
+disosmia parosamia
+mal afección patologia enfermedad
+adicción dependencia
+meteorismo timpanismo
+toxicomania drogadicción drogodependencia
+anuria anuresis
+toxicosis intoxicación
+plumbemia plumbismo plumbosis saturnismo
+mal afección dolencia patologia enfermedad enfermedades
+enteropatia gastropatia
+malaria paludismo
+onicosis onychosis
+reuma reumatismo
+acceso ataque crisis
+ictus rapto ataque crisis raptus
+ictus apoplejia
+histeria histerismo
+clono clonus
+folie trastorno perturbación
+estupor rigidez acinesia acinesis
+agrafia logagraphia
+embolo embolia
+hepatomegalia megalohepatia
+hta hipertensión
+hiperpiesia hiperpiesis hyperpiesia hyperpiesis
+estenosis estegnosis
+aterosclerosis arteriosclerosis arterioesclerosis
+aterosclerosis ateroesclerosis
+bacteremia bacteriemia
+cardiomiopatia miocardiopatia
+nefrosis nefropatia
+hepatosis hepatopatia
+hipoadrenalismo hipoadrenocorticismo
+aldosteronismo hiperaldosteronismo
+hiperadrenocorticismo hiperadrenocorticalismo
+angioedema atrophedema
+tirotoxicosis hipertiroidismo
+gripe influenza
+rubeola morbilli sarampion
+rubeola pseudorubella
+escarlata escarlatina
+alastrim pseudovariola pseudosmallpox
+tina tinea empeine dermatofitosis
+ceguera ceguedad invidencia ofuscación
+zoster culebrina culebrilla
+ev ets dosis
+gonorrea blenorrea blenorragia
+lues galico sifilis
+mono mononucleosis
+paperas parotiditis
+peste plaga pestis pestilencia
+polio poliomielitis
+tifo tifus
+tb tisis tuberculosis
+tisis tuberculosis
+pertussis tosferina coqueluche
+buba pian tonga frambesia framboesia
+gripa catarro resfriado resfriamiento
+coccidioidosis coccidioidomicosis
+neumonia pulmonia neumonitis
+neumoconiosis pneumoconiosis
+adactilia adactilismo
+daltonismo acromatopsia
+dichromia dicromatismo dichromatopsia
+monochromia monocromatismo
+hemofilia hematologia
+pleuresia pleuritis
+angina faringitis laringitis
+amebiasis amebiosis amoebiosis
+fasciolosis fascioliasis
+unero panadizo
+sarna escabiosis
+bilharzia bilharziasis bilharziosis esquistosomiasis
+sepsis septicemia
+moniliasis moniliosis candidiasis
+tina dermatofitosis
+afta llaga ulcera pustula
+forunculo furunculo
+blain ampolla
+pernio sabanon
+antrax carbunco carbunclo carbunculo
+artrosis osteoartritis
+hemoglobinemia haemoglobinemia
+hidramnios polihidramnios
+lipemia lipidemia lipidaemia lipoidemia lipoidaemia hiperlipemia hiperlipidemia hiperlipidosis hyperlipoidemia hyperlipoidaemia
+linfopenia linfocitopenia
+purpura peliosis
+trombopenia plaquetopenia trombocitopenia
+avitaminosis hipovitaminosis
+coto papo bocio papera
+desnutrición malnutrición
+raquitis raquitismo
+wen lupia quiste lobanillo
+lupia quiste lobanillo
+mareo cinetosis
+mareo naupatia
+siriasis insolación
+adenomiosis endometriosis
+macrocitemia macrocitosis megalocitosis
+masopatia mastopatia
+uremia azotemia
+tuberculo tuberculum
+llaga ulcera
+chancro chancroide
+dermatitis sarpullido
+eccema eczema
+chupon chupete chupeton
+usagre impetigo
+keratodermia queratodermia
+melanismo melanosis
+bulto hinchazon
+tumor neoplasia neoplasma
+blastoma blastocitoma
+glioblastoma spongioblastoma
+cancer carcinoma
+adenopatia linfadenopatia linfoadenopatia
+leucemia leucaemia
+rhabdosarcoma rabdomiosarcoma
+adenosarcoma adenocarcinoma
+neurilemoma neurofibroma
+mioma leiomioma
+villoma papiloma
+hepatoma hepatocarcinoma
+tracoma oftalmia
+antrax carbunco
+albuminuria proteinuria
+cetosis acetonemia
+hipercalciuria hypercalcinuria
+kaluresis caliuresis kaliuresis
+cetonuria acetonuria ketoaciduria
+lisa rabia hidrofobia
+rona sarna
+morrina murrina
+pepita moquillo
+tizon caries
+mal dano herida lesión trauma contusión traumatismo
+roce aranazo rasguno abrasión rasgadura raspadura
+corte tajada tajadura cuchillada
+mordisco mordedura
+golpe morado moraton moreton cardenal hematoma contusión magulladura
+chichon tolondro tolondron
+quemada quemadura
+moreno morenez tostado bronceado
+rotura fractura
+criopatia congelamiento
+hernia quebradura
+rectocele proctocele
+keratocele queratocele
+picada picadura picotada picotazo piquetazo
+latigazo desnucamiento
+papula roncha verdugon
+herida lesión
+esguince torcedura dislocación
+senal signo sintoma
+amenia amenorrea
+cloasma melasma
+flemon absceso postema apostema
+exoftalmia exoftalmos
+bulto habon roncha hinchazon tumefacción
+edema hidropesia
+hematocele hematocoele haematocoele
+hematocolpos haematocolpos
+bezo carnosidad
+hiperglicemia hiperglucemia
+hipoglicemia hipoglucemia
+grano erupción sarpullido
+grano erupción irritación sarpullido eflorescencia
+paralisis entumecimiento
+agonia sufrimiento
+ardor quemazon
+cefalea cefalalgia
+glosalgia glosodinia
+almorranas hemorroide
+clavo jaqueca migrana hemicranea zangarriana
+lumbago lumbalgia
+ansia picor congoja angustia remordimiento
+costalgia pleuralgia pleurodinia
+escozor picazon escocedura
+molestia irritación incomodidad sensibilidad
+tortura martirio suplicio tormento
+zit pupa grano granito pustula barrillo espinilla furunculo
+grano viruela picadura
+megacardia megalocardia cardiomegalia
+acedia acidez ardores pirosis ardentia rescoldera
+ahito empacho dispepsia indigestion
+rubor inflamación
+catarro romadizo
+tiritera tiritona
+colpitis vaginitis
+cerebromeningitis encefalomeningitis meningoencefalitis
+epidermitis epididimitis
+laringite laringitis
+metritis endometritis
+trichiniasis triquinelosis
+oforitis ovaritis ooforitis ovoforitis
+ocena ozaena
+parotitis parotiditis
+tenonitis tendinitis
+epicondialgia epicondilitis
+tenosinovitis tendosinovitis
+ulitis gengivitis
+asco ansia basca mareo arcada nausea
+bascas aprensión escrupulo
+espasmo punzada calambre calambrazo
+lacra alforza cicatriz descalabradura
+chiribita miodesopsias
+fiebre pirexia febricity temperatura
+elefancia elefantiasis
+pachyderma paquidermia
+disnea dipsnea dispnea
+constipación estrenimiento
+colitis diarrea descomposición
+mareo vahido vertigo desvanecimiento
+trombo coagulo trombosis
+zozobra ansiedad
+nervios tensión
+estres fatiga stress tensión agotamiento
+seudoalucinación pseudoalucinación
+lucidez claridad
+androfobia androphobia
+acuafobia aquafobia aquaphobia
+astrafobia astraphobia
+hipnofobia somnifobia hypnophobia
+fobofobia phobophobia
+fonofobia acousticophobia
+triscadecafobia triscaidecafobia triskaidekaphobia
+ailurofobia ailurophobia
+entomofobia entomophobia
+satanofobia satanophobia
+traumatofobia traumatophobia
+delirio delirium
+mania locura delirio frenesi histeria histerismo
+neurosis psiconeurosis
+locura insania
+furia vesania
+sinrazon irracionalidad
+chaladura chifladura guilladura
+sicosis psicosis
+lisp ceceo
+tartajeo tartamudeo
+agitación turbación alteración excitación perturbación
+trastorno turbación alteración perturbación
+malestar inquietud preocupación intranquilidad
+acojone jindama mieditis
+basca perra corton rabieta pataleta berrinche verraquera
+disgusto fastidio irritación incomodidad
+rabieta berrinche
+molestia pinchazo alfilerazo
+trance conjuro encanto hechizo
+cautivación fascinación
+problema obstaculo dificultad contrariedad
+apuro brete dilema aprieto predicamento
+lio taco enredo marana embrollo atolladero berenjenal
+trago adversidad infortunio
+estres tensión
+agradecimiento reconocimiento
+aquiescencia consentimiento
+renuncia apostasia
+excomunion excomulgación
+aislamiento incomunicación
+soledad solitud
+alejamiento distanciamiento
+secreta privacidad clandestinidad
+fusión coalición
+vinculo conexion
+ilación cohesión coherencia
+union conjunción
+desuso negligencia
+adultez madurez
+maternidad paternidad
+sazon madurez
+juventud adolescencia
+ninez infancia
+destierro ostracismo
+puesto posición clasificación
+ranking clasificación
+nivel rango estatus standing categoria jerarquia antiguedad
+rango paygrade
+rango antiguedad
+realeza reinado
+importancia protagonismo
+grandeza prestigio relevancia importancia
+acento enfasis
+eminencia distinción preeminencia
+anonimia anonimato
+fama renombre celebridad notoriedad reconocido
+estima aprecio respeto
+fama reputación
+deslustre descredito desprestigio
+deshonra desgracia ignominia sambenito verguenza
+abyección degradación
+decadencia degeneración
+infamia oprobio ignominia
+oprobio calumnia
+oprobio deshonra
+control dominio sumisión dominación ascendiente sometimiento
+dominio supremacia
+predominio predominancia
+dominio autoridad
+reino soberania
+cetro esceptro
+senorio suzerania
+tirania despotismo absolutismo
+ruina calamidad desgracia maldición perdición adversidad
+confort bienestar
+alivio desahogo tranquilidad
+alivio tregua respiro
+resaca hangover
+holgura bienestar comodidad eudaemonia eudaimonia
+salud sanidad
+desdicha desgracia
+sufrimiento padecimiento
+deseo falta escasez carencia carestia deficiencia
+hambre escasez penuria hambruna
+urgencia emergencia
+apuro prisa
+presión insistencia imperiosidad
+amplitud plenitud
+ahito hartazgo saciedad
+exceso sobreabundancia
+plaga infestación
+acariasis acariosis acaridiasis
+hidatidosis equinocococis equinococosis
+vaciedad vacuidad
+plaza vacante vacación vacancia
+desnudo desnudez
+alopecia calvicie phalacrosis
+alopecia peladera
+maldito condenación
+unidad totalidad integridad
+plenitud completitud
+enterez totalidad integridad
+error falla defecto debilidad
+tara fallo tacha defecto deficiencia desperfecto imperfección
+error fallo interferencia
+crudeza groseria tosquedad primitivismo
+problema enfermedad
+sino suerte destino fortuna ventura circunstancias
+ventaja bendición
+desdicha desgracia desventura infortunio
+desastre tragedia catastrofe
+pena dolor pesar peligro problema aflicción desgracia
+congoja aflicción
+fracaso malogro
+liquido liquidez
+chance ocasión oportunidad posibilidad
+vista audiencia
+ocasión oportunidad
+plaza oportunidad
+espacio oportunidad
+voz opinion
+expectación anticipación
+desanimo desaliento abatimiento
+degradación adulteración desnaturalización
+mezcla aleación
+infección contaminación
+deuda pasivo obligación endeudamiento responsabilidad
+riqueza abundancia
+riqueza afluencia abundancia prosperidad
+holgura bienestar comodidad
+inopia miseria pobreza desabrigo pauperismo pobreteria empobrecimiento
+pobreza privación
+miseria pobreza indigencia
+miseria penuria necesidad indigencia pauperismo
+higiene sanidad
+asepsia antisepsia esterilización
+antihigiene insalubridad
+suciedad porqueria inmundicia
+higiene limpieza pulcritud
+grasa mugre grunge suciedad mugriento porqueria inmundicia
+befoulment contaminación
+miseria cutreria sordidez escualidez inmundicia asquerosidad
+desorden revoltijo
+desorden confusión revoltijo mezcolanza
+anomalia anormalidad
+anomalia aberración desviación
+cifosis jorobado
+anormalidad subnormalidad
+ateliosis ateleiosis
+macrocefalia megalocefalia
+ofidismo ofidiasis
+contexto circunstancia
+campo marco ambito esfera
+casa hogar
+medio entorno ambiente alrededores
+area campo ambito esfera orbita dominio terreno
+poder función provincia atribución competencia incumbencia jurisdicción
+esmog calina
+desmontadura deforestación desforestación
+despoblación desertización
+clima ambiente atmosfera
+intemperie inclemencia
+clima humor
+penumbra lobreguez oscuridad tenebrosidad
+desnudez desolación
+exención libertad
+taxabilidad imponibilidad tributabilidad
+sensibilidad predisposición
+anafilaxia anafilaxis
+polenosis polinosis
+aridez xerotes sequedad
+xeroderma xerodermia
+xeroma xeroftalmia
+inexpugnabilidad invulnerabilidad
+riesgo peligro
+amenaza peligro
+escabrosidad peligrosidad
+tono tonicidad hipertonico
+firmeza solidez
+endeblez flaqueza debilidad enfermedad
+handicap invalidez minusvalia incapacidad discapacidad minusvalidez
+gimp cojera claudicación
+analgia analgesia
+anosmia disosmia
+hiperopia hipermetropia
+presbicia presbiopia
+bizquera estrabismo
+torticolis torcecuello
+marasmo perlesia tullidez paralisis paralización anquilosamiento
+paresia paresis
+nefroptosis nephroptosia
+prolapso descensus
+paraplegia paraplejia
+tetraplejia cuadriplejia quadriplejia
+deterioro precariedad
+decadencia decaimiento
+podredumbre putrefacción
+corrupción podredumbre putrefacción descomposición
+desmedro deterioro
+plaga infortunio desperfecto
+final muerte destrucción
+inmundicia vulgaridad
+maldad iniquidad
+casación anulación
+muro barrera muralla
+haploidy haploidia
+cosa materia material
+escoria impureza
+alcapton alkapton
+mota atomo miaja pizca molecula pellizco particula corpusculo menudencia insignificancia
+floc floccule
+metal aleación
+solución disolución
+lodo fango
+lucite plexiglas polimetilmetacrilato
+estireno estiroleno vinylbenzene
+ps poliestireno
+bakelita baquelita
+teflon politetrafluoroetileno
+absorbedor absorbente
+acetato etanoato
+ddt diclorodifeniltricloroetano
+etino alquino acetileno
+canavina canavanina
+cfc clorofluorocarbono clorofluorocarburo
+hidroaxido hidroxiacido
+hipoclorito hipocolorito
+base alcali
+bromoformo tribromometano
+fluoroformo trifluorometano
+grupo radical
+fulereno fullereno
+sb antimonio
+ar argon
+atracina atrazina
+berkelio berquelio
+berilio glucinio
+bohrio unnilseptium
+br bromo
+cs cesio
+cr cromo
+darmstadtio darmstadtium
+dubnio unnilpentium
+einstenio einsteinio
+er erbio
+in indio
+kr cripton kripton
+lr laurencio lawrencio
+mn manganeso
+hg azogue mercurio hidrargiro hidrargirio hydrargyrum
+nd neodimio
+ne neon
+pd paladio paladion
+p fosforo
+pt platino
+pu pus plutonio
+po polonio
+k potasio
+pr praseodimio
+promecio prometio
+protactinio protoactinio protoactinium
+ra radio
+rn radon
+re renio
+rh rodio
+rb rubidio
+ru rutenio
+rf rutherfordio
+sm samario
+sc escandio
+seaborgio unnilhexium
+si silicio
+ag plata
+na sodio
+sr estroncio
+s azufre
+ta tantalo tantalio
+tc tecnecio
+teluro telurio
+tb terbio
+tl talio
+th tori
+tm tulio
+sn estano
+w wolfram tungsteno volframio wolframio
+ununbio ununbium
+uuh ununhexio ununhexium
+uup ununpentio
+uuq ununquadio
+uut ununtrio ununtrium
+u uranio
+v vanadio
+xe xenon
+yb iterbio yterbio
+zn cinc zinc
+zr circonio zirconio
+argirosa argentita
+mispiquel arsenopirita
+bastnasita bastnaesite
+berilo berilio
+borax borraj
+corindon corundom
+emulgente emulsionante
+goetita goethita
+yeso aljez
+calamina hemimorfita
+lecitina fosfatidilcolina
+nefelina nephelite
+niobite columbita
+diesel gasoil gasoleo
+fuel fueloil fueloleo
+gas bencina gasolene gasolina petroleo
+kerosen keroseno petroleo queroseno
+mena mineral
+osmiridio iridosmine
+magnesia periclasa
+zimogeno proenzima
+propulsor propelente
+propergol propulsor
+pirrotina pyrrhotine
+reactivo reactante
+subsuelo undersoil
+grava gravilla
+corneana hornfels
+balasto balastro
+gema joya
+cabujon cabuchon
+adhesivo pegamento
+liga visco
+cola goma mucilago pegamento
+adp adenosindifosfato
+atp adenosintrifosfato
+etanol alcohol
+etanal acetaldehido
+alqueno olefina
+seudoefedrina pseudoefedrina
+electro electrum
+estano peltre
+luteina xantofila
+acelerador catalizador
+inhibidor bloqueante
+amianto asbesto
+hornblenda hornablenda
+afanita aphanite anfibolita
+lactalbumina lactoalbumina
+ceratina keratina queratina
+amina ammina
+cinina citoquinina
+megestrol megesterol
+prolactina luteotropin
+corticoide corticosteroide
+cortisol hidrocortisona
+anilina fenilamina aminobenzine
+bilirrubina haematoidin
+asta cuerno
+concha cascara caparazon carapacho
+nacar madreperla
+piel cuero
+yuca casabe casava mandioca
+gamuza sarrio
+marroqui tafilete
+badana vellon
+anhidrido anhidruro
+acida azida
+benzol benceno
+prevacid lansoprazol
+prilosec omeprazol
+alkaliser antiacido
+lejia blanqueador
+oxidante comburente
+buteno butileno
+polibuteno polibutileno
+sain enjundia
+butanona metiletilcetona
+azucar glucido sacarosa carbohidrato
+tizne hollin carbonilla
+glicogeno glucogeno
+fenol oxybenzene
+grafito plumbago plombagina
+carton cartulina
+carton papelon cartulina
+corniola cornalina cornerina
+carragenano carragenina
+arrabio fundición
+paja gluma barcia cascara cascabillo
+endorfina endorphin
+cloropicrina nitrochloroform
+olivina crisolita
+crisopacio crisoprasa
+barro arcilla
+hulla antracita
+complejo compuesto
+concreto hormigon
+constantan constantano
+aislador aislante dielectrico
+cianuro prusiato
+cianuro nitrilo
+defoliante desfoliante
+trasposon transposon
+ribonucleasa ribonucleinase
+arn rna
+deoxiribosa desoxirribosa
+rocio sereno
+diluente diluyente disolvente
+diol glicol
+bioxido dioxido
+lavazas aguachirle
+dolomia dolomita
+aliento respiración
+halito exhalación
+bister bistre
+sinoper sinopia sinopis
+formol formalina
+glicol etilenglicol
+euforbio euphorbium
+efluvio emanación hediondez
+lagana legana
+hez deyección excreción excremento
+hez heces mierda excremento
+caca turd mojon norda bojote cerote mierda zurullo cagarria
+estiercol excremento
+pis orin pipi meado
+detrito detritus
+basura desecho residuo chatarra
+residuos alcantarillado
+restos sobras migajas
+basura chatarra barreduras
+resto basura ruinas cascote derribo detrito cachureo detritus escombros
+basura suciedad porqueria desperdicios
+abono fertilizante
+nitro salitre
+propanamida proprionamide
+abono bosta mantillo estiercol
+ortosa ortoclasa
+oligoclasa plagioclasa
+empaste relleno
+algodon gossypium
+chert silex pedernal
+silex pedernal
+fluorocarbono fluorocarburo
+metanal formaldehido
+formulación preparación
+olibano incienso olibanum
+fructosa levulosa
+lena carburante combustible
+creta greda
+furano furfuran
+galactagogo galactogoga
+carbunclo carbunculo
+cristal lechatelierite
+vidrio cristal
+glucosa dextrosa
+dextrosa dextroglucose
+glicerido acilglicerol acilglicerido
+glicerol glicerina
+glicosido glucosido
+neis gneis
+lubricante lubrificante
+grout frague aguacal lechada
+aguarras trementina
+resina colofonia
+copalina copalita
+gomarresina gomorresina
+fenolica fenoplastico
+essonite hessonita
+hidracina hidrazina
+betun bitumen
+pez tar brea alquitran
+hidroxilo oxhidrilo
+hoar helada escarcha
+chupon canelon calamoco candelizo carambano
+imidazol iminazole
+incienso sahumerio
+sacarasa sacarosa invertasa
+cloro lejia
+isomero isomeria
+capoc kapoc kapok miraguano
+cetona quetona
+cinasa quinasa
+laca barniz
+lac lactosa
+lava deyección
+pluton batolito
+masicote massicotite
+lino linoleo linoleum
+lipide lipido
+loam marga
+iman calamita magnetita
+loes loess
+leno tronco registro
+lejia colada
+macromolecula supermolecula
+magilp megilp
+calomel calomelanos
+alcano parafina
+monosacarido monosaccharose
+mordaz mordiente
+mortero argamasa
+lodo barro cieno fango legamo
+fangal lodazal barrizal
+lama limo lodo moco barro cieno legamo
+naftaleno naftalina
+nicrom nichrome
+alpaca argentan
+oleo aceite petroleo
+gasoil gasoleo
+onix onice onique
+organofosfato organofosforado
+oxalacetato oxaloacetato
+oxidoreductor oxidoreductasa oxidorreductasa
+ola olla
+guata relleno acolchado
+macadam macadan
+asfalto alquitran
+permaloy permalloy
+pesticida plaguicida
+crudo keroseno petroleo
+vaselina petrolato
+fosfato ortofosfato
+plasmina plasminogeno fibrinolisina profibrinolisina fibrinolisinalasa
+color tinte tintura
+argen plata
+azul azulete
+eosina bromeosin
+hematocromo hematochrome
+hena alhena
+cudbear urchilla
+yeso mortero argamasa
+podsol podzol
+porfido porfirio
+llanura predera
+conservador preservativo
+propenal acroleina
+acrilato propenoato
+acrilonitrilo propenonitrile
+propeno propileno
+proteasa peptidasa
+ptomain tomaina
+quinona benzoquinona
+renina quimosina
+tosco revoque enlucido
+goma caucho poliisopreno
+ebonita vulcanita
+agua lluvia
+cremor tartaro
+bicromato dicromato
+azoato nitrato
+bicloruro dicloruro
+sardonica sardonice sardonique
+serrin aserrin aserradura serraduras
+plaqueta trombocito
+heme haemitin hematina protoheme
+hemina protohemin
+globina hematohiston haematohiston
+albuminoide escleroproteina
+tosigo toxina veneno ponzona
+fetoproteina foetoprotein
+toxoide anatoxina
+veneno ponzona
+ag antigeno
+pizarra esquisto
+ripia tablilla
+silicio silicona
+limo legamo aluvion sedimento
+pita agave sisal cabuya
+escoria cagafierro
+pabilo despabilo despabiladura
+soda sosa
+fundente solvente diluyente disolutivo disolvente
+viricida virucida
+alcahest alkahest
+spodumene espodumena
+amilo amylum fecula almidon
+fecula almidon maicena maizena
+spray esprai
+colesterol colesterina
+estibina antimonita
+venturina aventurina
+silvina silvita
+tetrafluoretileno tetrafluoroetileno
+tetril nitramina
+citidina desoxicitidina
+guanosina desoxiguanosina
+timidina desoxitimidina
+het tirotropa tirotropina
+teja baldosa
+tolueno metilbenceno
+tambac tombac tombak tumbaga
+microelemento oligoelemento
+aminopherase transaminasa aminotransferasa
+siderofilina siderophilin transferrina betaglobulina
+oleina trioleina
+trimer trimero
+uraninita pechblenda
+urea carbamida
+tofo chalkstone
+lina linaza
+caroteno carotina
+aneurin tiamina
+cobalamina cianocobalamina
+ovoflavin lactoflavin riboflavina hepatoflavin
+adermin piridoxal piridoxina piridoxamina
+folato folacina
+d viosterol visoterol calciferol colecalciferol ergocalciferol
+filoquinona fitonadiona
+citrina bioflavinoid bioflavonoide
+decomural empapelado
+cerilla cerumen
+surfactante tensoactivo tensioactivo
+mimbre vimbre
+tea tizon
+mechero encendedor
+yesca astillas
+tabla tablon tablero
+aglomerado conglomerado
+casimir cachemir cachemira
+lana toison
+ceolita zeolita
+cabasita chabasite
+blenda esfalerita
+circon zircon
+circona zirconia
+esencia extracto
+ligando aglutinación
+curare tubocurarina
+etapa periodo
+presente actualidad
+periodo tiempos
+antano pasado
+futuro manana porvenir venidero
+epoca tiempo momento periodo
+continuo continuum
+cretaceo cretacico cretazico
+silurico siluriano
+ordovicico ordoviciano
+duración continuidad permanencia persistencia
+lapso palmo espacio intervalo
+permiso excedencia
+permiso sabatico
+duración vigencia
+inframundo ultratumba
+doncellez virginidad doncelleria
+pubertad pubescencia
+minoria minoridad
+plazo vencimiento
+anos edad vejez
+climaterio menopausia
+fiesta festival festividad
+dom domingo
+mar martes
+vie viernes
+sabado sabbat domingo sabbath aquelarre
+dia jornada
+am manana madrugada
+even noche tarde anochecer atardecer
+noche tarde
+alba orto albor aurora amanecer madrugada
+gloam ocaso evenfall anochecer atardecer crepuscle crepusculo
+eschaton apocalipsis
+periodo distancia
+embolismo intercalación
+idos idus
+frimaire frimario
+pradial prairial
+termidor thermidor
+requisito compromiso
+punto momento instante
+fiesta festividad vacaciones
+pesaj pascua
+cuaresma cuadragesima
+yule navidad yuletide
+hanuka januca januka hanukah hannukah hanukkah
+decada decenio
+siglo centuria
+luna lunación
+jan enero
+mar march marzo
+abr abril
+jun junio
+jul julio
+ago agosto
+setiembre septiembre
+nov navarra noviembre
+ab av
+chait caitra
+limitación prescripción
+plazo termino
+tiempo condena
+h hora
+hora momento
+overtime prorroga
+min minuto
+s segundo
+estio verano
+periodo estación temporada
+anos edad
+eon evo
+infinito eternidad infinidad
+minuto momento instante
+segundo instante momentito
+rato minuto tiempo momento segundo suspiro instante
+minuto momento segundo instante
+momento segundo instante parpadeo periquete santiamen
+epoca periodo
+efemeride aniversario
+natalicio cumpleanos aniversario
+trienal tricentenario
+milenio milenario
+mitad parte
+medievo medioevo
+tempo tiempo
+alegro allegro
+inicio umbral comienzo principio
+mandato presidencia administración
+fin final termino conclusión finalización
+fin meta final finis cierre termino conclusión
+cola final restos
+expiración terminación vencimiento
+limite umbral
+hora tiempo
+pausa suspensión interrupción
+atraso demora espera retraso dilación aplazamiento
+sueno siesta cabezada
+siesta cabezada suenecito
+pausa respiro desahogo descanso
+natalidad fertilidad
+morbilidad mortalidad
+flujo caudal
+cs hz cps hertz hercio
+kc kilociclo kilohertz kilohercio
+mhz megaciclo megahercio
+paso ritmo andares
+ritmo tempo
+ritmo indice velocidad
+fase etapa estadio periodo
+apogeo culminación
+mandato gobierno judicatura legislatura
+tanda turno
+turno misión periodo alistamiento enrolamiento
+auge flor apogeo$words$, '\n') AS words;
+
+CREATE INDEX word_group_stems ON docuparse.word_group USING gin (stems);
+ANALYZE docuparse.word_group;

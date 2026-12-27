@@ -27,6 +27,7 @@ Con datos de ejemplo:
 .venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
+.venv/bin/python -m evals.public                       # mide con 1.441 preguntas públicas; requiere pyarrow
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
 ```
 
@@ -39,6 +40,7 @@ Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecuci
 - `odd/tasks/<funcionalidad>.md`: specs, tareas y registro de cada trabajo sustancial.
 - `docs/vision.md`: alcance, principios y preguntas abiertas. `docs/decisiones.md`: decisiones y su estado.
 - `docuparse/`: conexiones, migraciones, ingesta, lectura de archivos (`parsers/`, siempre en un proceso aislado), herramientas (`tools.py` y `tables.py`) y servidor MCP (`server.py`). La orden `docuparse` está en `cli.py`. La lógica de búsqueda vive en SQL, en `docuparse/migrations/`: no edites una migración ya publicada, añade otra. La imagen de Postgres está en `docuparse/deploy/`.
+- `scripts/build_words.py`: crea las migraciones con familias de palabras y sinónimos. No las edites a mano.
 - `evals/corpus/<cliente>/*.md`: documentos ficticios. `evals/questions.jsonl`: preguntas con la sección y la cita que las responde.
 
 ## Flujo de trabajo
