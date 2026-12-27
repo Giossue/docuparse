@@ -72,7 +72,7 @@ Seguimos [Organic Driven Development](https://github.com/Gentleman-Programming/g
 
 ## Convenciones
 
-- Specs y documentación en español. Código e identificadores en inglés.
+- Specs y documentación en español. Código e identificadores en inglés. `README.md` y `CONTRIBUTING.md` van en inglés; si cambia el README, cambia también `README.es.md`.
 - No cambies preguntas ni documentos de `evals/` para que una variante puntúe mejor.
 - Mide antes de afirmar una mejora: indica datos, métrica y resultado. Un cambio en la búsqueda se mide siempre con `evals.replay`: el producto es BM25 + agente.
 - No subas al repositorio documentos reales de clientes ni credenciales.
