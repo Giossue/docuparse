@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. `remember` guarda palabras propias del cliente si se conecta con `--learn`. En curso: `odd/tasks/mvp.md`.
+**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. `remember` guarda palabras propias del cliente si se conecta con `--learn`. En curso: `odd/tasks/muchos-documentos.md`.
 
 ## Comandos
 
@@ -28,13 +28,14 @@ Con datos de ejemplo:
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
 .venv/bin/python -m evals.real                         # documentos reales de cuatro negocios
+.venv/bin/python -m evals.many                         # 563 documentos en una colección; descarga 1 GB la primera vez
 .venv/bin/python -m evals.replay                       # repite las búsquedas que escribió el agente, sin gastar cuota
 .venv/bin/python -m evals.memory CARPETA --dry-run     # comprueba la memoria sin agente; sin --dry-run gasta cuota
 .venv/bin/python -m evals.public                       # mide con 1.441 preguntas públicas; requiere pyarrow
 .venv/bin/python -m evals.agent evals/results/X.jsonl --report-only   # informe de una medición guardada
 ```
 
-Sin `--report-only`, `evals.agent` lanza Claude Code (y `evals.memory` sin `--dry-run`) con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
+Sin `--report-only`, `evals.agent` lanza Claude Code (y `evals.memory` y `evals.memory.abuse` sin `--dry-run`) con la sesión del usuario y gasta su cuota: pide permiso antes, con el número de ejecuciones.
 
 Las pruebas usan su propia base, `docuparse_test`, que se recrea en cada ejecución. La primera vez, espera unos segundos a que la base arranque antes de lanzar las pruebas. Escucha solo en `127.0.0.1:56432`; el puerto se cambia en `.env`.
 

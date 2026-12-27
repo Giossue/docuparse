@@ -128,6 +128,37 @@ def test_pages_without_text_are_listed(tmp_path):
     assert read_pdf(file).warnings == ["no text on pages 2, 3, blank or scanned"]
 
 
+def test_short_rulings_are_split_by_their_articles_but_quotes_are_not():
+    ruling = ["ACUERDO 12", "Que es necesario.", "Art. 1.- Objeto.- Regular.", "Art. 2.- Ámbito.- Todos.", "Dado en Quito."]
+    assert [s.path for s in split_sections([Line(1, text) for text in ruling])] == ["Inicio", "Art. 1. Objeto", "Art. 2. Ámbito"]
+    for quoted in (["Art. 7.- Uno.- Texto.", "Art. 8.- Dos.- Texto."], ["Art. 1.- Uno.- Texto.", "Art. 5.- Dos.- Texto."], ["Art. 1.- Solo.- Texto."]):
+        assert [s.path for s in split_sections([Line(1, text) for text in ["Manual", *quoted]])] == ["Página 1"]
+    long = [*ruling, *(f"Explicación {'larga ' * 30}{'ab'[n % 2] * (n + 1)}." for n in range(200))]
+    assert not any("Art." in s.path for s in split_sections([Line(1, text) for text in long]))
+
+
+def scramble(text):
+    return "".join(chr(ord(c) + 3) if c.isalpha() and c.isascii() else c for c in text)
+
+
+def test_pages_whose_fonts_hide_the_letters_are_reported_and_not_stored(tmp_path):
+    themes = ("inventario", "presupuesto", "calendario")  # Equal lines on every page would be taken for headers
+    orders = ("revisa", "firma", "archiva", "comunica", "ordena")
+    pages = [[(f"El responsable de cada unidad {order} el {theme} y avisa.", 10) for order in orders] for theme in themes]
+    hidden = [(scramble(text), size) for text, size in pages[0]]
+    file = tmp_path / "mixto.pdf"
+    file.write_bytes(make_pdf([pages[0], hidden, pages[1], pages[2]]))
+    sections, warnings = read_pdf(file)
+    assert "pages 2 left out" in warnings[0]
+    assert "uhvsrqvdeoh" not in " ".join(s.body for s in sections).lower()
+    file.write_bytes(make_pdf([hidden, hidden, pages[0]]))
+    with pytest.raises(UnreadableDocument, match="needs OCR"):
+        read_pdf(file)
+    codes = [(" ".join(f"XKR-{n}{m}" for m in range(8)), 10) for n in range(5)]
+    file.write_bytes(make_pdf([codes, pages[0]]))
+    assert read_pdf(file).warnings == []
+
+
 def test_every_line_of_a_law_is_kept():
     text = " ".join(f"{s.path} {s.body}" for s in split_sections([Line(1, line) for line in LAW]))
     for word in " ".join(LAW).split():
@@ -190,6 +221,10 @@ def test_characters_that_break_storage_or_search_are_cleaned():
     assert _clean("\ud835\udc43 = 1") == "𝑃 = 1"
     assert _clean("mitad \ud835") == "mitad \ufffd"
     assert _clean("Ámbito\xa0territorial.\xad Sin\x00 per\xadjuicio") == "Ámbito territorial.- Sin perjuicio"
+
+
+def test_bullets_of_symbol_fonts_become_plain_ones():
+    assert _clean("\uf0b7 Uno \uf0a7 dos \uf123 tres") == "• Uno ▪ dos tres"
 
 
 def test_pdf_without_structure_has_one_section_per_page(tmp_path):

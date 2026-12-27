@@ -57,6 +57,7 @@ CLAUSE_TITLE = re.compile(r"(.{3,120}?)\s*(?:[.:]\s*[-–—]+|[.:](?=\s|$)|$)")
 MIN_CLAUSES = 3
 ARTICLE_LEVEL = 6
 MIN_ARTICLES = 5
+SHORT_RULING = 25_000
 MAX_ARTICLE_GAP = 20
 MAX_HEADING_LENGTH = 150
 TITLE = re.compile(r"[¿¡\"“(]?[A-ZÁÉÍÓÚÑ\d].*[^.,;:\s]")
@@ -188,10 +189,17 @@ def _clause_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     return headings
 
 
+def _is_short_ruling(lines: Sequence[Line]) -> bool:
+    """A decision with two to four articles, and not a longer text that quotes some."""
+    numbers = [int(match[1]) for line in lines if (match := ARTICLE.match(line.text)) and not match[2]]
+    in_order = len(numbers) > 1 and numbers == list(range(numbers[0], numbers[0] + len(numbers))) and numbers[0] <= 2
+    return in_order and sum(len(line.text) for line in lines) <= SHORT_RULING
+
+
 def legal_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     """Articles of a law or clauses of a contract; empty if the text is neither."""
     articles = {match[1] for line in lines if (match := ARTICLE.match(line.text))}
-    if len(articles) >= MIN_ARTICLES:
+    if len(articles) >= MIN_ARTICLES or _is_short_ruling(lines):
         return _article_headings(lines)
     clauses = _clause_headings(lines)
     return clauses if len(clauses) >= MIN_CLAUSES else {}

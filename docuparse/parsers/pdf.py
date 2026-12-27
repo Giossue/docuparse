@@ -15,6 +15,10 @@ from docuparse.parsers.structure import Line, split_sections
 MAX_PAGES = 2_000
 MIN_CHARACTERS_PER_PAGE = 20
 BOLD = 600
+VOWELS = frozenset("aeiouyáéíóúüàèìòùâêîôûäëïöãõ")
+MIN_VOWELS = 0.25  # Close to half of the letters in Spanish, and under a fifth in text scrambled by its fonts
+MIN_LETTERS = 200  # With fewer, a page of codes or acronyms could look scrambled
+BULLETS = {0xF0B7: "•", 0xF0A7: "▪", 0xF0D8: "‣", 0xF0FC: "✓"}  # Symbol fonts keep them in a private area
 
 
 def _clean(text: str) -> str:
@@ -23,7 +27,14 @@ def _clean(text: str) -> str:
     text = text.replace("\xa0", " ").replace("\x02", "\xad").replace("\ufffe", "\xad")
     text = re.sub(r"(?<=\.)\xad", "-", text)  # Some files use it as the dash in "Title.-"
     text = re.sub(r"\xad(?=.)", "", text)  # Invisible inside a line, meaningful only at its end
-    return re.sub(r"[^\S\n]+", " ", "".join(c for c in text if c >= " ")).strip()
+    text = "".join(c for c in text.translate(BULLETS) if c >= " " and not "\ue000" <= c <= "\uf8ff")
+    return re.sub(r"[^\S\n]+", " ", text).strip()
+
+
+def _is_scrambled(text: str) -> bool:
+    """Whether the letters are not the ones that can be seen: some fonts give each one another code."""
+    letters = [c for c in text.lower() if c.isalpha() and c < "\u0250"]
+    return len(letters) >= MIN_LETTERS and sum(c in VOWELS for c in letters) < MIN_VOWELS * len(letters)
 
 
 def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
@@ -77,11 +88,21 @@ def read_pdf(file: Path, name: str = "") -> Content:
             written[line.page] += len(line.text)
         if written.total() < MIN_CHARACTERS_PER_PAGE * max(len(document), 1):
             raise UnreadableDocument(f"{name} has almost no text: it is probably scanned and needs OCR")
-        sections = split_sections(lines)
+        texts: dict[int, str] = {}
+        for line in lines:
+            texts[line.page] = f"{texts.get(line.page, '')} {line.text}"
+        scrambled = {page for page, text in texts.items() if _is_scrambled(text)}
+        if len(scrambled) > len(texts) / 2:
+            raise UnreadableDocument(f"{name} hides its letters behind its fonts: it needs OCR")
+        sections = split_sections([line for line in lines if line.page not in scrambled])
         if not sections:
             raise UnreadableDocument(f"{name} has no text besides headers and footers")
-        empty = ", ".join(str(n) for n in range(1, len(document) + 1) if not written[n])
-        return Content(sections, [f"no text on pages {empty}, blank or scanned"] if empty else [])
+        warnings = []
+        if empty := [str(n) for n in range(1, len(document) + 1) if not written[n]]:
+            warnings.append(f"no text on pages {', '.join(empty)}, blank or scanned")
+        if scrambled:
+            warnings.append(f"pages {', '.join(map(str, sorted(scrambled)))} left out: their fonts hide the letters")
+        return Content(sections, warnings)
     except pdfium.PdfiumError as error:
         raise UnreadableDocument(f"{name} is damaged") from error
     finally:

@@ -18,6 +18,8 @@ from evals.run import is_section
 
 CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "docuparse"
 
+USER_AGENT = "Mozilla/5.0 (compatible; file-downloader)"  # Generic: it does not say who downloads
+
 Documents = dict[str, list[SectionInput]]
 
 
@@ -25,7 +27,7 @@ def fetch(source: dict) -> Path:
     file = CACHE / f"{source['slug']}{source.get('suffix') or Path(source['url']).suffix}"
     if not file.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(source["url"], headers={"User-Agent": "docuparse-evals"})
+        request = urllib.request.Request(source["url"], headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=60) as response:
             content = response.read()
         if hashlib.sha256(content).hexdigest() != source["sha256"]:
