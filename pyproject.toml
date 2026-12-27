@@ -1,6 +1,6 @@
 [project]
 name = "docuparse"
-version = "0.1.0"
+version = "0.2.0"
 description = "Búsqueda de documentos para agentes de IA sobre PostgreSQL, sin APIs de embeddings"
 readme = "README.md"
 license = "Apache-2.0"
