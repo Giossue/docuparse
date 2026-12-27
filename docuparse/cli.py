@@ -1,4 +1,4 @@
-"""Command line: docuparse start | add | list | remove | connect | stop"""
+"""Command line: docuparse start | add | list | remove | memory | forget | connect | stop"""
 
 import argparse
 import fcntl
@@ -208,12 +208,49 @@ def remove(options: argparse.Namespace) -> None:
     print("\n".join(removed))
 
 
+def memory(options: argparse.Namespace) -> None:
+    with connect_admin() as connection:
+        rows = connection.execute(
+            """
+            SELECT alias.id, said, means, slug, alias.path, times, confirmed_at::date,
+                   EXISTS (SELECT FROM docuparse.section WHERE section.client_id = alias.client_id
+                           AND section.document_id = alias.document_id AND section.path = alias.path
+                           AND docuparse.stems(search_text) @> docuparse.stems(means))
+            FROM docuparse.alias
+            JOIN docuparse.document ON document.client_id = alias.client_id AND document.id = document_id
+            WHERE alias.client_id = %s ORDER BY alias.id
+            """,
+            (_client(connection, options.client),),
+        ).fetchall()
+    for number, said, means, document, path, times, confirmed, backed in rows:
+        phrase, place = printable(f'"{said}" means "{means}"'), printable(f"{document} > {path}")
+        state = "" if backed else ", not used: the document changed"
+        print(f"{number}\t{phrase}\t{place}\ttaught {times}x, last {confirmed}{state}")
+    if not rows:
+        print("Nothing learned yet. An agent only learns if you connect it with --learn")
+
+
+def forget(options: argparse.Namespace) -> None:
+    with connect_admin() as connection:
+        client = _client(connection, options.client)
+        rows = connection.execute(
+            "DELETE FROM docuparse.alias WHERE client_id = %s AND id = ANY (%s) RETURNING id, said", (client, options.ids)
+        ).fetchall()
+        if missing := set(options.ids) - {number for number, _ in rows}:
+            connection.rollback()
+            raise CommandError(f"{options.client} never learned {', '.join(map(str, sorted(missing)))}; nothing was forgotten")
+    for number, said in rows:
+        print(printable(f'Forgotten {number}: "{said}"'))
+
+
 def connect(options: argparse.Namespace) -> None:
     with connect_admin() as connection:
         client = _client(connection, options.client)
         password = client_password(client, connection.info.dbname)
     config = settings()
     environment = {"DOCUPARSE_CLIENT_ID": str(client), "DOCUPARSE_CLIENT_PASSWORD": password}
+    if options.learn:
+        environment["DOCUPARSE_LEARN"] = "on"
     for name in ("DOCUPARSE_DB_HOST", "DOCUPARSE_DB_PORT"):
         if name in config:
             environment[name] = config[name]
@@ -248,8 +285,16 @@ def main(arguments: Sequence[str] | None = None) -> int:
     sub = command("remove", remove, "Remove documents by the name that list shows")
     sub.add_argument("documents", nargs="+")
     sub.add_argument("--client", required=True)
+    sub = command("memory", memory, "Show the words an agent learned for one client")
+    sub.add_argument("client")
+    sub = command("forget", forget, "Delete learned words by the number that memory shows")
+    sub.add_argument("ids", nargs="+", type=int)
+    sub.add_argument("--client", required=True)
     sub = command("connect", connect, "Show the configuration to connect an agent to one client")
     sub.add_argument("client")
+    sub.add_argument(
+        "--learn", action="store_true", help="Let it remember what people call things. Not for agents that talk to the public"
+    )
 
     options = parser.parse_args(arguments)
     try:

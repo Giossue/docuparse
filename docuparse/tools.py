@@ -13,6 +13,7 @@ MAX_SEARCH_TOKENS = 4_000
 MAX_READ_TOKENS = 8_000
 MAX_OUTLINE_TOKENS = 8_000
 MAX_CANDIDATES = 50
+MAX_REMEMBERED = 3
 SNIPPET_LENGTH = 200
 BYTES_PER_TOKEN = 3
 
@@ -109,6 +110,16 @@ def search(
     response: dict = {"results": [], "omitted": len(rows)}
     if more:
         response["more"] = True
+    aliases = connection.execute(
+        "SELECT said, means, document, path, section_id, times FROM docuparse.recall(%s, %s, %s, %s)",
+        (list(queries), MAX_REMEMBERED, documents and list(documents), collections and list(collections)),
+    ).fetchall()
+    for said, means, document, path, section, times in aliases:
+        alias = {"said": said, "means": means, "id": section, "document": document, "path": path, "times": times}
+        candidate = response | {"remembered": [*response.get("remembered", []), alias]}
+        if estimate_tokens(_dump(candidate)) > max_tokens // 2:
+            break
+        response = candidate
     corrections: dict[str, str] = {}
     for word, suggestion in fixes:
         candidate = response | {"corrections": corrections | {word: suggestion}}

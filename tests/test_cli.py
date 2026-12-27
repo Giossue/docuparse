@@ -8,6 +8,7 @@ import pytest
 from docuparse import add, cli, settings
 from docuparse.clients import client_password
 from docuparse.database import connect_admin, connect_client
+from docuparse.memory import remember
 from tests.conftest import TEST_DATABASE
 from tests.pdf_files import make_pdf
 
@@ -79,6 +80,29 @@ def test_connect_gives_credentials_that_only_open_that_client(run, clients):
     assert not {"DOCUPARSE_CLIENT_KEY", "DOCUPARSE_DB_PASSWORD"} & set(environment)
     with connect_client(client, environment["DOCUPARSE_CLIENT_PASSWORD"], TEST_DATABASE) as connection:
         assert connection.execute("SELECT DISTINCT client_id FROM docuparse.section").fetchall() == [(client,)]
+
+
+def test_learned_words_can_be_reviewed_and_forgotten(run, clients):
+    assert "DOCUPARSE_LEARN" not in run("connect", "casa-nogal")[1]
+    assert json.loads(run("connect", "casa-nogal", "--learn")[1])["mcpServers"]["docuparse-casa-nogal"]["env"]["DOCUPARSE_LEARN"] == "on"
+    assert "Nothing learned yet" in run("memory", "casa-nogal")[1]
+    client = clients["casa-nogal"]
+    try:
+        with connect_client(client, client_password(client, TEST_DATABASE), TEST_DATABASE, learn=True) as connection:
+            section = connection.execute("SELECT id FROM docuparse.section WHERE path = 'Nota de crédito'").fetchone()[0]
+            remember(connection, "hoja rosa", "nota de crédito", section)
+        output = run("memory", "casa-nogal")[1]
+        assert '"hoja rosa" means "nota de crédito"\tpolitica-devoluciones > Nota de crédito\ttaught 1x' in output
+        assert "not used" not in output and "Nothing learned yet" in run("memory", "academia-faro")[1]
+        number = output.split("\t")[0]
+        for command in (("--client", "academia-faro", number), ("--client", "casa-nogal", number, "999999")):
+            code, _, errors = run("forget", *command)
+            assert code == 1 and "nothing was forgotten" in errors
+        assert run("forget", "--client", "casa-nogal", number)[1] == f'Forgotten {number}: "hoja rosa"\n'
+        assert "Nothing learned yet" in run("memory", "casa-nogal")[1]
+    finally:
+        with connect_admin(TEST_DATABASE) as connection:
+            connection.execute("DELETE FROM docuparse.alias")
 
 
 def test_configuration_is_private_random_and_never_replaced(tmp_path, monkeypatch):

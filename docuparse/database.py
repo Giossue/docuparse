@@ -29,10 +29,10 @@ def connect_admin(database: str = DATABASE, **options) -> psycopg.Connection:
     return _connect("docuparse", settings()["DOCUPARSE_DB_PASSWORD"], database, **options)
 
 
-def connect_client(client: int, password: str, database: str = DATABASE) -> psycopg.Connection:
-    """Read-only connection that sees a single client."""
+def connect_client(client: int, password: str, database: str = DATABASE, learn: bool = False) -> psycopg.Connection:
+    """Connection that sees a single client. Read-only, unless it is going to add to the client's memory."""
     options = {
-        "default_transaction_read_only": "on",
+        "default_transaction_read_only": "off" if learn else "on",
         "default_transaction_isolation": r"repeatable\ read",  # One answer never mixes two versions
         "statement_timeout": "10s",
         "jit": "off",  # Compiling took 300 ms of a 360 ms search

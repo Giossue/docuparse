@@ -28,7 +28,9 @@ docuparse connect mi-empresa
 | `docuparse add --client X archivo...` | Añade archivos, o reemplaza los que tengan el mismo nombre. `--date 2026-01-31` guarda la fecha del documento |
 | `docuparse list [--client X]` | Muestra los clientes, o los documentos de uno |
 | `docuparse remove --client X nombre...` | Elimina documentos |
-| `docuparse connect X` | Muestra la configuración para conectar un agente a ese cliente |
+| `docuparse connect X` | Muestra la configuración para conectar un agente a ese cliente. Con `--learn`, puede aprender palabras |
+| `docuparse memory X` | Muestra las palabras que aprendió |
+| `docuparse forget --client X 3` | Borra la palabra aprendida número 3 |
 | `docuparse stop` | Apaga la base sin borrar nada |
 
 Un *cliente* es un espacio aislado: una empresa, un departamento o un proyecto. Un agente solo ve los documentos del suyo.
@@ -46,6 +48,8 @@ Las contraseñas se crean solas en `~/.config/docuparse/env`. **Guarda una copia
 | `query_table` | Filtrar, ordenar, sumar y agrupar una hoja de Excel |
 
 Todas son de solo lectura y respetan un límite de tokens.
+
+Si lo conectas con `--learn`, tiene además `remember`: guarda las palabras propias de tu negocio. Si alguien explica que "la hoja rosa" es la nota de crédito, la próxima búsqueda ya lo sabe. No lo uses en un agente que atienda al público: podrían enseñarle cosas falsas.
 
 ## Cómo funciona
 
@@ -77,7 +81,7 @@ Cuenta como acierto citar una sección correcta. En las de Excel también debe c
 
 ## Seguridad
 
-- Cada cliente tiene su propio usuario de base de datos, sin permiso para escribir ni para ver a los demás.
+- Cada cliente tiene su propio usuario de base de datos, sin acceso a los demás. No puede cambiar documentos; solo añadir palabras aprendidas si lo conectas con `--learn`.
 - Los archivos se abren en un proceso aislado, sin red ni acceso a tus carpetas o contraseñas.
 - La base solo escucha en tu equipo.
 - Lo que el agente lee se envía al proveedor de su modelo, como en cualquier conversación.
