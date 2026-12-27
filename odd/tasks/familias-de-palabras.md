@@ -1,6 +1,6 @@
 # Familias de palabras y sinónimos
 
-- **Estado:** corregida tras medir con el agente; queda T7
+- **Estado:** cerrada
 - **Rama:** `familias-de-palabras` y `agente-prueba-dificil`
 
 ## Specs
@@ -20,7 +20,7 @@
 - [x] **T4** Evaluación pública repetible, `evals/public.py` · S5
 - [x] **T5** Medir con el agente las 20 preguntas difíciles · S6 · ver `prueba-dificil.md`
 - [x] **T6** Ampliar solo cuando llega una única frase, y `evals/replay.py` · S6
-- [ ] **T7** Las filas borradas siguen contando en las estadísticas de BM25. Medir cuánto afecta al reemplazar documentos
+- [x] **T7** Las filas borradas siguen contando en las estadísticas de BM25 · resuelto en `mvp.md`, T2
 
 ## Log
 

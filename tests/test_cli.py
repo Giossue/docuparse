@@ -59,6 +59,32 @@ def test_documents_can_be_added_listed_replaced_and_removed(run, tmp_path):
         assert connection.execute("SELECT count(*) FROM docuparse.term WHERE word = 'invierno'").fetchone() == (0,)
 
 
+def test_replaced_and_removed_documents_leave_no_trace_in_the_scores(run, clients, tmp_path):
+    def add(text):
+        assert run("add", "--client", "academia-faro", pdf(tmp_path, "aviso.pdf", text))[0] == 0
+
+    def scores():
+        with connect_admin(TEST_DATABASE) as connection:
+            connection.execute("SET enable_sort = off")
+            return connection.execute(
+                "SELECT section <@> bm25_query('docuparse.section_bm25', bm25_field('search_text', 'horario beca'))"
+                " AS score FROM docuparse.section WHERE client_id = %s ORDER BY score LIMIT 5",
+                (clients["academia-faro"],),
+            ).fetchall()
+
+    try:
+        empty = scores()
+        add("Horario de verano de la oficina central.")
+        first = scores()
+        for _ in range(3):
+            add("La beca de verano se pide en la oficina con el horario de la beca.")
+        add("Horario de verano de la oficina central.")
+        assert scores() == first != empty
+    finally:
+        run("remove", "--client", "academia-faro", "aviso")
+    assert scores() == empty
+
+
 def test_mistakes_are_explained_and_change_nothing(run, tmp_path):
     code, output, errors = run("remove", "--client", "academia-faro", "cobros-y-becas", "no-existe")
     assert (code, output) == (1, "") and "nothing was removed" in errors

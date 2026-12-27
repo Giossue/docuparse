@@ -6,11 +6,31 @@ from collections.abc import Sequence
 from datetime import date
 
 import psycopg
+from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from docuparse.content import Column, SectionInput, TableInput
 
-__all__ = ["Column", "SectionInput", "TableInput", "put_document"]
+__all__ = ["Column", "SectionInput", "TableInput", "finish", "put_document"]
+
+
+def finish(connection: psycopg.Connection, client: int) -> None:
+    """Save a batch of changes and leave the search as if the replaced documents had never been there."""
+    connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+    connection.commit()
+    # BM25 keeps counting deleted sections, even after a VACUUM, until the index is built again.
+    # Agents can search meanwhile. Neither command works inside a transaction.
+    connection.autocommit = True
+    table = f"section_c{int(client)}"
+    (schema, index) = connection.execute(
+        "SELECT schemaname, indexname FROM pg_indexes JOIN pg_inherits"
+        " ON inhrelid = format('%%I.%%I', schemaname, indexname)::regclass"
+        " WHERE schemaname = 'docuparse' AND tablename = %s AND inhparent = 'docuparse.section_bm25'::regclass",
+        (table,),
+    ).fetchone()
+    connection.execute(sql.SQL("VACUUM (ANALYZE) {}").format(sql.Identifier("docuparse", table)))
+    connection.execute(sql.SQL("REINDEX INDEX CONCURRENTLY {}").format(sql.Identifier(schema, index)))
+    connection.autocommit = False
 
 
 def _put_tables(
@@ -49,7 +69,7 @@ def put_document(
 
     The version and the section ids only change with the content. New content without a date
     has none: the stored one belonged to the previous content.
-    Call `docuparse.refresh_terms(client)` once after a batch.
+    Call `finish` once after a batch.
     """
     parts = [
         [s.path, s.body, *([s.pages] if s.pages else []), *([s.table] if s.table else [])] for s in sections
