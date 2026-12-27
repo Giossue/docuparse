@@ -17,6 +17,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
 REMOVED = {f"{W}del", f"{W}moveFrom", FALLBACK}
 MAX_HEADING = 150
+TEXT_PER_IMAGE = 1_000
 TYPED_NUMBER = re.compile(r"^(\d{1,2}(?:\.\d{1,2})*)\.?\s+\D")
 ANNEX = re.compile(r"anexos?\b", re.I)
 ROMAN = ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
@@ -143,6 +144,9 @@ class _Reader:
                 self.notes[kind, note.get(f"{W}id", "")] = note
         changes = (f"{W}{name}" for name in ("ins", "del", "moveFrom", "moveTo"))
         self.has_changes = document is not None and any(next(document.iter(tag), None) is not None for tag in changes)
+        # Drawings are a:blip and older pictures v:imagedata.
+        pictures = (e for e in document.iter() if e.tag.endswith(("}blip", "}imagedata"))) if document is not None else ()
+        self.images = sum(1 for _ in pictures)
         self.has_comments = document is not None and next(document.iter(f"{W}commentReference"), None) is not None
 
     def pieces(self, element: Element, bold: bool = False) -> Iterator[tuple[str, bool]]:
@@ -269,6 +273,8 @@ def read_word(file: Path, name: str = "") -> Content:
         warnings.append("it has tracked changes: read as if all were accepted")
     if reader.has_comments:
         warnings.append("its comments were not added")
+    if reader.images * TEXT_PER_IMAGE > sum(len(paragraph.text) for paragraph in paragraphs):
+        warnings.append(f"it has {reader.images} images and little text: what they say was not read")
     headings = _headings(paragraphs)
     if headings:
         lines = [Line(0, paragraph.text) for paragraph in paragraphs]

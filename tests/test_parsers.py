@@ -147,6 +147,40 @@ def test_other_documents_are_split_by_font_size():
     ]
 
 
+def test_bold_lines_as_large_as_the_text_are_headings_but_not_emphasis():
+    text = "Texto normal que ocupa una línea entera y termina aquí."
+    lines = [
+        Line(1, "1. Tratamiento", 14, True), Line(1, text, 11),
+        Line(1, "¿Cuándo se deriva a un paciente con", 11, True), Line(1, "hipertensión?", 11, True), Line(1, text, 11),
+        Line(1, "Restricción de sal", 11, True), Line(1, "La sal se limita según la guía de la", 11),
+        Line(1, "Organización Mundial", 11, True), Line(1, "y se revisa cada año.", 11),
+        Line(1, "Importante:", 11, True), Line(1, text, 11), Line(1, "Esto es un aviso.", 11, True), Line(1, text, 11),
+        Line(1, "Dosis", 9, True), Line(1, "5 mg", 9), Line(1, text, 11), Line(1, text, 11), Line(1, text, 11),
+    ]  # fmt: skip
+    assert [s.path for s in split_sections(lines)] == [
+        "1. Tratamiento",
+        "1. Tratamiento > ¿Cuándo se deriva a un paciente con hipertensión?",
+        "1. Tratamiento > Restricción de sal",
+    ]
+    everything = [line._replace(bold=True, size=11) for line in lines]
+    assert [s.path for s in split_sections(everything)] == ["Página 1"]
+
+
+@pytest.mark.parametrize("count", [1, 45, 60, 61, 100, 333])
+def test_very_long_sections_are_split_without_losing_or_repeating_a_line(count):
+    words = ("".join("abcdefghij"[int(digit)] for digit in str(n)) for n in range(count))
+    body = (f"{word}: {f'explica {word} con un ejemplo ' * 5}." for word in words)
+    lines = [Line(1, "Glosario", 20), *(Line(1 + n // 40, text, 10) for n, text in enumerate(body))]
+    sections = split_sections(lines)
+    assert [line for s in sections for line in s.body.split("\n")] == [line.text for line in lines[1:]]
+    if count >= 60:
+        assert [s.path for s in sections] == [f"Glosario (parte {n} de {len(sections)})" for n in range(1, len(sections) + 1)]
+        assert len(sections) > 1 and all(1_000 <= len(s.body) <= 7_000 for s in sections)
+        assert sections[0].pages[0] == 1 and sections[-1].pages[1] == lines[-1].page
+    else:
+        assert [s.path for s in sections] == ["Glosario"]
+
+
 def test_lines_are_joined_into_paragraphs():
     lines = ["La informa\xad", "ción es", "pública.", "Otro párrafo:", "a) uno"]
     assert join_lines(lines) == "La información es pública.\nOtro párrafo:\na) uno"

@@ -14,6 +14,7 @@ from docuparse.parsers.structure import Line, split_sections
 
 MAX_PAGES = 2_000
 MIN_CHARACTERS_PER_PAGE = 20
+BOLD = 600
 
 
 def _clean(text: str) -> str:
@@ -31,15 +32,17 @@ def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
     boxes: list[Box] = []
     characters: list[str] = []
     sizes: Counter[float] = Counter()
+    heavy: list[bool] = []
     edges: list[tuple[float, float, float, float]] = []
 
     def finish() -> None:
         if edges:  # Lines of spaces have no size and no place on the page
-            lines.append(Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0]))
+            lines.append(Line(number, _clean("".join(characters)), sizes.most_common(1)[0][0], all(heavy)))
             left, _, right, top = zip(*edges, strict=True)
             boxes.append(Box(min(left), max(top), max(right)))
         characters.clear()
         sizes.clear()
+        heavy.clear()
         edges.clear()
 
     for index in range(text_page.count_chars()):
@@ -50,6 +53,7 @@ def _page_lines(page: pdfium.PdfPage, number: int) -> list[Line]:
         characters.append(character)
         if not character.isspace():
             sizes[round(raw.FPDFText_GetFontSize(text_page, index), 1)] += 1
+            heavy.append(raw.FPDFText_GetFontWeight(text_page, index) >= BOLD)
             edges.append(text_page.get_charbox(index))
     finish()
     return [lines[index] for index in reading_order(boxes)]

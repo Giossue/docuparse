@@ -13,6 +13,8 @@ FENCE = re.compile(r"(`{3,}|~{3,})")
 
 def decode(content: bytes, name: str) -> tuple[str, list[str]]:
     """The text, and a warning if its encoding had to be guessed."""
+    if content.startswith(b"PK\x03\x04"):
+        raise UnreadableDocument(f"{name} is not text but an Office or ZIP file with another name: rename it, perhaps to .xlsx")
     if content.startswith((b"\xff\xfe", b"\xfe\xff")):
         encodings = ["utf-16"]
     else:
