@@ -24,7 +24,7 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 - [x] **T2** Limpieza al añadir y borrar · S4
 - [x] **T3** PowerPoint, CSV, texto y Markdown · S1, S2
 - [x] **T4** Carpetas y borrado de un cliente · S1, S2, S5
-- [ ] **T5** Documentos reales de cuatro sectores, y arreglar lo que fallen los lectores · S6
+- [x] **T5** Documentos reales de cuatro sectores, y arreglar lo que fallen los lectores · S6
 - [ ] **T6** Instalación limpia de principio a fin · S7
 - [ ] **T7** Documentación final · S8
 - [ ] **T8** Medir con el agente. Requiere autorización, con el número de ejecuciones · S6
@@ -35,3 +35,11 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 - **L2** Erratas con 103.260 palabras distintas: una pregunta con una errata pasa de 243 a 64 ms, y con tres, de 879 a 184 ms. En 160 erratas inventadas, las correcciones son idénticas.
 - **L3** Al reemplazar una tienda entera 8 veces, 2 de 50 preguntas cambiaban de puesto, porque BM25 seguía contando las secciones borradas. `VACUUM` parecía bastar, pero una prueba mostró que las puntuaciones seguían distintas. Ahora, al terminar de añadir o borrar, se reconstruye el índice de ese cliente sin bloquear las búsquedas: 1,4 s con 18.000 secciones.
 - **L4** PowerPoint se lee sin librerías nuevas: título, texto, tablas, SmartArt y notas del orador. En CSV, los números y fechas se convierten solo si toda la columna coincide; "1.234" y "5.678" se quedan como texto, porque no se sabe si son miles o decimales.
+- **L5** Se leyeron 25 archivos públicos reales: ministerios de Salud, Trabajo y Producción, SERCOP, Zenodo y datosabiertos.gob.ec. Lo que descubrieron, ya corregido:
+  - La guía de hipertensión del MSP quedaba con toda su parte clínica en una sola sección de 47.713 letras: sus títulos son negritas del mismo tamaño que el texto. Ahora los reconoce: de 17 a 75 secciones.
+  - Las secciones de más de 8.000 letras se parten y dicen qué parte son.
+  - Un acuerdo ministerial en Word era un escaneo pegado como imágenes, y se añadía casi vacío sin avisar. Ahora avisa.
+  - Muchas diapositivas no marcan su título. Se toma el primer texto corto que no se repita en las demás.
+  - Un `.csv` de datosabiertos.gob.ec era un Excel con otro nombre. Ahora el error lo dice.
+- **L6** `evals/real`: 10 documentos de cuatro negocios y 24 preguntas, con las respuestas fijadas antes de medir. Búsqueda sola: 17 de 20 entre los 5 primeros. Las cuentas de precios se calcularon aparte, sin usar nuestros lectores.
+- **L7** Con los títulos en negrita y las secciones partidas, `evals.replay` queda en 73 de 83 entre los 5 primeros, antes 74, con el mismo MRR (0,78).

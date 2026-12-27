@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import urllib.request
 from collections.abc import Iterable
 from datetime import date
@@ -21,7 +22,7 @@ Documents = dict[str, list[SectionInput]]
 
 
 def fetch(source: dict) -> Path:
-    file = CACHE / f"{source['slug']}{Path(source['url']).suffix}"
+    file = CACHE / f"{source['slug']}{source.get('suffix') or Path(source['url']).suffix}"
     if not file.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(source["url"], headers={"User-Agent": "docuparse-evals"})
@@ -45,8 +46,9 @@ def check_questions(questions: Iterable[Question], documents: Documents) -> None
     for question in questions:
         for number, (document, section) in enumerate(question.places):
             matches = [s for s in documents[document] if is_section(section, s.path)]
-            assert len(matches) == 1, (question.id, section, [s.path for s in matches])
-            assert number or question.evidence in " ".join(matches[0].body.split()), question.id
+            names = {re.sub(r" \(parte \d+ de \d+\)$", "", s.path) for s in matches}  # A long section comes in parts
+            assert len(names) == 1, (question.id, section, names)
+            assert number or any(question.evidence in " ".join(s.body.split()) for s in matches), question.id
 
 
 def store(client_name: str, sources: list[dict], documents: Documents) -> int:
@@ -56,7 +58,7 @@ def store(client_name: str, sources: list[dict], documents: Documents) -> int:
             put_document(
                 connection,
                 client,
-                "oficial",
+                source.get("collection", "oficial"),
                 source["slug"],
                 source["title"],
                 documents[source["slug"]],

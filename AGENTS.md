@@ -27,6 +27,7 @@ Con datos de ejemplo:
 .venv/bin/python -m evals.official                     # descarga documentos oficiales de Ecuador y mide
 .venv/bin/python -m evals.corpus                       # carga los clientes ficticios
 .venv/bin/python -m evals.run                          # mide la variante A
+.venv/bin/python -m evals.real                         # documentos reales de cuatro negocios
 .venv/bin/python -m evals.replay                       # repite las búsquedas que escribió el agente, sin gastar cuota
 .venv/bin/python -m evals.memory CARPETA --dry-run     # comprueba la memoria sin agente; sin --dry-run gasta cuota
 .venv/bin/python -m evals.public                       # mide con 1.441 preguntas públicas; requiere pyarrow

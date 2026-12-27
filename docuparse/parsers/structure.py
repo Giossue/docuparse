@@ -13,6 +13,7 @@ class Line(NamedTuple):
     page: int
     text: str
     size: float = 10.0
+    bold: bool = False
 
 
 class Heading(NamedTuple):
@@ -58,12 +59,16 @@ ARTICLE_LEVEL = 6
 MIN_ARTICLES = 5
 MAX_ARTICLE_GAP = 20
 MAX_HEADING_LENGTH = 150
+TITLE = re.compile(r"[¿¡\"“(]?[A-ZÁÉÍÓÚÑ\d].*[^.,;:\s]")
+UNFINISHED = re.compile(r"\s(?:de|del|la|las|el|los|en|un|una|al|con|por|que|y|a|o)$")
+SENTENCE_END = re.compile(r"[.:;!?)»”\"]\s*(?:\[?\(?\d+(?:[-–,]\d+)*\)?\]?)?$")
 INDEX_ENTRY = re.compile(r"(?:\.\s?){5,}\s*\d*\s*$")
 UNTITLED = "Inicio"
 INDEX_TITLE = re.compile(r"^(?:contenidos?|[íi]ndice|tabla de contenidos?|lista de)\b", re.I)
 MAX_COVER_LINES = 5
 NEVER_PARENT = 99
 PART_LENGTH = 3_000
+MAX_SECTION = 8_000  # A longer one is split, so search can tell which part answers
 
 
 def _plain(word: str) -> str:
@@ -192,15 +197,36 @@ def legal_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     return clauses if len(clauses) >= MIN_CLAUSES else {}
 
 
+def _bold_headings(lines: Sequence[Line], body: float) -> set[int]:
+    """Lines in bold, no smaller than the text, that read as a title and not as an emphasized sentence."""
+    found: set[int] = set()
+    for (_, size, bold), run in itertools.groupby(range(len(lines)), key=lambda n: lines[n][::2] + (lines[n].bold,)):
+        numbers = list(run)
+        text = " ".join(lines[number].text for number in numbers)
+        before = lines[numbers[0] - 1] if numbers[0] else None
+        # Bold words at the start of a line may be the rest of the sentence above.
+        inside = before is not None and before.page == lines[numbers[0]].page and not before.bold
+        if inside and before.size == size and not SENTENCE_END.search(before.text):
+            continue
+        is_title = TITLE.fullmatch(text) and not UNFINISHED.search(text)
+        if bold and size >= body and len(text) <= MAX_HEADING_LENGTH and is_title:
+            found.update(numbers)
+    return found
+
+
 def _font_headings(lines: Sequence[Line]) -> dict[int, Heading]:
     weight = Counter()
     for line in lines:
         weight[line.size] += len(line.text)
     body = weight.most_common(1)[0][0]
+    # In a text mostly in bold, it means nothing.
+    in_bold = _bold_headings(lines, body) if sum(len(line.text) for line in lines if line.bold) < weight.total() / 2 else set()
+    bold_lines = {id(lines[number]) for number in in_bold}
 
     def is_heading(line: Line) -> bool:
         letters = sum(character.isalpha() for character in line.text)
-        return line.size >= body * 1.1 and letters >= 3 and len(line.text) <= MAX_HEADING_LENGTH
+        large = line.size >= body * 1.1 or id(line) in bold_lines
+        return large and letters >= 3 and len(line.text) <= MAX_HEADING_LENGTH
 
     # A cover only repeats the title; nesting everything under it would add noise to each path.
     first_page = [line for line in lines if line.page == lines[0].page]
@@ -249,6 +275,25 @@ def split_parts(paragraphs: Iterable[str]) -> list[SectionInput]:
     return [SectionInput(f"Parte {n}", "\n".join(part)) for n, part in enumerate(parts, 1)]
 
 
+def _split_long(body: list[Line]) -> list[list[Line]]:
+    """The lines of a section, in parts if it is very long. Each part ends with a sentence if possible."""
+    if sum(len(line.text) for line in body) <= MAX_SECTION:
+        return [body]
+    parts: list[list[Line]] = [[]]
+    size = 0
+    for line in body:
+        ended = parts[-1] and parts[-1][-1].text.endswith((".", ":", ";", ")"))
+        if (size > PART_LENGTH and ended) or size > MAX_SECTION * 3 / 4:
+            parts.append([])
+            size = 0
+        parts[-1].append(line)
+        size += len(line.text)
+    if len(parts) > 1 and size < PART_LENGTH / 3:  # A short end goes with the part before
+        last = parts.pop()
+        parts[-1] += last
+    return parts
+
+
 def build_sections(
     lines: Sequence[Line], headings: dict[int, Heading], join: Callable[[Iterable[str]], str]
 ) -> list[SectionInput]:
@@ -261,8 +306,11 @@ def build_sections(
     def flush(following: Heading | None = None) -> None:
         name = " > ".join(heading.title for heading in path) or UNTITLED
         if body:
-            pages = (body[0].page, body[-1].page) if body[0].page else None
-            sections.append(SectionInput(name, join(line.text for line in body), pages))
+            parts = _split_long(body)
+            for number, part in enumerate(parts, 1):
+                pages = (part[0].page, part[-1].page) if part[0].page else None
+                label = f"{name} (parte {number} de {len(parts)})" if len(parts) > 1 else name
+                sections.append(SectionInput(label, join(line.text for line in part), pages))
         elif alone and (following is None or following.root or following.level <= path[-1].level):
             if not INDEX_TITLE.match(path[-1].title):  # Otherwise nobody could find it
                 sections.append(SectionInput(name, path[-1].title))

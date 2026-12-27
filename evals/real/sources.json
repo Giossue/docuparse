@@ -1,0 +1,99 @@
+[
+  {
+    "client": "salud-real",
+    "slug": "guia-hipertension",
+    "title": "Guía de Práctica Clínica: Hipertensión arterial",
+    "publisher": "Ministerio de Salud Pública del Ecuador",
+    "license": "Documento oficial",
+    "url": "https://www.salud.gob.ec/wp-content/uploads/2019/06/gpc_hta192019.pdf",
+    "sha256": "521ad70bcd30e966c91bceccc2a06e642019c3b0c593ff9035c61b6645815046",
+    "date": "2019-06-25"
+  },
+  {
+    "client": "salud-real",
+    "slug": "obesidad-embarazo",
+    "title": "Obesidad en el embarazo y la infancia",
+    "publisher": "González-Domínguez, Maldonado-Teixidó, Martínez-Pérez y Sierra",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/16369686/files/Obesidad%20en%20el%20embarazo%20y%20la%20infancia.pptx/content",
+    "sha256": "74199105caf6e25184b84bd7e92e0761d05bf5a8e4e9932ba91b920af75f3a4b",
+    "suffix": ".pptx",
+    "date": "2025-02-01"
+  },
+  {
+    "client": "legal-real",
+    "slug": "contrato-obra",
+    "title": "Modelo de contrato de licitación de obra",
+    "publisher": "SERCOP",
+    "license": "Documento oficial",
+    "url": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/12/5.-MODELO-DE-CONTRATO-LICO-2026-001.docx",
+    "sha256": "d78dd784ac85de4ece4aa25ecdbaf44d8132e3dbd0a93feeedbebdefd22b9571"
+  },
+  {
+    "client": "legal-real",
+    "slug": "pliego-obra",
+    "title": "Modelo de pliego de licitación de obra",
+    "publisher": "SERCOP",
+    "license": "Documento oficial",
+    "url": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/12/1.-MODELO-OBLIGATORIO-PLIEGO-LICO-2026-001.docx",
+    "sha256": "6f54adfc9bbf827987c45d647f6efd4284b6f0874173ab9a921371df04654887"
+  },
+  {
+    "client": "tienda-real",
+    "slug": "precios-harina",
+    "title": "Precios de harina y trigo",
+    "publisher": "Ministerio de Agricultura y Ganadería",
+    "license": "CC BY",
+    "url": "https://www.datosabiertos.gob.ec/dataset/ca6e7b9d-ee41-4829-9772-ecfc21ee943a/resource/68907c74-867c-4ac2-a8ae-6f40493434c4/download/mag_preciosagroindustriamolinos_2026septiembre.csv",
+    "sha256": "f61a908094d5a8efed8b962741379234a2c8ff637c7179a637c1eb8859a307f2"
+  },
+  {
+    "client": "tienda-real",
+    "slug": "precios-azucar",
+    "title": "Precios de azúcar",
+    "publisher": "Ministerio de Agricultura y Ganadería",
+    "license": "CC BY",
+    "url": "https://www.datosabiertos.gob.ec/dataset/02e12a87-c5c7-49ae-adb2-ef7adf389747/resource/e03abd42-108b-46e5-9d77-710ba4bbcf81/download/mag_preciosagroindustriaazucar_2026septiembre.xlsx",
+    "sha256": "1f9d3bfa676de01c04f4ac262009257f2a85791967ee5e75fb68287db93ba721"
+  },
+  {
+    "client": "tienda-real",
+    "slug": "centros-comerciales",
+    "title": "Convocatoria para vender en centros comerciales de Quito",
+    "publisher": "Ministerio de Desarrollo Económico y Productivo",
+    "license": "Documento oficial",
+    "url": "https://www.produccion.gob.ec/wp-content/uploads/2026/08/MDEP-CONVOCATORIA-ABIERTA-POSTULACIONES-METODOLGIA-Y-REGLAMENTO-CENTROS-COMERCIALES-QUITO-2026.docx",
+    "sha256": "d32280430394dc933c0720574d007ef45a33bbe78e61b542557f81e38abeed44"
+  },
+  {
+    "client": "docencia-real",
+    "slug": "mis-cursos",
+    "title": "Cómo son mis cursos: preguntas frecuentes",
+    "publisher": "Maximiliano Pérez",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/24095603/files/Como_son_mis_cursos_preguntas_frecuentes_v2.2.docx/content",
+    "sha256": "3dc1a22ae9a9a412912f3b2a7162b304608fd5375480e181b40016011b5954a4",
+    "suffix": ".docx",
+    "date": "2026-11-09"
+  },
+  {
+    "client": "docencia-real",
+    "slug": "estilos-crianza",
+    "title": "Escuela para padres: Estilos de crianza",
+    "publisher": "Karina Serrano Alvarado",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/3968905/files/Estilos%20de%20crianza.pptx/content",
+    "sha256": "2099be84681e581c8ae5dc10a54b79c066b3b2b086469fddcc487a36f212d26b",
+    "suffix": ".pptx"
+  },
+  {
+    "client": "docencia-real",
+    "slug": "educacion-sexual",
+    "title": "Educación sexual, ocio y drogas en juventud",
+    "publisher": "Rubén Burgos Jiménez",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/14879317/files/EDUCACION%20SEXUAL,%20OCIO,%20DROGAS....pptx/content",
+    "sha256": "675e18ab47d8cac77d92873643168f6467e6c0cc879da229a86a22ef973409f6",
+    "suffix": ".pptx"
+  }
+]

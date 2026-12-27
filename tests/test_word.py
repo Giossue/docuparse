@@ -180,3 +180,9 @@ def test_unusable_files_say_why(word, tmp_path):
 def test_isolated_reading_gives_the_same(word):
     file = word(b("TÍTULO"), b("A"), p("Uno."), b("B"), p("Dos."))
     assert read_file(file) == read_word(file)
+
+
+def test_a_document_made_of_pictures_is_added_with_a_warning(word):
+    picture = '<w:drawing><a:blip xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/></w:drawing>'
+    assert "2 images" in read_word(word(p("Acuerdo"), p(picture), p(picture))).warnings[0]
+    assert read_word(word(p("Texto suficiente. " * 100), p(picture))).warnings == []

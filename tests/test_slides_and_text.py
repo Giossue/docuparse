@@ -66,7 +66,7 @@ def test_each_slide_is_a_section_with_its_title_number_table_and_notes(slides):
     sections, warnings = read_file(file)
     assert [(s.path, s.body, s.pages) for s in sections] == [
         ("Diapositiva 1. La célula", "Punto uno\nPunto dos\nMembrana\nNotas del orador: Pedir ejemplos", (1, 1)),
-        ("Diapositiva 2", "Dentro de un grupo\nParte | Función\nNúcleo | Dirige", (2, 2)),
+        ("Diapositiva 2. Dentro de un grupo", "Dentro de un grupo\nParte | Función\nNúcleo | Dirige", (2, 2)),
     ]
     assert warnings == []
 
@@ -76,6 +76,13 @@ def test_slides_follow_the_order_of_the_presentation_and_what_is_left_out_is_sai
     sections, warnings = read_file(file)
     assert [(s.path, s.body) for s in sections] == [("Diapositiva 1. Solo título", "Solo título"), ("Diapositiva 3", "Uno")]
     assert "left out: 2" in warnings[0] and "hidden slides were added: 3" in warnings[1]
+
+
+def test_a_slide_without_title_is_named_by_its_first_own_text(slides):
+    pages = [shape("Ministerio de Salud", str(n), "x" * 200, f"Tema número {n}", "Más texto") for n in range(1, 5)]
+    sections, _ = read_file(slides(*pages))
+    assert [s.path for s in sections] == [f"Diapositiva {n}. Tema número {n}" for n in range(1, 5)]
+    assert all("Tema número" in s.body and "Ministerio de Salud" in s.body for s in sections)
 
 
 def test_presentations_that_cannot_be_read_say_why(slides, tmp_path):
@@ -151,6 +158,14 @@ def test_text_in_other_encodings_is_read(tmp_path, content, warned):
 def test_files_that_are_not_text_are_refused(tmp_path, content):
     with pytest.raises(UnreadableDocument, match="not a text file|empty"):
         text(tmp_path, content, "a.txt")
+
+
+def test_an_excel_file_named_csv_is_explained(tmp_path):
+    file = tmp_path / "precios.csv"
+    with zipfile.ZipFile(file, "w") as archive:
+        archive.writestr("xl/workbook.xml", "")
+    with pytest.raises(UnreadableDocument, match=r"rename it, perhaps to \.xlsx"):
+        read_file(file)
 
 
 def table_of(tmp_path, content, name="precios.csv"):

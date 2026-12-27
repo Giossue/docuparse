@@ -3,8 +3,10 @@
 import posixpath
 import re
 import zipfile
+from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
+from typing import NamedTuple
 from xml.etree.ElementTree import Element, ParseError
 
 from defusedxml.common import DefusedXmlException
@@ -18,6 +20,8 @@ P = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
 MAX_TITLE = 150
+MAX_GUESSED = 100
+REPEATED = 3  # Slides with the same text: a name or a slogan, not a title
 DECORATION = {"ftr", "dt", "sldNum", "hdr"}
 
 
@@ -68,8 +72,14 @@ def _shapes(tree: Element) -> Iterator[tuple[str | None, Element]]:
             yield from _shapes(child)
 
 
-def _slide(archive: zipfile.ZipFile, part: str, number: int) -> tuple[SectionInput | None, bool]:
-    """The section of a slide, if it has any text, and whether the slide is hidden."""
+class _Slide(NamedTuple):
+    number: int
+    title: str
+    body: list[str]
+    hidden: bool
+
+
+def _read(archive: zipfile.ZipFile, part: str, number: int) -> _Slide:
     root = fromstring(archive.read(part))
     title, body = "", []
     for role, shape in _shapes(root):
@@ -93,38 +103,43 @@ def _slide(archive: zipfile.ZipFile, part: str, number: int) -> tuple[SectionInp
         body.append(f"Notas del orador: {' '.join(notes)}")
     if len(title) > MAX_TITLE:
         title, body = "", [title, *body]
-    hidden = root.get("show") in ("0", "false")
-    if not title and not body:
-        return None, hidden
-    label = re.sub(r"\s*>\s*", " ", title)
-    path = f"Diapositiva {number}. {label}" if label else f"Diapositiva {number}"
-    return SectionInput(path, "\n".join(body) or title, (number, number)), hidden
+    return _Slide(number, title, body, root.get("show") in ("0", "false"))
+
+
+def _is_title(text: str) -> bool:
+    return len(text) <= MAX_GUESSED and "://" not in text and not text.endswith((".", ",", ";")) and sum(map(str.isalpha, text)) > 3
+
+
+def _sections(slides: list[_Slide]) -> Iterator[SectionInput]:
+    # Many authors write the title in a plain box: the first short text that is not on every slide will do.
+    seen = Counter(text for slide in slides for text in set(slide.body))
+    for number, title, body, _ in slides:
+        if title or body:
+            label = re.sub(r"\s*>\s*", " ", title or next((t for t in body if _is_title(t) and seen[t] < REPEATED), ""))
+            path = f"Diapositiva {number}. {label}" if label else f"Diapositiva {number}"
+            yield SectionInput(path, "\n".join(body) or title, (number, number))
 
 
 def read_slides(file: Path, name: str = "") -> Content:
     name = name or file.name
     check_size(file, name)
     check_archive(file, name, "a PowerPoint file")
-    sections, empty, hidden = [], [], []
+    slides: list[_Slide] = []
     try:
         with zipfile.ZipFile(file) as archive:
             main = "ppt/presentation.xml"
             order = fromstring(archive.read(main)).iterfind(f"{P}sldIdLst/{P}sldId")
             parts = _related(archive, main)
             for number, item in enumerate(order, 1):
-                section, is_hidden = _slide(archive, parts[item.get(f"{R}id", "")][1], number)
-                if section:
-                    sections.append(section)
-                (hidden if is_hidden else []).append(number)
-                if section is None:
-                    empty.append(number)
+                slides.append(_read(archive, parts[item.get(f"{R}id", "")][1], number))
     except (ParseError, DefusedXmlException, zipfile.BadZipFile, KeyError, RecursionError) as error:
         raise UnreadableDocument(f"{name} is damaged or is not a PowerPoint file") from error
+    sections = list(_sections(slides))
     if not sections:
         raise UnreadableDocument(f"{name} has no text: its slides are only images")
     warnings = []
-    if empty:
-        warnings.append(f"slides without text, perhaps images, were left out: {', '.join(map(str, empty))}")
-    if hidden:
-        warnings.append(f"hidden slides were added: {', '.join(map(str, hidden))}")
+    if empty := [str(slide.number) for slide in slides if not slide.title and not slide.body]:
+        warnings.append(f"slides without text, perhaps images, were left out: {', '.join(empty)}")
+    if hidden := [str(slide.number) for slide in slides if slide.hidden]:
+        warnings.append(f"hidden slides were added: {', '.join(hidden)}")
     return Content(sections, warnings)
