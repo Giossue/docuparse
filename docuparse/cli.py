@@ -20,6 +20,7 @@ import psycopg
 from docuparse.add import add_files
 from docuparse.clients import client_password, find_client
 from docuparse.database import connect_admin, migrate
+from docuparse.ingest import finish
 from docuparse.parsers.common import printable
 from docuparse.settings import PACKAGE, config_file, create_config, settings
 
@@ -204,7 +205,7 @@ def remove(options: argparse.Namespace) -> None:
             if deleted is None:
                 raise CommandError(f"{options.client} has no document {document!r}; nothing was removed")
             removed.append(printable(f"Removed {document}: {deleted[0]}"))
-        connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+        finish(connection, client)
     print("\n".join(removed))
 
 

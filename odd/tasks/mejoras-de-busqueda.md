@@ -1,6 +1,6 @@
 # Mejoras de búsqueda
 
-- **Estado:** cerrada, salvo T5
+- **Estado:** cerrada
 - **Rama:** `mejoras-de-busqueda`
 
 ## Specs
@@ -17,7 +17,7 @@
 - [x] **T2** 20 preguntas publicadas por consultoras ecuatorianas · S3
 - [x] **T3** Comparar pesos de título y aplicar el elegido · S2
 - [x] **T4** No repetir la corrección de erratas en cada fila · S4
-- [ ] **T5** Corregir erratas con vocabularios de decenas de miles de palabras · S4
+- [x] **T5** Corregir erratas con vocabularios de decenas de miles de palabras · S4 · ver `mvp.md`, T1
 - [x] **T6** Fecha de cada documento, visible en las herramientas · S5 · ver `mapa-de-documentos.md`
 
 ## Log

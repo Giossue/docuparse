@@ -4,7 +4,7 @@ Recuperación de información para agentes sobre PostgreSQL. Los documentos (PDF
 
 **Tesis:** Postgres no entiende el significado, pero puede enseñarle al agente cómo hablan los documentos y recordar lo que el agente aprendió.
 
-**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. `remember` guarda palabras propias del cliente si se conecta con `--learn`. En curso: `odd/tasks/memoria-de-busquedas.md`.
+**Estado:** las herramientas `list_documents`, `outline`, `search`, `read` y `query_table` funcionan por MCP, con aislamiento entre clientes. `remember` guarda palabras propias del cliente si se conecta con `--learn`. En curso: `odd/tasks/mvp.md`.
 
 ## Comandos
 

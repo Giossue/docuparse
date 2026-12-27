@@ -8,7 +8,7 @@ from pathlib import Path
 
 from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
-from docuparse.ingest import put_document
+from docuparse.ingest import finish, put_document
 from docuparse.parsers.common import UnreadableDocument, printable
 from docuparse.parsers.files import read_file
 from docuparse.parsers.sandbox import SandboxUnavailable
@@ -27,6 +27,7 @@ def add_files(
     with connect_admin() as connection:
         client = ensure_client(connection, client_name)
         added: dict[str, Path] = {}
+        any_changed = False
         for file in files:
             slug = make_slug(file.stem)
             try:
@@ -43,11 +44,13 @@ def add_files(
                 continue
             added[slug] = file
             changed = put_document(connection, client, collection, slug, title or file.stem, sections, dated)
+            any_changed = any_changed or changed
             print(f"{printable(file.name)}: {len(sections)} sections" + ("" if changed else " (unchanged)"))
             for warning in warnings:
                 print(f"warning: {printable(file.name)}: {warning}", file=sys.stderr)
         if not added:  # Do not leave an empty client behind
             connection.rollback()
             return 1
-        connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+        if any_changed:
+            finish(connection, client)
     return int(failed)

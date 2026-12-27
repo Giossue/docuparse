@@ -10,7 +10,7 @@ from pathlib import Path
 
 from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
-from docuparse.ingest import SectionInput, put_document
+from docuparse.ingest import SectionInput, finish, put_document
 from docuparse.parsers.files import read_file
 from evals.corpus import Question
 from evals.run import is_section
@@ -62,5 +62,5 @@ def store(client_name: str, sources: list[dict], documents: Documents) -> int:
                 documents[source["slug"]],
                 date.fromisoformat(source["date"]) if "date" in source else None,
             )
-        connection.execute("SELECT docuparse.refresh_terms(%s)", (client,))
+        finish(connection, client)
     return client

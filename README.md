@@ -79,7 +79,6 @@ Cuenta como acierto citar una sección correcta. En las de Excel también debe c
 - No lee documentos escaneados (OCR), ni `.doc` o `.xls` antiguos.
 - Las tablas de PDF y Word se guardan como texto; solo las de Excel se pueden calcular.
 - Responde con lo que dicen tus documentos. Si están desactualizados, la respuesta también.
-- Con vocabularios de decenas de miles de palabras, corregir erratas puede tardar segundos.
 
 ## Seguridad
 
