@@ -36,6 +36,15 @@ def provision(connection: psycopg.Connection, client: int) -> None:
     connection.execute(sql.SQL("GRANT docuparse_agent TO {}").format(role))
 
 
+def delete_client(connection: psycopg.Connection, client: int) -> None:
+    """Delete a client with its documents, what it learned and its login."""
+    connection.execute("DELETE FROM docuparse.client WHERE id = %s", (client,))
+    partition = sql.Identifier("docuparse", f"section_c{int(client)}")
+    connection.execute(sql.SQL("ALTER TABLE docuparse.section DETACH PARTITION {}").format(partition))
+    connection.execute(sql.SQL("DROP TABLE {}").format(partition))
+    connection.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(client_role(client, connection.info.dbname))))
+
+
 def find_client(connection: psycopg.Connection, slug: str) -> int | None:
     row = connection.execute("SELECT id FROM docuparse.client WHERE slug = %s", (slug,)).fetchone()
     return row and row[0]

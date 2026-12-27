@@ -2,6 +2,7 @@
 
 import re
 import sys
+from collections import Counter
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
@@ -10,13 +11,36 @@ from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
 from docuparse.ingest import finish, put_document
 from docuparse.parsers.common import UnreadableDocument, printable
-from docuparse.parsers.files import read_file
+from docuparse.parsers.files import OLD_FORMATS, read_file
 from docuparse.parsers.sandbox import SandboxUnavailable
+from docuparse.parsers.worker import READERS
 
 
 def make_slug(name: str) -> str:
     plain = name.lower().translate(str.maketrans("áéíóúüñ", "aeiouun"))
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-") or "documento"
+
+
+def expand(paths: Sequence[Path]) -> list[Path]:
+    """The files themselves, and those inside folders. Says how many of each kind a folder has that cannot be read."""
+    files: list[Path] = []
+    for path in paths:
+        if not path.is_dir():
+            files.append(path)
+            continue
+        left_out: Counter[str] = Counter()
+        for file in sorted(path.rglob("*")):
+            hidden = any(part.startswith((".", "~$")) for part in file.relative_to(path).parts)
+            if hidden or file.is_symlink() or not file.is_file():
+                continue
+            if file.suffix.lower() in (*READERS, *OLD_FORMATS):  # The old ones, to say how to convert them
+                files.append(file)
+            else:
+                left_out[file.suffix.lower() or "no extension"] += 1
+        if left_out:
+            kinds = ", ".join(f"{count} {kind}" for kind, count in left_out.most_common())
+            print(printable(f"warning: {path}: files of other kinds were left out: {kinds}"), file=sys.stderr)
+    return files
 
 
 def add_files(

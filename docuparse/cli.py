@@ -17,8 +17,8 @@ from pathlib import Path
 
 import psycopg
 
-from docuparse.add import add_files
-from docuparse.clients import client_password, find_client
+from docuparse.add import add_files, expand
+from docuparse.clients import client_password, delete_client, find_client
 from docuparse.database import connect_admin, migrate
 from docuparse.ingest import finish
 from docuparse.parsers.common import printable
@@ -159,9 +159,12 @@ def stop(_: argparse.Namespace) -> None:
 
 
 def add(options: argparse.Namespace) -> int:
-    if options.title and len(options.files) > 1:
+    files = expand(options.files)
+    if not files:
+        raise CommandError("there is nothing to add there")
+    if options.title and len(files) > 1:
         raise CommandError("--title needs a single file")
-    return add_files(options.files, options.client, options.collection, options.title, options.date)
+    return add_files(files, options.client, options.collection, options.title, options.date)
 
 
 def _client(connection: psycopg.Connection, name: str) -> int:
@@ -194,7 +197,27 @@ def list_all(options: argparse.Namespace) -> None:
             print(f"{shown}\t{dated or 'no date'}\tversion {version}")
 
 
+def _remove_client(name: str, confirmed: bool) -> None:
+    with connect_admin() as connection:
+        client = _client(connection, name)
+        (count,) = connection.execute("SELECT count(*) FROM docuparse.document WHERE client_id = %s", (client,)).fetchone()
+        if not confirmed:
+            question = f"This deletes {printable(name)}, its {count} documents and what it learned. Type its name to go on: "
+            try:
+                answer = input(question)
+            except EOFError:
+                answer = ""
+            if answer.strip() != name:
+                raise CommandError("nothing was removed")
+        delete_client(connection, client)
+    print(f"Removed {printable(name)} with its {count} documents. Agents connected to it no longer work.")
+
+
 def remove(options: argparse.Namespace) -> None:
+    if options.all == bool(options.documents):
+        raise CommandError("name the documents to remove, or use --all to remove the whole client")
+    if options.all:
+        return _remove_client(options.client, options.yes)
     with connect_admin() as connection:
         client = _client(connection, options.client)
         removed = []
@@ -275,7 +298,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
     command("start", start, "Start the database, or update it after installing a new version")
     command("stop", stop, "Stop the database without deleting anything")
-    sub = command("add", add, "Add files, or replace those with the same name")
+    sub = command("add", add, "Add files or folders, or replace those with the same name")
     sub.add_argument("files", nargs="+", type=Path)
     sub.add_argument("--client", required=True, help="Whose documents they are. Created if it does not exist")
     sub.add_argument("--collection", default="general")
@@ -284,7 +307,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     sub = command("list", list_all, "List the clients, or the documents of one")
     sub.add_argument("--client")
     sub = command("remove", remove, "Remove documents by the name that list shows")
-    sub.add_argument("documents", nargs="+")
+    sub.add_argument("documents", nargs="*")
+    sub.add_argument("--all", action="store_true", help="Remove the client itself, with everything it has")
+    sub.add_argument("--yes", action="store_true", help="Do not ask before --all")
     sub.add_argument("--client", required=True)
     sub = command("memory", memory, "Show the words an agent learned for one client")
     sub.add_argument("client")

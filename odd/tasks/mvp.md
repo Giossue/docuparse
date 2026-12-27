@@ -22,8 +22,8 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 
 - [x] **T1** Erratas más rápidas · S3
 - [x] **T2** Limpieza al añadir y borrar · S4
-- [ ] **T3** PowerPoint, CSV, texto y Markdown · S1, S2
-- [ ] **T4** Carpetas y borrado de un cliente · S1, S2, S5
+- [x] **T3** PowerPoint, CSV, texto y Markdown · S1, S2
+- [x] **T4** Carpetas y borrado de un cliente · S1, S2, S5
 - [ ] **T5** Documentos reales de cuatro sectores, y arreglar lo que fallen los lectores · S6
 - [ ] **T6** Instalación limpia de principio a fin · S7
 - [ ] **T7** Documentación final · S8
@@ -34,3 +34,4 @@ Cualquier persona con Linux puede instalarlo, añadir los documentos de su negoc
 - **L1** Petición original: "hazlo, y no, consigue cualquier cosa en internet, quiero que ahora ya sabiendo la idea, termines un MVP, loopea hasta conseguirlo".
 - **L2** Erratas con 103.260 palabras distintas: una pregunta con una errata pasa de 243 a 64 ms, y con tres, de 879 a 184 ms. En 160 erratas inventadas, las correcciones son idénticas.
 - **L3** Al reemplazar una tienda entera 8 veces, 2 de 50 preguntas cambiaban de puesto, porque BM25 seguía contando las secciones borradas. `VACUUM` parecía bastar, pero una prueba mostró que las puntuaciones seguían distintas. Ahora, al terminar de añadir o borrar, se reconstruye el índice de ese cliente sin bloquear las búsquedas: 1,4 s con 18.000 secciones.
+- **L4** PowerPoint se lee sin librerías nuevas: título, texto, tablas, SmartArt y notas del orador. En CSV, los números y fechas se convierten solo si toda la columna coincide; "1.234" y "5.678" se quedan como texto, porque no se sabe si son miles o decimales.
