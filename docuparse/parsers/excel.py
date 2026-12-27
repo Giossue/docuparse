@@ -1,8 +1,11 @@
 """Read spreadsheets as typed tables, each with a section that describes it for search."""
 
+import csv
+import io
 import itertools
 import math
 import re
+from collections import Counter
 from collections.abc import Sequence
 from datetime import date, datetime, time
 from pathlib import Path
@@ -12,6 +15,7 @@ import openpyxl
 
 from docuparse.content import Column, SectionInput, TableInput
 from docuparse.parsers.common import Content, UnreadableDocument, check_archive, check_size
+from docuparse.parsers.text import decode
 
 MAX_CELLS = 2_000_000
 MAX_COLUMNS = 200
@@ -20,6 +24,13 @@ MAX_LISTED = 4_000  # Characters of row labels listed per column, so search can 
 MAX_LABELS = 1_000_000  # Characters of row labels that can be searched in one table
 NOTE = re.compile(r"\s*(?:notas?|fuentes?|elabora|source|\*|\(|n\.? ?b\.)", re.I)
 PADDED = re.compile(r"0{2,}")
+DELIMITERS = ",;\t|"
+CODE = re.compile(r"[-+]?0\d")
+NUMBERS = {
+    ".": re.compile(r"[-+]?[$€]?\s?[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s?€?"),
+    ",": re.compile(r"[-+]?[$€]?\s?[-+]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?\s?€?"),
+}
+DATES = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d")
 MISSING = {"-", "--", "–", "—", "n/a", "n/d", "n.d.", "na", "nd", "s/d", "..", "...", "…"}
 
 Value = str | int | float | bool | None
@@ -219,6 +230,37 @@ def _value(cell: object) -> object:
     return _clean(value)
 
 
+def _sheet(rows: list[Row], title: str, percent: set[int]) -> Content:
+    """Sections of one sheet: one for each table, and another for text outside them."""
+    sections: list[SectionInput] = []
+    warnings: list[str] = []
+    width = max(map(len, rows), default=0)
+    for row in rows:
+        row.extend([None] * (width - len(row)))
+    tab = re.sub(r"\s*>\s*", " ", title).strip()
+    tables, loose = _find_tables(rows)
+    for number, table in enumerate(tables, 1):
+        above = re.sub(r"\s*>\s*", " ", ". ".join(table.title))
+        label = above[:MAX_TITLE] or (f"Tabla {number}" if len(tables) > 1 else "")
+        data = _to_table(table.names, table.rows)
+        shares = [
+            column.name
+            for n, column in enumerate(data.columns, table.left)
+            if n in percent and column.kind == "number"
+        ]
+        if shares:
+            table.notes.insert(0, f"Porcentajes guardados como fracción (0.25 = 25 %): {', '.join(shares)}.")
+        data = data._replace(notes=" ".join(table.notes))
+        labels, cut = _all_labels(data)
+        if cut:
+            warnings.append(f"sheet {title} has too many labels: some cannot be searched")
+        path = f"{tab} > {label}" if label else tab
+        sections.append(SectionInput(path, _describe(table, data), table=data, labels=labels))
+    if loose:
+        sections.append(SectionInput(tab, "\n".join(loose)))
+    return Content(sections, warnings)
+
+
 def read_excel(file: Path, name: str = "") -> Content:
     name = name or file.name
     check_size(file, name)
@@ -249,32 +291,11 @@ def read_excel(file: Path, name: str = "") -> Content:
                 cells += len(rows[-1])
                 if cells > MAX_CELLS:
                     raise UnreadableDocument(f"{name} has more than {MAX_CELLS} cells")
-            width = max(map(len, rows), default=0)
-            for row in rows:
-                row.extend([None] * (width - len(row)))
             if sheet.sheet_state != "visible":
                 warnings.append(f"sheet {sheet.title} is hidden in the file, but it was added")
-            tab = re.sub(r"\s*>\s*", " ", sheet.title).strip()
-            tables, loose = _find_tables(rows)
-            for number, table in enumerate(tables, 1):
-                title = re.sub(r"\s*>\s*", " ", ". ".join(table.title))
-                label = title[:MAX_TITLE] or (f"Tabla {number}" if len(tables) > 1 else "")
-                data = _to_table(table.names, table.rows)
-                shares = [
-                    column.name
-                    for n, column in enumerate(data.columns, table.left)
-                    if n in percent and column.kind == "number"
-                ]
-                if shares:
-                    table.notes.insert(0, f"Porcentajes guardados como fracción (0.25 = 25 %): {', '.join(shares)}.")
-                data = data._replace(notes=" ".join(table.notes))
-                labels, cut = _all_labels(data)
-                if cut:
-                    warnings.append(f"sheet {sheet.title} has too many labels: some cannot be searched")
-                path = f"{tab} > {label}" if label else tab
-                sections.append(SectionInput(path, _describe(table, data), table=data, labels=labels))
-            if loose:
-                sections.append(SectionInput(tab, "\n".join(loose)))
+            found, problems = _sheet(rows, sheet.title, percent)
+            sections += found
+            warnings += problems
     except UnreadableDocument:
         raise
     except Exception as error:
@@ -285,3 +306,80 @@ def read_excel(file: Path, name: str = "") -> Content:
     if not sections:
         raise UnreadableDocument(f"{name} is empty")
     return Content(sections, warnings)
+
+
+def _delimiter(text: str) -> str:
+    """The separator that gives the most lines the same number of columns, above one."""
+
+    def score(delimiter: str) -> tuple[int, int]:
+        sample = itertools.islice(csv.reader(io.StringIO(text), delimiter=delimiter), 200)
+        widths = Counter(len(row) for row in sample if len(row) > 1)
+        width, lines = max(widths.items(), key=lambda item: (item[1], item[0]), default=(0, 0))
+        return lines, width
+
+    return max(DELIMITERS, key=score)
+
+
+def _number_style(values: Sequence[str]) -> str | None:
+    """How a column writes its numbers, if all of them are numbers: the decimal mark, "." or ","."""
+    if any(CODE.match(value) or sum(map(str.isdigit, value)) > 15 for value in values):
+        return None  # 0012 is a code: as a number it would lose its zeros, and a very long one its last digits
+    styles = [mark for mark, pattern in NUMBERS.items() if all(pattern.fullmatch(value) for value in values)]
+    if len(styles) == 2 and any("," in value or "." in value for value in values):
+        # Only thousands or only decimals: "1,234" and "1.234" read differently in each style.
+        return None if any(re.search(r"[.,]\d{3}$", value) for value in values) else styles[0]
+    return styles[0] if styles else None
+
+
+def _typed(column: list[str | None]) -> list[object]:
+    """A CSV only has text: numbers and dates are recognized if the whole column agrees."""
+    values = [value for value in column if value is not None and value.lower() not in MISSING]
+    if not values:
+        return list(column)
+    if mark := _number_style(values):
+
+        def convert(value: str) -> object:
+            plain = re.sub(r"[$€\s]", "", value).replace("," if mark == "." else ".", "").replace(",", ".")
+            return float(plain) if "." in plain else int(plain)
+
+    elif style := next((s for s in DATES if all(_as_date(value, s) for value in values)), None):
+
+        def convert(value: str) -> object:
+            return _as_date(value, style)
+
+    else:
+        return list(column)
+    return [convert(value) if value is not None and value.lower() not in MISSING else value for value in column]
+
+
+def _as_date(value: str, style: str) -> date | None:
+    try:
+        return datetime.strptime(value, style).date()
+    except ValueError:
+        return None
+
+
+def read_csv(file: Path, name: str = "") -> Content:
+    name = name or file.name
+    check_size(file, name)
+    text, warnings = decode(file.read_bytes(), name)
+    csv.field_size_limit(MAX_LABELS)
+    try:
+        lines = list(csv.reader(io.StringIO(text), delimiter=_delimiter(text)))
+    except csv.Error as error:
+        raise UnreadableDocument(f"{name} is not a CSV file") from error
+    width = max(map(len, lines), default=0)
+    if width > MAX_COLUMNS:
+        raise UnreadableDocument(f"{name} has over {MAX_COLUMNS} columns")
+    if width * len(lines) > MAX_CELLS:
+        raise UnreadableDocument(f"{name} has more than {MAX_CELLS} cells")
+    rows: list[Row] = [[_clean(cell) for cell in line] + [None] * (width - len(line)) for line in lines]
+    # The first row with every column is the header. What is above is a title, not data.
+    header = next((n for n, row in enumerate(rows) if _filled(row) >= max(2, math.ceil(width / 2))), 0)
+    for index in range(width):
+        for row, value in zip(rows[header + 1 :], _typed([row[index] for row in rows[header + 1 :]]), strict=True):
+            row[index] = value
+    sections, problems = _sheet(rows, Path(name).stem, set())
+    if not sections:
+        raise UnreadableDocument(f"{name} is empty")
+    return Content(sections, warnings + problems)

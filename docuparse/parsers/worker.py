@@ -13,6 +13,11 @@ READERS = {
     ".docm": ("word", "read_word"),
     ".xlsx": ("excel", "read_excel"),
     ".xlsm": ("excel", "read_excel"),
+    ".csv": ("excel", "read_csv"),
+    ".pptx": ("slides", "read_slides"),
+    ".pptm": ("slides", "read_slides"),
+    ".md": ("text", "read_text"),
+    ".txt": ("text", "read_text"),
 }
 MAX_MEMORY = 3_000_000_000
 MAX_CPU_SECONDS = 110

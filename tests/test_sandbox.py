@@ -176,5 +176,5 @@ def test_links_and_names_cannot_deceive(pdf, tmp_path):
     with pytest.raises(UnreadableDocument, match="link to another file"):
         read_file(link)
     with pytest.raises(UnreadableDocument) as caught:
-        read_file(tmp_path / "nota\x1b[2J.txt")
+        read_file(tmp_path / "nota\x1b[2J.zip")
     assert str(caught.value).isprintable()

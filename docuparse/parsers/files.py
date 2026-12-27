@@ -14,7 +14,7 @@ from docuparse.parsers.worker import READERS
 from docuparse.settings import settings
 
 MAX_MESSAGE = 300
-OLD_FORMATS = {".doc": ".docx", ".xls": ".xlsx"}
+OLD_FORMATS = {".doc": ".docx", ".xls": ".xlsx", ".ppt": ".pptx"}
 
 
 def _text(value: object) -> str:

@@ -2,7 +2,7 @@
 
 Búsqueda de documentos para agentes de IA sobre PostgreSQL, **sin APIs de embeddings**.
 
-Añades tus PDF, Word y Excel, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
+Añades tus PDF, Word, Excel, PowerPoint, CSV y textos, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
 
 > **Estado: experimental.** Funciona y tiene pruebas, pero se ha medido con pocos documentos. No lo uses todavía como única fuente para decisiones legales, médicas o económicas.
 
@@ -25,9 +25,9 @@ docuparse connect mi-empresa
 
 | Comando | Qué hace |
 |---|---|
-| `docuparse add --client X archivo...` | Añade archivos, o reemplaza los que tengan el mismo nombre. `--date 2026-01-31` guarda la fecha del documento |
+| `docuparse add --client X archivo...` | Añade archivos o carpetas enteras, o reemplaza los que tengan el mismo nombre. `--date 2026-01-31` guarda la fecha del documento |
 | `docuparse list [--client X]` | Muestra los clientes, o los documentos de uno |
-| `docuparse remove --client X nombre...` | Elimina documentos |
+| `docuparse remove --client X nombre...` | Elimina documentos. Con `--all`, el cliente entero |
 | `docuparse connect X` | Muestra la configuración para conectar un agente a ese cliente. Con `--learn`, puede aprender palabras |
 | `docuparse memory X` | Muestra las palabras que aprendió |
 | `docuparse forget --client X 3` | Borra la palabra aprendida número 3 |
@@ -76,8 +76,8 @@ Cuenta como acierto citar una sección correcta. En las de Excel también debe c
 
 ## Límites conocidos
 
-- No lee documentos escaneados (OCR), ni `.doc` o `.xls` antiguos.
-- Las tablas de PDF y Word se guardan como texto; solo las de Excel se pueden calcular.
+- No lee documentos escaneados (OCR), ni los formatos antiguos `.doc`, `.xls` y `.ppt`.
+- Las tablas de PDF, Word y PowerPoint se guardan como texto; solo las de Excel y CSV se pueden calcular.
 - Responde con lo que dicen tus documentos. Si están desactualizados, la respuesta también.
 
 ## Seguridad

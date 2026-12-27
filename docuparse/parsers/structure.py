@@ -63,6 +63,7 @@ UNTITLED = "Inicio"
 INDEX_TITLE = re.compile(r"^(?:contenidos?|[íi]ndice|tabla de contenidos?|lista de)\b", re.I)
 MAX_COVER_LINES = 5
 NEVER_PARENT = 99
+PART_LENGTH = 3_000
 
 
 def _plain(word: str) -> str:
@@ -236,6 +237,16 @@ def split_sections(lines: Sequence[Line]) -> list[SectionInput]:
         texts = {page: join_lines(line.text for line in lines if line.page == page) for page in pages}
         return [SectionInput(f"Página {page}", text, (page, page)) for page, text in texts.items()]
     return build_sections(lines, headings, join_lines)
+
+
+def split_parts(paragraphs: Iterable[str]) -> list[SectionInput]:
+    """Sections of similar length, for text without any visible structure."""
+    parts: list[list[str]] = [[]]
+    for paragraph in paragraphs:
+        if parts[-1] and sum(map(len, parts[-1])) + len(paragraph) > PART_LENGTH:
+            parts.append([])
+        parts[-1].append(paragraph)
+    return [SectionInput(f"Parte {n}", "\n".join(part)) for n, part in enumerate(parts, 1)]
 
 
 def build_sections(

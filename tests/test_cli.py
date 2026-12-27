@@ -3,6 +3,7 @@ import os
 import stat
 from contextlib import nullcontext
 
+import psycopg
 import pytest
 
 from docuparse import add, cli, settings
@@ -35,13 +36,13 @@ def pdf(folder, name, text="Horario de verano de la oficina central."):
 
 def test_documents_can_be_added_listed_replaced_and_removed(run, tmp_path):
     (tmp_path / "otra").mkdir()
-    (tmp_path / "nota.txt").write_text("hola")
+    (tmp_path / "nota.zip").write_text("hola")
     first, same_name = pdf(tmp_path, "Guía Útil.pdf"), pdf(tmp_path / "otra", "guia-util.pdf")
     try:
         code, output, errors = run("add", "--client", "academia-faro", "--date", "2026-03-01",
-                                   tmp_path / "nota.txt", first, same_name)
+                                   tmp_path / "nota.zip", first, same_name)
         assert code == 1  # Something was left out, and it says what
-        assert "nota.txt: only .pdf" in errors and "would replace" in errors and "Guía Útil.pdf: 1 sections" in output
+        assert "nota.zip: only .pdf" in errors and "would replace" in errors and "Guía Útil.pdf: 1 sections" in output
         assert "guia-util\tGuía Útil\tgeneral\t2026-03-01\tversion 1" in run("list", "--client", "academia-faro")[1]
         assert "unchanged" in run("add", "--client", "academia-faro", first)[1]
         pdf(tmp_path, "Guía Útil.pdf", "Horario de invierno de la oficina central.")
@@ -83,6 +84,48 @@ def test_replaced_and_removed_documents_leave_no_trace_in_the_scores(run, client
     finally:
         run("remove", "--client", "academia-faro", "aviso")
     assert scores() == empty
+
+
+def test_a_folder_adds_what_it_can_and_says_what_it_cannot(run, tmp_path):
+    folder = tmp_path / "docs"
+    (folder / "2026" / ".git").mkdir(parents=True)
+    pdf(folder, "guia.pdf")
+    (folder / "2026" / "horario.MD").write_text("# Horario\nDe 9 a 5.")
+    (folder / "2026" / ".git" / "secreto.txt").write_text("no")
+    (folder / ".oculto.txt").write_text("no")
+    (folder / "~$guia.docx").write_text("no")
+    (folder / "foto.jpg").write_text("no")
+    (folder / "viejo.doc").write_text("no")
+    (folder / "enlace.txt").symlink_to(folder / "viejo.doc")
+    try:
+        code, output, errors = run("add", "--client", "academia-faro", folder)
+        assert code == 1 and "viejo.doc: open it and save it as .docx" in errors
+        assert "left out: 1 .jpg" in errors and "secreto" not in output + errors
+        assert output.splitlines() == ["horario.MD: 1 sections", "guia.pdf: 1 sections"]
+    finally:
+        run("remove", "--client", "academia-faro", "guia", "horario")
+    (tmp_path / "vacia").mkdir()
+    assert "nothing to add" in run("add", "--client", "academia-faro", tmp_path / "vacia")[2]
+
+
+def test_a_whole_client_can_be_removed_with_its_login(run, tmp_path, monkeypatch):
+    add_one = ("add", "--client", "efimero", pdf(tmp_path, "aviso.pdf"))
+    assert run(*add_one)[0] == 0
+    environment = json.loads(run("connect", "efimero")[1])["mcpServers"]["docuparse-efimero"]["env"]
+    client, password = int(environment["DOCUPARSE_CLIENT_ID"]), environment["DOCUPARSE_CLIENT_PASSWORD"]
+    connect_client(client, password, TEST_DATABASE).close()
+    for command in (("--client", "efimero"), ("--client", "efimero", "--all", "aviso")):
+        assert "or use --all" in run("remove", *command)[2]
+    monkeypatch.setattr("builtins.input", lambda _: "otro")
+    assert run("remove", "--client", "efimero", "--all")[0] == 1 and "efimero" in run("list")[1]
+    monkeypatch.setattr("builtins.input", lambda _: "efimero")
+    assert "with its 1 documents" in run("remove", "--client", "efimero", "--all")[1]
+    assert "efimero" not in run("list")[1]
+    with pytest.raises(psycopg.OperationalError):
+        connect_client(client, password, TEST_DATABASE)
+    with connect_admin(TEST_DATABASE) as connection:
+        assert connection.execute("SELECT to_regclass(%s)", (f"docuparse.section_c{client}",)).fetchone() == (None,)
+    assert run(*add_one)[0] == 0 and run("remove", "--client", "efimero", "--all", "--yes")[0] == 0
 
 
 def test_mistakes_are_explained_and_change_nothing(run, tmp_path):

@@ -10,15 +10,13 @@ from xml.etree.ElementTree import Element, ParseError
 from defusedxml.common import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 
-from docuparse.content import SectionInput
 from docuparse.parsers.common import Content, UnreadableDocument, check_archive, check_size
-from docuparse.parsers.structure import Heading, Line, build_sections, legal_headings
+from docuparse.parsers.structure import Heading, Line, build_sections, legal_headings, split_parts
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
 REMOVED = {f"{W}del", f"{W}moveFrom", FALLBACK}
 MAX_HEADING = 150
-PART_LENGTH = 3_000
 TYPED_NUMBER = re.compile(r"^(\d{1,2}(?:\.\d{1,2})*)\.?\s+\D")
 ANNEX = re.compile(r"anexos?\b", re.I)
 ROMAN = ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
@@ -276,10 +274,4 @@ def read_word(file: Path, name: str = "") -> Content:
         lines = [Line(0, paragraph.text) for paragraph in paragraphs]
         return Content(build_sections(lines, headings, "\n".join), warnings)
 
-    parts: list[list[str]] = [[]]
-    for paragraph in paragraphs:
-        if parts[-1] and sum(map(len, parts[-1])) + len(paragraph.text) > PART_LENGTH:
-            parts.append([])
-        parts[-1].append(paragraph.text)
-    sections = [SectionInput(f"Parte {n}", "\n".join(part)) for n, part in enumerate(parts, 1)]
-    return Content(sections, warnings)
+    return Content(split_parts([paragraph.text for paragraph in paragraphs]), warnings)
