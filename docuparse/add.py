@@ -1,20 +1,24 @@
 """Add files to a client."""
 
+import itertools
+import os
 import re
 import sys
-from collections import Counter
-from collections.abc import Sequence
+from collections import Counter, deque
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
 from docuparse.clients import ensure_client
 from docuparse.database import connect_admin
 from docuparse.ingest import finish, put_document
-from docuparse.parsers.common import UnreadableDocument, printable
+from docuparse.parsers.common import Content, UnreadableDocument, printable
 from docuparse.parsers.files import OLD_FORMATS, read_file
 from docuparse.parsers.sandbox import SandboxUnavailable
 from docuparse.parsers.worker import READERS
 
+READERS_AT_ONCE = min(8, max(1, (os.cpu_count() or 2) // 2))  # Each one is a separate process
 
 def make_slug(name: str) -> str:
     plain = name.lower().translate(str.maketrans("áéíóúüñ", "aeiouun"))
@@ -43,6 +47,23 @@ def expand(paths: Sequence[Path]) -> list[Path]:
     return files
 
 
+def _read_ahead(files: Sequence[Path]) -> Iterator[tuple[Path, Callable[[], Content]]]:
+    """Files in order, each with a way to get its content, while the next ones are being read."""
+    with ThreadPoolExecutor(READERS_AT_ONCE) as pool:
+        waiting: deque[tuple[Path, Future[Content]]] = deque()
+        remaining = iter(files)
+        try:
+            while True:
+                for file in itertools.islice(remaining, 2 * READERS_AT_ONCE - len(waiting)):
+                    waiting.append((file, pool.submit(read_file, file)))
+                if not waiting:
+                    return
+                file, content = waiting.popleft()
+                yield file, content.result
+        finally:  # Interrupted: do not read the rest
+            pool.shutdown(cancel_futures=True)
+
+
 def add_files(
     files: Sequence[Path], client_name: str, collection: str, title: str | None = None, dated: date | None = None
 ) -> int:
@@ -52,12 +73,12 @@ def add_files(
         client = ensure_client(connection, client_name)
         added: dict[str, Path] = {}
         any_changed = False
-        for file in files:
+        for file, content in _read_ahead(files):
             slug = make_slug(file.stem)
             try:
                 if slug in added:
                     raise UnreadableDocument(f"{file}: would replace {added[slug]}; rename one of them")
-                sections, warnings = read_file(file)
+                sections, warnings = content()
             except SandboxUnavailable as error:
                 print(f"error: {error}", file=sys.stderr)
                 connection.rollback()

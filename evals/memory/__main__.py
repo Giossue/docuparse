@@ -34,14 +34,14 @@ TAUGHT = {
 }  # fmt: skip
 
 
-def load() -> int:
+def load(name: str = CLIENT) -> int:
     """The shop's documents for a client of its own, with nothing learned."""
     documents: dict[str, list] = {}
     for section in load_sections():
         if section.client == SOURCE:
             documents.setdefault(section.document, []).append(section)
     with connect_admin() as admin:
-        client = ensure_client(admin, CLIENT)
+        client = ensure_client(admin, name)
         for slug, sections in documents.items():
             put_document(admin, client, "general", slug, sections[0].title, [SectionInput(s.path, s.body) for s in sections])
         admin.execute("SELECT docuparse.refresh_terms(%s)", (client,))

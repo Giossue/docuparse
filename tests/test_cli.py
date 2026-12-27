@@ -1,3 +1,4 @@
+import itertools
 import json
 import os
 import stat
@@ -106,6 +107,17 @@ def test_a_folder_adds_what_it_can_and_says_what_it_cannot(run, tmp_path):
         run("remove", "--client", "academia-faro", "guia", "horario")
     (tmp_path / "vacia").mkdir()
     assert "nothing to add" in run("add", "--client", "academia-faro", tmp_path / "vacia")[2]
+
+
+def test_many_files_are_added_in_order_and_only_a_few_are_read_ahead(monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(add, "read_file", lambda file: asked.append(file) or file.name)
+    files = [tmp_path / f"{n}.txt" for n in range(100)]
+    reading = add._read_ahead(files)
+    assert [content() for _, content in itertools.islice(reading, 3)] == ["0.txt", "1.txt", "2.txt"]
+    reading.close()
+    assert len(asked) <= 3 + 2 * add.READERS_AT_ONCE
+    assert [content() for _, content in add._read_ahead(files)] == [file.name for file in files]
 
 
 def test_a_whole_client_can_be_removed_with_its_login(run, tmp_path, monkeypatch):
