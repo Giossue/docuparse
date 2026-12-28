@@ -18,6 +18,11 @@ HEAD_CONTENT = {"base", "link", "meta", "noscript", "script", "style", "template
 CLOSE_PARAGRAPH = BLOCKS | HEADINGS.keys() | {
     "details", "dialog", "fieldset", "form", "hr", "menu", "search", "summary",
 }
+# HTML treats these labels as Windows-1252, including the historic ASCII and Latin-1 aliases.
+WINDOWS_1252_LABELS = frozenset(
+    "ansi_x3.4-1968 ascii cp1252 cp819 csisolatin1 ibm819 iso-8859-1 iso-ir-100 "
+    "iso8859-1 iso88591 iso_8859-1 iso_8859-1:1987 l1 latin1 us-ascii windows-1252 x-cp1252".split()
+)
 CHARSET = re.compile(r"""\bcharset\s*=\s*["']?([^\s;"']+)""", re.I)
 HIDDEN_STYLE = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)", re.I)
 
@@ -44,6 +49,7 @@ class _Page(HTMLParser):
         self.fragments: list[str] = []
         self.cells: list[str] | None = None
         self.in_cell = False
+        self.nested_tables = 0
         self.heading = 0
 
     def _text(self) -> str:
@@ -101,6 +107,15 @@ class _Page(HTMLParser):
             if tag not in VOID:
                 self.hidden.append(tag)
             return
+        # Keep the nested table's text inside the active outer cell.
+        if tag == "table" and self.in_cell:
+            self.nested_tables += 1
+            self._boundary()
+            return
+        if self.nested_tables:
+            if tag in BLOCKS or tag in CELLS or tag in HEADINGS or tag in {"br", "hr", "tr"}:
+                self._boundary()
+            return
         if tag == "tr":
             self._end_row()
             self._line()
@@ -118,6 +133,12 @@ class _Page(HTMLParser):
     def handle_endtag(self, tag):
         if self.hidden:
             self._end_hidden(tag)
+            return
+        if self.nested_tables:
+            if tag == "table":
+                self.nested_tables -= 1
+            if tag in BLOCKS or tag in CELLS or tag in HEADINGS or tag == "tr":
+                self._boundary()
             return
         if tag in CELLS:
             self._end_cell()
@@ -143,8 +164,10 @@ def _decode_html(raw: bytes, name: str) -> tuple[str, list[str]]:
     metadata.feed(raw[:1024].decode("latin-1"))
     if not metadata.charset:
         return decode(raw, name)
+    charset = metadata.charset
+    encoding = "cp1252" if charset.lower() in WINDOWS_1252_LABELS else charset
     try:
-        text = raw.decode(metadata.charset)
+        text = raw.decode(encoding)
     except (LookupError, UnicodeError) as error:
         raise UnreadableDocument(f"{name} could not be decoded as {metadata.charset}") from error
     if "\0" in text:

@@ -87,3 +87,29 @@ def test_unusable_declared_encoding_has_document_error(tmp_path, charset):
     page.write_text(f'<meta charset="{charset}"><p>Example.</p>', encoding="utf-8")
     with pytest.raises(UnreadableDocument, match=f"encoding.html could not be decoded as {charset}"):
         read_file(page)
+
+
+@pytest.mark.parametrize("charset", ["ISO-8859-1", "latin1", "us-ascii", "x-cp1252"])
+def test_legacy_html_charset_labels_decode_windows_punctuation(tmp_path, charset):
+    page = tmp_path / "precios.html"
+    page.write_bytes(f'<meta charset="{charset}"><p>“Peña” — € 30</p>'.encode("cp1252"))
+
+    sections, warnings = read_file(page)
+
+    assert [section.body for section in sections] == ["“Peña” — € 30"]
+    assert warnings == []
+
+
+def test_nested_table_stays_in_its_outer_cell(tmp_path):
+    page = tmp_path / "tabla.html"
+    page.write_text(
+        "<h1>Tarifas</h1><table><tr><td>Peña</td><td>Details"
+        "<table><tr><td>Daily</td><td>€ 30</td></tr></table>"
+        "including tax</td><td>Available</td></tr></table>",
+        encoding="utf-8",
+    )
+
+    sections, warnings = read_file(page)
+
+    assert [section.body for section in sections] == ["Peña | Details Daily € 30 including tax | Available"]
+    assert warnings == []
