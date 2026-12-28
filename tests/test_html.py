@@ -113,3 +113,31 @@ def test_nested_table_stays_in_its_outer_cell(tmp_path):
 
     assert [section.body for section in sections] == ["Peña | Details Daily € 30 including tax | Available"]
     assert warnings == []
+
+
+@pytest.mark.parametrize(
+    "source, expected",
+    [
+        ("<ul><li>Uno<li hidden>x</ul><p>Fin</p>", "Uno\nFin"),
+        ("<ul><li>Uno<li hidden><b>x</ul><p>Fin</p>", "Uno\nFin"),
+        ("<table><tr hidden><td>x<tr><td>Uno</table><p>Fin</p>", "Uno\nFin"),
+        ("<table><tr><td>Uno<tr hidden><td>x</table><p>Fin</p>", "Uno\nFin"),
+        ("<table><tr><td hidden>x<td>Uno</table><p>Fin</p>", "Uno\nFin"),
+        ("<table><tr><td>Uno<th hidden>x</tr><tr><td>Dos</table>", "Uno\nDos"),
+        ("<table><thead hidden><tr><td>x<tbody><tr><td>Uno</table>", "Uno"),
+        ("<table><tr><td><p hidden>x<td>Uno</table>", " | Uno"),
+        ("<dl><dt>Uno<dd hidden>x<dt>Dos</dl><p>Fin</p>", "Uno\nDos\nFin"),
+        ("<dl><dt>Uno<dd hidden>x</dl><p>Fin</p>", "Uno\nFin"),
+        ("<div><p hidden>x</div>Uno", "Uno"),
+        ("<head><title>x</title>Uno", "Uno"),
+        # What is inside something hidden stays hidden.
+        ("<div hidden><ul><li>x</ul><table><tr><td>x</table><dl><dd>x</dl></div>Uno", "Uno"),
+        ("<ul><li hidden>x<ul><li>x</ul>x<li>Uno</ul>", "Uno"),
+        ("<table><tr hidden><td><table><tr><td>x</table>x<tr><td>Uno</table>", "Uno"),
+        ("<nav><ul><li>x</ul></nav><p>Uno</p>", "Uno"),
+    ],
+)
+def test_hidden_elements_without_end_tag_hide_only_themselves(tmp_path, source, expected):
+    page = tmp_path / "pagina.html"
+    page.write_text(source, encoding="utf-8")
+    assert "\n".join(section.body for section in read_file(page).sections) == expected
