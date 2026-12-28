@@ -55,3 +55,35 @@ def test_page_with_no_visible_text_reports_an_empty_file(tmp_path):
     page.write_text("<head><title>Invisible</title></head><nav>Menú</nav><p hidden>Oculto</p>", encoding="utf-8")
     with pytest.raises(UnreadableDocument, match="sin-texto.html is empty"):
         read_file(page)
+
+
+@pytest.mark.parametrize("source", [
+    "<h1>A</h1><p hidden>x<p>Visible</p>",
+    "<h1>A</h1><ul><li hidden>x<li>Visible</ul>",
+    "<head><title>Metadata</title><body><p>Visible</p>",
+    "<head><title>Metadata</title><p>Visible</p>",
+])
+def test_optional_end_tags_preserve_visible_text(tmp_path, source):
+    page = tmp_path / "visible.html"
+    page.write_text(source, encoding="utf-8")
+    sections, warnings = read_file(page)
+    assert [section.body for section in sections] == ["Visible"]
+    assert warnings == []
+
+
+def test_law_with_page_title_keeps_article_boundaries(tmp_path):
+    page = tmp_path / "acuerdo.html"
+    page.write_text("<h1>Acuerdo</h1><p>Art. 1.- Ámbito.</p><p>Art. 2.- Vigencia.</p>", encoding="utf-8")
+    sections, _ = read_file(page)
+    assert [(section.path, section.body) for section in sections] == [
+        ("Acuerdo > Art. 1", "Art. 1.- Ámbito."),
+        ("Acuerdo > Art. 2", "Art. 2.- Vigencia."),
+    ]
+
+
+@pytest.mark.parametrize("charset", ["undefined", "not-a-codec"])
+def test_unusable_declared_encoding_has_document_error(tmp_path, charset):
+    page = tmp_path / "encoding.html"
+    page.write_text(f'<meta charset="{charset}"><p>Example.</p>', encoding="utf-8")
+    with pytest.raises(UnreadableDocument, match=f"encoding.html could not be decoded as {charset}"):
+        read_file(page)

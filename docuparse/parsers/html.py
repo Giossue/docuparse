@@ -14,6 +14,10 @@ BLOCKS = frozenset("address article aside blockquote caption dd div dl dt figcap
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
 SKIP = frozenset("head title script style template noscript nav menu".split())
 CELLS = {"td", "th"}
+HEAD_CONTENT = {"base", "link", "meta", "noscript", "script", "style", "template", "title"}
+CLOSE_PARAGRAPH = BLOCKS | HEADINGS.keys() | {
+    "details", "dialog", "fieldset", "form", "hr", "menu", "search", "summary",
+}
 CHARSET = re.compile(r"""\bcharset\s*=\s*["']?([^\s;"']+)""", re.I)
 HIDDEN_STYLE = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)", re.I)
 
@@ -73,7 +77,23 @@ class _Page(HTMLParser):
             self.fragments.clear()
         self.cells = None
 
+    def _end_hidden(self, tag: str, stops: tuple[str, ...] = ()) -> None:
+        for index in range(len(self.hidden) - 1, -1, -1):
+            current = self.hidden[index]
+            if current == tag:
+                del self.hidden[index:]
+                break
+            if current in stops:
+                break
+
     def handle_starttag(self, tag, attrs):
+        # A following block can close a paragraph even when the source omits </p>.
+        if tag in CLOSE_PARAGRAPH:
+            self._end_hidden("p", ("button", "table", "template"))
+        if tag == "li":
+            self._end_hidden("li", ("ol", "ul", "menu", "template"))
+        if self.hidden == ["head"] and tag not in HEAD_CONTENT and tag != "html":
+            self.hidden.pop()
         attr = dict(attrs)
         hide = (tag in SKIP or "hidden" in attr or (attr.get("aria-hidden") or "").lower() == "true"
                 or (attr.get("role") or "").lower() == "navigation" or HIDDEN_STYLE.search(attr.get("style") or ""))
@@ -97,10 +117,7 @@ class _Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if self.hidden:
-            for index in range(len(self.hidden) - 1, -1, -1):
-                if self.hidden[index] == tag:
-                    del self.hidden[index:]
-                    break
+            self._end_hidden(tag)
             return
         if tag in CELLS:
             self._end_cell()
@@ -128,7 +145,7 @@ def _decode_html(raw: bytes, name: str) -> tuple[str, list[str]]:
         return decode(raw, name)
     try:
         text = raw.decode(metadata.charset)
-    except (LookupError, UnicodeDecodeError) as error:
+    except (LookupError, UnicodeError) as error:
         raise UnreadableDocument(f"{name} could not be decoded as {metadata.charset}") from error
     if "\0" in text:
         raise UnreadableDocument(f"{name} is not a text file")
@@ -144,7 +161,7 @@ def read_html(file: Path, name: str = "") -> Content:
     page.finish()
     if not page.lines:
         raise UnreadableDocument(f"{name} is empty")
-    headings = page.headings or legal_headings(page.lines)
+    headings = page.headings | legal_headings(page.lines)
     if headings:
         return Content(build_sections(page.lines, headings, "\n".join), warnings)
     return Content(split_parts([line.text for line in page.lines]), warnings)
