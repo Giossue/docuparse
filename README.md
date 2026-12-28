@@ -4,7 +4,7 @@ Document search for AI agents on PostgreSQL, **with no embedding APIs**. Built f
 
 [Léelo en español](README.es.md)
 
-You add your PDF, Word, Excel, PowerPoint, CSV and text files, and an agent such as Claude Code queries them through [MCP](https://modelcontextprotocol.io): it sees what there is, searches, reads only the sections it needs, calculates over tables, and cites document, section and page.
+You add your PDF, Word, Excel, PowerPoint, CSV, text and saved HTML files, and an agent such as Claude Code queries them through [MCP](https://modelcontextprotocol.io): it sees what there is, searches, reads only the sections it needs, calculates over tables, and cites document, section and page.
 
 > **Status: first usable version (MVP).** Tested with real documents on health, law, retail and teaching, but only a few of each. Do not use it as the only source for legal, medical or financial decisions.
 
@@ -52,6 +52,7 @@ These are few questions, and we wrote most of them. Without the agent, OpenAI em
 
 - No scanned documents (OCR), and no old `.doc`, `.xls` or `.ppt` files.
 - Only Excel and CSV tables can be calculated. Tables in other files are stored as text.
+- Saved HTML is read locally from its markup. Scripts and stylesheets are skipped.
 - Search is tuned for Spanish. Other languages work without its corrections.
 
 ## Security

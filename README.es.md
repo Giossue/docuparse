@@ -4,7 +4,7 @@
 
 Búsqueda de documentos para agentes de IA sobre PostgreSQL, **sin APIs de embeddings**.
 
-Añades tus PDF, Word, Excel, PowerPoint, CSV y textos, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
+Añades tus PDF, Word, Excel, PowerPoint, CSV, textos y páginas HTML guardadas, y un agente como Claude Code los consulta por [MCP](https://modelcontextprotocol.io): ve qué hay, busca, lee solo las secciones que necesita, calcula sobre las tablas y cita documento, ruta y página.
 
 > **Estado: primera versión usable (MVP).** Está probado con documentos reales de salud, derecho, comercio y docencia, pero con pocos de cada uno. No lo uses como única fuente para decisiones legales, médicas o económicas.
 
@@ -41,6 +41,7 @@ Después, pregúntale con normalidad: *"¿con cuántos días de aviso puedo term
 | PowerPoint (`.pptx`) | Una sección por diapositiva, con tablas y notas del orador |
 | Excel (`.xlsx`) y CSV | Como tablas: el agente puede filtrar, sumar y promediar |
 | Texto y Markdown | Por títulos o artículos |
+| HTML guardado (`.html`, `.htm`) | Por títulos o artículos. Las tablas se guardan como texto. Se omiten los scripts y las hojas de estilo. |
 
 ## Comandos
 
