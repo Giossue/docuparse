@@ -18,6 +18,17 @@ HEAD_CONTENT = {"base", "link", "meta", "noscript", "script", "style", "template
 CLOSE_PARAGRAPH = BLOCKS | HEADINGS.keys() | {
     "details", "dialog", "fieldset", "form", "hr", "menu", "search", "summary",
 }
+ROWS = {"tr", "tbody", "thead", "tfoot"}
+# HTML lets these omit their end tag: what may start after each one, what ends it from outside, and
+# the containers that keep the search from leaving a nested list or table.
+OPTIONAL_END = (
+    ({"p"}, CLOSE_PARAGRAPH | CELLS | ROWS, BLOCKS | CELLS | ROWS | {"body", "form"}, {"button", "table", "template"}),
+    ({"li"}, {"li"}, {"ol", "ul", "menu"}, {"ol", "ul", "menu", "template"}),
+    ({"dt", "dd"}, {"dt", "dd"}, {"dl"}, {"dl", "template"}),
+    (CELLS, CELLS | ROWS, ROWS | {"table"}, {"table", "template"}),
+    ({"tr"}, ROWS, ROWS | {"table"}, {"table", "template"}),
+    ({"tbody", "thead", "tfoot"}, {"tbody", "thead", "tfoot"}, {"table"}, {"table", "template"}),
+)
 # HTML treats these labels as Windows-1252, including the historic ASCII and Latin-1 aliases.
 WINDOWS_1252_LABELS = frozenset(
     "ansi_x3.4-1968 ascii cp1252 cp819 csisolatin1 ibm819 iso-8859-1 iso-ir-100 "
@@ -83,21 +94,21 @@ class _Page(HTMLParser):
             self.fragments.clear()
         self.cells = None
 
-    def _end_hidden(self, tag: str, stops: tuple[str, ...] = ()) -> None:
+    def _end_hidden(self, tags: set[str], stops: set[str] | frozenset[str] = frozenset()) -> bool:
         for index in range(len(self.hidden) - 1, -1, -1):
             current = self.hidden[index]
-            if current == tag:
+            if current in tags:
                 del self.hidden[index:]
-                break
+                return True
             if current in stops:
                 break
+        return False
 
     def handle_starttag(self, tag, attrs):
-        # A following block can close a paragraph even when the source omits </p>.
-        if tag in CLOSE_PARAGRAPH:
-            self._end_hidden("p", ("button", "table", "template"))
-        if tag == "li":
-            self._end_hidden("li", ("ol", "ul", "menu", "template"))
+        if self.hidden:
+            for elements, followers, _, stops in OPTIONAL_END:
+                if tag in followers:
+                    self._end_hidden(elements, stops)
         if self.hidden == ["head"] and tag not in HEAD_CONTENT and tag != "html":
             self.hidden.pop()
         attr = dict(attrs)
@@ -132,8 +143,13 @@ class _Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if self.hidden:
-            self._end_hidden(tag)
-            return
+            if self._end_hidden({tag}):
+                return
+            # The end of a container that was already open also ends what is hidden inside it.
+            first = self.hidden[0]
+            if not any(first in elements and tag in parents for elements, _, parents, _ in OPTIONAL_END):
+                return
+            self.hidden.clear()
         if self.nested_tables:
             if tag == "table":
                 self.nested_tables -= 1
@@ -148,6 +164,8 @@ class _Page(HTMLParser):
             self._boundary()
 
     def handle_data(self, data):
+        if self.hidden == ["head"] and data.strip():  # Text cannot be in the head: the body has begun
+            self.hidden.pop()
         if not self.hidden and (self.cells is None or self.in_cell):
             self.fragments.append(data)
 
